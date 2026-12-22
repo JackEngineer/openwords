@@ -1,0 +1,23 @@
+name: 改进演示动画
+description: 为现有术语优化动画效果或提交专属交互实验室建议
+labels: ["demo"]
+body:
+  - type: input
+    id: term
+    attributes:
+      label: 术语名称或 slug
+      placeholder: 例如：safe-triangle
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 当前演示的不足
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的交互或动画表现
+    validations:
+      required: true

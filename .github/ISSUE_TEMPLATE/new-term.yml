@@ -1,0 +1,57 @@
+name: 新增专业术语
+description: 向 OpenWords 词库推荐一个新的专业词汇
+labels: ["new-term"]
+body:
+  - type: input
+    id: en
+    attributes:
+      label: 英文术语
+      placeholder: 例如：Coyote time
+    validations:
+      required: true
+  - type: input
+    id: zh
+    attributes:
+      label: 中文译名
+      placeholder: 例如：土狼时间
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: 所属领域
+      options:
+        - 游戏开发与手感 (game-feel)
+        - 软件工程与分布式系统 (software-engineering)
+        - AI 与 Agent 工程 (ai-agent)
+        - UI/UX 与交互 (ui-ux)
+        - 前端与视觉设计 (visual-design)
+        - 图形渲染与影视摄影 (graphics-cinema)
+        - 内容创作与增长营销 (content-growth)
+        - 产品设计与文档规范 (product-docs)
+        - 音频与声音设计 (audio-design)
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 通俗解释
+      description: 用 1-2 句话讲清核心机制与作用
+    validations:
+      required: true
+  - type: textarea
+    id: prompt_example
+    attributes:
+      label: AI 提问用法示例
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: 来源链接（可选）
+      placeholder: https://x.com/...
+  - type: textarea
+    id: json_snippet
+    attributes:
+      label: 通过网页贡献构造器生成的 JSON（可选）
+      render: json

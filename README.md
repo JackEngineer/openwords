@@ -2,6 +2,8 @@
 
 > “Learn new words. You can only ask for what you can imagine.”
 
+在线访问：[https://jackengineer.github.io/openwords/](https://jackengineer.github.io/openwords/)
+
 开源专业词汇活体图鉴。灵感源于 X 用户 [@poteto](https://x.com/poteto/status/2128224903812006072) 的高互动原帖与社区共创接力，当前已汇总 **184** 个跨领域专业术语、**9** 大领域、**5** 种概念类型与 **22** 条来源帖。
 
 每个词条均包含：

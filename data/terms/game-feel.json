@@ -193,7 +193,7 @@
     ],
     "demo": {
       "engine": "motion-physics",
-      "variant": "trajectory",
+      "variant": "hit-confirm",
       "labels": [
         "命中准星",
         "叉标闪亮",
@@ -295,7 +295,7 @@
     ],
     "demo": {
       "engine": "motion-physics",
-      "variant": "momentum",
+      "variant": "weight-transfer",
       "labels": [
         "前倾蓄力",
         "高速奔跑",
@@ -328,7 +328,7 @@
     ],
     "demo": {
       "engine": "motion-physics",
-      "variant": "correction",
+      "variant": "drift",
       "labels": [
         "偏早入弯",
         "轨迹容错带",
@@ -362,7 +362,7 @@
     ],
     "demo": {
       "engine": "motion-physics",
-      "variant": "trajectory",
+      "variant": "active-ragdoll",
       "labels": [
         "骨骼动画",
         "外力冲击",
@@ -397,7 +397,7 @@
     ],
     "demo": {
       "engine": "game-loop",
-      "variant": "cycle",
+      "variant": "emergent",
       "nodes": [
         "火焰",
         "草地引燃",
@@ -463,7 +463,7 @@
     ],
     "demo": {
       "engine": "game-loop",
-      "variant": "cycle",
+      "variant": "pacing-40s",
       "nodes": [
         "起点出发",
         "20s 视线吸引",
@@ -627,7 +627,7 @@
     ],
     "demo": {
       "engine": "game-loop",
-      "variant": "reward-curve",
+      "variant": "loot-tiers",
       "nodes": [
         "普通",
         "精良",
@@ -1071,7 +1071,7 @@
     ],
     "demo": {
       "engine": "game-loop",
-      "variant": "cycle",
+      "variant": "juice",
       "nodes": [
         "粒子迸发",
         "音效上扬",
@@ -1261,7 +1261,7 @@
     ],
     "demo": {
       "engine": "motion-physics",
-      "variant": "strafe",
+      "variant": "counter-strafe",
       "labels": [
         "横移移动",
         "反向轻点",

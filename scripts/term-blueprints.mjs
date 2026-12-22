@@ -18,7 +18,7 @@ export const TERM_BLUEPRINTS = {
   6: { kind: 'mechanism', tags: ['射击手感', '手柄辅助', '弹道吸附'], demo: CUSTOM('bullet-magnetism', '小角度偏移自动向目标中心微调吸附') },
   7: {
     kind: 'mechanism', tags: ['命中反馈', '击杀提示', '多通道'],
-    demo: { engine: 'motion-physics', variant: 'trajectory', labels: ['命中准星', '叉标闪亮', '音效确认', '伤害跳字'], metric: '4 通道 < 30ms', beforeLabel: '仅扣血条难以察觉', afterLabel: '声光数字同步确认' },
+    demo: { engine: 'motion-physics', variant: 'hit-confirm', labels: ['命中准星', '叉标闪亮', '音效确认', '伤害跳字'], metric: '4 通道 < 30ms', beforeLabel: '仅扣血条难以察觉', afterLabel: '声光数字同步确认' },
   },
   8: {
     kind: 'mechanism', tags: ['空中控制', '身法操作', '轨迹微调'],
@@ -30,19 +30,19 @@ export const TERM_BLUEPRINTS = {
   },
   10: {
     kind: 'mechanism', tags: ['惯性表现', '角色重量', '起步刹车'],
-    demo: { engine: 'motion-physics', variant: 'momentum', labels: ['前倾蓄力', '高速奔跑', '急停回压'], metric: '重心偏移 18°', beforeLabel: '匀速滑行无质量感', afterLabel: '启停可见倾角与回弹' },
+    demo: { engine: 'motion-physics', variant: 'weight-transfer', labels: ['前倾蓄力', '高速奔跑', '急停回压'], metric: '重心偏移 18°', beforeLabel: '匀速滑行无质量感', afterLabel: '启停可见倾角与回弹' },
   },
   11: {
     kind: 'mechanism', tags: ['赛车手感', '漂移容错', '入弯修正'],
-    demo: { engine: 'motion-physics', variant: 'correction', labels: ['偏早入弯', '轨迹容错带', '自动顺轨'], metric: '弯道容错 ±12°', beforeLabel: '稍偏即撞墙失速', afterLabel: '吸附最优出弯切线' },
+    demo: { engine: 'motion-physics', variant: 'drift', labels: ['偏早入弯', '轨迹容错带', '自动顺轨'], metric: '弯道容错 ±12°', beforeLabel: '稍偏即撞墙失速', afterLabel: '吸附最优出弯切线' },
   },
   12: {
     kind: 'mechanism', tags: ['布娃娃', '物理融合', '受力反应'],
-    demo: { engine: 'motion-physics', variant: 'trajectory', labels: ['骨骼动画', '外力冲击', '物理接管', '起身恢复'], metric: '动画/物理混合', beforeLabel: '僵硬播放受击动画', afterLabel: '关节随受力真实反馈' },
+    demo: { engine: 'motion-physics', variant: 'active-ragdoll', labels: ['骨骼动画', '外力冲击', '物理接管', '起身恢复'], metric: '动画/物理混合', beforeLabel: '僵硬播放受击动画', afterLabel: '关节随受力真实反馈' },
   },
   13: {
     kind: 'pattern', tags: ['涌现玩法', '元素交互', '开放世界'],
-    demo: { engine: 'game-loop', variant: 'cycle', nodes: ['火焰', '草地引燃', '上升气流', '滑翔升空'], metric: '规则组合 > 10 种', highlightIndex: 2 },
+    demo: { engine: 'game-loop', variant: 'emergent', nodes: ['火焰', '草地引燃', '上升气流', '滑翔升空'], metric: '规则组合 > 10 种', highlightIndex: 2 },
   },
   14: {
     kind: 'visual-style', tags: ['剪影识别', '角色设计', '可读性'],
@@ -50,7 +50,7 @@ export const TERM_BLUEPRINTS = {
   },
   15: {
     kind: 'principle', tags: ['开放世界', '探索节奏', '兴趣点'],
-    demo: { engine: 'game-loop', variant: 'cycle', nodes: ['起点出发', '20s 视线吸引', '40s 到达事件', '发现新目标'], metric: '≤ 40s 一次惊喜', highlightIndex: 2 },
+    demo: { engine: 'game-loop', variant: 'pacing-40s', nodes: ['起点出发', '20s 视线吸引', '40s 到达事件', '发现新目标'], metric: '≤ 40s 一次惊喜', highlightIndex: 2 },
   },
   16: {
     kind: 'principle', tags: ['地标引导', '关卡构图', '视觉磁铁'],
@@ -70,7 +70,7 @@ export const TERM_BLUEPRINTS = {
   },
   20: {
     kind: 'pattern', tags: ['战利品', '稀有度阶梯', '成长反馈'],
-    demo: { engine: 'game-loop', variant: 'reward-curve', nodes: ['普通', '精良', '稀有', '史诗', '传说'], metric: '5 阶色标与光柱', highlightIndex: 4 },
+    demo: { engine: 'game-loop', variant: 'loot-tiers', nodes: ['普通', '精良', '稀有', '史诗', '传说'], metric: '5 阶色标与光柱', highlightIndex: 4 },
   },
   21: {
     kind: 'principle', tags: ['变比率奖励', '心理学', '期待感'],
@@ -120,7 +120,7 @@ export const TERM_BLUEPRINTS = {
   33: { kind: 'visual-style', tags: ['挤压拉伸', '体积守恒', '动画十二原则'], demo: CUSTOM('squash-stretch', '起跳拉长、落地压扁，面积保持恒定') },
   34: {
     kind: 'principle', tags: ['果汁感', '多重反馈', '打磨细节'],
-    demo: { engine: 'game-loop', variant: 'cycle', nodes: ['粒子迸发', '音效上扬', '微震缩放', '余韵闪光'], metric: '反馈叠加不喧宾', highlightIndex: 0 },
+    demo: { engine: 'game-loop', variant: 'juice', nodes: ['粒子迸发', '音效上扬', '微震缩放', '余韵闪光'], metric: '反馈叠加不喧宾', highlightIndex: 0 },
   },
   35: {
     kind: 'pattern', tags: ['核心循环', '玩法骨架', '成长动机'],
@@ -144,7 +144,7 @@ export const TERM_BLUEPRINTS = {
   },
   40: {
     kind: 'mechanism', tags: ['急停反拉', 'FPS 身法', '精准首枪'],
-    demo: { engine: 'motion-physics', variant: 'strafe', labels: ['横移移动', '反向轻点', '归零急停开火'], metric: '弹道散布瞬归 0', beforeLabel: '惯性滑行子弹飞偏', afterLabel: '反方向刹停即刻精准' },
+    demo: { engine: 'motion-physics', variant: 'counter-strafe', labels: ['横移移动', '反向轻点', '归零急停开火'], metric: '弹道散布瞬归 0', beforeLabel: '惯性滑行子弹飞偏', afterLabel: '反方向刹停即刻精准' },
   },
 
   // === 41–61：UI/UX 与交互 (21) ===

@@ -100,7 +100,7 @@
     ],
     "demo": {
       "engine": "motion-physics",
-      "variant": "trajectory",
+      "variant": "hit-confirm",
       "labels": [
         "Hit reticle",
         "X-mark flash",
@@ -164,7 +164,7 @@
     ],
     "demo": {
       "engine": "motion-physics",
-      "variant": "momentum",
+      "variant": "weight-transfer",
       "labels": [
         "Lean forward",
         "Top sprint",
@@ -185,7 +185,7 @@
     ],
     "demo": {
       "engine": "motion-physics",
-      "variant": "correction",
+      "variant": "drift",
       "labels": [
         "Early entry",
         "Assist band",
@@ -206,7 +206,7 @@
     ],
     "demo": {
       "engine": "motion-physics",
-      "variant": "trajectory",
+      "variant": "active-ragdoll",
       "labels": [
         "Keyed pose",
         "Hit force",
@@ -228,7 +228,7 @@
     ],
     "demo": {
       "engine": "game-loop",
-      "variant": "cycle",
+      "variant": "emergent",
       "nodes": [
         "Flame",
         "Grass burns",
@@ -269,7 +269,7 @@
     ],
     "demo": {
       "engine": "game-loop",
-      "variant": "cycle",
+      "variant": "pacing-40s",
       "nodes": [
         "Set out",
         "20s hook",
@@ -370,7 +370,7 @@
     ],
     "demo": {
       "engine": "game-loop",
-      "variant": "reward-curve",
+      "variant": "loot-tiers",
       "nodes": [
         "Common",
         "Uncommon",
@@ -651,7 +651,7 @@
     ],
     "demo": {
       "engine": "game-loop",
-      "variant": "cycle",
+      "variant": "juice",
       "nodes": [
         "Particles",
         "Pitch rise",
@@ -775,7 +775,7 @@
     ],
     "demo": {
       "engine": "motion-physics",
-      "variant": "strafe",
+      "variant": "counter-strafe",
       "labels": [
         "Side strafe",
         "Reverse tap",

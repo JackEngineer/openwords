@@ -20,12 +20,12 @@ describe('OpenWords 主界面行为验证', () => {
     const search = screen.getByRole('searchbox', { name: '搜索专业术语' });
     fireEvent.change(search, { target: { value: 'coyote' } });
     expect(screen.getByText('1 条结果')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Coyote time' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '土狼时间' })).toBeInTheDocument();
   });
 
   it('点击词条打开原生详情弹窗并展示解释与 AI 问法', () => {
     render(<App />);
-    const titleBtn = screen.getByRole('heading', { name: 'Optimistic UI' });
+    const titleBtn = screen.getByRole('heading', { name: '乐观 UI / 乐观更新' });
     fireEvent.click(titleBtn);
     expect(screen.getByText('直接这样问 AI')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '关闭详情' })).toBeInTheDocument();
@@ -56,5 +56,14 @@ describe('OpenWords 主界面行为验证', () => {
 
     fireEvent.click(screen.getByRole('button', { name: '打开完整实验室' }));
     expect(screen.getByText('直接这样问 AI')).toBeInTheDocument();
+  });
+
+  it('切换英文界面后以英文为主标题展示', () => {
+    render(<App />);
+    expect(screen.getByRole('heading', { name: '土狼时间' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '切换为英文界面' }));
+    expect(screen.getByRole('heading', { name: /Learn new words/ })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Coyote time' })).toBeInTheDocument();
   });
 });

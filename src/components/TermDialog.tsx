@@ -147,9 +147,11 @@ export function TermDialog({
                 id="term-dialog-title"
                 className="font-editorial text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-3xl"
               >
-                {term.en}
+                {locale === 'zh' ? term.zh : term.en}
               </h1>
-              <p className="mt-1 text-base font-medium text-[var(--ink-secondary)]">{term.zh}</p>
+              <p className="mt-1 text-base font-medium text-[var(--ink-secondary)]">
+                {locale === 'zh' ? term.en : term.zh}
+              </p>
             </div>
 
             {/* 交互动画舞台 */}
@@ -248,10 +250,12 @@ export function TermDialog({
                         <div className="flex items-center gap-1.5">
                           <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: relAccent }} aria-hidden="true" />
                           <span className="truncate font-editorial text-sm font-semibold text-[var(--ink-primary)]">
-                            {rel.en}
+                            {locale === 'zh' ? rel.zh : rel.en}
                           </span>
                         </div>
-                        <div className="mt-0.5 truncate text-[11px] text-[var(--ink-secondary)]">{rel.zh}</div>
+                        <div className="mt-0.5 truncate text-[11px] text-[var(--ink-secondary)]">
+                          {locale === 'zh' ? rel.en : rel.zh}
+                        </div>
                       </button>
                     );
                   })}

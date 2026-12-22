@@ -64,9 +64,11 @@ export function TermCard({ term, locale, onOpen }: TermCardProps) {
           className="text-left cursor-pointer"
         >
           <h2 className="font-editorial text-lg font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-brand)] transition-colors">
-            {term.en}
+            {locale === 'zh' ? term.zh : term.en}
           </h2>
-          <p className="mt-0.5 text-xs font-medium text-[var(--ink-secondary)]">{term.zh}</p>
+          <p className="mt-0.5 text-xs font-medium text-[var(--ink-secondary)]">
+            {locale === 'zh' ? term.en : term.zh}
+          </p>
         </button>
 
         <p className="mt-2.5 flex-1 text-xs leading-relaxed text-[var(--ink-secondary)] line-clamp-3">
@@ -118,9 +120,11 @@ export function TermTableRow({ term, locale, onOpen }: TermCardProps) {
       </span>
       <div className="min-w-0">
         <div className="truncate font-editorial text-base font-semibold text-[var(--ink-primary)]">
-          {term.en}
+          {locale === 'zh' ? term.zh : term.en}
         </div>
-        <div className="truncate text-xs text-[var(--ink-secondary)]">{term.zh}</div>
+        <div className="truncate text-xs text-[var(--ink-secondary)]">
+          {locale === 'zh' ? term.en : term.zh}
+        </div>
       </div>
       <div className="flex items-center gap-1.5 min-w-0 text-xs text-[var(--ink-secondary)]">
         <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: accent }} aria-hidden="true" />

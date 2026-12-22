@@ -123,10 +123,23 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* 左栏：编辑部海报级宣言、行动入口与指标 */}
           <div className="lg:col-span-7">
-            <h1 className="font-editorial text-4xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-5xl xl:text-[3.6rem] leading-[1.08]">
-              “Learn new words. You can only ask for what you can{' '}
-              <span className="hero-accent-underline">imagine</span>.”
-            </h1>
+            {locale === 'zh' ? (
+              <>
+                <h1 className="font-editorial text-4xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-5xl xl:text-[3.4rem] leading-[1.16]">
+                  「学点新词。你只能向世界索取你能
+                  <span className="hero-accent-underline">想象</span>
+                  出来的东西。」
+                </h1>
+                <p className="mt-3 font-editorial text-sm italic text-[var(--ink-muted)] sm:text-base">
+                  “Learn new words. You can only ask for what you can imagine.”
+                </p>
+              </>
+            ) : (
+              <h1 className="font-editorial text-4xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-5xl xl:text-[3.6rem] leading-[1.08]">
+                “Learn new words. You can only ask for what you can{' '}
+                <span className="hero-accent-underline">imagine</span>.”
+              </h1>
+            )}
 
             <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
               {locale === 'zh'
@@ -281,10 +294,10 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="truncate font-editorial text-xl font-semibold text-[var(--ink-primary)] leading-snug">
-                        {activeTerm.en}
+                        {locale === 'zh' ? activeTerm.zh : activeTerm.en}
                       </div>
                       <div className="mt-0.5 text-xs font-medium text-[var(--ink-secondary)]">
-                        {activeTerm.zh}
+                        {locale === 'zh' ? activeTerm.en : activeTerm.zh}
                       </div>
                     </div>
 
@@ -331,7 +344,11 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                         style={{ backgroundColor: dotAccent }}
                         aria-hidden="true"
                       />
-                      {isActive && <span className="max-w-[110px] truncate">{term.en}</span>}
+                      {isActive && (
+                        <span className="max-w-[110px] truncate">
+                          {locale === 'zh' ? term.zh : term.en}
+                        </span>
+                      )}
                     </button>
                   );
                 })}

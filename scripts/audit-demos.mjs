@@ -60,29 +60,50 @@ function main() {
   const labFiles = readAllTsx(LABS_DIR);
   const allEngineCode = engineFiles.map((f) => f.content).join('\n');
 
+  const ENGINE_FN_MAP = {
+    'motion-physics': 'MotionPhysicsEngine',
+    'game-loop': 'GameLoopEngine',
+    'spatial-stage': 'SpatialStageEngine',
+    'ui-compare': 'UiCompareEngine',
+    'visual-shader': 'VisualShaderEngine',
+    'timeline-tracks': 'TimelineTracksEngine',
+    'network-flow': 'NetworkFlowEngine',
+    'state-guard': 'StateGuardEngine',
+    'test-probe': 'TestProbeEngine',
+    'context-window': 'ContextWindowEngine',
+    'audio-wave': 'AudioWaveEngine',
+    'narrative-funnel': 'NarrativeFunnelEngine',
+  };
+
+  function extractFnBody(fnName) {
+    const marker = `export function ${fnName}(`;
+    const idx = allEngineCode.indexOf(marker);
+    if (idx < 0) return '';
+    const nextIdx = allEngineCode.indexOf('\nexport function ', idx + marker.length);
+    return nextIdx < 0 ? allEngineCode.slice(idx) : allEngineCode.slice(idx, nextIdx);
+  }
+
   let totalSchemaVariants = 0;
   let unhandledVariants = [];
 
   for (const [engine, variants] of schemaVariants.entries()) {
     totalSchemaVariants += variants.length;
+    const fnScope = extractFnBody(ENGINE_FN_MAP[engine] ?? '');
     for (const v of variants) {
       const needleSingle = `'${v}'`;
       const needleDouble = `"${v}"`;
-      const needleKey = new RegExp(`(?:['"]${v}['"]|\\b${v.replace(/-/g, '_')}\\b)\\s*:`);
-      const mentioned =
-        allEngineCode.includes(needleSingle) ||
-        allEngineCode.includes(needleDouble) ||
-        needleKey.test(allEngineCode);
+      const mentioned = fnScope.includes(needleSingle) || fnScope.includes(needleDouble);
       if (!mentioned) {
         unhandledVariants.push(`${engine}:${v}`);
       }
     }
   }
 
-  // 检查 NarrativeFunnel 的 shape 枚举是否都被消费
+  // 检查 NarrativeFunnel 的 shape 枚举是否都在 NarrativeFunnelEngine 作用域内消费
+  const funnelScope = extractFnBody('NarrativeFunnelEngine');
   const shapes = ['curve', 'funnel', 'pyramid', 'loop', 'matrix'];
   const unhandledShapes = shapes.filter(
-    (s) => !allEngineCode.includes(`'${s}'`) && !allEngineCode.includes(`"${s}"`),
+    (s) => !funnelScope.includes(`'${s}'`) && !funnelScope.includes(`"${s}"`),
   );
 
   // 检查 SVG defs 内是否存在非 useId 派生的静态或 variant 级碰撞 ID

@@ -4,6 +4,7 @@ import { vi } from 'vitest';
 // jsdom 环境下提供稳定的 matchMedia 与 IntersectionObserver 替身
 if (!window.matchMedia) {
   Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
     writable: true,
     value: (query: string) => ({
       matches: false,
@@ -53,6 +54,7 @@ if (!('IntersectionObserver' in window)) {
     }
   }
   Object.defineProperty(window, 'IntersectionObserver', {
+    configurable: true,
     writable: true,
     value: MockIntersectionObserver,
   });

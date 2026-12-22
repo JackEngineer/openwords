@@ -143,6 +143,17 @@ function main() {
     }
   }
 
+  // 校验开放产物 public/terms.json 与权威数据源同步无漂移
+  const publicTermsPath = path.resolve(process.cwd(), 'public', 'terms.json');
+  if (!fs.existsSync(publicTermsPath)) {
+    throw new Error(`缺少开放产物文件: ${publicTermsPath}，请执行 pnpm generate:llms`);
+  }
+  const publicPayload = readJson(publicTermsPath);
+  const sortedSource = [...allTerms].sort((a, b) => a.id - b.id);
+  if (JSON.stringify(publicPayload.terms) !== JSON.stringify(sortedSource)) {
+    throw new Error('public/terms.json 与 data/terms/*.json 不同步，请执行 pnpm generate:llms');
+  }
+
   const customCount = allTerms.filter((t) => t.demo.engine === 'custom').length;
   console.log(
     `校验通过：${allTerms.length} 条术语（英文包 ${enValidatedCount} 条零汉字，专属互动实验室 ${customCount} 条）、${domains.length} 个领域、${kinds.length} 种类型。`,

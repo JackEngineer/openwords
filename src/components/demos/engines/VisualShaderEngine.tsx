@@ -89,7 +89,7 @@ export function VisualShaderEngine({
       }
 
       case 'anisotropic': {
-        const blurX = 1.5 + pulse * 9;
+        const blurX = Math.round((1.5 + pulse * 9) * 2) / 2;
         const filterId = `aniso-${uid}`;
         return (
           <svg viewBox="0 0 220 96" className="h-[98px] w-[220px]" aria-hidden="true">
@@ -113,7 +113,7 @@ export function VisualShaderEngine({
 
       case 'displace': {
         const filterId = `disp-${uid}`;
-        const scale = 3 + pulse * 9;
+        const scale = Math.round((3 + pulse * 9) * 2) / 2;
         return (
           <svg viewBox="0 0 220 96" className="h-[98px] w-[220px]" aria-hidden="true">
             <defs>
@@ -475,7 +475,7 @@ export function VisualShaderEngine({
 
       case 'bloom': {
         const glowId = `bloom-${uid}`;
-        const dev = 2.5 + pulse * 5;
+        const dev = Math.round((2.5 + pulse * 5) * 2) / 2;
         return (
           <svg viewBox="0 0 220 96" className="h-[96px] w-[220px]" aria-hidden="true">
             <defs>

@@ -1,7 +1,12 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { DOMAIN_MAP, TERM_BY_SLUG, TERMS, TERMS_EN } from '@/data/catalog';
 import { CUSTOM_LABS, TermDemo } from '../registry';
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 const CJK_RE = /[\u4e00-\u9fa5]/;
 
@@ -70,6 +75,104 @@ describe('术语动画演示全量覆盖验证', () => {
     fireEvent.click(screen.getByRole('button', { name: '常规做法' }));
     expect(screen.getByText(hitConfirm.demo.engine === 'motion-physics' ? hitConfirm.demo.beforeLabel : '')).toBeInTheDocument();
     view.unmount();
+  });
+
+  it('全部 26 个专属互动实验室在 detail 模式下所有交互按钮与滑轨均可无错操作', () => {
+    const customTerms = TERMS.filter((t) => t.demo.engine === 'custom');
+    expect(customTerms.length).toBe(26);
+
+    for (const term of customTerms) {
+      const accent = DOMAIN_MAP.get(term.domain)?.accent ?? '#161618';
+      const { container, unmount } = render(
+        <TermDemo term={term} accent={accent} mode="detail" locale="zh" />,
+      );
+
+      const sliders = Array.from(container.querySelectorAll<HTMLInputElement>('input[type="range"]'));
+      for (const slider of sliders) {
+        const min = Number(slider.min || '0');
+        const max = Number(slider.max || '100');
+        fireEvent.change(slider, { target: { value: String(Math.round((min + max) / 2)) } });
+      }
+
+      const buttons = Array.from(container.querySelectorAll<HTMLButtonElement>('button'));
+      for (const btn of buttons) {
+        fireEvent.click(btn);
+      }
+
+      expect(container.firstChild).not.toBeNull();
+      unmount();
+    }
+  });
+
+  it('视口外卡片自动暂停动画且 prefers-reduced-motion 开启时默认暂停并允许手动播放覆盖', () => {
+    let ioCallback: IntersectionObserverCallback | null = null;
+    class MockIO {
+      constructor(cb: IntersectionObserverCallback) {
+        ioCallback = cb;
+      }
+      observe() {}
+      disconnect() {}
+      unobserve() {}
+      takeRecords() {
+        return [];
+      }
+      root = null;
+      rootMargin = '';
+      thresholds = [];
+    }
+    vi.stubGlobal('IntersectionObserver', MockIO);
+
+    const glass = TERM_BY_SLUG.get('glassmorphism')!;
+    const cardView = render(<TermDemo term={glass} accent="#9A3412" mode="card" locale="zh" />);
+    const stageEl = cardView.container.firstElementChild!;
+
+    // 真实浏览器下初始未收到 IO 进入视口回调时默认不挂载 ow-play（避免 184 卡首帧风暴）
+    expect(stageEl.className).not.toContain('ow-play');
+
+    // 进入视口后自动激活播放
+    act(() => {
+      ioCallback?.(
+        [{ isIntersecting: true } as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      );
+    });
+    expect(stageEl.className).toContain('ow-play');
+
+    // 滚出视口后自动暂停
+    act(() => {
+      ioCallback?.(
+        [{ isIntersecting: false } as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      );
+    });
+    expect(stageEl.className).not.toContain('ow-play');
+    cardView.unmount();
+
+    // 验证 prefers-reduced-motion: reduce 默认暂停，点击“播放”后可覆盖播放
+    vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => ({
+      matches: query.includes('reduce'),
+      media: query,
+      onchange: null,
+      addListener: () => {},
+      removeListener: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      dispatchEvent: () => false,
+    }));
+
+    const detailView = render(<TermDemo term={glass} accent="#9A3412" mode="detail" locale="zh" />);
+    act(() => {
+      ioCallback?.(
+        [{ isIntersecting: true } as IntersectionObserverEntry],
+        {} as IntersectionObserver,
+      );
+    });
+    const detailRoot = detailView.container.firstElementChild!;
+    expect(detailRoot.className).not.toContain('ow-play');
+
+    fireEvent.click(screen.getByRole('button', { name: '播放' }));
+    expect(detailRoot.className).toContain('ow-play');
+    detailView.unmount();
   });
 
   it('所有 custom labId 均在注册表中存在且被使用', () => {

@@ -459,6 +459,12 @@ export function GameLoopEngine({
             {spec.variant === 'reward-curve' && (
               <line x1="28" y1="64" x2="212" y2="64" stroke="var(--ink-muted)" strokeWidth="1.2" strokeDasharray="3 3" opacity="0.55" />
             )}
+            {spec.variant === 'pity' && (
+              <line x1="212" y1="22" x2="212" y2="88" stroke={accent} strokeWidth="1.6" strokeDasharray="2 2" />
+            )}
+            {spec.variant === 'director' && (
+              <rect x="28" y="38" width="184" height="28" rx="4" fill={accent} opacity="0.06" />
+            )}
             <path d={areaD} fill={accent} opacity="0.13" />
             <path d={d} fill="none" stroke={accent} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
             <line x1={scanX} y1="22" x2={scanX} y2="88" stroke={accent} strokeWidth="1.2" opacity="0.4" />
@@ -1005,7 +1011,6 @@ export function UiCompareEngine({
         );
 
       case 'confirm':
-      case 'friction':
         return isAfter ? (
           <div className="flex items-center justify-end gap-1.5">
             <span className="rounded border-2 border-[var(--ink-primary)] px-2 py-0.5 text-[9.5px] font-semibold text-[var(--ink-primary)]">
@@ -1019,6 +1024,24 @@ export function UiCompareEngine({
           <div className="flex items-center justify-end">
             <span className="rounded bg-[var(--accent-danger)] px-2 py-0.5 text-[9.5px] text-white">
               {locale === 'zh' ? '一键即删 !' : 'Instant wipe !'}
+            </span>
+          </div>
+        );
+
+      case 'friction':
+        return isAfter ? (
+          <div className="flex items-center justify-between gap-2 font-code text-[9.5px]">
+            <span className="rounded border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[var(--ink-primary)]">
+              type &quot;DELETE&quot;
+            </span>
+            <span className="rounded px-2 py-0.5 font-sans font-medium text-white" style={{ backgroundColor: accent }}>
+              {locale === 'zh' ? '核验放行' : 'Verified'}
+            </span>
+          </div>
+        ) : (
+          <div className="flex items-center justify-end">
+            <span className="rounded bg-[var(--accent-danger)] px-2 py-0.5 text-[9.5px] text-white">
+              {locale === 'zh' ? '零缓冲误发 !' : 'No guard !'}
             </span>
           </div>
         );

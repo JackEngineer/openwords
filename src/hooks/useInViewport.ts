@@ -5,7 +5,9 @@ import { useEffect, useState, type RefObject } from 'react';
  * 避免 184 张卡片在屏外同时播放动画造成掉帧。
  */
 export function useInViewport(ref: RefObject<HTMLElement | null>, threshold = 0.08): boolean {
-  const [inView, setInView] = useState(true);
+  const [inView, setInView] = useState(
+    () => typeof IntersectionObserver === 'undefined',
+  );
   const [pageVisible, setPageVisible] = useState(
     () => (typeof document === 'undefined' ? true : document.visibilityState === 'visible'),
   );

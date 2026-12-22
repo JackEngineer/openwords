@@ -56,12 +56,11 @@ export function NinePatchLab({ mode, accent, playing, cycle, locale }: DemoRende
   );
 }
 
-/** 16. Glassmorphism（毛玻璃拟态）：双光球在磨砂层背后丝滑漂移折射层次 */
-export function GlassmorphismLab({ mode, accent, playing, cycle, locale }: DemoRenderProps) {
+/** 16. Glassmorphism（毛玻璃拟态）：双光球在磨砂层背后丝滑漂移折射层次（卡片态固定模糊半径避免逐帧重算 backdrop-filter） */
+export function GlassmorphismLab({ mode, accent, locale }: DemoRenderProps) {
   const isDetail = mode === 'detail';
-  const [manualBlur, setManualBlur] = useState(14);
-  const progress = useDemoProgress(playing && !isDetail, cycle, 3800, 0.65);
-  const blur = isDetail ? manualBlur : Math.round(6 + pingPong(progress) * 12);
+  const [manualBlur, setManualBlur] = useState(12);
+  const blur = isDetail ? manualBlur : 12;
 
   return (
     <div className={`flex w-full flex-col items-center ${isDetail ? 'max-w-md gap-3.5' : 'h-full justify-center px-3'}`}>

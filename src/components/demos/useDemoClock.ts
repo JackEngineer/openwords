@@ -48,10 +48,14 @@ export function useDemoProgress(
 
     let rafId = 0;
     const start = performance.now();
+    let lastEmit = -100;
 
     const tick = (now: number) => {
-      const elapsed = (now - start) % durationMs;
-      setProgress(elapsed / durationMs);
+      if (now - lastEmit >= 28) {
+        lastEmit = now;
+        const elapsed = (now - start) % durationMs;
+        setProgress(elapsed / durationMs);
+      }
       rafId = window.requestAnimationFrame(tick);
     };
 

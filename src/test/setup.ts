@@ -79,7 +79,12 @@ if (typeof HTMLDialogElement !== 'undefined') {
   }
 }
 
-// 兼容剪切板复制测试
+// 兼容剪切板复制测试与滚动替身
+if (!window.scrollTo) {
+  window.scrollTo = vi.fn();
+} else {
+  Object.defineProperty(window, 'scrollTo', { writable: true, value: vi.fn() });
+}
 if (!navigator.clipboard) {
   Object.defineProperty(navigator, 'clipboard', {
     writable: true,

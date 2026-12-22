@@ -8,46 +8,61 @@ export function CoyoteTimeLab({ mode, accent, playing, cycle, locale }: DemoRend
   const [posX, setPosX] = useState(30);
   const [posY, setPosY] = useState(64);
   const [status, setStatus] = useState<'ground' | 'grace' | 'jumped' | 'fell'>('ground');
-  const timerRef = useRef<number | null>(null);
+  const timersRef = useRef<number[]>([]);
+
+  const clearAllTimers = () => {
+    for (const tid of timersRef.current) {
+      window.clearTimeout(tid);
+      window.clearInterval(tid);
+    }
+    timersRef.current = [];
+  };
 
   const runDemo = (withCoyote: boolean) => {
-    if (timerRef.current) window.clearTimeout(timerRef.current);
     setStatus('ground');
     setPosX(30);
     setPosY(64);
 
     // 走出边缘来到悬空区
-    window.setTimeout(() => {
-      setPosX(126);
-      setStatus(withCoyote ? 'grace' : 'fell');
-    }, 350);
+    timersRef.current.push(
+      window.setTimeout(() => {
+        setPosX(126);
+        setStatus(withCoyote ? 'grace' : 'fell');
+      }, 350),
+    );
 
     // 玩家在离边 120ms 后按下跳跃
-    window.setTimeout(() => {
-      if (withCoyote) {
-        setStatus('jumped');
-        setPosX(176);
-        setPosY(30);
-      } else {
-        setPosX(138);
-        setPosY(96);
-      }
-    }, 760);
+    timersRef.current.push(
+      window.setTimeout(() => {
+        if (withCoyote) {
+          setStatus('jumped');
+          setPosX(176);
+          setPosY(30);
+        } else {
+          setPosX(138);
+          setPosY(96);
+        }
+      }, 760),
+    );
 
     if (withCoyote) {
-      window.setTimeout(() => {
-        setPosX(202);
-        setPosY(64);
-      }, 1180);
+      timersRef.current.push(
+        window.setTimeout(() => {
+          setPosX(202);
+          setPosY(64);
+        }, 1180),
+      );
     }
   };
 
   useEffect(() => {
-    if (!playing) return;
+    if (!playing) return () => clearAllTimers();
     runDemo(enabled);
     const id = window.setInterval(() => runDemo(enabled), 2400);
-    timerRef.current = id;
-    return () => window.clearInterval(id);
+    return () => {
+      window.clearInterval(id);
+      clearAllTimers();
+    };
   }, [playing, enabled, cycle]);
 
   return (
@@ -121,25 +136,38 @@ export function HitstopLab({ mode, accent, playing, cycle, locale }: DemoRenderP
   const isDetail = mode === 'detail';
   const [freezeEnabled, setFreezeEnabled] = useState(true);
   const [phase, setPhase] = useState<'idle' | 'strike' | 'freeze' | 'knock'>('idle');
+  const timersRef = useRef<number[]>([]);
+
+  const clearTimers = () => {
+    for (const tid of timersRef.current) {
+      window.clearTimeout(tid);
+    }
+    timersRef.current = [];
+  };
 
   const trigger = () => {
     setPhase('strike');
-    window.setTimeout(() => {
-      if (freezeEnabled) {
-        setPhase('freeze');
-        window.setTimeout(() => setPhase('knock'), 220);
-      } else {
-        setPhase('knock');
-      }
-    }, 160);
-    window.setTimeout(() => setPhase('idle'), 980);
+    timersRef.current.push(
+      window.setTimeout(() => {
+        if (freezeEnabled) {
+          setPhase('freeze');
+          timersRef.current.push(window.setTimeout(() => setPhase('knock'), 220));
+        } else {
+          setPhase('knock');
+        }
+      }, 160),
+    );
+    timersRef.current.push(window.setTimeout(() => setPhase('idle'), 980));
   };
 
   useEffect(() => {
-    if (!playing) return;
+    if (!playing) return () => clearTimers();
     trigger();
     const id = window.setInterval(trigger, 2100);
-    return () => window.clearInterval(id);
+    return () => {
+      window.clearInterval(id);
+      clearTimers();
+    };
   }, [playing, freezeEnabled, cycle]);
 
   const swordX = phase === 'idle' ? 42 : phase === 'knock' ? 92 : 108;

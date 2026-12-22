@@ -107,32 +107,55 @@ export function TermDialog({
     >
       {term && (
         <div className="flex flex-col">
-          {/* 顶部栏 */}
-          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3.5 sm:px-7">
+          {/* 顶部领域光学细色带 */}
+          <div className="h-1 w-full" style={{ backgroundColor: accent }} aria-hidden="true" />
+
+          {/* 顶部固定档案栏 */}
+          <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-surface)_92%,transparent)] backdrop-blur-md px-5 py-3.5 sm:px-7">
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-secondary)]">
-                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: accent }} aria-hidden="true" />
+                <span
+                  className="h-2 w-2 rounded-full ring-2 ring-current/15"
+                  style={{ backgroundColor: accent, color: accent }}
+                  aria-hidden="true"
+                />
                 <span>{locale === 'zh' ? domain?.nameZh : domain?.nameEn}</span>
               </span>
               <span className="text-[var(--ink-muted)]">/</span>
-              <span className="text-[var(--ink-muted)]">{locale === 'zh' ? kind?.nameZh : kind?.nameEn}</span>
-              <span className="font-code text-[var(--ink-muted)]">#{String(term.id).padStart(3, '0')}</span>
+              <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[11px] text-[var(--ink-secondary)]">
+                {locale === 'zh' ? kind?.nameZh : kind?.nameEn}
+              </span>
+              <span className="font-code text-[11px] text-[var(--ink-muted)]">
+                #{String(term.id).padStart(3, '0')}
+              </span>
             </div>
 
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={copyLink}
-                className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] cursor-pointer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
               >
-                {copiedLink ? <Check className="h-3.5 w-3.5 text-[var(--accent-ok)]" aria-hidden="true" /> : <Link2 className="h-3.5 w-3.5" aria-hidden="true" />}
-                <span>{copiedLink ? (locale === 'zh' ? '已复制链接' : 'Copied') : (locale === 'zh' ? '分享' : 'Share')}</span>
+                {copiedLink ? (
+                  <Check className="h-3.5 w-3.5 text-[var(--accent-ok)]" aria-hidden="true" />
+                ) : (
+                  <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span>
+                  {copiedLink
+                    ? locale === 'zh'
+                      ? '已复制链接'
+                      : 'Copied'
+                    : locale === 'zh'
+                      ? '分享'
+                      : 'Share'}
+                </span>
               </button>
               <form method="dialog">
                 <button
                   type="submit"
                   aria-label={locale === 'zh' ? '关闭详情' : 'Close dialog'}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] cursor-pointer"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -145,7 +168,7 @@ export function TermDialog({
             <div>
               <h1
                 id="term-dialog-title"
-                className="font-editorial text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-3xl"
+                className="font-editorial text-2xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-[32px] leading-tight"
               >
                 {locale === 'zh' ? term.zh : term.en}
               </h1>
@@ -159,18 +182,20 @@ export function TermDialog({
             {/* 交互动画舞台 */}
             <TermDemo term={term} accent={accent} mode="detail" locale={locale} />
 
-            {/* 解释 + AI 提问示例 */}
+            {/* 解释 + AI 提问匣 */}
             <div className="grid gap-5 md:grid-cols-2">
-              <div className="space-y-2">
-                <h2 className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
-                  {locale === 'zh' ? '通俗解释' : 'Definition'}
-                </h2>
-                <p className="text-sm leading-relaxed text-[var(--ink-primary)]">{term.summary}</p>
-                <div className="flex flex-wrap gap-1.5 pt-2">
+              <div className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-4.5">
+                <div className="space-y-2">
+                  <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                    {locale === 'zh' ? '通俗解释' : 'Definition'}
+                  </h2>
+                  <p className="text-sm leading-relaxed text-[var(--ink-primary)]">{term.summary}</p>
+                </div>
+                <div className="flex flex-wrap gap-1.5 pt-3.5">
                   {term.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] text-[var(--ink-secondary)]"
+                      className="rounded-md border border-[var(--border-subtle)]/70 bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-secondary)]"
                     >
                       {tag}
                     </span>
@@ -178,16 +203,21 @@ export function TermDialog({
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+              <div
+                className="relative flex flex-col justify-between overflow-hidden rounded-2xl border bg-[var(--bg-canvas)] p-4.5 shadow-[0_1px_0_0_var(--ring-highlight)_inset]"
+                style={{
+                  borderColor: `color-mix(in srgb, ${accent} 32%, var(--border-subtle))`,
+                }}
+              >
                 <div>
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <h2 className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+                  <div className="mb-2.5 flex items-center justify-between gap-2">
+                    <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
                       {locale === 'zh' ? '直接这样问 AI' : 'Ask AI like this'}
                     </h2>
                     <button
                       type="button"
                       onClick={copyPrompt}
-                      className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95 transition-all cursor-pointer"
                     >
                       {copiedPrompt ? (
                         <>
@@ -216,7 +246,7 @@ export function TermDialog({
                   href={term.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent-brand)]"
+                  className="inline-flex items-center gap-1 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent-brand)] transition-colors"
                 >
                   <span>{locale === 'zh' ? '参考链接' : 'Reference'}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -226,7 +256,7 @@ export function TermDialog({
                 href={`${REPO_URL}/edit/main/data/terms/${term.domain}.json`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent-brand)]"
+                className="inline-flex items-center gap-1 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent-brand)] transition-colors"
               >
                 <span>{locale === 'zh' ? '改进词条' : 'Edit on GitHub'}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -236,10 +266,10 @@ export function TermDialog({
             {/* 相关术语 */}
             {related.length > 0 && (
               <div className="border-t border-[var(--border-subtle)] pt-4">
-                <h2 className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+                <h2 className="mb-3 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
                   {locale === 'zh' ? '相关词条' : 'Related terms'}
                 </h2>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                   {related.map((rel) => {
                     const relAccent = DOMAIN_MAP.get(rel.domain)?.accent ?? '#161618';
                     return (
@@ -247,12 +277,21 @@ export function TermDialog({
                         key={rel.id}
                         type="button"
                         onClick={() => onSelectTerm(rel)}
-                        className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 text-left hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                        className="group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-left hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface)] transition-all cursor-pointer"
                       >
-                        <div className="flex items-center gap-1.5">
-                          <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: relAccent }} aria-hidden="true" />
-                          <span className="truncate font-editorial text-sm font-semibold text-[var(--ink-primary)]">
-                            {locale === 'zh' ? rel.zh : rel.en}
+                        <div className="flex items-center justify-between gap-1.5">
+                          <div className="flex min-w-0 items-center gap-1.5">
+                            <span
+                              className="h-1.5 w-1.5 shrink-0 rounded-full"
+                              style={{ backgroundColor: relAccent }}
+                              aria-hidden="true"
+                            />
+                            <span className="truncate font-editorial text-sm font-semibold text-[var(--ink-primary)] group-hover:text-[var(--accent-brand)] transition-colors">
+                              {locale === 'zh' ? rel.zh : rel.en}
+                            </span>
+                          </div>
+                          <span className="shrink-0 font-code text-[10px] text-[var(--ink-muted)]">
+                            #{String(rel.id).padStart(3, '0')}
                           </span>
                         </div>
                         {locale === 'zh' && (
@@ -269,11 +308,11 @@ export function TermDialog({
           </div>
 
           {/* 底部上下词切换 */}
-          <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-5 py-3 sm:px-7">
+          <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-5 py-3.5 sm:px-7">
             <button
               type="button"
               onClick={onPrev}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{locale === 'zh' ? '上一个' : 'Previous'}</span>
@@ -284,7 +323,7 @@ export function TermDialog({
             <button
               type="button"
               onClick={onNext}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
             >
               <span>{locale === 'zh' ? '下一个' : 'Next'}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -6,6 +6,7 @@
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
@@ -23,42 +24,41 @@
     color: var(--ink-primary);
   }
 
-  /* 清晰可见的键盘焦点环 */
   :focus-visible {
     outline: 2px solid var(--accent-brand);
     outline-offset: 2px;
   }
 }
 
-/* 原生 <dialog> 滚动隔离与顶层平滑进出（遵循 Modern Web Guidance） */
+/* 原生 <dialog> 滚动隔离与顶层平滑进出 */
 dialog:modal {
   overscroll-behavior: contain;
   background-color: var(--bg-surface);
   color: var(--ink-primary);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
   box-shadow: var(--shadow-dialog);
   padding: 0;
   margin: auto;
-  max-height: min(92dvh, 920px);
-  width: min(94vw, 960px);
+  max-height: min(92dvh, 940px);
+  width: min(94vw, 980px);
   overflow: auto;
 }
 
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: light-dark(rgba(22, 22, 24, 0.36), rgba(0, 0, 0, 0.62));
-  backdrop-filter: blur(4px);
+  background-color: light-dark(rgba(18, 18, 20, 0.42), rgba(3, 4, 7, 0.72));
+  backdrop-filter: blur(8px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   dialog:modal {
     transition:
-      opacity 180ms ease-out,
-      transform 180ms ease-out,
-      display 180ms allow-discrete,
-      overlay 180ms allow-discrete;
+      opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
     opacity: 1;
     transform: translateY(0) scale(1);
   }
@@ -66,15 +66,15 @@ dialog::backdrop {
   @starting-style {
     dialog:modal[open] {
       opacity: 0;
-      transform: translateY(8px) scale(0.985);
+      transform: translateY(10px) scale(0.985);
     }
   }
 
   dialog::backdrop {
     transition:
-      opacity 180ms ease-out,
-      display 180ms allow-discrete,
-      overlay 180ms allow-discrete;
+      opacity 200ms ease-out,
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
     opacity: 1;
   }
 
@@ -85,14 +85,133 @@ dialog::backdrop {
   }
 }
 
-/* 卡片演示舞台网格点阵背景（极克制） */
+/* 高精密光学标本舞台：细微坐标网 + 顶部柔和领域聚光漫射 */
 .stage-grid {
   background-color: var(--bg-stage);
-  background-image: radial-gradient(
-    color-mix(in srgb, var(--ink-muted) 22%, transparent) 1px,
-    transparent 1px
-  );
-  background-size: 14px 14px;
+  box-shadow: var(--shadow-stage-inset);
+  background-image:
+    radial-gradient(
+      120% 85% at 50% 0%,
+      color-mix(in srgb, var(--stage-accent, var(--accent-brand)) 10%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--ink-muted) 9%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--ink-muted) 9%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 100% 100%, 22px 22px, 22px 22px;
+  background-position: center top, center center, center center;
+}
+
+/* 标本卡片悬浮微抬升与微光质感 */
+.ow-specimen-card {
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ow-specimen-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+/* 精密仪器控制器原语样式 */
+.ow-control-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  box-shadow: 0 1px 0 0 var(--ring-highlight) inset;
+  padding: 0.625rem 0.875rem;
+}
+
+.ow-seg-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-stage);
+  padding: 2px;
+}
+
+.ow-seg-btn {
+  border-radius: 7px;
+  padding: 0.32rem 0.72rem;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.ow-seg-btn:hover:not(.is-active) {
+  color: var(--ink-primary);
+}
+
+.ow-seg-btn.is-active {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+}
+
+.ow-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
+  padding: 0.38rem 0.8rem;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    border-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.ow-action-btn:hover {
+  border-color: var(--border-strong);
+}
+
+.ow-action-btn:active {
+  transform: scale(0.97);
+}
+
+.ow-slider-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  padding: 0.625rem 0.875rem;
+}
+
+.ow-range {
+  height: 5px;
+  cursor: pointer;
+  border-radius: 9999px;
 }
 
 /* 隐蔽但可访问的视觉辅助文本 */
@@ -134,15 +253,25 @@ dialog::backdrop {
   display: inline-flex;
 }
 
-/* 关键帧动画定义（全部严格 < 3 次/秒，尊重 reduced-motion） */
+/* 关键帧动画定义（全部严格 < 3Hz，纯合成层属性，尊重 reduced-motion） */
 @keyframes ow-float-x {
   0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(18px); }
+  50% { transform: translateX(16px); }
+}
+
+@keyframes ow-orb-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(18px, -10px, 0) scale(1.08); }
+}
+
+@keyframes ow-orb-drift-alt {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-16px, 10px, 0) scale(0.94); }
 }
 
 @keyframes ow-pulse-ring {
-  0% { transform: scale(0.6); opacity: 0.75; }
-  100% { transform: scale(1.7); opacity: 0; }
+  0% { transform: scale(0.55); opacity: 0.78; }
+  100% { transform: scale(1.75); opacity: 0; }
 }
 
 @keyframes ow-shimmer {
@@ -156,52 +285,60 @@ dialog::backdrop {
 }
 
 @keyframes ow-mask-up {
-  0%, 15% { transform: translateY(105%); opacity: 0; }
-  35%, 80% { transform: translateY(0%); opacity: 1; }
-  95%, 100% { transform: translateY(-105%); opacity: 0; }
+  0%, 14% { transform: translateY(108%); opacity: 0; }
+  34%, 80% { transform: translateY(0%); opacity: 1; }
+  96%, 100% { transform: translateY(-108%); opacity: 0; }
 }
 
 @keyframes ow-stagger-in {
-  0%, 12% { transform: translateY(10px); opacity: 0.2; }
+  0%, 10% { transform: translateY(9px); opacity: 0.18; }
   30%, 82% { transform: translateY(0); opacity: 1; }
-  100% { transform: translateY(10px); opacity: 0.2; }
+  100% { transform: translateY(9px); opacity: 0.18; }
 }
 
 @keyframes ow-bounce-bar {
-  0%, 100% { transform: scaleY(0.35); }
+  0%, 100% { transform: scaleY(0.32); }
   50% { transform: scaleY(1); }
 }
 
 .ow-anim-dash {
-  stroke-dasharray: 6 6;
+  stroke-dasharray: 5 5;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .ow-play .ow-anim-dash {
-    animation: ow-dash-flow 1.4s linear infinite;
+    animation: ow-dash-flow 1.25s linear infinite;
   }
   .ow-play .ow-anim-pulse {
-    animation: ow-pulse-ring 2.2s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ow-pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
   .ow-play .ow-anim-float {
     animation: ow-float-x 3s ease-in-out infinite;
+  }
+  .ow-play .ow-anim-orb {
+    animation: ow-orb-drift 4.8s ease-in-out infinite;
+  }
+  .ow-play .ow-anim-orb-alt {
+    animation: ow-orb-drift-alt 5.4s ease-in-out infinite;
   }
   .ow-play .ow-anim-mask {
     animation: ow-mask-up 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
   .ow-play .ow-anim-stagger {
-    animation: ow-stagger-in 2.8s ease-in-out infinite;
+    animation: ow-stagger-in 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   }
   .ow-play .ow-anim-bar {
     transform-origin: bottom;
-    animation: ow-bounce-bar 1.8s ease-in-out infinite;
+    animation: ow-bounce-bar 1.7s ease-in-out infinite;
   }
   .ow-play .ow-anim-shimmer {
     animation: ow-shimmer 1.8s ease-in-out infinite;
   }
 }
 
-/* 细滚动条 */
+/* 细滚动条隐藏 */
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -209,12 +346,14 @@ dialog::backdrop {
   display: none;
 }
 
-/* 编辑部展示标题字体 */
+/* 编辑部展示标题与等宽数字字体 */
 .font-editorial {
   font-family: var(--font-serif);
+  letter-spacing: -0.015em;
 }
 .font-code {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 /* 首屏艺术海报背景：瑞士工程坐标网格（四周径向消隐） */
@@ -222,41 +361,41 @@ dialog::backdrop {
   background-image:
     linear-gradient(
       to right,
-      color-mix(in srgb, var(--ink-muted) 11%, transparent) 1px,
+      color-mix(in srgb, var(--ink-muted) 10%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--ink-muted) 11%, transparent) 1px,
+      color-mix(in srgb, var(--ink-muted) 10%, transparent) 1px,
       transparent 1px
     );
-  background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 62% 46%, #000 18%, transparent 78%);
-  mask-image: radial-gradient(ellipse 80% 78% at 62% 46%, #000 18%, transparent 78%);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 82% 78% at 62% 46%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse 82% 78% at 62% 46%, #000 18%, transparent 78%);
 }
 
 /* 首屏领域光晕：跟随当前标本色温平滑渐变 */
 .hero-aura {
   background:
     radial-gradient(
-      520px 380px at 78% 42%,
-      color-mix(in srgb, var(--hero-accent, var(--accent-brand)) 18%, transparent),
+      560px 400px at 78% 42%,
+      color-mix(in srgb, var(--hero-accent, var(--accent-brand)) 16%, transparent),
       transparent 72%
     ),
     radial-gradient(
-      420px 320px at 16% 24%,
-      color-mix(in srgb, var(--hero-accent, var(--accent-brand)) 8%, transparent),
+      440px 340px at 16% 24%,
+      color-mix(in srgb, var(--hero-accent, var(--accent-brand)) 7%, transparent),
       transparent 70%
     );
   transition: opacity 400ms ease;
 }
 
-/* 首屏指针微光层：仅在支持 hover 且允许动效时渐显 */
+/* 首屏指针微光层 */
 .hero-spotlight {
   opacity: 0;
   background: radial-gradient(
     460px circle at var(--hero-mx, 65%) var(--hero-my, 45%),
-    color-mix(in srgb, var(--hero-accent, var(--accent-brand)) 12%, transparent),
+    color-mix(in srgb, var(--hero-accent, var(--accent-brand)) 11%, transparent),
     transparent 65%
   );
   transition: opacity 280ms ease;
@@ -289,21 +428,21 @@ dialog::backdrop {
   transition: background-color 360ms ease;
 }
 
-/* 活体标本台双层微阴影 */
+/* 活体标本台双层光学玻璃框阴影 */
 .hero-specimen-frame {
   box-shadow:
-    0 20px 48px -28px color-mix(in srgb, var(--hero-accent, var(--ink-primary)) 32%, transparent),
-    0 2px 10px -2px light-dark(rgba(22, 22, 24, 0.06), rgba(0, 0, 0, 0.42));
+    0 1px 0 0 var(--ring-highlight) inset,
+    0 24px 56px -26px color-mix(in srgb, var(--hero-accent, var(--ink-primary)) 34%, transparent),
+    0 4px 16px -4px light-dark(rgba(20, 20, 22, 0.08), rgba(0, 0, 0, 0.56));
   transition:
     border-color 320ms ease,
     box-shadow 420ms ease;
 }
 
-/* 首屏标本切换入场与自动轮换进度（严格合成层 + reduced-motion 安全） */
 @keyframes ow-hero-enter {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.985);
+    transform: translateY(7px) scale(0.988);
   }
   to {
     opacity: 1;
@@ -327,7 +466,7 @@ dialog::backdrop {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-specimen-enter {
-    animation: ow-hero-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: ow-hero-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   .hero-progress-bar.is-running {

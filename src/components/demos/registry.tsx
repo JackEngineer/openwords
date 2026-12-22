@@ -89,10 +89,11 @@ interface TermDemoProps {
   accent: string;
   mode: DemoMode;
   locale: 'zh' | 'en';
+  stageHeight?: number;
 }
 
 /** 统一分发渲染任意术语的动画演示 */
-export function TermDemo({ term, accent, mode, locale }: TermDemoProps) {
+export function TermDemo({ term, accent, mode, locale, stageHeight }: TermDemoProps) {
   const { demo } = term;
 
   return (
@@ -102,6 +103,7 @@ export function TermDemo({ term, accent, mode, locale }: TermDemoProps) {
       label={locale === 'zh' ? `${term.zh} ${term.en}` : term.en}
       caption={demo.engine === 'custom' ? demo.caption : undefined}
       locale={locale}
+      stageHeight={stageHeight}
     >
       {(stageProps) => {
         switch (demo.engine) {

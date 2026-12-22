@@ -56,7 +56,6 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
-  // 订阅系统减弱动效偏好
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -116,18 +115,17 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
       onPointerMove={handlePointerMove}
       className="hero-surface relative overflow-x-clip border-b border-[var(--border-subtle)]"
     >
-      {/* 背景装饰层：坐标网格 + 领域光晕 + 指针微光 */}
       <div className="hero-architectural-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="hero-aura pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="hero-spotlight pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="relative mx-auto max-w-[1440px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* 左栏：编辑部海报级宣言、行动入口与指标 */}
+      <div className="relative mx-auto max-w-[1440px] px-4 py-11 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* 左栏：编辑部海报级宣言与指标 */}
           <div className="lg:col-span-7">
             {locale === 'zh' ? (
               <>
-                <h1 className="font-editorial text-4xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-5xl xl:text-[3.4rem] leading-[1.16]">
+                <h1 className="font-editorial text-4xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-5xl xl:text-[3.45rem] leading-[1.15]">
                   「学点新词。你只能向世界索取你能
                   <span className="hero-accent-underline">想象</span>
                   出来的东西。」
@@ -137,13 +135,13 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                 </p>
               </>
             ) : (
-              <h1 className="font-editorial text-4xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-5xl xl:text-[3.6rem] leading-[1.08]">
+              <h1 className="font-editorial text-4xl font-semibold tracking-tight text-[var(--ink-primary)] sm:text-5xl xl:text-[3.65rem] leading-[1.08]">
                 “Learn new words. You can only ask for what you can{' '}
                 <span className="hero-accent-underline">imagine</span>.”
               </h1>
             )}
 
-            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-[15.5px]">
               {locale === 'zh'
                 ? '汇集跨领域高杠杆专业词汇，按领域与类型分类，每条均配通俗解释、可直接复制的 AI 提问示例与动态演示。开源共创，欢迎提交新词。'
                 : 'An open-source visual lexicon of precise domain words. Every entry pairs a plain explanation, a copy-ready AI prompt example, and a live interactive demo.'}
@@ -153,8 +151,11 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
               <button
                 type="button"
                 onClick={handleRandomLab}
-                className="inline-flex h-10 items-center gap-2 rounded-xl px-4 text-xs sm:text-sm font-medium text-white transition-all hover:opacity-92 cursor-pointer"
-                style={{ backgroundColor: activeAccent }}
+                className="inline-flex h-10 items-center gap-2 rounded-xl px-4.5 text-xs sm:text-sm font-medium text-white shadow-sm transition-all hover:opacity-92 active:scale-[0.98] cursor-pointer"
+                style={{
+                  backgroundColor: activeAccent,
+                  boxShadow: `0 1px 0 0 rgba(255,255,255,0.22) inset, 0 8px 20px -8px ${activeAccent}`,
+                }}
               >
                 <Shuffle className="h-4 w-4" aria-hidden="true" />
                 <span>{locale === 'zh' ? '随机探索实验室' : 'Explore a random lab'}</span>
@@ -164,38 +165,38 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                 <button
                   type="button"
                   onClick={onFocusSearch}
-                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[color-mix(in_srgb,var(--bg-surface)_86%,transparent)] px-4 text-xs sm:text-sm font-medium text-[var(--ink-primary)] backdrop-blur-sm transition-colors hover:bg-[var(--bg-surface)] cursor-pointer"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[color-mix(in_srgb,var(--bg-surface)_88%,transparent)] px-4 text-xs sm:text-sm font-medium text-[var(--ink-primary)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] backdrop-blur-sm transition-colors hover:bg-[var(--bg-surface)] cursor-pointer"
                 >
                   <Search className="h-4 w-4 text-[var(--ink-muted)]" aria-hidden="true" />
                   <span>{locale === 'zh' ? '快速搜索' : 'Quick search'}</span>
-                  <kbd className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-code text-[10px] text-[var(--ink-muted)]">
+                  <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-code text-[10px] text-[var(--ink-muted)]">
                     ⌘K
                   </kbd>
                 </button>
               )}
             </div>
 
-            <dl className="mt-9 flex flex-wrap gap-x-8 gap-y-4 border-t border-[var(--border-subtle)] pt-5 text-sm">
-              <div className="flex items-baseline gap-2">
+            <dl className="mt-9 grid max-w-xl grid-cols-2 gap-4 border-t border-[var(--border-subtle)] pt-5 sm:grid-cols-4">
+              <div className="space-y-0.5">
+                <dd className="font-code text-xl font-semibold tracking-tight text-[var(--ink-primary)]">{terms.length}</dd>
                 <dt className="text-xs text-[var(--ink-muted)]">{locale === 'zh' ? '专业术语' : 'Terms'}</dt>
-                <dd className="font-code text-lg font-semibold text-[var(--ink-primary)]">{terms.length}</dd>
               </div>
-              <div className="flex items-baseline gap-2">
+              <div className="space-y-0.5">
+                <dd className="font-code text-xl font-semibold tracking-tight text-[var(--ink-primary)]">{DOMAINS.length}</dd>
                 <dt className="text-xs text-[var(--ink-muted)]">{locale === 'zh' ? '领域' : 'Domains'}</dt>
-                <dd className="font-code text-lg font-semibold text-[var(--ink-primary)]">{DOMAINS.length}</dd>
               </div>
-              <div className="flex items-baseline gap-2">
+              <div className="space-y-0.5">
+                <dd className="font-code text-xl font-semibold tracking-tight text-[var(--ink-primary)]">{KINDS.length}</dd>
                 <dt className="text-xs text-[var(--ink-muted)]">{locale === 'zh' ? '概念类型' : 'Types'}</dt>
-                <dd className="font-code text-lg font-semibold text-[var(--ink-primary)]">{KINDS.length}</dd>
               </div>
-              <div className="flex items-baseline gap-2">
+              <div className="space-y-0.5">
+                <dd className="font-code text-xl font-semibold tracking-tight text-[var(--ink-primary)]">{customLabs.length}</dd>
                 <dt className="text-xs text-[var(--ink-muted)]">{locale === 'zh' ? '专属实验室' : 'Interactive labs'}</dt>
-                <dd className="font-code text-lg font-semibold text-[var(--ink-primary)]">{customLabs.length}</dd>
               </div>
             </dl>
           </div>
 
-          {/* 右栏：活体词条标本台（复用真实专属实验室） */}
+          {/* 右栏：活体词条光学标本台 */}
           <div className="lg:col-span-5">
             <div
               onMouseEnter={() => setHovered(true)}
@@ -207,14 +208,14 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                 }
               }}
               aria-label={locale === 'zh' ? '精选词条活体标本台' : 'Featured live term specimen'}
-              className="hero-specimen-frame overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[color-mix(in_srgb,var(--bg-surface)_92%,transparent)] backdrop-blur-sm"
+              className="hero-specimen-frame overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[color-mix(in_srgb,var(--bg-surface)_94%,transparent)] backdrop-blur-md"
             >
               {/* 展台顶部编号与控制栏 */}
               <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-4 py-2.5 text-xs">
                 <div className="flex min-w-0 items-center gap-2">
                   <span
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: activeAccent }}
+                    className="h-2 w-2 shrink-0 rounded-full ring-2 ring-current/15"
+                    style={{ backgroundColor: activeAccent, color: activeAccent }}
                     aria-hidden="true"
                   />
                   <span className="font-code text-[11px] font-medium text-[var(--ink-muted)]">
@@ -230,7 +231,7 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                     type="button"
                     onClick={handlePrev}
                     aria-label={locale === 'zh' ? '上一个标本' : 'Previous specimen'}
-                    className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
+                    className="inline-flex h-6.5 w-6.5 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -246,7 +247,7 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                           ? '暂停自动切换'
                           : 'Pause showcase rotation'
                     }
-                    className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
+                    className="inline-flex h-6.5 w-6.5 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
                   >
                     {paused ? (
                       <Play className="h-3 w-3" aria-hidden="true" />
@@ -258,7 +259,7 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                     type="button"
                     onClick={handleNext}
                     aria-label={locale === 'zh' ? '下一个标本' : 'Next specimen'}
-                    className="inline-flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
+                    className="inline-flex h-6.5 w-6.5 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
                   >
                     <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -266,7 +267,7 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
               </div>
 
               {/* 细轮换进度条 */}
-              <div className="h-0.5 w-full bg-[var(--border-subtle)]/50 overflow-hidden" aria-hidden="true">
+              <div className="h-0.5 w-full overflow-hidden bg-[var(--border-subtle)]/50" aria-hidden="true">
                 <div
                   key={`${activeTerm.id}-${isRotating ? 'run' : 'stop'}`}
                   className={`hero-progress-bar h-full w-full ${isRotating ? 'is-running' : ''}`}
@@ -274,10 +275,10 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                 />
               </div>
 
-              {/* 真实动画舞台 */}
+              {/* 舒展舞台 */}
               <div key={activeTerm.id} className="hero-specimen-enter">
                 <div
-                  className="cursor-pointer border-b border-[var(--border-subtle)]"
+                  className="cursor-pointer"
                   onClick={() => onOpenTerm?.(activeTerm)}
                   role="button"
                   tabIndex={0}
@@ -288,14 +289,20 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                     }
                   }}
                 >
-                  <TermDemo term={activeTerm} accent={activeAccent} mode="card" locale={locale} />
+                  <TermDemo
+                    term={activeTerm}
+                    accent={activeAccent}
+                    mode="card"
+                    locale={locale}
+                    stageHeight={200}
+                  />
                 </div>
 
-                {/* 展签信息（不用 heading 标签，避免与下方词库卡片 h2 重复冲突） */}
-                <div className="p-4">
+                {/* 展签信息 */}
+                <div className="p-4.5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="truncate font-editorial text-xl font-semibold text-[var(--ink-primary)] leading-snug">
+                      <div className="truncate font-editorial text-xl font-semibold leading-snug text-[var(--ink-primary)]">
                         {locale === 'zh' ? activeTerm.zh : activeTerm.en}
                       </div>
                       {locale === 'zh' && (
@@ -308,21 +315,21 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                     <button
                       type="button"
                       onClick={() => onOpenTerm?.(activeTerm)}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--ink-primary)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
                     >
                       <span>{locale === 'zh' ? '打开完整实验室' : 'Open lab'}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
 
-                  <p className="mt-2.5 text-xs leading-relaxed text-[var(--ink-secondary)] line-clamp-2">
+                  <p className="mt-2.5 line-clamp-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
                     {activeTerm.summary}
                   </p>
                 </div>
               </div>
 
               {/* 标本快速切换条 */}
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 px-3 py-2">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/75 px-3.5 py-2">
                 {showcaseTerms.map((term, idx) => {
                   const isActive = idx === activeIdx;
                   const dotAccent = DOMAIN_MAP.get(term.domain)?.accent ?? activeAccent;
@@ -337,9 +344,9 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                           : `Switch to specimen ${term.en}`
                       }
                       aria-current={isActive ? 'true' : undefined}
-                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1 text-[10.5px] font-medium transition-all cursor-pointer ${
+                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] font-medium transition-all cursor-pointer ${
                         isActive
-                          ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-sm ring-1 ring-[var(--border-strong)]'
+                          ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-xs ring-1 ring-[var(--border-strong)]'
                           : 'text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)]'
                       }`}
                     >
@@ -349,7 +356,7 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                         aria-hidden="true"
                       />
                       {isActive && (
-                        <span className="max-w-[110px] truncate">
+                        <span className="max-w-[118px] truncate">
                           {locale === 'zh' ? term.zh : term.en}
                         </span>
                       )}

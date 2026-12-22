@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Sparkles } from 'lucide-react';
 import { DOMAIN_MAP, KIND_MAP } from '@/data/catalog';
 import type { Term } from '@/schema/term';
 import { TermDemo } from './demos/registry';
@@ -15,6 +15,7 @@ export function TermCard({ term, locale, onOpen }: TermCardProps) {
   const domain = DOMAIN_MAP.get(term.domain);
   const kind = KIND_MAP.get(term.kind);
   const accent = domain?.accent ?? '#161618';
+  const isCustomLab = term.demo.engine === 'custom';
 
   const handleCopy = async (event: React.MouseEvent) => {
     event.stopPropagation();
@@ -28,9 +29,7 @@ export function TermCard({ term, locale, onOpen }: TermCardProps) {
   };
 
   return (
-    <article
-      className="group flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-colors hover:border-[var(--border-strong)]"
-    >
+    <article className="ow-specimen-card group flex flex-col rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]">
       <div
         onClick={() => onOpen(term)}
         role="button"
@@ -41,51 +40,64 @@ export function TermCard({ term, locale, onOpen }: TermCardProps) {
             onOpen(term);
           }
         }}
-        className="cursor-pointer rounded-t-xl focus-visible:outline-offset-[-2px]"
+        className="relative cursor-pointer rounded-t-[13px] focus-visible:outline-offset-[-2px]"
       >
         <TermDemo term={term} accent={accent} mode="card" locale={locale} />
+        {isCustomLab && (
+          <span
+            className="pointer-events-none absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-surface)_86%,transparent)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-secondary)] backdrop-blur-sm opacity-90 group-hover:opacity-100 transition-opacity"
+          >
+            <Sparkles className="h-2.5 w-2.5" style={{ color: accent }} aria-hidden="true" />
+            <span>{locale === 'zh' ? '实验室' : 'Lab'}</span>
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <div className="mb-2 flex items-center gap-2 text-[11px]">
-          <span className="inline-flex items-center gap-1.5 min-w-0 text-[var(--ink-secondary)]">
+        <div className="mb-2 flex items-center justify-between gap-2 text-[11px]">
+          <span className="inline-flex min-w-0 items-center gap-1.5 text-[var(--ink-secondary)]">
             <span
               className="h-1.5 w-1.5 shrink-0 rounded-full"
               style={{ backgroundColor: accent }}
               aria-hidden="true"
             />
-            <span className="truncate">{locale === 'zh' ? domain?.nameZh : domain?.nameEn}</span>
+            <span className="truncate font-medium">
+              {locale === 'zh' ? domain?.nameZh : domain?.nameEn}
+            </span>
+          </span>
+          <span className="shrink-0 font-code text-[10.5px] text-[var(--ink-muted)]">
+            #{String(term.id).padStart(3, '0')}
           </span>
         </div>
 
         <button
           type="button"
           onClick={() => onOpen(term)}
-          className="text-left cursor-pointer"
+          className="cursor-pointer text-left"
         >
-          <h2 className="font-editorial text-lg font-semibold leading-snug text-[var(--ink-primary)] group-hover:text-[var(--accent-brand)] transition-colors">
+          <h2 className="font-editorial text-[18.5px] font-semibold leading-snug text-[var(--ink-primary)] transition-colors group-hover:text-[var(--accent-brand)]">
             {locale === 'zh' ? term.zh : term.en}
           </h2>
           {locale === 'zh' && (
-            <p className="mt-0.5 text-xs font-medium text-[var(--ink-secondary)]">
+            <p className="mt-0.5 truncate text-xs font-medium text-[var(--ink-secondary)]">
               {term.en}
             </p>
           )}
         </button>
 
-        <p className="mt-2.5 flex-1 text-xs leading-relaxed text-[var(--ink-secondary)] line-clamp-3">
+        <p className="mt-2.5 line-clamp-3 flex-1 text-xs leading-relaxed text-[var(--ink-secondary)]">
           {term.summary}
         </p>
 
         <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
-          <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--ink-secondary)] truncate">
+          <span className="truncate rounded-md border border-[var(--border-subtle)]/70 bg-[var(--bg-subtle)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--ink-secondary)]">
             {locale === 'zh' ? kind?.nameZh : kind?.nameEn}
           </span>
 
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--border-subtle)] px-2 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95 transition-all cursor-pointer"
           >
             {copied ? (
               <>
@@ -115,10 +127,10 @@ export function TermTableRow({ term, locale, onOpen }: TermCardProps) {
     <button
       type="button"
       onClick={() => onOpen(term)}
-      className="grid w-full grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] sm:grid-cols-[44px_minmax(0,1.4fr)_minmax(0,1.1fr)_minmax(0,2fr)_110px] items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3 text-left transition-colors hover:bg-[var(--bg-surface)] cursor-pointer"
+      className="grid w-full grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] sm:grid-cols-[52px_minmax(0,1.4fr)_minmax(0,1.1fr)_minmax(0,2fr)_116px] items-center gap-3 border-b border-[var(--border-subtle)] last:border-b-0 px-4 py-3 text-left transition-colors hover:bg-[var(--bg-surface)] cursor-pointer"
     >
       <span className="hidden sm:inline font-code text-xs text-[var(--ink-muted)]">
-        {String(term.id).padStart(3, '0')}
+        #{String(term.id).padStart(3, '0')}
       </span>
       <div className="min-w-0">
         <div className="truncate font-editorial text-base font-semibold text-[var(--ink-primary)]">
@@ -130,15 +142,17 @@ export function TermTableRow({ term, locale, onOpen }: TermCardProps) {
           </div>
         )}
       </div>
-      <div className="flex items-center gap-1.5 min-w-0 text-xs text-[var(--ink-secondary)]">
+      <div className="flex min-w-0 items-center gap-1.5 text-xs text-[var(--ink-secondary)]">
         <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: accent }} aria-hidden="true" />
         <span className="truncate">{locale === 'zh' ? domain?.nameZh : domain?.nameEn}</span>
       </div>
       <div className="hidden sm:block truncate text-xs text-[var(--ink-secondary)]">
         {term.summary}
       </div>
-      <div className="hidden sm:flex items-center justify-end font-code text-[10.5px] text-[var(--ink-muted)]">
-        <span className="truncate">{locale === 'zh' ? kind?.nameZh : kind?.nameEn}</span>
+      <div className="hidden sm:flex items-center justify-end">
+        <span className="truncate rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-code text-[10.5px] text-[var(--ink-secondary)]">
+          {locale === 'zh' ? kind?.nameZh : kind?.nameEn}
+        </span>
       </div>
     </button>
   );

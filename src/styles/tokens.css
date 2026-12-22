@@ -1,4 +1,4 @@
-/* 瑞士编辑部活体图鉴：基于 light-dark() 的纸白 / 炭黑双主题色彩令牌 */
+/* 瑞士博物图鉴与精密光学仪器：基于 light-dark() 的棉纸白 / 黑曜石双主题色彩光影令牌 */
 
 :root {
   color-scheme: light dark;
@@ -11,34 +11,47 @@
     color-scheme: light;
   }
 
-  /* 表面与墨色 */
-  --bg-canvas: light-dark(#f7f6f2, #101114);
-  --bg-surface: light-dark(#ffffff, #181a1f);
-  --bg-subtle: light-dark(#efede7, #1f2229);
-  --bg-stage: light-dark(#f2f0ea, #14161b);
-  --bg-elevated: light-dark(#ffffff, #1e2128);
+  /* 表面层级与墨色 */
+  --bg-canvas: light-dark(#f6f5f0, #0b0c0f);
+  --bg-surface: light-dark(#ffffff, #13151a);
+  --bg-subtle: light-dark(#eeece5, #1b1e25);
+  --bg-stage: light-dark(#f1efe8, #0f1116);
+  --bg-elevated: light-dark(#ffffff, #191c23);
 
-  --ink-primary: light-dark(#161618, #efefea);
-  --ink-secondary: light-dark(#52525b, #a1a4b0);
-  --ink-muted: light-dark(#71717a, #7d818e);
+  --ink-primary: light-dark(#141416, #f2f2ed);
+  --ink-secondary: light-dark(#4e4f57, #a3a7b4);
+  --ink-muted: light-dark(#74757f, #767b89);
 
-  --border-subtle: light-dark(#e4e2da, #282b33);
-  --border-strong: light-dark(#c9c5b8, #3d424e);
+  --border-subtle: light-dark(#e3e0d7, #232730);
+  --border-strong: light-dark(#c7c2b4, #383e4c);
+  --ring-highlight: light-dark(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.065));
 
   /* 强调与语义色 */
-  --accent-ink: light-dark(#161618, #efefea);
-  --accent-brand: light-dark(#c84b31, #e06a4f);
-  --accent-ok: light-dark(#2d6a4f, #52b788);
+  --accent-ink: light-dark(#141416, #f2f2ed);
+  --accent-brand: light-dark(#c84b31, #e46d52);
+  --accent-ok: light-dark(#1f6f50, #4cc38a);
   --accent-warn: light-dark(#b45309, #f59e0b);
-  --accent-danger: light-dark(#b91c1c, #f87171);
+  --accent-danger: light-dark(#be1e2d, #f87171);
 
-  /* 阴影（极克制，仅用于弹出层） */
+  /* 高精密微光阴影 */
+  --shadow-card: light-dark(
+    0 1px 2px rgba(20, 20, 22, 0.035),
+    0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 2px 8px rgba(0, 0, 0, 0.28)
+  );
+  --shadow-card-hover: light-dark(
+    0 14px 32px -14px rgba(20, 20, 22, 0.14), 0 2px 6px rgba(20, 20, 22, 0.04),
+    0 1px 0 0 rgba(255, 255, 255, 0.08) inset, 0 18px 38px -14px rgba(0, 0, 0, 0.68)
+  );
+  --shadow-stage-inset: light-dark(
+    inset 0 1px 2px rgba(20, 20, 22, 0.035),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03), inset 0 -1px 0 rgba(0, 0, 0, 0.35)
+  );
   --shadow-dialog: light-dark(
-    0 24px 64px rgba(22, 22, 24, 0.16),
-    0 24px 64px rgba(0, 0, 0, 0.62)
+    0 28px 80px -16px rgba(20, 20, 22, 0.22), 0 4px 16px rgba(20, 20, 22, 0.06),
+    0 1px 0 0 rgba(255, 255, 255, 0.08) inset, 0 32px 90px -12px rgba(0, 0, 0, 0.78)
   );
 
-  /* 字体 */
+  /* 字体栈 */
   --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --font-serif: "Newsreader", "Iowan Old Style", "Songti SC", "STSong", Georgia, serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;

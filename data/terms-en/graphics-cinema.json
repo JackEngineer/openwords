@@ -1,0 +1,331 @@
+{
+  "pbr-physically-based-rendering": {
+    "summary": "Computes surface roughness, metalness, and reflectance using energy-conserving optical physics so materials look believable under any lighting.",
+    "promptExample": "Convert all 3D scene materials to a PBR (roughness/metalness) workflow so metals and fabrics react accurately under every light setup.",
+    "tags": [
+      "PBR",
+      "Roughness / Metal",
+      "Energy Conservation"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "pbr",
+      "labels": [
+        "Rough Matte",
+        "Smooth Metal",
+        "Albedo"
+      ],
+      "metric": "Consistent in any light",
+      "palette": [
+        "#334155",
+        "#38BDF8"
+      ]
+    }
+  },
+  "global-illumination-gi": {
+    "summary": "Simulates indirect light bouncing between walls and surfaces in addition to direct rays, replacing flat pitch-black shadows with natural color bleed.",
+    "promptExample": "Enable lightweight global illumination bounce lighting so interior shadows pick up warm ambient color instead of crushing to black.",
+    "tags": [
+      "Global Illumination",
+      "Indirect Bounce",
+      "Color Bleed"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "gi",
+      "labels": [
+        "Direct Ray",
+        "Diffuse Bounce",
+        "Color Bleed"
+      ],
+      "metric": "Soft indirect shadows",
+      "palette": [
+        "#1E293B",
+        "#FB923C"
+      ]
+    }
+  },
+  "ambient-occlusion-ssao-gtao": {
+    "summary": "Darkens crevices, corners, and contact seams where ambient light is blocked, grounding 3D objects solidly on surfaces instead of looking floaty.",
+    "promptExample": "Turn on GTAO ambient occlusion to deepen contact shadows along seams and feet, eliminating that floating plastic look.",
+    "tags": [
+      "Ambient Occlusion",
+      "Contact Shadow",
+      "Grounding"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "ao",
+      "labels": [
+        "Corner Crevice",
+        "Contact Shadow"
+      ],
+      "metric": "Grounds floating forms",
+      "palette": [
+        "#111827",
+        "#CBD5E1"
+      ]
+    }
+  },
+  "subsurface-scattering-sss": {
+    "summary": "Light penetrates translucent surfaces like skin, jade, leaves, or wax and scatters softly inside with a warm glow—essential for believable organic materials.",
+    "promptExample": "Enable subsurface scattering on skin and foliage materials so backlit ears and leaf edges glow warmly.",
+    "tags": [
+      "SSS",
+      "Translucency",
+      "Organic Shader"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "sss",
+      "labels": [
+        "Light Entry",
+        "Inner Scatter",
+        "Warm Exit"
+      ],
+      "metric": "Skin / wax / jade glow",
+      "palette": [
+        "#450A0A",
+        "#FB7185"
+      ]
+    }
+  },
+  "fresnel-effect": {
+    "summary": "Surfaces reflect more light at shallow grazing angles near their silhouette; vital for realistic water, glass, car paint, and character rim lights.",
+    "promptExample": "Add subtle Fresnel rim reflections to the water and character shaders so silhouettes pop naturally against dark backgrounds.",
+    "tags": [
+      "Fresnel Effect",
+      "Grazing Angle",
+      "Rim Reflection"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "fresnel-effect",
+      "caption": "Adjust viewing angle to see edge reflectance shift"
+    }
+  },
+  "tone-mapping-aces-agx": {
+    "summary": "Compresses high-dynamic-range (HDR) renders gracefully into displayable screen ranges, preserving highlight detail and filmic roll-off without clipping white.",
+    "promptExample": "Switch the post-processing pipeline to AgX or ACES tone mapping so bright lights roll off cleanly with a cinematic feel instead of clipping.",
+    "tags": [
+      "Tone Mapping",
+      "Highlight Roll-Off",
+      "ACES / AgX"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "tonemap",
+      "labels": [
+        "Linear Clip",
+        "AgX / ACES Roll"
+      ],
+      "metric": "Rich highlight detail",
+      "palette": [
+        "#09090B",
+        "#FDE047"
+      ]
+    }
+  },
+  "depth-of-field-bokeh": {
+    "summary": "Simulates wide-aperture camera lenses keeping the focal subject sharp while softening foreground and background lights into smooth bokeh discs.",
+    "promptExample": "Enable physical depth of field on the close-up shot so the hero subject stays crisp while distant lights melt into soft bokeh.",
+    "tags": [
+      "Depth of Field",
+      "Bokeh",
+      "Focal Pull"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "bokeh",
+      "labels": [
+        "Sharp Subject",
+        "Bokeh Discs"
+      ],
+      "metric": "Shallow DoF focus",
+      "palette": [
+        "#0F172A",
+        "#A78BFA"
+      ]
+    }
+  },
+  "bloom-halation": {
+    "summary": "Adds a soft glow spill around bright emitters (bloom) or warm reddish film halos (halation) to build dreamy or analog nocturnal atmosphere.",
+    "promptExample": "Layer restrained bloom and subtle film halation onto neon signs and specular peaks to lift the night mood without muddying detail.",
+    "tags": [
+      "Bloom",
+      "Halation",
+      "Film Glow"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "bloom",
+      "labels": [
+        "Over-Bright",
+        "Warm Red Halo"
+      ],
+      "metric": "Controlled glow spill",
+      "palette": [
+        "#18181B",
+        "#F97316"
+      ]
+    }
+  },
+  "colour-grading-lut": {
+    "summary": "Remaps contrast, temperature, and shadow tints via a lookup table (LUT) to lock in a unified cinematic mood—warm, teal-orange, cool, or filmic.",
+    "promptExample": "Apply a cohesive colour grading LUT with desaturated warm highlights and teal shadows across every scene.",
+    "tags": [
+      "Color Grading",
+      "LUT",
+      "Mood Tone"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "lut",
+      "labels": [
+        "Flat Log",
+        "Teal & Orange"
+      ],
+      "metric": "Unified color mood",
+      "palette": [
+        "#0E7490",
+        "#EA580C"
+      ]
+    }
+  },
+  "god-rays-light-shafts": {
+    "summary": "Diagonal shafts of sunlight streaming through clouds, canopies, or window mullions across airborne dust—evoking drama and atmospheric depth.",
+    "promptExample": "Add soft god rays slicing through the forest canopy and cathedral windows to heighten morning air and depth.",
+    "tags": [
+      "God Rays",
+      "Light Shafts",
+      "Atmosphere"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "godrays",
+      "labels": [
+        "Occluder Gap",
+        "Scattered Beam"
+      ],
+      "metric": "Instant dramatic air",
+      "palette": [
+        "#0F172A",
+        "#FCD34D"
+      ]
+    }
+  },
+  "aerial-perspective": {
+    "summary": "Distant mountains and skylines lose contrast and shift cool blue-gray with distance, creating vast spatial scale through atmospheric scattering.",
+    "promptExample": "Add subtle aerial perspective haze to the vista so near, mid, and far mountain ridges separate clearly with sweeping depth.",
+    "tags": [
+      "Aerial Perspective",
+      "Depth Haze",
+      "Scale"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "aerial",
+      "labels": [
+        "Crisp Near",
+        "Hazy Mid",
+        "Muted Far"
+      ],
+      "metric": "Cooler, softer with range",
+      "focusNote": "Adds miles of depth without extra geometry"
+    }
+  },
+  "lod-level-of-detail": {
+    "summary": "Automatically swaps distant meshes and textures for simpler, lower-poly versions so frame rates stay smooth with no visible loss to the eye.",
+    "promptExample": "Generate 3 LOD tiers for all foliage and architecture meshes to drop distant poly counts and lock a steady 60fps budget.",
+    "tags": [
+      "LOD",
+      "Poly Budget",
+      "Performance"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "lod",
+      "labels": [
+        "Near 4k Tris",
+        "Mid 1k Tris",
+        "Far 200 Tris"
+      ],
+      "metric": "Rock-steady frame rate",
+      "focusNote": "Swaps mesh detail by distance to save GPU"
+    }
+  },
+  "j-cut-l-cut": {
+    "summary": "In a J-cut, the next shot's audio enters before the picture cuts; in an L-cut, the previous audio lingers after the visual switches—keeping edits silky smooth.",
+    "promptExample": "Use J-cuts and L-cuts at scene transitions in the storyboard to overlap audio and picture instead of jarring hard cuts.",
+    "tags": [
+      "J-cut / L-cut",
+      "Split Edit",
+      "Flow"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "j-cut-l-cut",
+      "caption": "Switch J-cut vs L-cut to see audio lead or trail"
+    }
+  },
+  "match-cut": {
+    "summary": "Joins two completely different times or spaces via matching shapes, framing, or motion trajectories for a striking visual narrative bridge.",
+    "promptExample": "Design a match cut transition where a spinning coffee cup dissolves seamlessly into a rotating analytics dial.",
+    "tags": [
+      "Match Cut",
+      "Shape Bridge",
+      "Visual Story"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "match-cut",
+      "tracks": [
+        "Shot A circle",
+        "Shape align",
+        "Shot B full moon"
+      ],
+      "marker": "Seamless cut",
+      "metric": "Fluid jump in time"
+    }
+  },
+  "jump-cut": {
+    "summary": "Slices out pauses and breaths directly on the same shot to accelerate pacing, tighten information density, and keep short-form viewers hooked.",
+    "promptExample": "Edit the talking-head clip with tight jump cuts removing dead air, accented by punch-in zooms on key lines.",
+    "tags": [
+      "Jump Cut",
+      "Tight Pacing",
+      "No Dead Air"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "jump-cut",
+      "tracks": [
+        "Raw long take",
+        "Cut breaths",
+        "Tight high-density"
+      ],
+      "marker": "Trim gaps",
+      "metric": "Snappier retention"
+    }
+  },
+  "a-roll-b-roll": {
+    "summary": "A-roll carries the main speaker narrative while B-roll cuts away to demos, close-ups, or environments; alternating both sustains viewer retention.",
+    "promptExample": "Draft a B-roll shot list of product demos and charts cutting over the A-roll monologue every 5–8 seconds.",
+    "tags": [
+      "A-roll",
+      "B-roll",
+      "Visual Variety"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "ab-roll",
+      "tracks": [
+        "A-roll speaker",
+        "Continuous audio",
+        "B-roll cutaway"
+      ],
+      "marker": "Overlay shot",
+      "metric": "Dense yet engaging"
+    }
+  }
+}

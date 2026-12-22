@@ -11,7 +11,7 @@ OpenWords 是基于 Vite 6 + React 19 + TypeScript (`strict: true`) + Tailwind C
 | 任务 | 入口文件 |
 | --- | --- |
 | 修改术语数据结构或动画参数 Schema | `src/schema/term.ts` |
-| 增删改术语数据 | `data/terms/*.json`、`data/domains.json` |
+| 增删改术语数据 | `data/terms/*.json`、`data/terms-en/*.json`、`data/domains.json` |
 | 重新从表格导数或调整词条剧本 | `scripts/import-sheet.mjs`、`scripts/term-blueprints.mjs` |
 | 校验数据与生成开放产物 | `scripts/validate-data.mjs`、`scripts/generate-llms.mjs` |
 | 调整筛选、排序或 URL 状态同步 | `src/lib/filterTerms.ts` |

@@ -1,0 +1,352 @@
+{
+  "perceived-latency": {
+    "summary": "How long a wait feels to users often matters more than actual API response time; skeleton screens, prefetching, and micro-feedback sharply reduce perceived lag.",
+    "promptExample": "The backend has hit a bottleneck. Optimize for perceived latency: add skeleton screens, hover prefetching, and instant click micro-interactions.",
+    "tags": [
+      "Perceived Latency",
+      "Responsiveness",
+      "User Expectation"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "latency",
+      "beforeTitle": "Blank wait for 800ms",
+      "afterTitle": "Instant feedback in <100ms",
+      "beforeDetail": "Users assume it missed and double-click",
+      "afterDetail": "Progress & skeleton make it feel 2x faster",
+      "metric": "100ms instant threshold"
+    }
+  },
+  "optimistic-ui": {
+    "summary": "Show success in the UI immediately when a user likes, sends, or toggles something without waiting for the server; silently roll back with a notice if the request fails.",
+    "promptExample": "Convert likes, bookmarks, and comment submissions to optimistic UI: update immediately on click, then auto-rollback and show a toast if the API fails.",
+    "tags": [
+      "Optimistic Update",
+      "Instant Feedback",
+      "Failure Rollback"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "optimistic-ui",
+      "caption": "Update UI first; roll back and notify on failure"
+    }
+  },
+  "graceful-degradation": {
+    "summary": "When offline, on low-end hardware, lacking permissions, or facing third-party timeouts, fall back smoothly to a lean, usable baseline instead of crashing to a blank screen.",
+    "promptExample": "Add graceful degradation to this component: fall back to a static card and cached data whenever WebGL is unavailable or the API times out.",
+    "tags": [
+      "Graceful Degradation",
+      "Fault Tolerance",
+      "Offline Ready"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "degradation",
+      "beforeTitle": "API error triggers blank screen",
+      "afterTitle": "Degrade to cached read-only + retry",
+      "beforeDetail": "One failure breaks the entire page",
+      "afterDetail": "Core reading stays intact with gentle notice",
+      "metric": "High core availability"
+    }
+  },
+  "progressive-disclosure": {
+    "summary": "Show only the most frequent core actions initially and tuck advanced or rare options behind expandable controls to avoid overwhelming newcomers.",
+    "promptExample": "Refactor the settings page with progressive disclosure: keep only 3 core toggles on the main panel and move advanced parameters into an expandable drawer.",
+    "tags": [
+      "Progressive Disclosure",
+      "Noise Reduction",
+      "Layering"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "progressive-disclosure",
+      "caption": "Surface core options; expand advanced settings on demand"
+    }
+  },
+  "information-scent": {
+    "summary": "How clearly button labels, icons, breadcrumbs, and previews signal what lies ahead, letting users predict the destination before clicking.",
+    "promptExample": "Improve information scent across the navbar and cards using specific verb labels and status count badges so users know what each click does.",
+    "tags": [
+      "Information Scent",
+      "Wayfinding",
+      "Predictable Links"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "scent",
+      "beforeTitle": "Vague label \"More resources\"",
+      "afterTitle": "Specific \"Export JSON glossary\"",
+      "beforeDetail": "Users must guess what clicking reveals",
+      "afterDetail": "Title, icon, and count preview the target",
+      "metric": "Fewer wasted clicks"
+    }
+  },
+  "empty-state": {
+    "summary": "The placeholder view for empty lists, zero-result searches, or first-time visits—should offer clear guidance and a primary next action instead of dead blank space.",
+    "promptExample": "Add empty states to all list and search views: display a clean illustration, one-line explanation, and a primary \"Create first item\" button.",
+    "tags": [
+      "Empty State",
+      "Call to Action",
+      "Zero Data"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "empty",
+      "beforeTitle": "Cold \"No data\" text line",
+      "afterTitle": "Explain why + Reset / Create CTA",
+      "beforeDetail": "New users don't know what to do next",
+      "afterDetail": "Clear recovery path and quick entry point",
+      "metric": "Higher empty-state conversion"
+    }
+  },
+  "skeleton-screen": {
+    "summary": "Render pulsing gray layout placeholders matching the final content shape while loading—feels smoother than a lone spinner and prevents layout shift.",
+    "promptExample": "Replace the full-screen loading spinner with a skeleton screen matching the card layout to ease wait anxiety and prevent CLS.",
+    "tags": [
+      "Skeleton Screen",
+      "Loading UX",
+      "Zero CLS"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "skeleton-screen",
+      "caption": "Show layout outlines first to cut wait anxiety and CLS"
+    }
+  },
+  "inline-validation": {
+    "summary": "Validate form fields right beside the input on blur or while typing so users fix errors immediately instead of hitting a wall of messages on submit.",
+    "promptExample": "Switch the form to inline validation: show concrete fix suggestions directly beneath each input on blur rather than waiting for submit.",
+    "tags": [
+      "Inline Validation",
+      "Form UX",
+      "Blur Feedback"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "validation",
+      "beforeTitle": "Top-level errors after submit",
+      "afterTitle": "Real-time field hints on blur",
+      "beforeDetail": "Users hunt back through every row",
+      "afterDetail": "Error sits next to input with fix hint",
+      "metric": "60% fewer resubmits"
+    }
+  },
+  "confirmation-dialog": {
+    "summary": "Prompt an explicit dialog explaining consequences before destructive, irreversible actions like delete, unlink, or clear to prevent costly misclicks.",
+    "promptExample": "Add a confirmation dialog for delete and reset actions, stating how many items are affected and styling the destructive button in red.",
+    "tags": [
+      "Confirmation",
+      "Misclick Guard",
+      "Destructive Action"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "confirm",
+      "beforeTitle": "One misclick deletes forever",
+      "afterTitle": "Focus Cancel + clear impact",
+      "beforeDetail": "Unbuffered destructive actions cause loss",
+      "afterDetail": "Name affected items; default safe option",
+      "metric": "Prevents accidental loss"
+    }
+  },
+  "safe-triangle": {
+    "summary": "Creates an invisible triangular tolerance zone between a parent menu item and its submenu so diagonal cursor movement won't accidentally close the submenu.",
+    "promptExample": "Implement safe triangle hit detection for the nested hover dropdown so moving diagonally toward the submenu never closes it prematurely.",
+    "tags": [
+      "Safe Triangle",
+      "Submenu Grace",
+      "Hover Path"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "safe-triangle",
+      "caption": "Keep submenu open along the diagonal hover triangle"
+    }
+  },
+  "feedforward": {
+    "summary": "Preview outcomes or explain what will happen before the user acts (unlike post-action feedback), eliminating hesitation and uncertainty.",
+    "promptExample": "Add feedforward previews to drag-and-drop sorting and risky buttons: highlight the drop slot and show affected scope before release.",
+    "tags": [
+      "Feedforward",
+      "Outcome Preview",
+      "Predictability"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "feedforward",
+      "beforeTitle": "Button simply says \"Run\"",
+      "afterTitle": "Previews \"Exports 184 terms JSON\"",
+      "beforeDetail": "Users can't tell cost or outcome first",
+      "afterDetail": "Shows scope, time, and impact upfront",
+      "metric": "Higher decision confidence"
+    }
+  },
+  "positive-friction": {
+    "summary": "Intentionally introduce a brief pause or typed confirmation at high-risk steps like delete, transfer, or broadcast to break muscle memory and boost trust.",
+    "promptExample": "Add positive friction to workspace deletion: require typing the project name and delay enabling the confirm button by 2 seconds.",
+    "tags": [
+      "Positive Friction",
+      "Deliberation",
+      "Impulse Guard"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "friction",
+      "beforeTitle": "One-click irreversible send",
+      "afterTitle": "Light typed check on key steps",
+      "beforeDetail": "Zero friction amplifies costly errors",
+      "afterDetail": "Add smart confirmation only where it counts",
+      "metric": "Sharp drop in mistakes"
+    }
+  },
+  "cognitive-load": {
+    "summary": "The mental effort required to parse an interface and decide; stripping decoration, grouping choices, and setting sensible defaults dramatically lowers it.",
+    "promptExample": "Audit this form's cognitive load: remove redundant helper text, apply smart defaults, and group 12 fields into 3 concise steps.",
+    "tags": [
+      "Cognitive Load",
+      "Density",
+      "Whitespace"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "cognitive",
+      "beforeTitle": "14 buttons & popups competing",
+      "afterTitle": "Single primary path & clear groups",
+      "beforeDetail": "Working-memory overload stalls choices",
+      "afterDetail": "Drop extra labels; rely on space & scale",
+      "metric": "Lower reading resistance"
+    }
+  },
+  "visual-hierarchy": {
+    "summary": "Guide the eye smoothly from headline to key metric to secondary actions through deliberate contrasts in type size, weight, color, and spacing.",
+    "promptExample": "Rebuild the dashboard's visual hierarchy: spotlight one large KPI figure and tone down secondary labels and card borders.",
+    "tags": [
+      "Visual Hierarchy",
+      "Type Scale",
+      "Scan Path"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "hierarchy",
+      "beforeTitle": "Title, body, label all same size",
+      "afterTitle": "3 distinct tiers: title, def, meta",
+      "beforeDetail": "Hard to spot the key point at a glance",
+      "afterDetail": "F-pattern scan locks on in 1 second",
+      "metric": "3 weight & tone tiers"
+    }
+  },
+  "fittss-law": {
+    "summary": "The larger a target and the closer it is to the cursor or thumb, the faster and more accurate the tap; place frequent actions near reachable edges with generous hit areas.",
+    "promptExample": "Optimize the mobile action bar using Fitts's law: put the primary submit button in the bottom thumb zone at least 48px tall.",
+    "tags": [
+      "Fitts's Law",
+      "Hit Target",
+      "Size & Distance"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "fitts-law",
+      "caption": "Larger and closer targets cut pointing time"
+    }
+  },
+  "hicks-law": {
+    "summary": "Decision time grows with the number of choices; group options, recommend a default, and trim bloated menus to prevent choice paralysis.",
+    "promptExample": "Simplify the top navigation using Hick's law: consolidate 11 flat links into 4 primary groups and highlight the recommended option.",
+    "tags": [
+      "Hick's Law",
+      "Choice Count",
+      "Decision Time"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "hicks-law",
+      "caption": "More choices slow decisions; grouping speeds scanning"
+    }
+  },
+  "recognition-over-recall": {
+    "summary": "Surface options, recent history, and shortcut hints directly in the UI rather than forcing users to memorize commands or previous state.",
+    "promptExample": "Follow recognition over recall: show recent searches and common filter chips beneath the search box instead of expecting raw query syntax.",
+    "tags": [
+      "Recognition",
+      "Usability",
+      "Visible Cues"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "recognition",
+      "beforeTitle": "Memorize command flag syntax",
+      "afterTitle": "Show filter chips & key hints",
+      "beforeDetail": "Recall burden raises onboarding friction",
+      "afterDetail": "UI surfaces choices and recent history",
+      "metric": "Flatter learning curve"
+    }
+  },
+  "affordance-and-signifiers": {
+    "summary": "Visual cues should make it obvious how an element can be used—clickable, draggable, or resizable—without needing explanatory text.",
+    "promptExample": "Strengthen affordance and signifiers on draggable cards and editable fields with subtle shadows, grip icons, and hover states.",
+    "tags": [
+      "Affordance",
+      "Signifiers",
+      "Intuitive UI"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "affordance",
+      "beforeTitle": "Flat text reads like a paragraph",
+      "afterTitle": "Border, cursor & lift hint click",
+      "beforeDetail": "Users miss interactive controls",
+      "afterDetail": "Drag and click cues work with zero text",
+      "metric": "Obvious on first glance"
+    }
+  },
+  "debounce-throttle": {
+    "summary": "Debounce search inputs (fire after typing stops) and throttle scroll or resize listeners (fire on fixed intervals) to stop high-frequency events from lagging the UI or flooding APIs.",
+    "promptExample": "Add a 300ms debounce to the search input and a 100ms throttle to scroll listeners to prevent redundant API calls.",
+    "tags": [
+      "Debounce / Throttle",
+      "Rate Limiting",
+      "Performance"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "debounce-throttle",
+      "caption": "Compare raw pulses against debounce and throttle output"
+    }
+  },
+  "progressive-enhancement": {
+    "summary": "Ensure core content and baseline functionality work in any browser or network first, then layer animations and richer interactions onto capable devices.",
+    "promptExample": "Build the comment form with progressive enhancement: guarantee native semantic submission works first, then layer live updates and rich text.",
+    "tags": [
+      "Progressive Enhancement",
+      "Baseline UX",
+      "Feature Detect"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "enhancement",
+      "beforeTitle": "Missing API crashes the page",
+      "afterTitle": "Semantic HTML base, layered perks",
+      "beforeDetail": "Older browsers can't access core content",
+      "afterDetail": "Usable everywhere, smoother on modern",
+      "metric": "Zero single-point failure"
+    }
+  },
+  "accessibility-a11y": {
+    "summary": "Support keyboard navigation, visible focus rings, screen reader semantics, colorblind-safe contrast, and reduced-motion preferences end to end.",
+    "promptExample": "Complete accessibility coverage: add full keyboard focus rings, ARIA labels, WCAG AA contrast, and prefers-reduced-motion support.",
+    "tags": [
+      "Accessibility",
+      "Keyboard Nav",
+      "Contrast"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "a11y",
+      "beforeTitle": "div buttons with no focus ring",
+      "afterTitle": "Semantic tags, Esc close, AA contrast",
+      "beforeDetail": "Keyboard & screen reader users blocked",
+      "afterDetail": "Full keyboard reach, text contrast >= 4.5:1",
+      "metric": "WCAG AA compliant"
+    }
+  }
+}

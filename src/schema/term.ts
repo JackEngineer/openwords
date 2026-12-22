@@ -385,3 +385,13 @@ export const TermSchema = z.object({
 });
 
 export type Term = z.infer<typeof TermSchema>;
+
+/** 英文词条覆盖包（按 slug 映射，严禁包含汉字） */
+export const TermEnTranslationSchema = z.object({
+  summary: z.string().min(1),
+  promptExample: z.string().min(1),
+  tags: z.array(z.string().min(1)).min(1).max(6),
+  demo: DemoSpecSchema,
+});
+
+export type TermEnTranslation = z.infer<typeof TermEnTranslationSchema>;

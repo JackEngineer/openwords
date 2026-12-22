@@ -72,7 +72,7 @@ export function TermDialog({
   const domain = term ? DOMAIN_MAP.get(term.domain) : undefined;
   const kind = term ? KIND_MAP.get(term.kind) : undefined;
   const accent = domain?.accent ?? '#161618';
-  const related = term ? getRelatedTerms(term, 4) : [];
+  const related = term ? getRelatedTerms(term, 4, locale) : [];
 
   const copyPrompt = async () => {
     if (!term) return;
@@ -149,9 +149,11 @@ export function TermDialog({
               >
                 {locale === 'zh' ? term.zh : term.en}
               </h1>
-              <p className="mt-1 text-base font-medium text-[var(--ink-secondary)]">
-                {locale === 'zh' ? term.en : term.zh}
-              </p>
+              {locale === 'zh' && (
+                <p className="mt-1 text-base font-medium text-[var(--ink-secondary)]">
+                  {term.en}
+                </p>
+              )}
             </div>
 
             {/* 交互动画舞台 */}
@@ -253,9 +255,11 @@ export function TermDialog({
                             {locale === 'zh' ? rel.zh : rel.en}
                           </span>
                         </div>
-                        <div className="mt-0.5 truncate text-[11px] text-[var(--ink-secondary)]">
-                          {locale === 'zh' ? rel.en : rel.zh}
-                        </div>
+                        {locale === 'zh' && (
+                          <div className="mt-0.5 truncate text-[11px] text-[var(--ink-secondary)]">
+                            {rel.en}
+                          </div>
+                        )}
                       </button>
                     );
                   })}

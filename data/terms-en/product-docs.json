@@ -1,0 +1,182 @@
+{
+  "stored-value": {
+    "summary": "As users spend time in a product, the data, preferences, notes, and assets they accumulate grow more valuable—naturally lifting retention and switching costs.",
+    "promptExample": "Skip vague slogans like 'gets smarter over time' and design a concrete stored value mechanism that accumulates user glossaries and reusable templates.",
+    "tags": [
+      "Stored Value",
+      "Retention Moat",
+      "Compounding Data"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "stored-value",
+      "beforeTitle": "Use once, leave nothing behind",
+      "afterTitle": "Personal glossary & history compound",
+      "beforeDetail": "Low switching cost, easy churn",
+      "afterDetail": "Data and preferences appreciate over time",
+      "metric": "Drives natural return"
+    }
+  },
+  "cooperative-quest": {
+    "summary": "Borrowed from co-op game raids: multiple people contribute small pieces toward a shared goal, building stronger social stickiness than a plain checklist.",
+    "promptExample": "Turn this shared checklist into a cooperative quest with a team progress bar, per-member contributions, and a shared celebration state.",
+    "tags": [
+      "Co-op Quest",
+      "Community",
+      "Open-Source Loop"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "quest",
+      "nodes": [
+        "Spot Gap",
+        "Open Small PR",
+        "Peer Review",
+        "Shared Glossary"
+      ],
+      "metric": "Shared team milestone",
+      "highlightIndex": 3
+    }
+  },
+  "inverted-pyramid": {
+    "summary": "The golden structure for news and technical docs: lead with the key conclusion and action in the opening lines, then layer context and edge cases in descending order.",
+    "promptExample": "Rewrite this release note using the inverted pyramid: open with the outcome and user benefit, and move technical background to the second half.",
+    "tags": [
+      "Inverted Pyramid",
+      "Conclusion First",
+      "Scannability"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "inverted-pyramid",
+      "steps": [
+        "Core Answer & Action",
+        "Key Proof & Example",
+        "Background & Details"
+      ],
+      "metric": "Answer in first 2 lines",
+      "shape": "pyramid"
+    }
+  },
+  "task-analysis": {
+    "summary": "Maps every step, prerequisite, and potential snag a real user hits to reach their goal before sketching UI or writing documentation.",
+    "promptExample": "Run a task analysis for 'new user imports data' listing every step and likely snag before designing the flow and docs.",
+    "tags": [
+      "Task Analysis",
+      "Step Breakdown",
+      "User Perspective"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "task-analysis",
+      "steps": [
+        "Identify Goal",
+        "Split Atomic Steps",
+        "Flag Friction Points",
+        "Write Targeted Help"
+      ],
+      "metric": "Docs by task, not menu",
+      "shape": "matrix"
+    }
+  },
+  "carrolls-minimalism": {
+    "summary": "A technical documentation principle: get users performing a real task immediately, cut bloated theory upfront, and add rapid recovery guides for common errors.",
+    "promptExample": "Rewrite the quickstart using Carroll's minimalism: help users complete one real task in 30 seconds, followed by a fast troubleshooting box.",
+    "tags": [
+      "Minimalist Docs",
+      "Learn by Doing",
+      "Carroll's Law"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "minimalism",
+      "steps": [
+        "Cut Long Intros",
+        "Jump to Real Task",
+        "Add Error Recovery"
+      ],
+      "metric": "Productive in 3 min",
+      "shape": "pyramid"
+    }
+  },
+  "single-sourcing": {
+    "summary": "Maintains definitions, parameter tables, and rules in one authoritative place and generates docs, comments, prompts, and help pages automatically to stop drift.",
+    "promptExample": "Manage API parameter docs via single-sourcing: treat the OpenAPI schema as the single truth to generate both docs and validation types.",
+    "tags": [
+      "Single-Sourcing",
+      "Content Reuse",
+      "Zero Drift"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "single-source",
+      "nodes": [
+        "Source JSON",
+        "Web UI",
+        "llms.txt",
+        "API Output"
+      ],
+      "edgeLabel": "Auto-derived",
+      "metric": "Edit once, sync all"
+    }
+  },
+  "topic-based-authoring": {
+    "summary": "Breaks long manuals into small, standalone, composable topic modules (concept, task, reference) for easier search, maintenance, and accurate RAG chunking.",
+    "promptExample": "Split this 10,000-word manual using topic-based authoring into standalone concept, how-to task, and API reference modules.",
+    "tags": [
+      "Topic Authoring",
+      "Modular Docs",
+      "RAG-Ready"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "topic-authoring",
+      "steps": [
+        "Concept",
+        "How-To Task",
+        "Reference",
+        "Troubleshooting"
+      ],
+      "metric": "Self-contained units",
+      "shape": "matrix"
+    }
+  },
+  "simplified-technical-english": {
+    "summary": "Eliminates ambiguity with one word per meaning, active voice, and short sentences—lowering cognitive load for global readers and boosting AI instruction accuracy.",
+    "promptExample": "Edit this runbook and system prompt using Simplified Technical English: short sentences, active voice, and one consistent term per concept.",
+    "tags": [
+      "STE Standard",
+      "Clear Writing",
+      "Consistent Terms"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "ste",
+      "steps": [
+        "Strip Filler Adverbs",
+        "Use Active Shorts",
+        "Lock One Term Each"
+      ],
+      "metric": "Clearer & translatable",
+      "shape": "curve"
+    }
+  },
+  "onboarding-ftue": {
+    "summary": "The first three minutes after a user enters a product, designed to remove friction and guide them straight to the core value moment (Aha Moment).",
+    "promptExample": "Redesign onboarding / FTUE with a preloaded interactive sample project so new users achieve a real output within 60 seconds.",
+    "tags": [
+      "Onboarding",
+      "FTUE",
+      "Aha Moment"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "onboarding",
+      "beforeTitle": "8-step tooltip tour on launch",
+      "afterTitle": "Try core action in 10 seconds",
+      "beforeDetail": "Users spam Skip and stay lost",
+      "afterDetail": "Filter, play, and copy prompts right away",
+      "metric": "Straight to core value"
+    }
+  }
+}

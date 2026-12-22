@@ -6,7 +6,7 @@ import { Hero } from '@/components/Hero';
 import { TermCard, TermTableRow } from '@/components/TermCard';
 import { TermDialog } from '@/components/TermDialog';
 import { ContributeDialog } from '@/components/ContributeDialog';
-import { TERM_BY_SLUG, TERMS } from '@/data/catalog';
+import { getTerms, TERM_BY_SLUG } from '@/data/catalog';
 import {
   countByDomain,
   countByKind,
@@ -25,20 +25,35 @@ export default function App() {
   const [filter, setFilter] = useState<FilterState>(initial.filter);
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [locale, setLocale] = useState<'zh' | 'en'>('zh');
-  const [activeTerm, setActiveTerm] = useState<Term | null>(() =>
-    initial.termSlug ? TERM_BY_SLUG.get(initial.termSlug) ?? null : null,
+  const [activeSlug, setActiveSlug] = useState<string | null>(() =>
+    initial.termSlug && TERM_BY_SLUG.has(initial.termSlug) ? initial.termSlug : null,
   );
   const [contributeOpen, setContributeOpen] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const terms = useMemo(() => getTerms(locale), [locale]);
+  const activeTerm = useMemo(
+    () => (activeSlug ? terms.find((t) => t.slug === activeSlug) ?? null : null),
+    [activeSlug, terms],
+  );
+
+  // 同步文档 lang 与标题
+  useEffect(() => {
+    document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
+    document.title =
+      locale === 'zh'
+        ? 'OpenWords — 专业词汇活体图鉴'
+        : 'OpenWords — Interactive Visual Lexicon';
+  }, [locale]);
 
   // 多标签页主题同步
   useEffect(() => subscribeColorSchemeStorage(), []);
 
   // URL query 双向同步
   useEffect(() => {
-    writeUrlState(filter, activeTerm?.slug ?? null);
-  }, [filter, activeTerm]);
+    writeUrlState(filter, activeSlug);
+  }, [filter, activeSlug]);
 
   // ⌘K / Ctrl+K 快速聚焦搜索
   useEffect(() => {
@@ -54,12 +69,12 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const filteredTerms = useMemo(() => filterTerms(TERMS, filter), [filter]);
-  const domainCounts = useMemo(() => countByDomain(TERMS, filter), [filter]);
-  const kindCounts = useMemo(() => countByKind(TERMS, filter), [filter]);
+  const filteredTerms = useMemo(() => filterTerms(terms, filter), [terms, filter]);
+  const domainCounts = useMemo(() => countByDomain(terms, filter), [terms, filter]);
+  const kindCounts = useMemo(() => countByKind(terms, filter), [terms, filter]);
 
   const handleOpenTerm = useCallback((term: Term) => {
-    const update = () => setActiveTerm(term);
+    const update = () => setActiveSlug(term.slug);
     if (document.startViewTransition) {
       document.startViewTransition(update);
     } else {
@@ -72,7 +87,7 @@ export default function App() {
     const idx = filteredTerms.findIndex((t) => t.id === activeTerm.id);
     const prevIdx = idx <= 0 ? filteredTerms.length - 1 : idx - 1;
     const next = filteredTerms[prevIdx];
-    if (next) setActiveTerm(next);
+    if (next) setActiveSlug(next.slug);
   }, [activeTerm, filteredTerms]);
 
   const handleNextTerm = useCallback(() => {
@@ -80,7 +95,7 @@ export default function App() {
     const idx = filteredTerms.findIndex((t) => t.id === activeTerm.id);
     const nextIdx = idx < 0 || idx >= filteredTerms.length - 1 ? 0 : idx + 1;
     const next = filteredTerms[nextIdx];
-    if (next) setActiveTerm(next);
+    if (next) setActiveSlug(next.slug);
   }, [activeTerm, filteredTerms]);
 
   const focusSearch = useCallback(() => {
@@ -154,8 +169,8 @@ export default function App() {
       <TermDialog
         term={activeTerm}
         locale={locale}
-        onClose={() => setActiveTerm(null)}
-        onSelectTerm={setActiveTerm}
+        onClose={() => setActiveSlug(null)}
+        onSelectTerm={(term) => setActiveSlug(term.slug)}
         onPrev={handlePrevTerm}
         onNext={handleNextTerm}
       />

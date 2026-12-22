@@ -1,0 +1,358 @@
+{
+  "nine-patch": {
+    "summary": "Splits an image into a 9-cell grid so corners keep their proportions while only the edges and center stretch—ideal for chat bubbles and game UI frames.",
+    "promptExample": "Slice this retro pixel button frame as a nine-patch (CSS border-image) so rounded corners and borders never distort at any width.",
+    "tags": [
+      "Nine-Patch",
+      "Corner Safe",
+      "UI Slicing"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "nine-patch",
+      "caption": "Resize to compare corner-safe 9-patch vs naive stretch"
+    }
+  },
+  "rice-the-design": {
+    "summary": "Born in Linux desktop theming, it means refining color, type, spacing, and surface details on a tool or dashboard until every trace of raw scaffolding is gone.",
+    "promptExample": "Rice the design: refine color contrast, monospace typography, hairline borders, and status bar polish so this CLI/dashboard looks razor-sharp.",
+    "tags": [
+      "Visual Polish",
+      "Micro Details",
+      "Craft Aesthetic"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "polish",
+      "labels": [
+        "Raw Wireframe",
+        "Type Tuning",
+        "Hairline Glow"
+      ],
+      "metric": "1px hairline craft",
+      "palette": [
+        "#18181B",
+        "#E11D48"
+      ]
+    }
+  },
+  "masked-text-reveal": {
+    "summary": "Clips text inside an overflow:hidden box and slides lines upward from the baseline—one of the cleanest entrance motions for hero headlines.",
+    "promptExample": "Animate the hero headline with a masked text reveal, sliding each line smoothly up from beneath a clip mask with an easing curve.",
+    "tags": [
+      "Mask Reveal",
+      "Type Motion",
+      "Hero Entrance"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "mask-reveal",
+      "labels": [
+        "Clip Line",
+        "Line Rise"
+      ],
+      "metric": "transform + clip",
+      "palette": [
+        "#111827",
+        "#2563EB"
+      ]
+    }
+  },
+  "staggered-entrance": {
+    "summary": "Reveal list items or cards at tight 40–80ms offsets instead of popping everything in at once, instantly adding rhythm and refinement.",
+    "promptExample": "Add a staggered entrance to the feature card grid, fading each card in while rising 12px at 60ms intervals.",
+    "tags": [
+      "Stagger",
+      "List Motion",
+      "Rhythm"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "stagger",
+      "labels": [
+        "Card 1",
+        "Card 2",
+        "Card 3",
+        "Card 4"
+      ],
+      "metric": "45ms interval",
+      "palette": [
+        "#0F172A",
+        "#0EA5E9"
+      ]
+    }
+  },
+  "glassmorphism": {
+    "summary": "Translucent surfaces paired with backdrop-filter blur, hairline highlight borders, and soft shadows for an airy, floating sense of depth.",
+    "promptExample": "Style the sticky top nav with restrained glassmorphism: translucent fill, 12px backdrop blur, and a 1px translucent highlight border.",
+    "tags": [
+      "Glassmorphism",
+      "Backdrop Blur",
+      "Translucent Rim"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "glassmorphism",
+      "caption": "Adjust blur radius to check foreground legibility"
+    }
+  },
+  "chromatic-aberration": {
+    "summary": "Subtly shifts red and blue color channels along text or image edges to evoke vintage lenses, cyberpunk grit, or kinetic impact.",
+    "promptExample": "Add a subtle chromatic aberration red/blue edge split on the display headline during hover or glitch transitions.",
+    "tags": [
+      "Chromatic Split",
+      "RGB Offset",
+      "Optical Feel"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "chromatic",
+      "labels": [
+        "R Shift",
+        "G Base",
+        "B Shift"
+      ],
+      "metric": "2px edge dispersion",
+      "palette": [
+        "#EF4444",
+        "#06B6D4"
+      ]
+    }
+  },
+  "anisotropic-blur": {
+    "summary": "Blurs strongly along one axis (horizontal or vertical) instead of uniformly in all directions—ideal for speed cues, wipes, and streak highlights.",
+    "promptExample": "Apply a brief horizontal anisotropic blur during carousel swipes to convey crisp, high-speed momentum.",
+    "tags": [
+      "Anisotropic Blur",
+      "Motion Streak",
+      "Speed Cue"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "anisotropic",
+      "labels": [
+        "X Streak",
+        "Y Crisp"
+      ],
+      "metric": "Directional blur kernel",
+      "palette": [
+        "#1E293B",
+        "#8B5CF6"
+      ]
+    }
+  },
+  "text-displacement": {
+    "summary": "Uses SVG displacement filters or shaders to warp, ripple, or liquefy letterforms in response to cursor position or waves.",
+    "promptExample": "Apply interactive text displacement ripples to the hero display type that decay smoothly with distance from the cursor.",
+    "tags": [
+      "Text Warp",
+      "Displacement",
+      "Experimental Type"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "displace",
+      "labels": [
+        "Noise Field",
+        "Warped Type"
+      ],
+      "metric": "SVG ripple filter",
+      "palette": [
+        "#18181B",
+        "#F59E0B"
+      ]
+    }
+  },
+  "volumetric-lighting": {
+    "summary": "Renders soft light shafts and atmospheric falloff cutting through air, giving UI backdrops or 3D scenes cinematic depth.",
+    "promptExample": "Add soft volumetric lighting rays from the top of the dark hero backdrop to boost depth while keeping body copy crisp.",
+    "tags": [
+      "Volumetric Light",
+      "Tyndall Rays",
+      "Depth"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "volumetric",
+      "labels": [
+        "Key Light",
+        "Dust Scatter",
+        "Vignette"
+      ],
+      "metric": "Deep light shafts",
+      "palette": [
+        "#0B0F1A",
+        "#FBBF24"
+      ]
+    }
+  },
+  "editorial-design": {
+    "summary": "Borrows generous whitespace, oversized serifs, multi-column grids, and strong image contrast from print magazines to escape generic SaaS templates.",
+    "promptExample": "Restyle the landing page with editorial design: bold serif headline, asymmetric two-column grid, restrained palette, and airy margins.",
+    "tags": [
+      "Editorial",
+      "Magazine Grid",
+      "Serif Contrast"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "editorial",
+      "labels": [
+        "Display Serif",
+        "2-Col Body",
+        "Rule Line"
+      ],
+      "metric": "Print reading rhythm",
+      "palette": [
+        "#1C1917",
+        "#B45309"
+      ]
+    }
+  },
+  "swiss-grid": {
+    "summary": "The modernist International Typographic Style anchored in strict mathematical grids, grotesk sans-serifs, flush-left type, and crisp structural rules.",
+    "promptExample": "Rebuild the layout on a Swiss grid: strict 12-column structure, 1px hairline dividers, and high-contrast sans-serif type scale.",
+    "tags": [
+      "Swiss Grid",
+      "Grid System",
+      "Flush Left"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "swiss-grid",
+      "caption": "Toggle 12-column grid and baseline guides to inspect alignment"
+    }
+  },
+  "bauhaus": {
+    "summary": "Form follows function—pairs basic circles, squares, and triangles with bold primary red, yellow, blue, and black blocks for stark graphic impact.",
+    "promptExample": "Design icons and spot illustrations in a Bauhaus style: pure geometric primitives, clear functional zones, and restrained primary accents.",
+    "tags": [
+      "Bauhaus",
+      "Primary Colors",
+      "Functionalism"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "bauhaus",
+      "labels": [
+        "Circle",
+        "Triangle",
+        "Square"
+      ],
+      "metric": "Minimal RYB order",
+      "palette": [
+        "#DC2626",
+        "#2563EB"
+      ]
+    }
+  },
+  "risograph": {
+    "summary": "Mimics stencil-printed ink textures, subtle registration misalignments, halftone grain, and vivid overprint colors from indie zines and posters.",
+    "promptExample": "Give the feature poster and illustrations a risograph look with two-spot-color overprinting, subtle paper grain, and slight misregistration.",
+    "tags": [
+      "Risograph",
+      "Overprint",
+      "Grain Texture"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "risograph",
+      "labels": [
+        "Fluo Pink",
+        "Ultramarine"
+      ],
+      "metric": "3px multiply misprint",
+      "palette": [
+        "#EC4899",
+        "#1D4ED8"
+      ]
+    }
+  },
+  "duotone": {
+    "summary": "Maps an image's shadows and highlights onto two curated contrasting hues, unifying mismatched photos into a cohesive brand aesthetic.",
+    "promptExample": "Apply a deep indigo and warm cream duotone treatment across all article cover images so the feed looks cohesive.",
+    "tags": [
+      "Duotone",
+      "High Contrast",
+      "Brand Palette"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "duotone",
+      "labels": [
+        "Shadow Map",
+        "Highlight Map"
+      ],
+      "metric": "2-tone unified look",
+      "palette": [
+        "#1E1B4B",
+        "#2DD4BF"
+      ]
+    }
+  },
+  "stippled-etching": {
+    "summary": "Builds shading and contour through varying densities of fine dots or crosshatched lines, recalling vintage botanical plates and hand engravings.",
+    "promptExample": "Create monochrome stippled etching line-art illustrations for the empty states and section headers.",
+    "tags": [
+      "Stipple Etching",
+      "Hatch Density",
+      "Vintage Art"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "etching",
+      "labels": [
+        "Sparse Light",
+        "Dense Shade"
+      ],
+      "metric": "Dot density shading",
+      "palette": [
+        "#1C1917",
+        "#78716C"
+      ]
+    }
+  },
+  "isometric": {
+    "summary": "A parallel 30-degree projection with no foreshortening distortion—perfect for architecture diagrams, product flows, and miniature scenes.",
+    "promptExample": "Draw an isometric system architecture diagram showing data flowing cleanly across the frontend, gateway, queue, and database.",
+    "tags": [
+      "Isometric",
+      "2.5D Axonometric",
+      "Diagram Art"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "isometric",
+      "labels": [
+        "30 deg Left",
+        "30 deg Right",
+        "No Distortion"
+      ],
+      "metric": "30 deg projection",
+      "palette": [
+        "#0F172A",
+        "#10B981"
+      ]
+    }
+  },
+  "async-react": {
+    "summary": "Uses React concurrent features (Transitions, Suspense, useOptimistic) to decouple async loading from user input, preventing UI jank and flashes.",
+    "promptExample": "Refactor the filtered list with Async React (startTransition + Suspense + useOptimistic) so changing filters never flashes blank.",
+    "tags": [
+      "Async React",
+      "Transitions",
+      "Non-Blocking"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "async-ui",
+      "tracks": [
+        "High-pri input",
+        "Transition render",
+        "Stale UI clickable"
+      ],
+      "marker": "Non-blocking",
+      "metric": "Low INP latency"
+    }
+  }
+}

@@ -287,6 +287,7 @@ export function StateGuardEngine({
   mode,
   playing,
   cycle,
+  locale,
 }: DemoRenderProps & { spec: StateGuardSpec }) {
   const [phase, setPhase] = useState<'safe' | 'blocked'>('safe');
   const tick = useTick(playing, cycle, 1900, 2);
@@ -354,7 +355,7 @@ export function StateGuardEngine({
               backgroundColor: 'var(--bg-surface)',
             }}
           >
-            模拟合法请求
+            {locale === 'zh' ? '模拟合法请求' : 'Simulate valid request'}
           </button>
           <button
             type="button"
@@ -366,7 +367,7 @@ export function StateGuardEngine({
               backgroundColor: 'var(--bg-surface)',
             }}
           >
-            模拟异常输入
+            {locale === 'zh' ? '模拟异常输入' : 'Simulate invalid input'}
           </button>
         </div>
       )}

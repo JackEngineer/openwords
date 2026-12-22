@@ -76,7 +76,7 @@ export function CoyoteTimeLab({ mode, accent, playing, cycle, locale }: DemoRend
           <rect x="114" y="74" width="24" height="14" rx="2" fill={accent} opacity="0.28" stroke={accent} strokeDasharray="3 2" />
         )}
         <text x="126" y="102" textAnchor="middle" fontSize="7" fill={enabled ? accent : 'var(--ink-muted)'}>
-          {enabled ? '120ms 宽限区' : '无宽限'}
+          {locale === 'zh' ? (enabled ? '120ms 宽限区' : '无宽限') : enabled ? '120ms grace' : 'No grace'}
         </text>
         {/* 角色方块 */}
         <rect
@@ -89,13 +89,21 @@ export function CoyoteTimeLab({ mode, accent, playing, cycle, locale }: DemoRend
           style={{ transition: 'x 340ms cubic-bezier(0.22,1,0.36,1), y 340ms cubic-bezier(0.22,1,0.36,1)' }}
         />
         <text x="16" y="18" fontSize="8" fill="var(--ink-secondary)">
-          {status === 'grace'
-            ? '离开边缘 → 宽限期中'
-            : status === 'jumped'
-              ? '✓ 成功补跳登台'
-              : status === 'fell'
-                ? '✕ 晚按 120ms 直接掉落'
-                : '奔跑接近边缘'}
+          {locale === 'zh'
+            ? status === 'grace'
+              ? '离开边缘 → 宽限期中'
+              : status === 'jumped'
+                ? '✓ 成功补跳登台'
+                : status === 'fell'
+                  ? '✕ 晚按 120ms 直接掉落'
+                  : '奔跑接近边缘'
+            : status === 'grace'
+              ? 'Off ledge → in grace window'
+              : status === 'jumped'
+                ? '✓ Late jump saved'
+                : status === 'fell'
+                  ? '✕ 120ms late → fell off'
+                  : 'Running toward ledge'}
         </text>
       </svg>
 
@@ -186,7 +194,9 @@ export function HitstopLab({ mode, accent, playing, cycle, locale }: DemoRenderP
           </g>
         )}
         {phase === 'knock' && !freezeEnabled && (
-          <text x="120" y="20" textAnchor="middle" fontSize="8" fill="var(--ink-muted)">无定格（打击轻飘）</text>
+          <text x="120" y="20" textAnchor="middle" fontSize="8" fill="var(--ink-muted)">
+            {locale === 'zh' ? '无定格（打击轻飘）' : 'No freeze (weightless hit)'}
+          </text>
         )}
       </svg>
 
@@ -248,7 +258,9 @@ export function ImpactFrameLab({ mode, accent, locale }: DemoRenderProps) {
             <>
               <circle cx="110" cy="48" r="20" fill={accent} opacity="0.88" />
               <line x1="36" y1="72" x2="184" y2="24" stroke="var(--ink-primary)" strokeWidth="2.5" strokeDasharray="5 4" opacity="0.45" />
-              <text x="110" y="88" textAnchor="middle" fontSize="8" fill="var(--ink-muted)">单次触发安全对比帧</text>
+              <text x="110" y="88" textAnchor="middle" fontSize="8" fill="var(--ink-muted)">
+                {locale === 'zh' ? '单次触发安全对比帧' : 'Single safe contrast frame'}
+              </text>
             </>
           )}
         </svg>
@@ -299,15 +311,23 @@ export function InputBufferingLab({ mode, accent, playing, cycle, locale }: Demo
         <circle cx={48 + step * 48} cy={y} r="9" fill={accent} style={{ transition: 'cx 380ms ease, cy 380ms cubic-bezier(0.22,1,0.36,1)' }} />
         {pressedEarly && (
           <text x="120" y="20" textAnchor="middle" fontSize="8" fill={accent} fontWeight="600">
-            提前按键已写入缓冲队列 (150ms)
+            {locale === 'zh' ? '提前按键已写入缓冲队列 (150ms)' : 'Early press buffered (150ms)'}
           </text>
         )}
         {step === 3 && (
           <text x="120" y="20" textAnchor="middle" fontSize="8" fill={buffered ? 'var(--accent-ok)' : 'var(--accent-danger)'} fontWeight="600">
-            {buffered ? '✓ 落地瞬间自动起跳' : '✕ 提前按键被吞掉'}
+            {locale === 'zh'
+              ? buffered
+                ? '✓ 落地瞬间自动起跳'
+                : '✕ 提前按键被吞掉'
+              : buffered
+                ? '✓ Auto-jumped on landing'
+                : '✕ Early press dropped'}
           </text>
         )}
-        <text x="220" y="78" textAnchor="end" fontSize="7" fill="var(--ink-muted)">{buffered ? '150ms 缓冲窗' : '无缓冲'}</text>
+        <text x="220" y="78" textAnchor="end" fontSize="7" fill="var(--ink-muted)">
+          {locale === 'zh' ? (buffered ? '150ms 缓冲窗' : '无缓冲') : buffered ? '150ms buffer' : 'No buffer'}
+        </text>
       </svg>
       {isDetail && (
         <div className="flex justify-center gap-2">
@@ -356,7 +376,13 @@ export function BulletMagnetismLab({ mode, accent, locale }: DemoRenderProps) {
         <circle cx="28" cy="50" r="5" fill="var(--ink-primary)" />
         <circle cx="198" cy="50" r="11" fill={magnetized ? accent : 'var(--bg-surface)'} stroke={accent} strokeWidth="2" opacity="0.9" />
         <text x="120" y="92" textAnchor="middle" fontSize="7.5" fill={magnetized ? 'var(--accent-ok)' : 'var(--ink-muted)'}>
-          {magnetized ? `偏移 ${angle}° 在磁吸角内 → 命中` : `偏移 ${angle}° 超出阈值 → 脱靶`}
+          {locale === 'zh'
+            ? magnetized
+              ? `偏移 ${angle}° 在磁吸角内 → 命中`
+              : `偏移 ${angle}° 超出阈值 → 脱靶`
+            : magnetized
+              ? `${angle}° within cone → Hit`
+              : `${angle}° outside cone → Miss`}
         </text>
       </svg>
       {isDetail && (
@@ -378,7 +404,7 @@ export function BulletMagnetismLab({ mode, accent, locale }: DemoRenderProps) {
 }
 
 /** 6. Squash and stretch（挤压与拉伸）：体积守恒弹性形变 */
-export function SquashStretchLab({ mode, accent, playing, cycle }: DemoRenderProps) {
+export function SquashStretchLab({ mode, accent, playing, cycle, locale }: DemoRenderProps) {
   const isDetail = mode === 'detail';
   const [frame, setFrame] = useState(0);
 
@@ -389,10 +415,10 @@ export function SquashStretchLab({ mode, accent, playing, cycle }: DemoRenderPro
   }, [playing, cycle]);
 
   const states = [
-    { y: 74, sx: 1.32, sy: 0.72, label: '触地挤压' },
-    { y: 42, sx: 0.82, sy: 1.24, label: '起跳拉伸' },
-    { y: 24, sx: 1.0, sy: 1.0, label: '顶点圆球' },
-    { y: 48, sx: 0.84, sy: 1.2, label: '下落拉长' },
+    { y: 74, sx: 1.32, sy: 0.72, label: locale === 'zh' ? '触地挤压' : 'Impact squash' },
+    { y: 42, sx: 0.82, sy: 1.24, label: locale === 'zh' ? '起跳拉伸' : 'Jump stretch' },
+    { y: 24, sx: 1.0, sy: 1.0, label: locale === 'zh' ? '顶点圆球' : 'Apex sphere' },
+    { y: 48, sx: 0.84, sy: 1.2, label: locale === 'zh' ? '下落拉长' : 'Fall stretch' },
   ];
   const st = states[frame] ?? states[0]!;
 
@@ -403,7 +429,9 @@ export function SquashStretchLab({ mode, accent, playing, cycle }: DemoRenderPro
         <g transform={`translate(110 ${st.y}) scale(${st.sx} ${st.sy})`} style={{ transition: 'transform 260ms cubic-bezier(0.22,1,0.36,1)' }}>
           <circle cx="0" cy="0" r="18" fill={accent} />
         </g>
-        <text x="110" y="100" textAnchor="middle" fontSize="8" fill="var(--ink-secondary)">{st.label} · 面积保持守恒</text>
+        <text x="110" y="100" textAnchor="middle" fontSize="8" fill="var(--ink-secondary)">
+          {locale === 'zh' ? `${st.label} · 面积保持守恒` : `${st.label} · volume preserved`}
+        </text>
       </svg>
     </div>
   );

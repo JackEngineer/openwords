@@ -1,0 +1,313 @@
+{
+  "curiosity-gap": {
+    "summary": "Revealing a surprising result in a headline or opening while withholding the key reason, creating an itch readers click to scratch.",
+    "promptExample": "Rewrite 5 headlines using a curiosity gap that hints at the surprising outcome without turning into hollow clickbait.",
+    "tags": [
+      "Curiosity Gap",
+      "CTR",
+      "Headline Hook"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "curiosity",
+      "steps": [
+        "Known Fact",
+        "Missing Piece",
+        "Click to Resolve"
+      ],
+      "metric": "Tension without bait",
+      "shape": "curve"
+    }
+  },
+  "cold-open": {
+    "summary": "Skipping greetings and intros to drop the highest-tension conflict, result, or visual in the very first second to lock in early retention.",
+    "promptExample": "Cut the welcome intro and start with a 5-second cold open showing the stark before-and-after result right away.",
+    "tags": [
+      "Cold Open",
+      "First 3s",
+      "Retention"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "cold-open",
+      "tracks": [
+        "Skip Intro",
+        "Peak at 0s",
+        "Unpack Backstory"
+      ],
+      "marker": "Hook in 3s",
+      "metric": "Lower early drop-off"
+    }
+  },
+  "open-loop": {
+    "summary": "Planting an unanswered question or promise early and paying it off later, extending watch time and completion rate.",
+    "promptExample": "Open the script with an open loop teasing the costliest mistake, then pay it off with the full fix after teaching the core method.",
+    "tags": [
+      "Open Loop",
+      "Completion",
+      "Payoff"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "open-loop",
+      "steps": [
+        "Plant Question",
+        "Build Clues",
+        "Add Sub-Loop",
+        "Full Payoff"
+      ],
+      "metric": "Pulls to the end",
+      "shape": "loop"
+    }
+  },
+  "but-therefore-storytelling": {
+    "summary": "Replacing flat 'and then...' timelines with causal 'but (conflict) -> therefore (action)' beats to keep momentum tight.",
+    "promptExample": "Restructure this case study with but/therefore storytelling, turning the chronology into a tight chain of obstacles and pivots.",
+    "tags": [
+      "Story Structure",
+      "Causality",
+      "Pacing"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "but-therefore",
+      "steps": [
+        "Setup",
+        "But: Conflict",
+        "Therefore: Act",
+        "New Outcome"
+      ],
+      "metric": "No 'and then...'",
+      "shape": "curve"
+    }
+  },
+  "re-hook": {
+    "summary": "Introducing a fresh twist, stake, or counterintuitive claim mid-piece right where attention typically dips to pull readers back in.",
+    "promptExample": "Place a re-hook transition at the 30% and 65% marks of this essay to stop readers from dropping off mid-way.",
+    "tags": [
+      "Re-Hook",
+      "Mid-Roll",
+      "Pacing"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "re-hook",
+      "steps": [
+        "Opening Hook",
+        "Attention Dip",
+        "40% New Twist",
+        "Retention Lift"
+      ],
+      "metric": "Save the mid-dip",
+      "shape": "curve"
+    }
+  },
+  "content-pillars": {
+    "summary": "Committing to 3-4 repeatable core themes tailored to your audience to build clear positioning and consistent output.",
+    "promptExample": "Define 3 clear content pillars for our ICP along with reusable topic templates for each pillar.",
+    "tags": [
+      "Content Pillars",
+      "Positioning",
+      "Consistency"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "pillars",
+      "steps": [
+        "How-To Guides",
+        "Case Studies",
+        "Industry Takes",
+        "Build in Public"
+      ],
+      "metric": "3-4 durable pillars",
+      "shape": "matrix"
+    }
+  },
+  "icp-ideal-customer-profile": {
+    "summary": "A sharp portrait of the customer with the deepest pain, highest retention, and strongest willingness to pay—so messaging never dilutes.",
+    "promptExample": "Spell out our ICP's pain points, jargon, and buying objections before drafting landing page copy and value props.",
+    "tags": [
+      "ICP",
+      "Audience",
+      "Positioning"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "icp",
+      "steps": [
+        "Broad Traffic",
+        "Role & Industry",
+        "Sharp Pain",
+        "Ready-to-Buy ICP"
+      ],
+      "metric": "Narrower converts best",
+      "shape": "funnel"
+    }
+  },
+  "tofu-mofu-bofu": {
+    "summary": "Mapping content to awareness stages: TOFU for reach, MOFU for trust and comparison, and BOFU to close conversion.",
+    "promptExample": "Plan this month's calendar across TOFU, MOFU, and BOFU covering reach, solution education, and trial-to-paid conversion.",
+    "tags": [
+      "Funnel",
+      "TOFU",
+      "Conversion"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "funnel",
+      "steps": [
+        "TOFU: Reach",
+        "MOFU: Trust",
+        "BOFU: Convert"
+      ],
+      "metric": "Balanced stage mix",
+      "shape": "funnel"
+    }
+  },
+  "lead-magnet": {
+    "summary": "Offering a high-value, immediately usable tool, checklist, or template in exchange for a signup, follow, or email opt-in.",
+    "promptExample": "Design an instant-download lead magnet—like a cheat sheet or prompt pack—to pair with this article's closing CTA.",
+    "tags": [
+      "Lead Magnet",
+      "List Building",
+      "Value Exchange"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "lead-magnet",
+      "steps": [
+        "Useful Asset",
+        "Instant Access",
+        "Opt-In & Nurture"
+      ],
+      "metric": "Trade value for trust",
+      "shape": "funnel"
+    }
+  },
+  "swipe-file": {
+    "summary": "A curated library of high-converting headlines, hooks, landing pages, and ad structures kept for pattern teardown and reuse.",
+    "promptExample": "Distill the opening hooks and formulas from these 10 top posts into a structured swipe file for future drafts.",
+    "tags": [
+      "Swipe File",
+      "Teardowns",
+      "Library"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "swipe",
+      "steps": [
+        "Save Winners",
+        "Tag Structure",
+        "Search by Goal",
+        "Adapt & Remix"
+      ],
+      "metric": "Never start blank",
+      "shape": "matrix"
+    }
+  },
+  "query-fan-out": {
+    "summary": "AI search engines split a complex question into parallel sub-queries before synthesizing an answer, rewarding pages that cover the full cluster.",
+    "promptExample": "Run a query fan out on our core topic: list 10 likely AI search sub-queries and answer each clearly on the page.",
+    "tags": [
+      "Query Fan Out",
+      "AI Search",
+      "GEO"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "query-fanout",
+      "nodes": [
+        "User Query",
+        "Sub-Query A",
+        "Sub-Query B",
+        "Sub-Query C",
+        "Synthesis"
+      ],
+      "edgeLabel": "Parallel fan-out",
+      "metric": "Cover sub-intents"
+    }
+  },
+  "information-gain": {
+    "summary": "The original benchmarks, firsthand insight, or new framing your piece adds beyond existing results—key to earning search and AI citations.",
+    "promptExample": "Raise this draft's information gain: cut generic platitudes and add concrete metrics, lessons learned, and reusable takeaways.",
+    "tags": [
+      "Information Gain",
+      "Original Data",
+      "SEO/GEO"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "info-gain",
+      "steps": [
+        "Recycled Consensus",
+        "Firsthand Data",
+        "Unique Takeaways"
+      ],
+      "metric": "Unique gets cited",
+      "shape": "pyramid"
+    }
+  },
+  "citation-share": {
+    "summary": "The share of AI search answers—across ChatGPT, Perplexity, and Grok—that cite your brand or site as a source for core category queries.",
+    "promptExample": "Optimize docs to raise citation share using crisp definitions, comparison tables, Schema markup, and verifiable data.",
+    "tags": [
+      "Citation Share",
+      "AI Visibility",
+      "GEO Metric"
+    ],
+    "demo": {
+      "engine": "context-window",
+      "variant": "citation",
+      "slots": [
+        "AI Answer",
+        "Rival A Cite",
+        "Our Site ✓",
+        "Rival B Cite"
+      ],
+      "highlightSlot": 2,
+      "metric": "AI share of voice"
+    }
+  },
+  "llms-txt": {
+    "summary": "A concise Markdown index at the site root telling LLMs and crawlers the canonical structure and most authoritative pages on your site.",
+    "promptExample": "Generate a clean /llms.txt for our docs listing topic summaries and canonical links for AI retrieval.",
+    "tags": [
+      "llms.txt",
+      "AI Index",
+      "Open Web"
+    ],
+    "demo": {
+      "engine": "context-window",
+      "variant": "llms-txt",
+      "slots": [
+        "Site Summary",
+        "Core Sections",
+        "JSON Endpoint",
+        "License Info"
+      ],
+      "highlightSlot": 2,
+      "metric": "Auto-generated here"
+    }
+  },
+  "schema-markup": {
+    "summary": "Embedding JSON-LD metadata (FAQ, Product, Author, Review) so search engines and AI crawlers parse entity relationships without ambiguity.",
+    "promptExample": "Generate valid JSON-LD schema markup for our product and article pages covering Product, FAQPage, and Author entities.",
+    "tags": [
+      "Schema Markup",
+      "JSON-LD",
+      "Semantics"
+    ],
+    "demo": {
+      "engine": "context-window",
+      "variant": "schema-markup",
+      "slots": [
+        "HTML View",
+        "DefinedTermSet",
+        "Search Engine",
+        "AI Parsing"
+      ],
+      "highlightSlot": 1,
+      "metric": "Unambiguous parsing"
+    }
+  }
+}

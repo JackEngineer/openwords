@@ -58,12 +58,28 @@ describe('OpenWords 主界面行为验证', () => {
     expect(screen.getByText('直接这样问 AI')).toBeInTheDocument();
   });
 
-  it('切换英文界面后以英文为主标题展示', () => {
-    render(<App />);
+  it('切换英文界面后全站纯英文展示（除切换按钮外零汉字）', () => {
+    const { container } = render(<App />);
     expect(screen.getByRole('heading', { name: '土狼时间' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: '切换为英文界面' }));
     expect(screen.getByRole('heading', { name: /Learn new words/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Coyote time' })).toBeInTheDocument();
+
+    // 除顶栏切回中文的按钮文字外，页面正文与弹窗均不得残留汉字
+    const bodyWithoutToggle = (container.textContent ?? '').replace('中文', '');
+    expect(bodyWithoutToggle).not.toMatch(/[\u4e00-\u9fa5]/);
+
+    // 详情弹窗纯英文
+    fireEvent.click(screen.getByRole('heading', { name: 'Coyote time' }));
+    const detailDialog = screen.getByRole('dialog', { name: 'Coyote time' });
+    expect(detailDialog.textContent ?? '').not.toMatch(/[\u4e00-\u9fa5]/);
+    fireEvent(detailDialog, new Event('close'));
+
+    // 贡献弹窗纯英文
+    fireEvent.click(screen.getByRole('button', { name: 'Contribute' }));
+    const contributeDialog = screen.getByRole('dialog', { name: 'Contribute a term' });
+    expect(contributeDialog.textContent ?? '').not.toMatch(/[\u4e00-\u9fa5]/);
+    expect(screen.getByText('✓ Schema valid')).toBeInTheDocument();
   });
 });

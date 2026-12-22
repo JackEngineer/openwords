@@ -9,15 +9,26 @@ import graphicsCinemaTerms from '../../data/terms/graphics-cinema.json';
 import contentGrowthTerms from '../../data/terms/content-growth.json';
 import productDocsTerms from '../../data/terms/product-docs.json';
 import audioDesignTerms from '../../data/terms/audio-design.json';
+import gameFeelTermsEn from '../../data/terms-en/game-feel.json';
+import softwareTermsEn from '../../data/terms-en/software-engineering.json';
+import aiAgentTermsEn from '../../data/terms-en/ai-agent.json';
+import uiUxTermsEn from '../../data/terms-en/ui-ux.json';
+import visualDesignTermsEn from '../../data/terms-en/visual-design.json';
+import graphicsCinemaTermsEn from '../../data/terms-en/graphics-cinema.json';
+import contentGrowthTermsEn from '../../data/terms-en/content-growth.json';
+import productDocsTermsEn from '../../data/terms-en/product-docs.json';
+import audioDesignTermsEn from '../../data/terms-en/audio-design.json';
 import {
   DomainSchema,
   KindSchema,
+  TermEnTranslationSchema,
   TermSchema,
   type Domain,
   type DomainId,
   type Kind,
   type KindId,
   type Term,
+  type TermEnTranslation,
 } from '@/schema/term';
 
 /** 经边界解析后的只读领域列表 */
@@ -38,14 +49,54 @@ const rawTerms = [
   ...audioDesignTerms,
 ];
 
-/** 经边界解析后的全部 184 条专业术语（按 id 升序） */
+/** 经边界解析后的全部 184 条专业术语（按 id 升序，中文原文） */
 export const TERMS: readonly Term[] = rawTerms
   .map((item) => TermSchema.parse(item))
   .sort((a, b) => a.id - b.id);
 
+const rawTermsEn: Record<string, unknown> = {
+  ...gameFeelTermsEn,
+  ...softwareTermsEn,
+  ...aiAgentTermsEn,
+  ...uiUxTermsEn,
+  ...visualDesignTermsEn,
+  ...graphicsCinemaTermsEn,
+  ...contentGrowthTermsEn,
+  ...productDocsTermsEn,
+  ...audioDesignTermsEn,
+};
+
+/** 按 slug 索引的英文词条翻译包 */
+export const TERMS_EN_MAP: ReadonlyMap<string, TermEnTranslation> = new Map(
+  Object.entries(rawTermsEn).map(([slug, entry]) => [slug, TermEnTranslationSchema.parse(entry)]),
+);
+
+/** 根据当前语言解析单个词条 */
+export function resolveTerm(term: Term, locale: 'zh' | 'en'): Term {
+  if (locale === 'zh') return term;
+  const enEntry = TERMS_EN_MAP.get(term.slug);
+  if (!enEntry) return term;
+  return {
+    ...term,
+    summary: enEntry.summary,
+    promptExample: enEntry.promptExample,
+    tags: enEntry.tags,
+    demo: enEntry.demo,
+  };
+}
+
+/** 经边界合并后的全部 184 条英文专业术语（按 id 升序） */
+export const TERMS_EN: readonly Term[] = TERMS.map((term) => resolveTerm(term, 'en'));
+
+/** 按语言获取全部词条列表 */
+export function getTerms(locale: 'zh' | 'en'): readonly Term[] {
+  return locale === 'en' ? TERMS_EN : TERMS;
+}
+
 export const DOMAIN_MAP: ReadonlyMap<DomainId, Domain> = new Map(DOMAINS.map((d) => [d.id, d]));
 export const KIND_MAP: ReadonlyMap<KindId, Kind> = new Map(KINDS.map((k) => [k.id, k]));
 export const TERM_BY_SLUG: ReadonlyMap<string, Term> = new Map(TERMS.map((t) => [t.slug, t]));
+export const TERM_EN_BY_SLUG: ReadonlyMap<string, Term> = new Map(TERMS_EN.map((t) => [t.slug, t]));
 
 /** 获取某领域的所有术语数 */
 export function getDomainCount(domainId: DomainId): number {
@@ -53,9 +104,11 @@ export function getDomainCount(domainId: DomainId): number {
 }
 
 /** 获取某个术语的关联推荐（优先同领域且共享标签） */
-export function getRelatedTerms(term: Term, limit = 4): Term[] {
+export function getRelatedTerms(term: Term, limit = 4, locale: 'zh' | 'en' = 'zh'): Term[] {
+  const pool = getTerms(locale);
   const tagSet = new Set(term.tags);
-  return TERMS.filter((candidate) => candidate.id !== term.id)
+  return pool
+    .filter((candidate) => candidate.id !== term.id)
     .map((candidate) => {
       let score = 0;
       if (candidate.domain === term.domain) score += 4;

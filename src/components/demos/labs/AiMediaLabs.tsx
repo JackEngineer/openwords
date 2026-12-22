@@ -21,11 +21,11 @@ export function ContextRotLab({ mode, accent, locale }: DemoRenderProps) {
         <circle cx="24" cy="22" r="4.5" fill="var(--accent-ok)" />
         <circle cx="120" cy={(100 - midDip + 28) * 0.5 + 12} r="4.5" fill={fill > 50 ? 'var(--accent-danger)' : accent} />
         <circle cx="216" cy="26" r="4.5" fill="var(--accent-ok)" />
-        <text x="28" y="88" fontSize="7.5" fill="var(--ink-secondary)">开头记忆强</text>
+        <text x="28" y="88" fontSize="7.5" fill="var(--ink-secondary)">{locale === 'zh' ? '开头记忆强' : 'Strong start'}</text>
         <text x="120" y="88" textAnchor="middle" fontSize="7.5" fill={fill > 50 ? 'var(--accent-danger)' : 'var(--ink-muted)'}>
-          中段召回 {Math.round(midDip)}%
+          {locale === 'zh' ? `中段召回 ${Math.round(midDip)}%` : `Mid recall ${Math.round(midDip)}%`}
         </text>
-        <text x="212" y="88" textAnchor="end" fontSize="7.5" fill="var(--ink-secondary)">末尾记忆强</text>
+        <text x="212" y="88" textAnchor="end" fontSize="7.5" fill="var(--ink-secondary)">{locale === 'zh' ? '末尾记忆强' : 'Strong end'}</text>
       </svg>
       {isDetail && (
         <label className="flex items-center gap-3 text-xs text-[var(--ink-secondary)]">
@@ -44,9 +44,9 @@ export function HybridSearchLab({ mode, accent, locale }: DemoRenderProps) {
   const [alpha, setAlpha] = useState(50);
 
   const items = [
-    { name: 'ERR_409 幂等键冲突', bm25: 95, vec: 48 },
-    { name: '重复请求安全重试机制', bm25: 42, vec: 96 },
-    { name: '分布式锁租约过期', bm25: 38, vec: 64 },
+    { name: locale === 'zh' ? 'ERR_409 幂等键冲突' : 'ERR_409 idempotency key conflict', bm25: 95, vec: 48 },
+    { name: locale === 'zh' ? '重复请求安全重试机制' : 'Safe retry for duplicate requests', bm25: 42, vec: 96 },
+    { name: locale === 'zh' ? '分布式锁租约过期' : 'Distributed lock lease expiry', bm25: 38, vec: 64 },
   ]
     .map((it) => ({ ...it, score: Math.round((it.bm25 * (100 - alpha) + it.vec * alpha) / 100) }))
     .sort((a, b) => b.score - a.score);
@@ -106,7 +106,7 @@ export function FresnelLab({ mode, accent, locale }: DemoRenderProps) {
 }
 
 /** 24. J-cut / L-cut（声画错位剪辑） */
-export function JCutLCutLab({ mode, accent }: DemoRenderProps) {
+export function JCutLCutLab({ mode, accent, locale }: DemoRenderProps) {
   const isDetail = mode === 'detail';
   const [cutType, setCutType] = useState<'j-cut' | 'l-cut'>('j-cut');
 
@@ -114,20 +114,24 @@ export function JCutLCutLab({ mode, accent }: DemoRenderProps) {
     <div className={`flex w-full flex-col ${isDetail ? 'gap-3 max-w-xl' : 'h-full justify-center px-3'}`}>
       <div className="space-y-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
         <div className="flex items-center gap-2 text-[10.5px]">
-          <span className="w-12 text-[var(--ink-muted)]">视频轨</span>
+          <span className="w-12 text-[var(--ink-muted)]">{locale === 'zh' ? '视频轨' : 'Video'}</span>
           <div className="flex flex-1 gap-1 h-6">
-            <div className="w-1/2 rounded-sm bg-[var(--ink-primary)] opacity-80 flex items-center justify-center text-white text-[10px]">镜头 A</div>
-            <div className="w-1/2 rounded-sm flex items-center justify-center text-white text-[10px]" style={{ backgroundColor: accent }}>镜头 B</div>
+            <div className="w-1/2 rounded-sm bg-[var(--ink-primary)] opacity-80 flex items-center justify-center text-white text-[10px]">
+              {locale === 'zh' ? '镜头 A' : 'Shot A'}
+            </div>
+            <div className="w-1/2 rounded-sm flex items-center justify-center text-white text-[10px]" style={{ backgroundColor: accent }}>
+              {locale === 'zh' ? '镜头 B' : 'Shot B'}
+            </div>
           </div>
         </div>
         <div className="flex items-center gap-2 text-[10.5px]">
-          <span className="w-12 text-[var(--ink-muted)]">音频轨</span>
+          <span className="w-12 text-[var(--ink-muted)]">{locale === 'zh' ? '音频轨' : 'Audio'}</span>
           <div className="flex flex-1 gap-1 h-6">
             <div
               className="rounded-sm bg-[var(--bg-subtle)] border border-[var(--border-strong)] flex items-center justify-center text-[var(--ink-primary)] text-[10px] transition-all"
               style={{ width: cutType === 'j-cut' ? '34%' : '66%' }}
             >
-              A 声音
+              {locale === 'zh' ? 'A 声音' : 'Audio A'}
             </div>
             <div
               className="rounded-sm border flex items-center justify-center text-[10px] font-medium transition-all"
@@ -138,7 +142,7 @@ export function JCutLCutLab({ mode, accent }: DemoRenderProps) {
                 backgroundColor: `color-mix(in srgb, ${accent} 12%, var(--bg-surface))`,
               }}
             >
-              B 声音
+              {locale === 'zh' ? 'B 声音' : 'Audio B'}
             </div>
           </div>
         </div>
@@ -146,10 +150,10 @@ export function JCutLCutLab({ mode, accent }: DemoRenderProps) {
       {isDetail && (
         <div className="flex justify-center gap-2">
           <button type="button" onClick={() => setCutType('j-cut')} className={`rounded-md px-3 py-1 text-xs font-medium cursor-pointer border ${cutType === 'j-cut' ? 'text-white border-transparent' : 'border-[var(--border-subtle)] text-[var(--ink-secondary)]'}`} style={cutType === 'j-cut' ? { backgroundColor: accent } : undefined}>
-            J-cut（声先画入）
+            {locale === 'zh' ? 'J-cut（声先画入）' : 'J-cut (audio leads)'}
           </button>
           <button type="button" onClick={() => setCutType('l-cut')} className={`rounded-md px-3 py-1 text-xs font-medium cursor-pointer border ${cutType === 'l-cut' ? 'text-white border-transparent' : 'border-[var(--border-subtle)] text-[var(--ink-secondary)]'}`} style={cutType === 'l-cut' ? { backgroundColor: accent } : undefined}>
-            L-cut（声延画后）
+            {locale === 'zh' ? 'L-cut（声延画后）' : 'L-cut (audio trails)'}
           </button>
         </div>
       )}
@@ -198,13 +202,25 @@ export function SoundOcclusionLab({ mode, accent, locale }: DemoRenderProps) {
         />
         <circle cx="198" cy="48" r="7" fill="var(--bg-surface)" stroke="var(--ink-primary)" strokeWidth="2" />
         <text x="120" y="88" textAnchor="middle" fontSize="7.5" fill="var(--ink-muted)">
-          {walled ? '隔墙低通衰减（高频被吸收）' : '无遮挡直达全频段清晰'}
+          {locale === 'zh'
+            ? walled
+              ? '隔墙低通衰减（高频被吸收）'
+              : '无遮挡直达全频段清晰'
+            : walled
+              ? 'Wall low-pass muffles highs'
+              : 'Direct full-range clarity'}
         </text>
       </svg>
       {isDetail && (
         <div className="flex flex-wrap items-center justify-center gap-2">
           <button type="button" onClick={() => { const n = !walled; setWalled(n); if (soundOn) playTone(n); }} className="rounded-md px-3 py-1.5 text-xs font-medium text-white cursor-pointer" style={{ backgroundColor: accent }}>
-            {walled ? '移开隔墙对比' : '放入隔墙遮挡'}
+            {locale === 'zh'
+              ? walled
+                ? '移开隔墙对比'
+                : '放入隔墙遮挡'
+              : walled
+                ? 'Remove wall'
+                : 'Add wall'}
           </button>
           <button type="button" onClick={() => { setSoundOn(true); playTone(walled); }} className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs text-[var(--ink-primary)] cursor-pointer">
             {soundOn ? <Volume2 className="h-3.5 w-3.5" aria-hidden="true" /> : <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -225,19 +241,25 @@ export function AudioDuckingLab({ mode, accent, locale }: DemoRenderProps) {
     <div className={`flex w-full flex-col ${isDetail ? 'gap-3 max-w-xl' : 'h-full justify-center px-3'}`}>
       <div className="space-y-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3">
         <div className="flex items-center gap-2 text-[10.5px]">
-          <span className="w-12 text-[var(--ink-secondary)]">人声</span>
+          <span className="w-12 text-[var(--ink-secondary)]">{locale === 'zh' ? '人声' : 'Voice'}</span>
           <div className="h-4 flex-1 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
             <div className="h-full transition-all duration-300" style={{ width: speaking ? '86%' : '4%', backgroundColor: accent }} />
           </div>
         </div>
         <div className="flex items-center gap-2 text-[10.5px]">
-          <span className="w-12 text-[var(--ink-secondary)]">配乐</span>
+          <span className="w-12 text-[var(--ink-secondary)]">{locale === 'zh' ? '配乐' : 'Music'}</span>
           <div className="h-4 flex-1 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
             <div className="h-full transition-all duration-300" style={{ width: speaking ? '24%' : '82%', backgroundColor: 'var(--ink-primary)' }} />
           </div>
         </div>
         <div className="text-right font-code text-[10px] text-[var(--ink-muted)]">
-          {speaking ? '配乐已自动闪避 -10 dB' : '无人声时配乐平滑回升'}
+          {locale === 'zh'
+            ? speaking
+              ? '配乐已自动闪避 -10 dB'
+              : '无人声时配乐平滑回升'
+            : speaking
+              ? 'Music ducked by -10 dB'
+              : 'Music smoothly restored'}
         </div>
       </div>
       {isDetail && (

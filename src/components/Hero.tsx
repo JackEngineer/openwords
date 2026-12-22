@@ -8,7 +8,7 @@ import {
   Search,
   Shuffle,
 } from 'lucide-react';
-import { DOMAIN_MAP, DOMAINS, KINDS, TERM_BY_SLUG, TERMS } from '@/data/catalog';
+import { DOMAIN_MAP, DOMAINS, getTerms, KINDS } from '@/data/catalog';
 import type { Term } from '@/schema/term';
 import { TermDemo } from './demos/registry';
 
@@ -33,18 +33,20 @@ const ROTATE_INTERVAL_MS = 6000;
 
 export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const terms = useMemo(() => getTerms(locale), [locale]);
 
   const customLabs = useMemo(
-    () => TERMS.filter((t) => t.demo.engine === 'custom'),
-    [],
+    () => terms.filter((t) => t.demo.engine === 'custom'),
+    [terms],
   );
 
   const showcaseTerms = useMemo(() => {
-    const picked = SHOWCASE_SLUGS.map((slug) => TERM_BY_SLUG.get(slug)).filter(
+    const bySlug = new Map(terms.map((t) => [t.slug, t]));
+    const picked = SHOWCASE_SLUGS.map((slug) => bySlug.get(slug)).filter(
       (term): term is Term => Boolean(term),
     );
     return picked.length > 0 ? picked : customLabs.slice(0, 7);
-  }, [customLabs]);
+  }, [terms, customLabs]);
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -73,7 +75,7 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
     return () => window.clearInterval(timer);
   }, [isRotating, showcaseTerms.length]);
 
-  const activeTerm = showcaseTerms[activeIdx] ?? TERMS[0]!;
+  const activeTerm = showcaseTerms[activeIdx] ?? terms[0]!;
   const activeDomain = DOMAIN_MAP.get(activeTerm.domain);
   const activeAccent = activeDomain?.accent ?? '#C84B31';
 
@@ -176,7 +178,7 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
             <dl className="mt-9 flex flex-wrap gap-x-8 gap-y-4 border-t border-[var(--border-subtle)] pt-5 text-sm">
               <div className="flex items-baseline gap-2">
                 <dt className="text-xs text-[var(--ink-muted)]">{locale === 'zh' ? '专业术语' : 'Terms'}</dt>
-                <dd className="font-code text-lg font-semibold text-[var(--ink-primary)]">{TERMS.length}</dd>
+                <dd className="font-code text-lg font-semibold text-[var(--ink-primary)]">{terms.length}</dd>
               </div>
               <div className="flex items-baseline gap-2">
                 <dt className="text-xs text-[var(--ink-muted)]">{locale === 'zh' ? '领域' : 'Domains'}</dt>
@@ -296,9 +298,11 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                       <div className="truncate font-editorial text-xl font-semibold text-[var(--ink-primary)] leading-snug">
                         {locale === 'zh' ? activeTerm.zh : activeTerm.en}
                       </div>
-                      <div className="mt-0.5 text-xs font-medium text-[var(--ink-secondary)]">
-                        {locale === 'zh' ? activeTerm.en : activeTerm.zh}
-                      </div>
+                      {locale === 'zh' && (
+                        <div className="mt-0.5 text-xs font-medium text-[var(--ink-secondary)]">
+                          {activeTerm.en}
+                        </div>
+                      )}
                     </div>
 
                     <button

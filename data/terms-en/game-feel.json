@@ -1,0 +1,789 @@
+{
+  "coyote-time": {
+    "summary": "A brief grace window (around 80-150ms) after walking off a ledge where pressing jump still works, removing the frustration of missed edge jumps.",
+    "promptExample": "Add 120ms of coyote time to platforming jumps so players can still jump right after leaving a ledge.",
+    "tags": [
+      "Platformer",
+      "Input grace",
+      "Ledge jump"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "coyote-time",
+      "caption": "Jump remains valid for 120ms after leaving a ledge"
+    }
+  },
+  "hitstop": {
+    "summary": "Freezing the frame for 2-5 frames on impact to sell the weight, force, and tactile crunch of a heavy strike.",
+    "promptExample": "Add a 4-frame hitstop freeze and subtle screen shake on heavy enemy hits to amplify impact feel.",
+    "tags": [
+      "Hit feel",
+      "Freeze frame",
+      "Impact weight"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "hitstop",
+      "caption": "Hold 4 freeze frames on impact to convey weight"
+    }
+  },
+  "impact-frame": {
+    "summary": "Inserting 1-2 high-contrast black-and-white silhouette or inverted flash frames at the peak of a heavy hit to spike visual punch.",
+    "promptExample": "Flash a 2-frame high-contrast black-and-white impact frame when the ultimate slash lands to heighten burst energy.",
+    "tags": [
+      "Burst frame",
+      "Silhouette flash",
+      "Visual punch"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "impact-frame",
+      "caption": "Single high-contrast impact frame (safe, non-strobing)"
+    }
+  },
+  "input-buffering": {
+    "summary": "Remembering a button pressed slightly before landing or before recovery ends, then firing it on the first valid frame so controls feel responsive.",
+    "promptExample": "Add 150ms of input buffering to jump and dodge so pressing slightly before landing triggers seamlessly.",
+    "tags": [
+      "Key buffer",
+      "Smooth combos",
+      "Responsiveness"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "input-buffering",
+      "caption": "Pre-press jump 150ms before landing to auto-trigger"
+    }
+  },
+  "favor-the-shooter": {
+    "summary": "A netcode lag-compensation rule where the server accepts a hit if it connected on the shooter's screen, cutting down on phantom misses.",
+    "promptExample": "Use a favor the shooter hit-detection policy with server rewind verification to reduce high-ping misses.",
+    "tags": [
+      "Online shooter",
+      "Lag compensation",
+      "Hit policy"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "compensation",
+      "labels": [
+        "Shooter view",
+        "Rewind check",
+        "Server verdict"
+      ],
+      "metric": "RTT 120ms comp",
+      "beforeLabel": "Server time misses",
+      "afterLabel": "Local hit rewound"
+    }
+  },
+  "bullet-magnetism": {
+    "summary": "Subtly bending a projectile's path toward a nearby target when the crosshair barely misses, improving flow in fast-paced or controller shooters.",
+    "promptExample": "Add light bullet magnetism for controller and fast-paced modes so grazing shots land more reliably.",
+    "tags": [
+      "Shooting feel",
+      "Gamepad assist",
+      "Aim curve"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "bullet-magnetism",
+      "caption": "Slight angle offsets bend gently toward the target center"
+    }
+  },
+  "hit-confirmation": {
+    "summary": "Layering crosshair shifts, crisp hit sounds, floating damage numbers, and target flashes at the moment of impact for unmistakable feedback.",
+    "promptExample": "Complete the hit confirmation chain: flash the crosshair red, play a crisp hit sound, and pop damage numbers.",
+    "tags": [
+      "Hit feedback",
+      "Kill cue",
+      "Multi-channel"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "trajectory",
+      "labels": [
+        "Hit reticle",
+        "X-mark flash",
+        "Audio tick",
+        "Damage pop"
+      ],
+      "metric": "4 channels < 30ms",
+      "beforeLabel": "HP bar only, subtle",
+      "afterLabel": "Synced audio & visual"
+    }
+  },
+  "air-strafing": {
+    "summary": "Letting players steer or even build momentum while airborne, raising the skill ceiling for platformers, shooters, and movement games.",
+    "promptExample": "Tune jump physics with smooth air strafing so players are not locked into a fixed arc after takeoff.",
+    "tags": [
+      "Air control",
+      "Movement tech",
+      "Arc tuning"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "strafe",
+      "labels": [
+        "Launch speed",
+        "Air side-step",
+        "Curve steer"
+      ],
+      "metric": "Adjustable landing",
+      "beforeLabel": "Locked jump arc",
+      "afterLabel": "Side accel mid-air"
+    }
+  },
+  "momentum-preservation": {
+    "summary": "Carrying existing velocity through jumps, slides, grapples, and dashes instead of resetting speed to zero, keeping movement fluid.",
+    "promptExample": "Implement momentum preservation between slide and jump so the player keeps horizontal slide speed into the air.",
+    "tags": [
+      "Speed carry",
+      "Parkour flow",
+      "Inertia"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "momentum",
+      "labels": [
+        "Slide boost",
+        "Jump chain",
+        "Speed kept"
+      ],
+      "metric": "Speed kept ≥ 88%",
+      "beforeLabel": "Speed resets on swap",
+      "afterLabel": "Inertia flows across"
+    }
+  },
+  "weight-transfer": {
+    "summary": "Shifting pitch, roll, or posture during acceleration, braking, and turns so characters and vehicles feel grounded instead of weightless.",
+    "promptExample": "Add weight transfer physics to braking and cornering: pitch the nose down on stops and roll the body into turns.",
+    "tags": [
+      "Inertia feel",
+      "Mass cues",
+      "Start & stop"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "momentum",
+      "labels": [
+        "Lean forward",
+        "Top sprint",
+        "Brake dip"
+      ],
+      "metric": "Weight shift 18°",
+      "beforeLabel": "Flat weightless glide",
+      "afterLabel": "Tilt & rebound cues"
+    }
+  },
+  "drift-forgiveness": {
+    "summary": "Quietly correcting slip angle and grip during arcade drifts so corners look stylish and feel controllable instead of spinning out.",
+    "promptExample": "Tune arcade racing physics with drift forgiveness to gently straighten over-rotated drifts instead of hitting the wall.",
+    "tags": [
+      "Racing feel",
+      "Drift assist",
+      "Corner fix"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "correction",
+      "labels": [
+        "Early entry",
+        "Assist band",
+        "Smooth exit"
+      ],
+      "metric": "Corner grace ±12°",
+      "beforeLabel": "Slight slip hits wall",
+      "afterLabel": "Snaps to exit line"
+    }
+  },
+  "active-ragdolls": {
+    "summary": "Blending physics simulation with animated muscles so hit or falling characters brace, balance, and roll back up naturally.",
+    "promptExample": "Use active ragdolls for knockdowns so characters reach out to catch themselves and roll back onto their feet.",
+    "tags": [
+      "Ragdoll",
+      "Physics blend",
+      "Hit reaction"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "trajectory",
+      "labels": [
+        "Keyed pose",
+        "Hit force",
+        "Physics take",
+        "Get back up"
+      ],
+      "metric": "Anim / physics blend",
+      "beforeLabel": "Stiff canned reaction",
+      "afterLabel": "Joints react to force"
+    }
+  },
+  "systemic-interactions": {
+    "summary": "Giving objects real properties like fire, water, electricity, and wind so gameplay emerges from interacting rules rather than rigid scripts.",
+    "promptExample": "Design props with systemic interactions: fire ignites crates, water conducts electricity and puts out flames.",
+    "tags": [
+      "Emergent play",
+      "Element rules",
+      "Open world"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "cycle",
+      "nodes": [
+        "Flame",
+        "Grass burns",
+        "Updraft",
+        "Glide lift"
+      ],
+      "metric": "> 10 rule combos",
+      "highlightIndex": 2
+    }
+  },
+  "silhouette-readability": {
+    "summary": "Designing characters so players can tell friend from foe, class, and weapon type at a glance even as a solid black outline.",
+    "promptExample": "Refine enemy silhouettes for silhouette readability so melee and ranged units stand apart even in chaotic fights.",
+    "tags": [
+      "Silhouette",
+      "Character art",
+      "Clarity"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "silhouette",
+      "labels": [
+        "Black outline",
+        "Weapon shape",
+        "Team read"
+      ],
+      "metric": "Read in < 150ms",
+      "focusNote": "Role and pose remain unmistakable without textures"
+    }
+  },
+  "the-40-second-rule": {
+    "summary": "Spacing points of interest so a player heading in any direction spots a new event, landmark, or curiosity roughly every 40 seconds.",
+    "promptExample": "Distribute map points of interest using the 40 second rule so players always see a new goal within 40 seconds.",
+    "tags": [
+      "Open world",
+      "Pacing",
+      "POI density"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "cycle",
+      "nodes": [
+        "Set out",
+        "20s hook",
+        "40s event",
+        "Next goal"
+      ],
+      "metric": "≤ 40s per hook",
+      "highlightIndex": 2
+    }
+  },
+  "visual-weenies": {
+    "summary": "Placing striking distant landmarks—towers, glowing trees, or ruins—that naturally pull players forward without waypoint arrows.",
+    "promptExample": "Place a glowing tower at the goal as a visual weenie so players orient naturally without minimap arrows.",
+    "tags": [
+      "Landmark",
+      "Level framing",
+      "Visual magnet"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "landmark",
+      "labels": [
+        "Player spot",
+        "Mid marker",
+        "Tower beacon"
+      ],
+      "metric": "Arrow-free guiding",
+      "focusNote": "Tall glowing landmarks draw curiosity downrange"
+    }
+  },
+  "sightlines": {
+    "summary": "Shaping architecture and terrain to control what players can see, blocking unfair sniping lanes while framing dramatic landmark reveals.",
+    "promptExample": "Rework level sightlines to prevent spawn sniping while opening a panoramic landmark reveal around the corner.",
+    "tags": [
+      "Framing",
+      "Level flow",
+      "Depth layers"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "sightline",
+      "labels": [
+        "Door frame",
+        "Light trail",
+        "Key entrance"
+      ],
+      "metric": "Target read in 3s",
+      "focusNote": "Paths, light shafts, and openings funnel attention to exits"
+    }
+  },
+  "diegetic-ui": {
+    "summary": "Building health, ammo, and maps right into in-world objects like spine bars or weapon displays instead of floating HUD panels.",
+    "promptExample": "Replace corner HUD panels with diegetic UI: show ammo on the weapon side and health as a glowing bar on the suit.",
+    "tags": [
+      "Diegetic UI",
+      "Immersion",
+      "World space"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "diegetic",
+      "labels": [
+        "Pack gauge",
+        "Gun ammo",
+        "Wrist dial"
+      ],
+      "metric": "Zero floating HUD",
+      "focusNote": "Health, ammo, and cues live directly on gear and surfaces"
+    }
+  },
+  "invisible-tutorial": {
+    "summary": "Teaching mechanics through safe, well-arranged level geometry instead of interrupting the player with text popups.",
+    "promptExample": "Cut the opening popup text and build an invisible tutorial gap that teaches dash-jumping naturally in a safe space.",
+    "tags": [
+      "No-popup UI",
+      "Level design",
+      "Learn by play"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "tutorial",
+      "labels": [
+        "Safe first try",
+        "Wordless cue",
+        "Real test"
+      ],
+      "metric": "0 popup prompts",
+      "focusNote": "Introduce a safe pit first, then raise the stakes gradually"
+    }
+  },
+  "loot-gradient": {
+    "summary": "Color-coding drops by rarity tier (white to orange) with escalating beams and audio cues to make progression immediately legible.",
+    "promptExample": "Design a clear loot gradient with distinct beam colors, pickup chimes, and affix counts for each rarity tier.",
+    "tags": [
+      "Loot system",
+      "Rarity tiers",
+      "Progression"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "reward-curve",
+      "nodes": [
+        "Common",
+        "Uncommon",
+        "Rare",
+        "Epic",
+        "Legend"
+      ],
+      "metric": "5 color beam tiers",
+      "highlightIndex": 4
+    }
+  },
+  "variable-ratio-rewards": {
+    "summary": "Dropping high-value rewards on an unpredictable random schedule, sustaining curiosity and replay drive longer than fixed intervals.",
+    "promptExample": "Use variable ratio rewards on chest drops with rare surprise spikes to keep repeat runs exciting.",
+    "tags": [
+      "Variable ratio",
+      "Psychology",
+      "Anticipation"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "reward-curve",
+      "nodes": [
+        "Pull 1",
+        "Pull 3",
+        "Pull 4 spike",
+        "Pull 7",
+        "Pull 9 burst"
+      ],
+      "metric": "Random spikes drive",
+      "highlightIndex": 2
+    }
+  },
+  "pity-timer": {
+    "summary": "Tracking consecutive misses without a top-tier drop and forcing a guaranteed win at a threshold to stop brutal bad-luck streaks.",
+    "promptExample": "Add a pity timer to boss drops and gacha pulls that ramps odds after 30 misses and guarantees a drop at the cap.",
+    "tags": [
+      "Pity system",
+      "Odds curve",
+      "Bad-luck cap"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "pity",
+      "nodes": [
+        "Base rate",
+        "Miss counter",
+        "Soft pity ramp",
+        "Hard pity win"
+      ],
+      "metric": "Hard pity at 90",
+      "highlightIndex": 3
+    }
+  },
+  "economy-sink": {
+    "summary": "Adding gold drains like repairs, rerolls, or trade taxes to absorb surplus currency and keep late-game economies from inflating.",
+    "promptExample": "Add economy sinks such as gear upgrades and market taxes to balance late-game gold faucets and drains.",
+    "tags": [
+      "Economy",
+      "Inflation cap",
+      "Currency drain"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "sink",
+      "nodes": [
+        "Gold faucet",
+        "Player wallet",
+        "Repair / reroll",
+        "System drain"
+      ],
+      "metric": "Net inflation ~ 0%",
+      "highlightIndex": 2
+    }
+  },
+  "encumbrance": {
+    "summary": "Capping carry weight or bag space so players must weigh hauling extra loot against staying light and nimble to survive.",
+    "promptExample": "Add an encumbrance system for extraction runs that slows movement and raises stamina cost when overweight.",
+    "tags": [
+      "Carry weight",
+      "Risk-reward",
+      "Speed penalty"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "weight",
+      "nodes": [
+        "Light sprint",
+        "Normal pace",
+        "Heavy slow",
+        "Overloaded"
+      ],
+      "metric": "Caps at 70% / 100%",
+      "highlightIndex": 2
+    }
+  },
+  "rubber-banding": {
+    "summary": "Dynamically narrowing gaps between leaders and trailers to keep races tense; in networking, also describes snapping back after lag.",
+    "promptExample": "Add subtle rubber banding to racing AI to keep packs close without feeling unfair or scripted.",
+    "tags": [
+      "Dynamic pace",
+      "Catch-up",
+      "Race tension"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "rubber-band",
+      "nodes": [
+        "Trailing boost",
+        "Tight pack",
+        "Leader cap"
+      ],
+      "metric": "Keeps races close",
+      "highlightIndex": 1
+    }
+  },
+  "oneshot-protection": {
+    "summary": "Leaving a healthy player at 1 HP with brief invulnerability when hit by lethal damage, preventing sudden unfair instant deaths.",
+    "promptExample": "Add oneshot protection: lethal hits taken above 80% HP leave the player at 1 HP with 0.5s of invulnerability.",
+    "tags": [
+      "Anti-oneshot",
+      "Safety net",
+      "Clutch save"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "shield",
+      "nodes": [
+        "High HP state",
+        "Lethal blow",
+        "Lock at 1 HP",
+        "Brief i-frames"
+      ],
+      "metric": "0.8s 1-HP shield",
+      "highlightIndex": 2
+    }
+  },
+  "ai-director": {
+    "summary": "A background system that tracks health, ammo, and tension to pace enemy waves and supply drops in a satisfying wave of intensity.",
+    "promptExample": "Build a lightweight AI director that tunes the next wave strength and supply drops based on player HP and kill rate.",
+    "tags": [
+      "AI director",
+      "Dynamic difficulty",
+      "Tension pacing"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "director",
+      "nodes": [
+        "Loot lull",
+        "Build tension",
+        "Peak swarm",
+        "Cool down"
+      ],
+      "metric": "Flow wave pacing",
+      "highlightIndex": 2
+    }
+  },
+  "screen-shake-trauma": {
+    "summary": "Driving camera shake offset and roll from a decaying trauma value rather than fixed jitter, making hits and blasts feel physical.",
+    "promptExample": "Replace fixed camera jitter with trauma-driven screen shake that spikes with proximity and decays quadratically.",
+    "tags": [
+      "Screen shake",
+      "Trauma value",
+      "Decay curve"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "screen-shake",
+      "caption": "Click to add trauma; decays along a squared curve"
+    }
+  },
+  "camera-lead-look-ahead": {
+    "summary": "Shifting the camera ahead of the player's movement vector so upcoming hazards and enemies stay visible instead of surprising you.",
+    "promptExample": "Add camera lead to the 2D follow cam so accelerating right smoothly reveals 20% more view ahead.",
+    "tags": [
+      "Camera lead",
+      "Look-ahead",
+      "Motion framing"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "camera-lead",
+      "labels": [
+        "Player anchor",
+        "Move vector",
+        "Lead offset"
+      ],
+      "metric": "+25% view ahead",
+      "focusNote": "Camera nudges along velocity to reveal traps and foes early"
+    }
+  },
+  "apex-hang-gravity-modulation": {
+    "summary": "Lowering gravity briefly near the jump peak and increasing it while falling, turning floaty arcs into crisp, controllable jumps.",
+    "promptExample": "Polish jump feel with apex hang near the top of the arc and heavier gravity on release or descent.",
+    "tags": [
+      "Hang time",
+      "Gravity curve",
+      "Platformer"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "trajectory",
+      "labels": [
+        "Fast rise",
+        "Low-G apex",
+        "Snappy fall"
+      ],
+      "metric": "Apex gravity ×0.45",
+      "beforeLabel": "Floaty symmetric arc",
+      "afterLabel": "Crisp hang & drop"
+    }
+  },
+  "corner-correction": {
+    "summary": "Gently nudging a jumping character sideways by a few pixels when the head barely clips a ceiling corner, avoiding abrupt bonks.",
+    "promptExample": "Add corner correction to the platformer controller so clipping an overhead edge by 4px slides past cleanly.",
+    "tags": [
+      "Corner nudge",
+      "Edge slide",
+      "Jump flow"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "correction",
+      "labels": [
+        "Corner clip",
+        "Auto nudge",
+        "Clean rise"
+      ],
+      "metric": "Grace nudge 6-10px",
+      "beforeLabel": "2px clip kills jump",
+      "afterLabel": "Slides past corner"
+    }
+  },
+  "animation-cancelling": {
+    "summary": "Letting players interrupt attack recovery frames with a dodge, jump, or follow-up move to dramatically boost combat responsiveness.",
+    "promptExample": "Open animation cancelling during post-hit recovery frames so players can dodge or jump out of attacks immediately.",
+    "tags": [
+      "Anim cancel",
+      "Fast combos",
+      "Recovery cut"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "cancel",
+      "labels": [
+        "Windup",
+        "Active frame",
+        "Cancel window",
+        "Dodge chain"
+      ],
+      "metric": "Saves 180ms lock",
+      "beforeLabel": "Locked in recovery",
+      "afterLabel": "Dodge cancels on hit"
+    }
+  },
+  "squash-and-stretch": {
+    "summary": "The classic animation principle of stretching on takeoff and squashing on landing while keeping volume constant to add elasticity and life.",
+    "promptExample": "Add subtle squash and stretch on jump takeoff and landing so character motion feels springy rather than rigid.",
+    "tags": [
+      "Squash/stretch",
+      "Volume hold",
+      "Anim basics"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "squash-stretch",
+      "caption": "Stretch on takeoff, squash on landing, constant area"
+    }
+  },
+  "juice": {
+    "summary": "Stacking particles, micro-shake, springy deformation, sound cues, and flashes so every tiny interaction feels lively and rewarding.",
+    "promptExample": "Add more juice to scoring and button clicks with particle bursts, number bounces, and rising-pitch chimes.",
+    "tags": [
+      "Game juice",
+      "Layered feel",
+      "Micro-polish"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "cycle",
+      "nodes": [
+        "Particles",
+        "Pitch rise",
+        "Micro shake",
+        "Glow tail"
+      ],
+      "metric": "Tactile yet clean",
+      "highlightIndex": 0
+    }
+  },
+  "core-loop": {
+    "summary": "The tight repeated cycle—explore, fight, loot, upgrade—that players perform every few seconds or minutes and that defines the fun.",
+    "promptExample": "Focus first on polishing a 30-second core loop connecting movement, combat, pickups, and upgrade feedback.",
+    "tags": [
+      "Core loop",
+      "Game pillar",
+      "Motivation"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "cycle",
+      "nodes": [
+        "Clear goal",
+        "Challenge",
+        "Reward",
+        "Upgrade"
+      ],
+      "metric": "30s tight cycle",
+      "highlightIndex": 1
+    }
+  },
+  "client-side-prediction": {
+    "summary": "Executing player movement locally before the server replies, then reconciling afterward so online controls feel instantaneous.",
+    "promptExample": "Use client-side prediction with server reconciliation for online movement so local input feels instant and stays synced.",
+    "tags": [
+      "Prediction",
+      "Netcode sync",
+      "Zero-lag feel"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "prediction",
+      "tracks": [
+        "Local input",
+        "Client predict",
+        "Server truth"
+      ],
+      "marker": "Instant move",
+      "metric": "Perceived lag ~ 0ms"
+    }
+  },
+  "rollback-netcode": {
+    "summary": "Advancing local frames on predicted remote inputs, then rewinding and resimulating instantly when late real inputs differ.",
+    "promptExample": "Use rollback netcode for 1v1 duels so matches keep zero-delay local feel even at 100ms ping.",
+    "tags": [
+      "Rollback",
+      "Fighter netcode",
+      "Resimulation"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "rollback",
+      "tracks": [
+        "Local frames",
+        "Late remote",
+        "Rewind replay"
+      ],
+      "marker": "Rewind 3f",
+      "metric": "Stutter-free sync"
+    }
+  },
+  "wavedash": {
+    "summary": "A fighting-game technique turning a low diagonal air-dodge into a fast ground slide for rapid spacing and micro-positioning.",
+    "promptExample": "Support wavedash momentum in the platform fighter controller so diagonal ground air-dodges preserve horizontal slide.",
+    "tags": [
+      "Wavedash",
+      "Fighting tech",
+      "Physics exploit"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "wavedash",
+      "labels": [
+        "Short hop",
+        "Low air-dodge",
+        "Ground slide"
+      ],
+      "metric": "Fast micro-slide",
+      "beforeLabel": "Slow normal walk",
+      "afterLabel": "Friction turns to dash"
+    }
+  },
+  "whiff-punish": {
+    "summary": "Baiting an opponent into missing an attack through precise spacing, then striking inside their recovery window.",
+    "promptExample": "Tune move recovery frames and hurtboxes so players can bait misses and land crisp whiff punishes.",
+    "tags": [
+      "Whiff punish",
+      "Footsies",
+      "Risk-reward"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "whiff",
+      "labels": [
+        "Missed swing",
+        "Recovery gap",
+        "Counter hit"
+      ],
+      "metric": "240ms punish gap",
+      "beforeLabel": "Safe spam swings",
+      "afterLabel": "Whiffs leave openings"
+    }
+  },
+  "counter-strafe": {
+    "summary": "In tactical shooters, tapping the opposite movement key while strafing to kill inertia instantly and regain first-shot accuracy.",
+    "promptExample": "Give FPS movement crisp deceleration and counter-strafe stopping so reversing direction snaps accuracy back to zero spread.",
+    "tags": [
+      "Counter-strafe",
+      "FPS movement",
+      "First-shot aim"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "strafe",
+      "labels": [
+        "Side strafe",
+        "Reverse tap",
+        "Zero-stop shot"
+      ],
+      "metric": "Spread snaps to 0",
+      "beforeLabel": "Inertia skews shots",
+      "afterLabel": "Tap stop hits true"
+    }
+  }
+}

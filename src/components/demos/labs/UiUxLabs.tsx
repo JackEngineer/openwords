@@ -8,27 +8,41 @@ export function OptimisticUiLab({ mode, accent, locale }: DemoRenderProps) {
   const [liked, setLiked] = useState(false);
   const [count, setCount] = useState(128);
   const [simulateFail, setSimulateFail] = useState(false);
-  const [note, setNote] = useState('');
-  const [pending, setPending] = useState(false);
+  const [noteState, setNoteState] = useState<'idle' | 'pending' | 'failed' | 'confirmed'>('idle');
 
   const toggleOptimistic = () => {
     const next = !liked;
     setLiked(next);
     setCount((c) => c + (next ? 1 : -1));
-    setPending(true);
-    setNote(locale === 'zh' ? '已即时更新界面，后台同步中…' : 'Updated optimistically, syncing…');
+    setNoteState('pending');
 
     window.setTimeout(() => {
-      setPending(false);
       if (simulateFail) {
         setLiked(!next);
         setCount((c) => c + (next ? -1 : 1));
-        setNote(locale === 'zh' ? '同步失败，已自动回滚状态' : 'Request failed, rolled back');
+        setNoteState('failed');
       } else {
-        setNote(locale === 'zh' ? '服务端确认完成' : 'Confirmed by server');
+        setNoteState('confirmed');
       }
     }, 800);
   };
+
+  const noteText =
+    noteState === 'pending'
+      ? locale === 'zh'
+        ? '已即时更新界面，后台同步中…'
+        : 'Updated optimistically, syncing…'
+      : noteState === 'failed'
+        ? locale === 'zh'
+          ? '同步失败，已自动回滚状态'
+          : 'Request failed, rolled back'
+        : noteState === 'confirmed'
+          ? locale === 'zh'
+            ? '服务端确认完成'
+            : 'Confirmed by server'
+          : locale === 'zh'
+            ? '点击体验零延迟反馈'
+            : 'Click to test instant feedback';
 
   return (
     <div className={`flex w-full flex-col items-center ${isDetail ? 'gap-4 max-w-md' : 'h-full justify-center px-3'}`}>
@@ -47,7 +61,7 @@ export function OptimisticUiLab({ mode, accent, locale }: DemoRenderProps) {
           <span className="font-code">{count}</span>
         </button>
         <span className="text-[11px] text-[var(--ink-muted)] min-h-[16px]">
-          {note || (pending ? '同步中…' : locale === 'zh' ? '点击体验零延迟反馈' : 'Click to test instant feedback')}
+          {noteText}
         </span>
       </div>
 
@@ -79,9 +93,9 @@ export function SafeTriangleLab({ mode, accent, locale }: DemoRenderProps) {
         onMouseLeave={() => setInSafeZone(false)}
       >
         <div className="space-y-1">
-          {['游戏手感', 'UI/UX', '系统架构'].map((item, i) => (
+          {(locale === 'zh' ? ['游戏手感', 'UI/UX', '系统架构'] : ['Game Feel', 'UI/UX', 'Architecture']).map((item, i) => (
             <button
-              key={item}
+              key={i}
               type="button"
               onMouseEnter={() => {
                 if (i === 0) setOpenMenu(true);
@@ -143,12 +157,22 @@ export function ProgressiveDisclosureLab({ mode, accent, locale }: DemoRenderPro
           onClick={() => setExpanded((e) => !e)}
           className="w-full rounded-md border border-[var(--border-subtle)] px-2.5 py-1.5 text-left text-[11px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
         >
-          {expanded ? '▾ 隐藏进阶选项' : '▸ 展开进阶选项'}
+          {locale === 'zh'
+            ? expanded
+              ? '▾ 隐藏进阶选项'
+              : '▸ 展开进阶选项'
+            : expanded
+              ? '▾ Hide advanced'
+              : '▸ Show advanced'}
         </button>
         {expanded && (
           <div className="grid grid-cols-2 gap-1.5 pt-1 text-[10.5px] text-[var(--ink-secondary)]">
-            <div className="rounded bg-[var(--bg-canvas)] px-2 py-1">包含来源链接</div>
-            <div className="rounded bg-[var(--bg-canvas)] px-2 py-1">压缩空白字符</div>
+            <div className="rounded bg-[var(--bg-canvas)] px-2 py-1">
+              {locale === 'zh' ? '包含来源链接' : 'Include sources'}
+            </div>
+            <div className="rounded bg-[var(--bg-canvas)] px-2 py-1">
+              {locale === 'zh' ? '压缩空白字符' : 'Minify whitespace'}
+            </div>
           </div>
         )}
       </div>
@@ -175,7 +199,7 @@ export function SkeletonScreenLab({ mode, accent, locale }: DemoRenderProps) {
         ) : (
           <div className="flex flex-col items-center gap-2 text-[var(--ink-muted)]">
             <div className="h-5 w-5 rounded-full border-2 border-[var(--border-strong)] border-t-[var(--ink-primary)] animate-spin" />
-            <span className="text-[11px]">加载中…</span>
+            <span className="text-[11px]">{locale === 'zh' ? '加载中…' : 'Loading…'}</span>
           </div>
         )}
       </div>
@@ -221,7 +245,9 @@ export function FittsLawLab({ mode, accent, locale }: DemoRenderProps) {
       </div>
       {isDetail && (
         <p className="text-center font-code text-xs text-[var(--ink-muted)]">
-          已点击 {hits} 次 · 当前：{target === 'large' ? '大目标（低操作阻力）' : '小目标（需精细瞄准）'}
+          {locale === 'zh'
+            ? `已点击 ${hits} 次 · 当前：${target === 'large' ? '大目标（低操作阻力）' : '小目标（需精细瞄准）'}`
+            : `Clicks: ${hits} · Target: ${target === 'large' ? 'Large (low friction)' : 'Small (fine aim)'}`}
         </p>
       )}
     </div>
@@ -229,7 +255,7 @@ export function FittsLawLab({ mode, accent, locale }: DemoRenderProps) {
 }
 
 /** 13. Hick's law（希克定律）：精简选项缩短决策时间 */
-export function HicksLawLab({ mode, accent }: DemoRenderProps) {
+export function HicksLawLab({ mode, accent, locale }: DemoRenderProps) {
   const isDetail = mode === 'detail';
   const [dense, setDense] = useState(false);
 
@@ -246,17 +272,23 @@ export function HicksLawLab({ mode, accent }: DemoRenderProps) {
               color: i === 1 ? accent : 'var(--ink-secondary)',
             }}
           >
-            {dense ? `项 ${i + 1}` : ['浏览', '筛选', '收藏'][i]}
+            {locale === 'zh'
+              ? dense
+                ? `项 ${i + 1}`
+                : ['浏览', '筛选', '收藏'][i]
+              : dense
+                ? `Item ${i + 1}`
+                : ['Browse', 'Filter', 'Save'][i]}
           </div>
         ))}
       </div>
       {isDetail && (
         <div className="flex justify-center gap-2">
           <button type="button" onClick={() => setDense(false)} className={`rounded-md px-3 py-1 text-xs font-medium cursor-pointer border ${!dense ? 'text-white border-transparent' : 'border-[var(--border-subtle)] text-[var(--ink-secondary)]'}`} style={!dense ? { backgroundColor: accent } : undefined}>
-            3 个选项（快）
+            {locale === 'zh' ? '3 个选项（快）' : '3 options (fast)'}
           </button>
           <button type="button" onClick={() => setDense(true)} className={`rounded-md px-3 py-1 text-xs font-medium cursor-pointer border ${dense ? 'bg-[var(--ink-primary)] text-[var(--bg-surface)] border-transparent' : 'border-[var(--border-subtle)] text-[var(--ink-secondary)]'}`}>
-            12 个选项（慢）
+            {locale === 'zh' ? '12 个选项（慢）' : '12 options (slow)'}
           </button>
         </div>
       )}
@@ -290,15 +322,15 @@ export function DebounceThrottleLab({ mode, accent, locale }: DemoRenderProps) {
     <div className={`flex w-full flex-col ${isDetail ? 'gap-3 max-w-md' : 'h-full justify-center px-3'}`}>
       <div className="space-y-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 text-xs">
         <div className="flex items-center justify-between">
-          <span className="text-[var(--ink-secondary)]">原始触发</span>
+          <span className="text-[var(--ink-secondary)]">{locale === 'zh' ? '原始触发' : 'Raw events'}</span>
           <span className="font-code font-semibold text-[var(--ink-primary)]">{rawCount}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-[var(--ink-secondary)]">节流 Throttle (450ms)</span>
+          <span className="text-[var(--ink-secondary)]">{locale === 'zh' ? '节流 Throttle (450ms)' : 'Throttle (450ms)'}</span>
           <span className="font-code font-semibold" style={{ color: accent }}>{throttleCount}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-[var(--ink-secondary)]">防抖 Debounce (500ms)</span>
+          <span className="text-[var(--ink-secondary)]">{locale === 'zh' ? '防抖 Debounce (500ms)' : 'Debounce (500ms)'}</span>
           <span className="font-code font-semibold text-[var(--accent-ok)]">{debounceCount}</span>
         </div>
       </div>

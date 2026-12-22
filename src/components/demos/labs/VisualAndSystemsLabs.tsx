@@ -18,14 +18,18 @@ export function NinePatchLab({ mode, accent, locale }: DemoRenderProps) {
           <span className="border-l border-b border-dashed opacity-45" style={{ borderColor: accent }} />
           <span className="border-r border-dashed opacity-45" style={{ borderColor: accent }} />
           <span className="flex items-center justify-center text-[10px] font-medium text-[var(--ink-primary)] whitespace-nowrap">
-            四角保形
+            {locale === 'zh' ? '四角保形' : 'Fixed corners'}
           </span>
           <span className="border-l border-dashed opacity-45" style={{ borderColor: accent }} />
           <span className="border-r border-t border-dashed opacity-45" style={{ borderColor: accent }} />
           <span className="border-t border-dashed opacity-45" style={{ borderColor: accent }} />
           <span className="border-l border-t border-dashed opacity-45" style={{ borderColor: accent }} />
         </div>
-        <span className="font-code text-[10px] text-[var(--ink-muted)]">宽度 {isDetail ? width : 172}px · 圆角保持 8px</span>
+        <span className="font-code text-[10px] text-[var(--ink-muted)]">
+          {locale === 'zh'
+            ? `宽度 ${isDetail ? width : 172}px · 圆角保持 8px`
+            : `Width ${isDetail ? width : 172}px · 8px corners locked`}
+        </span>
       </div>
       {isDetail && (
         <label className="flex w-full items-center gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs text-[var(--ink-secondary)]">
@@ -54,7 +58,7 @@ export function GlassmorphismLab({ mode, accent, locale }: DemoRenderProps) {
             backdropFilter: `blur(${blur}px)`,
           }}
         >
-          blur({blur}px) · 毛玻璃层
+          blur({blur}px) · {locale === 'zh' ? '毛玻璃层' : 'Frosted glass'}
         </div>
       </div>
       {isDetail && (
@@ -88,7 +92,7 @@ export function SwissGridLab({ mode, accent, locale }: DemoRenderProps) {
           </div>
           <div className="col-span-2 text-right font-code text-[10px] text-[var(--ink-muted)]">1961</div>
           <div className="col-span-6 mt-2 border-t border-[var(--border-strong)] pt-1.5 text-[10px] text-[var(--ink-secondary)]">
-            严守列宽与左对齐的理性秩序
+            {locale === 'zh' ? '严守列宽与左对齐的理性秩序' : 'Strict columns, flush-left rational order'}
           </div>
         </div>
       </div>
@@ -121,7 +125,9 @@ export function LinearizabilityLab({ mode, accent, locale }: DemoRenderProps) {
         {/* 客户端 B 读 */}
         <rect x="96" y="54" width="110" height="16" rx="4" fill="var(--bg-surface)" stroke={accent} strokeWidth="1.4" />
         <text x="151" y="65" textAnchor="middle" fontSize="8" fill={accent}>B: read(x) → {point < 65 ? '1' : '0'}</text>
-        <text x="120" y="90" textAnchor="middle" fontSize="7.5" fill="var(--ink-muted)">唯一原子生效点决定全局偏序</text>
+        <text x="120" y="90" textAnchor="middle" fontSize="7.5" fill="var(--ink-muted)">
+          {locale === 'zh' ? '唯一原子生效点决定全局偏序' : 'Single atomic commit point orders all ops'}
+        </text>
       </svg>
       {isDetail && (
         <label className="flex items-center gap-3 text-xs text-[var(--ink-secondary)]">
@@ -153,7 +159,13 @@ export function DeadlockLab({ mode, accent, locale }: DemoRenderProps) {
         </div>
       </div>
       <div className="mt-1 text-center text-[11px] font-medium" style={{ color: ordered ? 'var(--accent-ok)' : 'var(--accent-danger)' }}>
-        {ordered ? '✓ 同序加锁消除环路等待' : '✕ 互相等待对方释放，发生死锁'}
+        {locale === 'zh'
+          ? ordered
+            ? '✓ 同序加锁消除环路等待'
+            : '✕ 互相等待对方释放，发生死锁'
+          : ordered
+            ? '✓ Shared lock order breaks circular wait'
+            : '✕ Circular wait triggers deadlock'}
       </div>
       {isDetail && (
         <div className="flex justify-center gap-2">
@@ -186,7 +198,15 @@ export function BlueGreenLab({ mode, accent, locale }: DemoRenderProps) {
           }}
         >
           <div className="font-code text-[10px] text-[#2563EB]">BLUE · v1</div>
-          <div className="mt-1 text-xs font-semibold text-[var(--ink-primary)]">{live === 'blue' ? '100% 流量' : '热备待命'}</div>
+          <div className="mt-1 text-xs font-semibold text-[var(--ink-primary)]">
+            {locale === 'zh'
+              ? live === 'blue'
+                ? '100% 流量'
+                : '热备待命'
+              : live === 'blue'
+                ? '100% traffic'
+                : 'Hot standby'}
+          </div>
         </div>
         <div
           className="rounded-lg border-2 p-2.5 text-center transition-all"
@@ -197,7 +217,15 @@ export function BlueGreenLab({ mode, accent, locale }: DemoRenderProps) {
           }}
         >
           <div className="font-code text-[10px] text-[#16A34A]">GREEN · v2</div>
-          <div className="mt-1 text-xs font-semibold text-[var(--ink-primary)]">{live === 'green' ? '100% 流量' : '预热就绪'}</div>
+          <div className="mt-1 text-xs font-semibold text-[var(--ink-primary)]">
+            {locale === 'zh'
+              ? live === 'green'
+                ? '100% 流量'
+                : '预热就绪'
+              : live === 'green'
+                ? '100% traffic'
+                : 'Warm ready'}
+          </div>
         </div>
       </div>
       {isDetail && (

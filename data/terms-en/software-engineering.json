@@ -1,0 +1,677 @@
+{
+  "liveness": {
+    "summary": "A core property of concurrent and distributed systems: guaranteeing that good things eventually happen, so requests are processed rather than starving or stalling forever.",
+    "promptExample": "Audit this concurrent queue for liveness to ensure low-priority tasks never starve indefinitely under heavy load.",
+    "tags": [
+      "Liveness",
+      "Concurrency",
+      "Progress Guarantee"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "liveness",
+      "nodes": [
+        "Enqueue",
+        "Dispatch",
+        "Advance",
+        "Complete"
+      ],
+      "edgeLabel": "Steady progress",
+      "metric": "No starvation or stall"
+    }
+  },
+  "deadlock-freedom": {
+    "summary": "Eliminates circular waits where A waits for B's lock while B waits for A's—essential for multi-agent coordination and database transactions.",
+    "promptExample": "Check lock acquisition order across multi-table transactions and workers; enforce a fixed lock order or timeouts to guarantee deadlock freedom.",
+    "tags": [
+      "Deadlock Freedom",
+      "Lock Order",
+      "Concurrency Safety"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "deadlock-freedom",
+      "caption": "Cross-lock deadlock vs. global fixed lock order"
+    }
+  },
+  "linearizability": {
+    "summary": "Concurrent operations appear to execute atomically in a single global order: once a write completes, every later read sees the latest value—crucial for inventory and ledgers.",
+    "promptExample": "Balance deductions and inventory locks must enforce linearizability; never use an eventually consistent cache read to authorize concurrent debits.",
+    "tags": [
+      "Linearizability",
+      "Strong Consistency",
+      "Distributed"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "linearizability",
+      "caption": "Each op takes effect at one point between call and return"
+    }
+  },
+  "vacuously-true": {
+    "summary": "A common logic and testing trap: asserting that all elements of an empty collection satisfy a condition always returns true, producing green tests that check nothing.",
+    "promptExample": "Audit all new unit tests and eliminate vacuously true false positives caused by empty arrays or untriggered branches.",
+    "tags": [
+      "Vacuous Truth",
+      "False Green",
+      "Test Validity"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "vacuous",
+      "stages": [
+        "Empty []",
+        "0 Loops",
+        "Skipped Assert",
+        "Fake PASS"
+      ],
+      "goodLabel": "Assert length > 0 first",
+      "badLabel": "Silent pass on empty loop",
+      "metric": "Anti false-green gate"
+    }
+  },
+  "shift-left": {
+    "summary": "Moves bug discovery from production incidents and manual reviews forward into type systems, linters, local unit tests, and early development checks.",
+    "promptExample": "Don't let me catch this class of bug manually again—shift left by encoding the rule as a type constraint or automated CI check.",
+    "tags": [
+      "Shift Left",
+      "Type Safety",
+      "Early Detection"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "shift-left",
+      "stages": [
+        "Types",
+        "Lint",
+        "Unit Tests",
+        "Prod Incident"
+      ],
+      "goodLabel": "Caught at compile time",
+      "badLabel": "Hotfix after launch",
+      "metric": "10x lower fix cost"
+    }
+  },
+  "blue-green-deployment": {
+    "summary": "Runs two identical production environments side by side; once the new release passes checks on green, traffic switches over instantly for zero downtime and fast rollback.",
+    "promptExample": "Design a blue-green deployment plan for this service, including health checks, traffic cutover, and a one-command rollback script.",
+    "tags": [
+      "Blue-Green",
+      "Zero Downtime",
+      "Instant Switch"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "blue-green-deployment",
+      "caption": "Switch live traffic in one click with instant rollback"
+    }
+  },
+  "feature-flags": {
+    "summary": "Merges code to production behind runtime config toggles to control who sees it, enabling gradual rollouts, A/B tests, and instant kill switches.",
+    "promptExample": "Ship the new checkout flow behind feature flags with percentage-based canary rollout and an instant kill switch on errors.",
+    "tags": [
+      "Feature Flags",
+      "Canary Rollout",
+      "Decoupled Release"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "flags",
+      "inputLabel": "All Traffic",
+      "gateLabel": "Feature Flag",
+      "safeLabel": "10% New Version",
+      "blockedLabel": "90% Stable Version"
+    }
+  },
+  "preemptive-pluralization": {
+    "summary": "Models seemingly one-to-one relationships as one-to-many upfront (multiple addresses, roles, or workspaces) to avoid painful rewrites later.",
+    "promptExample": "Apply preemptive pluralization to this schema: don't hardcode a single email or org column; create a join table for one-to-many support.",
+    "tags": [
+      "Pluralization",
+      "Extensibility",
+      "Data Modeling"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "plural",
+      "inputLabel": "Scalar user_id",
+      "gateLabel": "Use models[]",
+      "safeLabel": "Scales to multi-item",
+      "blockedLabel": "Rewrite breaks schema"
+    }
+  },
+  "bit-for-bit-identical": {
+    "summary": "When refactoring or porting core modules across languages, requires old and new outputs to match byte for byte—not just close enough.",
+    "promptExample": "Port this parser from Python to Rust and verify against real fixtures that both outputs are bit-for-bit identical.",
+    "tags": [
+      "Bit-Identical",
+      "Determinism",
+      "Zero Drift"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "bit-identical",
+      "stages": [
+        "Output A",
+        "SHA Check",
+        "Output B"
+      ],
+      "goodLabel": "Hashes match exactly",
+      "badLabel": "1-bit drift fails build",
+      "metric": "100% deterministic"
+    }
+  },
+  "test-oracle": {
+    "summary": "Uses a simple, provably correct reference implementation as the source of truth to cross-check a faster implementation across batches of random inputs.",
+    "promptExample": "Write a brute-force reference algorithm as a test oracle, then fuzz the optimized implementation with 10,000 random inputs.",
+    "tags": [
+      "Test Oracle",
+      "Ground Truth",
+      "Differential Test"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "oracle",
+      "stages": [
+        "System Under Test",
+        "Truth Source",
+        "Compare Verdict"
+      ],
+      "goodLabel": "Matches ground truth",
+      "badLabel": "Self-validating tests",
+      "metric": "No circular checks"
+    }
+  },
+  "hill-climbing": {
+    "summary": "Runs an agent in a tight metric-driven loop making small edits against a benchmark: keep changes that improve the score, revert regressions, and converge on a peak.",
+    "promptExample": "Use hill climbing to lower query latency: change one thing per iteration, run the benchmark, keep only p99 wins, and revert immediately otherwise.",
+    "tags": [
+      "Hill Climbing",
+      "Metric-Driven",
+      "Iterative"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "hill-climb",
+      "stages": [
+        "Baseline",
+        "Single Edit",
+        "Benchmark",
+        "Keep Win"
+      ],
+      "goodLabel": "Keep higher scores",
+      "badLabel": "Revert regressions",
+      "metric": "Monotonic ascent"
+    }
+  },
+  "golden-testing": {
+    "summary": "Saves human-approved outputs as golden snapshots and diffs future runs automatically against them to catch subtle regression bugs.",
+    "promptExample": "Add golden testing for PDF rendering and report exports, saving the current verified output as baseline snapshots for regression diffs.",
+    "tags": [
+      "Golden Testing",
+      "Regression Lock",
+      "Snapshot Diff"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "golden",
+      "stages": [
+        "Approved Baseline",
+        "New Snapshot",
+        "Line Diff"
+      ],
+      "goodLabel": "No unexpected diff",
+      "badLabel": "Flag field mismatch",
+      "metric": "Locks past quality"
+    }
+  },
+  "tautological-tests": {
+    "summary": "A classic AI-generated anti-pattern: configuring a mock to return 42 and then asserting it returns 42, verifying zero real business logic.",
+    "promptExample": "Remove all tautological tests that only assert mock return values, and replace them with behavioral assertions on real edge cases and state changes.",
+    "tags": [
+      "Tautological Test",
+      "Anti-Pattern",
+      "Weak Assert"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "tautological",
+      "stages": [
+        "Setup Mock",
+        "Assert Mock",
+        "Real Code Skipped"
+      ],
+      "goodLabel": "Test observable output",
+      "badLabel": "Assert x === x",
+      "metric": "Cut zero-signal tests"
+    }
+  },
+  "make-impossible-states-unrepresentable": {
+    "summary": "Uses discriminated unions or state machines so invalid combinations—like loading, failed, and succeeded all at once—cannot compile.",
+    "promptExample": "Refactor this request state type to make impossible states unrepresentable using a discriminated union instead of loose boolean flags.",
+    "tags": [
+      "Type Modeling",
+      "Discriminated Union",
+      "State Safety"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "impossible-state",
+      "inputLabel": "Loose Booleans",
+      "gateLabel": "Discriminated Union",
+      "safeLabel": "Only 4 valid states",
+      "blockedLabel": "Blocks loading+done"
+    }
+  },
+  "parse-dont-validate": {
+    "summary": "Parses untrusted boundary input directly into strongly typed domain objects, eliminating scattered defensive null checks inside business logic.",
+    "promptExample": "Apply parse, don't validate at the API boundary: parse payloads with Zod into domain types so internal functions trust them without extra checks.",
+    "tags": [
+      "Parse Boundary",
+      "Strong Types",
+      "Input Safety"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "parse-boundary",
+      "inputLabel": "External unknown",
+      "gateLabel": "Zod Parse Gate",
+      "safeLabel": "Trusted strict types",
+      "blockedLabel": "Reject bad shape"
+    }
+  },
+  "audit-log": {
+    "summary": "Creates an immutable record of who changed what resource and when, powering security accountability, compliance audits, and incident forensics.",
+    "promptExample": "Add an immutable audit log to all permission and billing mutations capturing actor, before/after snapshots, timestamp, and request ID.",
+    "tags": [
+      "Audit Log",
+      "Immutable",
+      "Compliance"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "audit",
+      "inputLabel": "Write Event",
+      "gateLabel": "Append-Only Log",
+      "safeLabel": "Save actor & time",
+      "blockedLabel": "Block edit/delete"
+    }
+  },
+  "local-first": {
+    "summary": "Reads and writes local storage first for zero latency and offline availability, then syncs deltas and resolves conflicts with the cloud in the background.",
+    "promptExample": "Build the note editor as local-first: persist edits immediately to IndexedDB so it works offline and reconciles on reconnect.",
+    "tags": [
+      "Local-First",
+      "CRDT Sync",
+      "Instant UI"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "local-first",
+      "nodes": [
+        "Local Store",
+        "Instant I/O",
+        "Bg Sync",
+        "Cloud Backup"
+      ],
+      "edgeLabel": "Offline ready",
+      "metric": "Local read < 5ms"
+    }
+  },
+  "event-sourced": {
+    "summary": "Stores every state transition as an immutable event instead of overwriting current state, enabling history replay, auditing, and rebuilding projections anytime.",
+    "promptExample": "Model order lifecycle changes as event-sourced records so any historical state can be replayed for debugging and reconciliation.",
+    "tags": [
+      "Event Sourcing",
+      "State Replay",
+      "History"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "event-source",
+      "nodes": [
+        "E1 Created",
+        "E2 Funded",
+        "E3 Charged",
+        "Projected State"
+      ],
+      "edgeLabel": "Replay & fold",
+      "metric": "Point-in-time rebuild"
+    }
+  },
+  "authn-vs-authz": {
+    "summary": "Strictly separates who you are (Authentication) from what data you may access (Authorization) to prevent privilege-escalation bugs.",
+    "promptExample": "Audit all API endpoints to separate AuthN vs AuthZ: check login state and enforce row-level resource ownership in the query layer.",
+    "tags": [
+      "AuthN / AuthZ",
+      "Security Boundary",
+      "Access Control"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "auth",
+      "inputLabel": "User Request",
+      "gateLabel": "AuthN → AuthZ",
+      "safeLabel": "Identity + scope OK",
+      "blockedLabel": "Forbidden 403"
+    }
+  },
+  "explicit-state-machine": {
+    "summary": "Defines complex workflows with explicit state enums and valid transition tables, replacing fragile webs of ad-hoc boolean flags.",
+    "promptExample": "Refactor the payment and refund flow into an explicit state machine listing allowed events and valid target states for every stage.",
+    "tags": [
+      "State Machine",
+      "Transition Table",
+      "No Flag Soup"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "state-machine",
+      "inputLabel": "Event Trigger",
+      "gateLabel": "Transition Table",
+      "safeLabel": "Valid jump only",
+      "blockedLabel": "Drop illegal jump"
+    }
+  },
+  "control-plane-vs-data-plane": {
+    "summary": "Isolates low-frequency config and policy management (control plane) from high-frequency request forwarding (data plane) so admin outages never take down traffic.",
+    "promptExample": "Split the architecture into control plane vs data plane: push config updates asynchronously to cache with zero hot-path dependency on the admin DB.",
+    "tags": [
+      "Control Plane",
+      "Data Plane",
+      "Decoupling"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "control-data",
+      "nodes": [
+        "Control Config",
+        "Policy Push",
+        "Data Hot Path"
+      ],
+      "edgeLabel": "Read/write split",
+      "metric": "Traffic survives fault"
+    }
+  },
+  "i-o-bound-vs-compute-bound": {
+    "summary": "Identifies whether a bottleneck waits on network/disk I/O or burns CPU cycles, so you pick async concurrency and caching versus threading or better algorithms.",
+    "promptExample": "Profile whether this endpoint is I/O bound or compute bound before choosing concurrent batching or parser optimization.",
+    "tags": [
+      "I/O Bound",
+      "Compute Bound",
+      "Bottleneck"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "io-compute",
+      "nodes": [
+        "Async I/O Pool",
+        "Task Router",
+        "CPU Core Pool"
+      ],
+      "edgeLabel": "Route by limit",
+      "metric": "No cross-blocking"
+    }
+  },
+  "chaos-engineering": {
+    "summary": "Intentionally injects latency, network drops, and node failures in controlled environments to expose weak spots and prove recovery paths work.",
+    "promptExample": "Write chaos engineering tests that inject random timeouts and 503 responses on downstream APIs to verify circuit breakers and retries.",
+    "tags": [
+      "Chaos Testing",
+      "Fault Injection",
+      "Resilience"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "chaos",
+      "nodes": [
+        "Healthy Path",
+        "Inject Fault",
+        "Circuit Break",
+        "Self-Heal"
+      ],
+      "edgeLabel": "Controlled drill",
+      "metric": "Proven resilience"
+    }
+  },
+  "observability": {
+    "summary": "Combines structured Logs, Metrics, and distributed Traces so engineers can diagnose unknown production failures straight to their root cause.",
+    "promptExample": "Add observability to the core pipeline with propagated trace_id, structured JSON logs, and per-stage latency histograms.",
+    "tags": [
+      "Observability",
+      "Three Pillars",
+      "Diagnostics"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "observability",
+      "nodes": [
+        "Logs",
+        "Metrics",
+        "Traces",
+        "Root Cause"
+      ],
+      "edgeLabel": "Correlated query",
+      "metric": "Fast root-cause fix"
+    }
+  },
+  "idempotency": {
+    "summary": "Ensures retrying the same request after a timeout leaves the system in the exact same state as executing it once—never double-charging or duplicating records.",
+    "promptExample": "Add idempotency key validation to billing and webhook handlers so network retries can never double-charge or duplicate entries.",
+    "tags": [
+      "Idempotency",
+      "Safe Retries",
+      "Distributed"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "idempotency",
+      "nodes": [
+        "Retry x3",
+        "Key Dedupe",
+        "Execute Once"
+      ],
+      "edgeLabel": "Same final state",
+      "metric": "Zero double-charge"
+    }
+  },
+  "workflow-orchestration": {
+    "summary": "Coordinates multi-step async jobs durably with retries and recovery (such as Temporal or durable execution) so mid-flight crashes never corrupt state.",
+    "promptExample": "Convert this multi-step approval and webhook pipeline to workflow orchestration so failed steps resume from checkpoints instead of restarting.",
+    "tags": [
+      "Orchestration",
+      "Compensation",
+      "Durable Flows"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "workflow",
+      "tracks": [
+        "Reserve Stock",
+        "Charge Card",
+        "Compensate Fail"
+      ],
+      "marker": "Checkpointed",
+      "metric": "Resume on failure"
+    }
+  },
+  "pii-secret-redaction": {
+    "summary": "Automatically detects and masks phone numbers, IDs, tokens, and API keys before they hit logs, error trackers, or model context windows.",
+    "promptExample": "Add PII/secret redaction middleware to logs and error reporting to mask emails, phone numbers, and API keys before storage.",
+    "tags": [
+      "Redaction",
+      "Privacy",
+      "Log Security"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "redaction",
+      "inputLabel": "Raw Phone / Key",
+      "gateLabel": "Redaction Filter",
+      "safeLabel": "Emit sk-*** / 138****",
+      "blockedLabel": "Block raw leak"
+    }
+  },
+  "schema-versioning": {
+    "summary": "Tags database tables, API payloads, and messages with explicit version numbers and backward-compatible migrations so rolling upgrades don't break old clients.",
+    "promptExample": "Add schema versioning fields to event payloads and persisted JSON, along with lossless v1-to-v2 compatibility migrations.",
+    "tags": [
+      "Schema Version",
+      "Backward Compat",
+      "Migrations"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "schema-version",
+      "inputLabel": "v1 Legacy Payload",
+      "gateLabel": "Version Migrator",
+      "safeLabel": "Upgrade to v2",
+      "blockedLabel": "Reject bad version"
+    }
+  },
+  "property-based-testing": {
+    "summary": "Replaces hand-picked examples with mathematical or business invariants, automatically generating hundreds of edge-case inputs to stress-test them.",
+    "promptExample": "Add property-based testing for serialization and money-splitting functions using 1,000 random inputs to verify conservation of totals and round-trip fidelity.",
+    "tags": [
+      "Property Test",
+      "Fuzzing",
+      "Invariants"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "property",
+      "stages": [
+        "Generate 200 Cases",
+        "Check Invariant",
+        "Shrink Counterexample"
+      ],
+      "goodLabel": "All round-trips hold",
+      "badLabel": "Minimal failing case",
+      "metric": "Finds blind spots"
+    }
+  },
+  "mutation-testing": {
+    "summary": "Automatically injects tiny faults into source code (such as flipping > to >=) and checks whether tests fail, measuring how strong the test suite really is.",
+    "promptExample": "Run mutation testing on the core billing module to expose weak tests that stay green even when logic is subtly broken.",
+    "tags": [
+      "Mutation Testing",
+      "Test Quality",
+      "Kill Rate"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "mutation",
+      "stages": [
+        "Inject Mutant",
+        "Run Test Suite",
+        "Score Kill Rate"
+      ],
+      "goodLabel": "Mutant caught by red",
+      "badLabel": "Survivor shows gap",
+      "metric": "Mutation Score"
+    }
+  },
+  "characterization-test": {
+    "summary": "Captures the exact current inputs and outputs of legacy black-box code before refactoring, locking in existing behavior against accidental changes.",
+    "promptExample": "Before refactoring this legacy settlement code, add characterization tests locking down every current edge-case output.",
+    "tags": [
+      "Characterization",
+      "Legacy Code",
+      "Behavior Lock"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "characterization",
+      "stages": [
+        "Capture Old Output",
+        "Refactor Internals",
+        "Compare Behavior"
+      ],
+      "goodLabel": "Same external output",
+      "badLabel": "Behavior drifted",
+      "metric": "Safe refactor net"
+    }
+  },
+  "metamorphic-testing": {
+    "summary": "When single outputs have no known exact answer, checks invariant relations between transformed inputs and outputs—such as adding a search filter never increasing results.",
+    "promptExample": "Use metamorphic testing on search and ranking APIs: adding a stricter filter must always return a subset of the original results.",
+    "tags": [
+      "Metamorphic Test",
+      "No Oracle",
+      "Relation Check"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "metamorphic",
+      "stages": [
+        "Input x",
+        "Transform T(x)",
+        "Check f(T(x))"
+      ],
+      "goodLabel": "Doubled input scales",
+      "badLabel": "Breaks monotonicity",
+      "metric": "Testable sans oracle"
+    }
+  },
+  "hermetic-tests": {
+    "summary": "Isolates tests from external networks, real system clocks, global env vars, and prior test state so runs stay 100% deterministic anywhere.",
+    "promptExample": "Turn these flaky integration tests into hermetic tests by isolating clocks, random seeds, and temp databases so they pass offline.",
+    "tags": [
+      "Hermetic Tests",
+      "Zero External Deps",
+      "Reproducible"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "hermetic",
+      "stages": [
+        "Offline Sandbox",
+        "In-Memory Fakes",
+        "Frozen Clock"
+      ],
+      "goodLabel": "Same result anywhere",
+      "badLabel": "Flaky network fail",
+      "metric": "Flake Rate ≈ 0%"
+    }
+  },
+  "warm-rollback": {
+    "summary": "Keeps warmed caches and connection pools alive when reverting to a previous release, preventing cold-start spikes from hammering the database.",
+    "promptExample": "Design rollback procedures with warm rollback so reverting doesn't stampede the database with cold caches.",
+    "tags": [
+      "Warm Rollback",
+      "Warm Cache",
+      "Fast Recovery"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "warm-rollback",
+      "nodes": [
+        "New Live",
+        "Old Warm Standby",
+        "Instant Revert"
+      ],
+      "edgeLabel": "No cold start",
+      "metric": "MTTR < 2s"
+    }
+  },
+  "shadow-quorum": {
+    "summary": "Adds shadow replicas to validate consistency and latency asynchronously before changing a consensus or storage cluster, catching split-brain risks off the hot path.",
+    "promptExample": "Attach a shadow quorum before leader failover or cluster scaling to measure replication lag and consistency before cutting traffic.",
+    "tags": [
+      "Shadow Quorum",
+      "Dual-Run Diff",
+      "Low-Risk Shift"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "shadow-quorum",
+      "nodes": [
+        "Primary Replies",
+        "Shadow Runs",
+        "Async Diff Check"
+      ],
+      "edgeLabel": "Zero-impact check",
+      "metric": "Users see primary"
+    }
+  }
+}

@@ -99,7 +99,7 @@ export function TermDemo({ term, accent, mode, locale }: TermDemoProps) {
     <DemoStage
       mode={mode}
       accent={accent}
-      label={`${term.en} ${term.zh}`}
+      label={locale === 'zh' ? `${term.zh} ${term.en}` : term.en}
       caption={demo.engine === 'custom' ? demo.caption : undefined}
       locale={locale}
     >

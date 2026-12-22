@@ -1,0 +1,132 @@
+{
+  "sound-occlusion": {
+    "summary": "Automatically applying a low-pass filter and attenuation when walls sit between source and listener, making spatial audio feel grounded.",
+    "promptExample": "Add sound occlusion so footsteps and gunfire behind walls sound muffled through a low-pass filter and clear up through doorways.",
+    "tags": [
+      "Occlusion",
+      "Wall damping",
+      "Low-pass filter"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "sound-occlusion",
+      "caption": "Toggle the wall to inspect attenuation, with optional mute"
+    }
+  },
+  "audio-prioritization": {
+    "summary": "Keeping critical cues (alarms, nearby footsteps, voice) audible while ducking or culling low-priority noise when dozens of sounds trigger at once.",
+    "promptExample": "Build audio prioritization that protects alerts and voice lines while fading distant ambience beyond 16 active voices.",
+    "tags": [
+      "Prioritization",
+      "Voice culling",
+      "Anti-clipping"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "prioritize",
+      "channels": [
+        "Key alert P0",
+        "Voice line P1",
+        "Near blast P2",
+        "Far rain P3"
+      ],
+      "metric": "Cap at 16 voices",
+      "note": "Culls low-priority noise in combat to keep key cues clear"
+    }
+  },
+  "audio-ducking": {
+    "summary": "Smoothly lowering background music when dialogue, narration, or critical alerts play, then restoring it cleanly afterward.",
+    "promptExample": "Add audio ducking for voiceover cues: lower music by 12dB within 200ms when speech starts and ramp back smoothly.",
+    "tags": [
+      "Audio ducking",
+      "Voice clarity",
+      "Mix balance"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "audio-ducking",
+      "caption": "Auto-lowers music by 10dB whenever speech triggers"
+    }
+  },
+  "spatial-audio-hrtf": {
+    "summary": "Using ear timing, volume differences, and pinna filtering to recreate full 3D directionality through ordinary stereo headphones.",
+    "promptExample": "Integrate HRTF spatial audio in the 3D scene so cues and ambience track direction accurately as the camera turns.",
+    "tags": [
+      "Spatial audio",
+      "HRTF cues",
+      "Binaural delay"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "hrtf",
+      "channels": [
+        "Left first",
+        "Right delay",
+        "Ear filter"
+      ],
+      "metric": "360° sound cues",
+      "note": "Models microsecond timing and filter shifts around the head"
+    }
+  },
+  "reverb-zones": {
+    "summary": "Swapping reverb profiles by room size and surface material—tight dry wood indoors, long tails in stone halls—for believable space.",
+    "promptExample": "Set up distinct reverb zones so footsteps blend smoothly from open air into tunnels and stone halls.",
+    "tags": [
+      "Reverb zones",
+      "Room blend",
+      "Space realism"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "reverb",
+      "channels": [
+        "Open field 0.2s",
+        "Wood room 0.7s",
+        "Stone hall 2.8s"
+      ],
+      "metric": "Smooth tail blend",
+      "note": "Reflections shift naturally as the player crosses doorways"
+    }
+  },
+  "randomized-variation-pitch-volume": {
+    "summary": "Slightly jittering pitch and volume (±5%) each time a repeated sound plays so footsteps, clicks, and shots never sound robotic.",
+    "promptExample": "Add randomized variation to UI clicks and footsteps with ±5% pitch jitter to prevent ear fatigue.",
+    "tags": [
+      "Pitch jitter",
+      "Anti-machinegun",
+      "Natural foley"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "variation",
+      "channels": [
+        "Base pitch",
+        "+4% shift",
+        "-3% shift",
+        "Volume ±10%"
+      ],
+      "metric": "No robotic repeats",
+      "note": "Adds gentle variation so repeated cues stay easy on the ears"
+    }
+  },
+  "adaptive-dynamic-music": {
+    "summary": "Mixing live music stems by scene tension, combat state, or progress so drums and brass fade in smoothly instead of hard-cutting tracks.",
+    "promptExample": "Design adaptive music stems: play ambient pads while exploring, then fade in drums and strings on the beat for combat.",
+    "tags": [
+      "Adaptive score",
+      "Stem layering",
+      "Mood sync"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "adaptive",
+      "channels": [
+        "Explore piano",
+        "Tense drums",
+        "Battle brass"
+      ],
+      "metric": "Seamless stem blend",
+      "note": "Brings in percussion on danger without restarting the track"
+    }
+  }
+}

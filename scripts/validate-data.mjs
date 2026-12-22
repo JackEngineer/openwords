@@ -3,11 +3,14 @@ import path from 'node:path';
 import {
   DomainSchema,
   KindSchema,
+  TermEnTranslationSchema,
   TermSchema,
 } from '../src/schema/term.ts';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const TERMS_DIR = path.join(DATA_DIR, 'terms');
+const TERMS_EN_DIR = path.join(DATA_DIR, 'terms-en');
+const CJK_RE = /[\u4e00-\u9fa5]/;
 
 function readJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'utf8'));
@@ -16,6 +19,24 @@ function readJson(filePath) {
 function assertNoMarkdownLink(str, context) {
   if (/\[[^\]]*\]\(https?:\/\//.test(str)) {
     throw new Error(`${context} 含未清洗的 Markdown 链接语法: ${str}`);
+  }
+}
+
+function assertNoCjkDeep(value, context) {
+  if (typeof value === 'string') {
+    if (CJK_RE.test(value)) {
+      throw new Error(`${context} 含未翻译的中文字符: ${value}`);
+    }
+    return;
+  }
+  if (Array.isArray(value)) {
+    value.forEach((item, idx) => assertNoCjkDeep(item, `${context}[${idx}]`));
+    return;
+  }
+  if (value && typeof value === 'object') {
+    for (const [k, v] of Object.entries(value)) {
+      assertNoCjkDeep(v, `${context}.${k}`);
+    }
   }
 }
 
@@ -33,18 +54,29 @@ function main() {
   const countsByDomain = new Map();
   const seenIds = new Set();
   const seenSlugs = new Set();
+  let enValidatedCount = 0;
 
   for (const d of domains) {
     const filePath = path.join(TERMS_DIR, `${d.id}.json`);
     if (!fs.existsSync(filePath)) {
       throw new Error(`缺少领域数据文件: ${filePath}`);
     }
+    const enFilePath = path.join(TERMS_EN_DIR, `${d.id}.json`);
+    if (!fs.existsSync(enFilePath)) {
+      throw new Error(`缺少英文翻译文件: ${enFilePath}`);
+    }
+
     const listRaw = readJson(filePath);
     if (!Array.isArray(listRaw)) {
       throw new Error(`${filePath} 必须是 JSON 数组`);
     }
+    const enMapRaw = readJson(enFilePath);
+    if (!enMapRaw || typeof enMapRaw !== 'object' || Array.isArray(enMapRaw)) {
+      throw new Error(`${enFilePath} 必须是按 slug 映射的 JSON 对象`);
+    }
     countsByDomain.set(d.id, listRaw.length);
 
+    const domainSlugs = new Set();
     for (const item of listRaw) {
       const term = TermSchema.parse(item);
       if (term.domain !== d.id) {
@@ -59,9 +91,39 @@ function main() {
       if (term.sourceUrl) {
         assertNoMarkdownLink(term.sourceUrl, `terms[${term.slug}].sourceUrl`);
       }
+
+      if (!(term.slug in enMapRaw)) {
+        throw new Error(`英文文件 ${d.id}.json 缺少词条翻译: ${term.slug}`);
+      }
+      const enEntry = TermEnTranslationSchema.parse(enMapRaw[term.slug]);
+      assertNoCjkDeep(enEntry, `terms-en[${d.id}][${term.slug}]`);
+
+      if (enEntry.demo.engine !== term.demo.engine) {
+        throw new Error(
+          `英文词条 ${term.slug} 的 demo.engine 不一致：期望 ${term.demo.engine}，实际 ${enEntry.demo.engine}`,
+        );
+      }
+      if (
+        term.demo.engine === 'custom' &&
+        enEntry.demo.engine === 'custom' &&
+        enEntry.demo.labId !== term.demo.labId
+      ) {
+        throw new Error(
+          `英文词条 ${term.slug} 的 demo.labId 不一致：期望 ${term.demo.labId}，实际 ${enEntry.demo.labId}`,
+        );
+      }
+      enValidatedCount += 1;
+
       seenIds.add(term.id);
       seenSlugs.add(term.slug);
+      domainSlugs.add(term.slug);
       allTerms.push(term);
+    }
+
+    for (const slug of Object.keys(enMapRaw)) {
+      if (!domainSlugs.has(slug)) {
+        throw new Error(`英文文件 ${d.id}.json 含多余词条键: ${slug}`);
+      }
     }
 
     if (listRaw.length !== d.expectedCount) {
@@ -83,7 +145,7 @@ function main() {
 
   const customCount = allTerms.filter((t) => t.demo.engine === 'custom').length;
   console.log(
-    `校验通过：${allTerms.length} 条术语（其中专属互动实验室 ${customCount} 条）、${domains.length} 个领域、${kinds.length} 种类型。`,
+    `校验通过：${allTerms.length} 条术语（英文包 ${enValidatedCount} 条零汉字，专属互动实验室 ${customCount} 条）、${domains.length} 个领域、${kinds.length} 种类型。`,
   );
 }
 

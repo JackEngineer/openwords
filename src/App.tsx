@@ -103,7 +103,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+    <div className="min-h-dvh flex flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <Header
         tab={tab}
         onTabChange={setTab}

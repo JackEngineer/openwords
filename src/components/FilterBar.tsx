@@ -36,7 +36,7 @@ export function FilterBar({
       <div className="mx-auto max-w-[1440px] space-y-2.5 px-4 py-3 sm:px-6 lg:px-8">
         {/* 第一行：搜索 + 排序 + 视图切换 */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="relative flex-1 min-w-[200px]">
+          <div className="relative w-full min-w-0 sm:w-auto sm:flex-1 sm:min-w-[200px]">
             <Search
               className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]"
               aria-hidden="true"
@@ -61,7 +61,7 @@ export function FilterBar({
               aria-label={locale === 'zh' ? '排序方式' : 'Sort order'}
               value={filter.sort}
               onChange={(e) => onChange({ ...filter, sort: e.target.value as SortMode })}
-              className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] cursor-pointer"
+              className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-2.5 pr-7 text-xs font-medium text-[var(--ink-secondary)] cursor-pointer"
             >
               <option value="mentions">{locale === 'zh' ? '按热度' : 'Mentions'}</option>
               <option value="id">{locale === 'zh' ? '按编号' : 'Index'}</option>
@@ -97,12 +97,12 @@ export function FilterBar({
           </div>
         </div>
 
-        {/* 第二行：领域胶囊 */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        {/* 第二行：领域胶囊（桌面端全部可见，移动端可横滑） */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:flex-wrap lg:overflow-visible">
           <button
             type="button"
             onClick={() => onChange({ ...filter, domain: null })}
-            className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+            className={`shrink-0 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
               filter.domain === null
                 ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-canvas)]'
                 : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]'
@@ -118,7 +118,7 @@ export function FilterBar({
                 key={domain.id}
                 type="button"
                 onClick={() => onChange({ ...filter, domain: active ? null : domain.id })}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                   active
                     ? 'border-transparent text-white'
                     : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)]'

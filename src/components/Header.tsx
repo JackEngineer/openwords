@@ -22,8 +22,8 @@ export function Header({
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-canvas)_88%,transparent)] backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-5 min-w-0">
+      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-2 sm:gap-5 min-w-0">
           <button
             type="button"
             onClick={() => onTabChange('lexicon')}
@@ -36,16 +36,16 @@ export function Header({
             >
               O
             </span>
-            <span className="font-editorial text-lg font-semibold tracking-tight text-[var(--ink-primary)]">
+            <span className="font-editorial text-base sm:text-lg font-semibold tracking-tight text-[var(--ink-primary)]">
               OpenWords
             </span>
           </button>
 
-          <nav aria-label={locale === 'zh' ? '主导航' : 'Primary navigation'} className="flex items-center gap-1">
+          <nav aria-label={locale === 'zh' ? '主导航' : 'Primary navigation'} className="flex items-center gap-0.5 sm:gap-1">
             <button
               type="button"
               onClick={() => onTabChange('lexicon')}
-              className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+              className={`rounded-md px-2 py-1.5 text-xs sm:px-2.5 sm:text-sm font-medium transition-colors cursor-pointer shrink-0 ${
                 tab === 'lexicon'
                   ? 'bg-[var(--bg-subtle)] text-[var(--ink-primary)]'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -56,7 +56,7 @@ export function Header({
             <button
               type="button"
               onClick={() => onTabChange('sources')}
-              className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors cursor-pointer ${
+              className={`rounded-md px-2 py-1.5 text-xs sm:px-2.5 sm:text-sm font-medium transition-colors cursor-pointer shrink-0 ${
                 tab === 'sources'
                   ? 'bg-[var(--bg-subtle)] text-[var(--ink-primary)]'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
@@ -67,7 +67,7 @@ export function Header({
           </nav>
         </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={onFocusSearch}
@@ -115,11 +115,12 @@ export function Header({
           <button
             type="button"
             onClick={onOpenContribute}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-90 cursor-pointer shrink-0"
+            aria-label={locale === 'zh' ? '贡献词条' : 'Contribute'}
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2 sm:px-3 text-xs font-medium text-white transition-opacity hover:opacity-90 cursor-pointer shrink-0"
             style={{ backgroundColor: 'var(--ink-primary)', color: 'var(--bg-canvas)' }}
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{locale === 'zh' ? '贡献词条' : 'Contribute'}</span>
+            <span className="hidden sm:inline">{locale === 'zh' ? '贡献词条' : 'Contribute'}</span>
           </button>
         </div>
       </div>

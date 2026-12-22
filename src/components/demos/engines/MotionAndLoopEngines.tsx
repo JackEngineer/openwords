@@ -359,7 +359,7 @@ export function UiCompareEngine({
       <div
         className="rounded-lg border bg-[var(--bg-surface)] p-3 transition-colors duration-300"
         style={{
-          borderColor: active === 'after' ? accent : 'var(--border-subtle)',
+          borderColor: active === 'after' ? accent : 'var(--border-strong)',
         }}
       >
         <div className="mb-1.5 flex items-center justify-between gap-2">

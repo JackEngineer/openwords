@@ -1,4 +1,5 @@
 import { Github, Moon, Plus, Search, Sun } from 'lucide-react';
+import { BrandMark } from '@/components/BrandMark';
 import { REPO_URL } from '@/data/catalog';
 import type { ActiveTab } from '@/lib/filterTerms';
 import { toggleColorScheme } from '@/lib/theme';
@@ -29,13 +30,7 @@ export function Header({
             onClick={() => onTabChange('lexicon')}
             className="flex items-center gap-2 shrink-0 cursor-pointer"
           >
-            <span
-              className="inline-flex h-6 w-6 items-center justify-center rounded-md text-xs font-bold text-white"
-              style={{ backgroundColor: 'var(--accent-brand)' }}
-              aria-hidden="true"
-            >
-              O
-            </span>
+            <BrandMark className="h-7 w-7 shrink-0" />
             <span className="font-editorial text-base sm:text-lg font-semibold tracking-tight text-[var(--ink-primary)]">
               OpenWords
             </span>

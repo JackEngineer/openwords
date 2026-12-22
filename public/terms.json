@@ -1,0 +1,6119 @@
+{
+  "name": "OpenWords",
+  "tagline": "Learn new words. You can only ask for what you can imagine.",
+  "inspiration": "https://x.com/poteto/status/2128224903812006072",
+  "repository": "https://github.com/JackEngineer/openwords",
+  "license": "MIT",
+  "counts": {
+    "terms": 184,
+    "domains": 9,
+    "kinds": 5,
+    "sources": 22
+  },
+  "domains": [
+    {
+      "id": "game-feel",
+      "nameZh": "游戏开发与手感",
+      "nameEn": "Game Feel & Mechanics",
+      "accent": "#C84B31",
+      "descriptionZh": "消除游戏与强交互产品「能跑但不好玩、手感发粘」的通病。",
+      "descriptionEn": "Eliminate sluggish controls and flat feedback in interactive experiences.",
+      "expectedCount": 40
+    },
+    {
+      "id": "software-engineering",
+      "nameZh": "软件工程与分布式系统",
+      "nameEn": "Software & Distributed Systems",
+      "accent": "#2B4C7E",
+      "descriptionZh": "消除并发死锁、假测试与脆弱架构，把约束左移到编译与测试期。",
+      "descriptionEn": "Prevent race conditions, vacuous tests, and brittle architecture by shifting checks left.",
+      "expectedCount": 35
+    },
+    {
+      "id": "ai-agent",
+      "nameZh": "AI 与 Agent 工程",
+      "nameEn": "AI & Agent Engineering",
+      "accent": "#0E7490",
+      "descriptionZh": "提升上下文工程、检索、评测、护栏与多 Agent 编排的工业级可靠性。",
+      "descriptionEn": "Improve reliability across context engineering, RAG, evals, guardrails, and orchestration.",
+      "expectedCount": 24
+    },
+    {
+      "id": "ui-ux",
+      "nameZh": "UI/UX 与交互",
+      "nameEn": "UI/UX & Interaction",
+      "accent": "#2D6A4F",
+      "descriptionZh": "降低感知延迟与认知负荷，补齐状态容错、无障碍与顺滑微交互。",
+      "descriptionEn": "Reduce perceived latency and cognitive load with resilient, accessible interactions.",
+      "expectedCount": 21
+    },
+    {
+      "id": "visual-design",
+      "nameZh": "前端与视觉设计",
+      "nameEn": "Frontend & Visual Design",
+      "accent": "#9A3412",
+      "descriptionZh": "告别模板味，精准召唤版式网格、材质肌理与克制动效。",
+      "descriptionEn": "Replace generic templates with grid typography, texture, and purposeful motion.",
+      "expectedCount": 17
+    },
+    {
+      "id": "graphics-cinema",
+      "nameZh": "图形渲染与影视摄影",
+      "nameEn": "Graphics & Cinematography",
+      "accent": "#6D28D9",
+      "descriptionZh": "用光学物理与电影剪辑语言精准控制 3D 渲染、景深与视频节奏。",
+      "descriptionEn": "Direct 3D lighting, lens optics, and editing rhythm with precise film terminology.",
+      "expectedCount": 16
+    },
+    {
+      "id": "content-growth",
+      "nameZh": "内容创作与增长营销",
+      "nameEn": "Content & Growth",
+      "accent": "#B45309",
+      "descriptionZh": "精准控制脚本钩子、留存叙事、转化漏斗与 AI 搜索引用。",
+      "descriptionEn": "Shape hooks, narrative retention, conversion funnels, and AI search citations.",
+      "expectedCount": 15
+    },
+    {
+      "id": "product-docs",
+      "nameZh": "产品设计与文档规范",
+      "nameEn": "Product & Documentation",
+      "accent": "#3F6212",
+      "descriptionZh": "提升产品沉淀价值、新手引导效率与模块化技术文档可读性。",
+      "descriptionEn": "Build lasting product value, faster onboarding, and modular documentation.",
+      "expectedCount": 9
+    },
+    {
+      "id": "audio-design",
+      "nameZh": "音频与声音设计",
+      "nameEn": "Audio & Sound Design",
+      "accent": "#0F766E",
+      "descriptionZh": "通过空间音频、遮挡、闪避与动态配乐补齐听觉沉浸感。",
+      "descriptionEn": "Add spatial depth, occlusion, ducking, and adaptive music for audio clarity.",
+      "expectedCount": 7
+    }
+  ],
+  "kinds": [
+    {
+      "id": "mechanism",
+      "nameZh": "交互与物理机制",
+      "nameEn": "Mechanism",
+      "descriptionZh": "直接改变输入响应、物理反馈、信号流或运行行为的具体机制。",
+      "descriptionEn": "Concrete mechanisms controlling input, physics, signals, or runtime behavior."
+    },
+    {
+      "id": "pattern",
+      "nameZh": "架构与工程模式",
+      "nameEn": "Pattern",
+      "descriptionZh": "可复用的系统结构、流程编排、内容框架与状态组织方式。",
+      "descriptionEn": "Reusable structural patterns for systems, workflows, content, and state."
+    },
+    {
+      "id": "visual-style",
+      "nameZh": "视觉、光学与剪辑",
+      "nameEn": "Visual & Edit",
+      "descriptionZh": "决定构图、光影、材质、版式肌理或声画转场的表现手法。",
+      "descriptionEn": "Techniques for layout, lighting, shaders, textures, and editorial cuts."
+    },
+    {
+      "id": "principle",
+      "nameZh": "法则、心理与叙事",
+      "nameEn": "Principle",
+      "descriptionZh": "指导取舍决策的设计原则、认知规律与叙事心理学方法。",
+      "descriptionEn": "Laws, cognitive principles, and narrative rules that guide tradeoffs."
+    },
+    {
+      "id": "verification",
+      "nameZh": "测试、评测与护栏",
+      "nameEn": "Verification",
+      "descriptionZh": "用于验证正确性、量化质量与拦截风险的测试与安全手段。",
+      "descriptionEn": "Testing methods, evals, metrics, and guardrails that prove correctness."
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "author": "@poteto",
+      "topic": "跨领域起源原帖（游戏/UI/分布式）",
+      "termCount": 12,
+      "publishedAt": "2026-12-03 04:28",
+      "likes": 15049,
+      "views": 1625168,
+      "summary": "「learn new words. you can only ask for what you can imagine」爆火起源帖，列出 12 个跨学科高杠杆术语，引爆全网词库接力。",
+      "url": "https://x.com/poteto/status/2128224903812006072"
+    },
+    {
+      "id": 2,
+      "author": "@poteto",
+      "topic": "游戏手感与 Agent 蜂群开发",
+      "termCount": 28,
+      "publishedAt": "2026-12-13 00:08",
+      "likes": 14310,
+      "views": 881401,
+      "summary": "rageprompt 长帖，分享用 Agent 蜂群做游戏时的 28 个专业术语（射击手感、动作缓冲、音频、关卡引导、经济数值与保底机制）。",
+      "url": "https://x.com/poteto/status/2131783153215766591"
+    },
+    {
+      "id": 3,
+      "author": "@poteto",
+      "topic": "AI 编程工程原则",
+      "termCount": 1,
+      "publishedAt": "2026-12-20 23:59",
+      "likes": 16885,
+      "views": 1140804,
+      "summary": "爆款短帖：每次发现自己在反复纠正 Agent 时，直接让它「shift left」（把验证和约束左移到编译/类型/测试阶段）。",
+      "url": "https://x.com/poteto/status/2134680206749352047"
+    },
+    {
+      "id": 4,
+      "author": "@ziwenxu_",
+      "topic": "游戏开发全栈（手感/UX/联机/渲染/摄影/音频）",
+      "termCount": 68,
+      "publishedAt": "2026-12-05 12:52",
+      "likes": 3694,
+      "views": 358371,
+      "summary": "响应 @poteto 原帖的超高赞长文，系统梳理游戏手感、乐趣激励、界面交互、多人同步、性能优化、光照材质、摄影镜头与空间音频术语。",
+      "url": "https://x.com/ziwenxu_/status/2129076297951322265"
+    },
+    {
+      "id": 5,
+      "author": "@swyx",
+      "topic": "后端架构与系统工程",
+      "termCount": 14,
+      "publishedAt": "2026-12-03 22:25",
+      "likes": 2198,
+      "views": 120650,
+      "summary": "「magic words for better backend」列出 23 个高杠杆后端架构术语（审计日志、本地优先、事件溯源、状态机、控制面/数据面等）。",
+      "url": "https://x.com/swyx/status/2128495811449491895"
+    },
+    {
+      "id": 6,
+      "author": "@dotey",
+      "topic": "中文逐词拆解（原帖 12 词）",
+      "termCount": 12,
+      "publishedAt": "2026-12-04 05:09",
+      "likes": 628,
+      "views": 65315,
+      "summary": "中文区高传播解读帖，将 @poteto 原帖 12 个跨学科术语按游戏手感、界面体验、系统可靠三大类逐一拆解。",
+      "url": "https://x.com/dotey/status/2128597439124746602"
+    },
+    {
+      "id": 7,
+      "author": "@BentoBoiNFT",
+      "topic": "内容创作、视频剪辑与增长漏斗",
+      "termCount": 14,
+      "publishedAt": "2026-12-16 21:25",
+      "likes": 398,
+      "views": 22970,
+      "summary": "面向 YouTube、X 与短视频创作者的 AI 提示词词库，涵盖包装、脚本钩子、留存分析、剪辑手法、X 增长与变现漏斗。",
+      "url": "https://x.com/BentoBoiNFT/status/2133191665066390010"
+    },
+    {
+      "id": 8,
+      "author": "@johnbai",
+      "topic": "格斗游戏高阶机制",
+      "termCount": 2,
+      "publishedAt": "2026-12-07 05:17",
+      "likes": 292,
+      "views": 20557,
+      "summary": "跟风 @poteto 句式列出格斗游戏（Melee 等）核心操作与博弈机制术语（wavedash、L-cancel、whiff punish 等）。",
+      "url": "https://x.com/johnbai/status/2129686570890670538"
+    },
+    {
+      "id": 9,
+      "author": "@superlinear_fm",
+      "topic": "Coding Agent 工程与设计词汇",
+      "termCount": 13,
+      "publishedAt": "2026-12-10 01:53",
+      "likes": 159,
+      "views": 26721,
+      "summary": "播客整理 @poteto、@swyx 等人的 13 个高杠杆工程词（九宫格缩放、蓝绿部署、黄金快照测试、Parse don't validate 等）。",
+      "url": "https://x.com/superlinear_fm/status/2130722441203012027"
+    },
+    {
+      "id": 10,
+      "author": "@Hamburgerai",
+      "topic": "中文 X Article（51 个专家咒语汇总）",
+      "termCount": 51,
+      "publishedAt": "2026-12-15 10:46",
+      "likes": 113,
+      "views": 12145,
+      "summary": "中文长文系统整合 @poteto 原帖 12 词、28 个游戏词与 Superlinear 13 个工程词（去重后 51 词），并附 3 步翻译法。",
+      "url": "https://x.com/Hamburgerai/status/2132668595100627443"
+    },
+    {
+      "id": 11,
+      "author": "@AdiPolak",
+      "topic": "Agentic Systems 智能体架构",
+      "termCount": 18,
+      "publishedAt": "2026-12-04 12:35",
+      "likes": 103,
+      "views": 4769,
+      "summary": "引用 @swyx 衍生出 24 个智能体系统核心词汇（Context Engineering、Agent Harness、Durable Execution、MCP/A2A 等）。",
+      "url": "https://x.com/AdiPolak/status/2128709701986910415"
+    },
+    {
+      "id": 12,
+      "author": "@techwith_ram",
+      "topic": "AI 产品开发全栈词库",
+      "termCount": 29,
+      "publishedAt": "2026-12-06 15:19",
+      "likes": 101,
+      "views": 5065,
+      "summary": "响应 Lauren 原帖，系统梳理 AI 产品开发八大模块术语：Prompting、上下文工程、RAG、Agent 工具调用、评测、可靠性、安全与成本。",
+      "url": "https://x.com/techwith_ram/status/2129475692664672516"
+    },
+    {
+      "id": 13,
+      "author": "@yunhaojiao",
+      "topic": "软件测试与质量工程",
+      "termCount": 7,
+      "publishedAt": "2026-12-04 01:24",
+      "likes": 18,
+      "views": 128,
+      "summary": "「magic words for better tests」列出 10 个让 AI 写出真正有效测试的工程术语（变异测试、属性测试、蜕变测试等）。",
+      "url": "https://x.com/yunhaojiao/status/2128540832974410088"
+    },
+    {
+      "id": 14,
+      "author": "@takuya_stmn",
+      "topic": "前端与 UX 交互词汇（日语区）",
+      "termCount": 4,
+      "publishedAt": "2026-12-14 18:54",
+      "likes": 4,
+      "views": 474,
+      "summary": "引用 @poteto 原帖分享前端/UX 关键交互术语（Safe Triangle、Optimistic UI、Empty state、Async React）。",
+      "url": "https://x.com/takuya_stmn/status/2132429116746191009"
+    },
+    {
+      "id": 15,
+      "author": "@joyalexo",
+      "topic": "前端 UI 视觉与动效词库系列",
+      "termCount": 7,
+      "publishedAt": "2026-12-04 03:52",
+      "likes": 4,
+      "views": 61,
+      "summary": "连载「ui vocabulary for your coding agent」系列，分享 7 个精准 UI 视觉与动效词（遮罩文字显现、体积光、交错入场、毛玻璃、色差等）。",
+      "url": "https://x.com/joyalexo/status/2128578142784684135"
+    },
+    {
+      "id": 16,
+      "author": "@_saranshbarua",
+      "topic": "平面版式与视觉艺术风格",
+      "termCount": 7,
+      "publishedAt": "2026-12-03 14:36",
+      "likes": 2,
+      "views": 122,
+      "summary": "引用 @poteto 原帖列出 10 个设计/艺术领域高频视觉词汇（编辑部排版、孔版印刷、瑞士网格、包豪斯、等距视角等）。",
+      "url": "https://x.com/_saranshbarua/status/2128377772963930548"
+    },
+    {
+      "id": 17,
+      "author": "@MeowVibecoding0",
+      "topic": "Web UI 常见交互状态",
+      "termCount": 4,
+      "publishedAt": "2026-12-04 01:23",
+      "likes": 0,
+      "views": 12,
+      "summary": "围绕 @poteto 原帖补充 6 个 Web 应用高频 UI 状态术语（空状态、骨架屏、行内校验、二次确认、撤销、限流）。",
+      "url": "https://x.com/MeowVibecoding0/status/2128540572688544005"
+    },
+    {
+      "id": 18,
+      "author": "@imaddotmd",
+      "topic": "UX 信息架构与技术写作",
+      "termCount": 9,
+      "publishedAt": "2026-12-04 01:41",
+      "likes": 0,
+      "views": 10,
+      "summary": "回复 @poteto 补充 9 个认知负荷与技术文档架构术语（倒金字塔、任务分析、极简主义文档、单一数据源等）。",
+      "url": "https://x.com/imaddotmd/status/2128545278063976655"
+    },
+    {
+      "id": 19,
+      "author": "@klntsky",
+      "topic": "进阶分布式系统与数据库设计",
+      "termCount": 2,
+      "publishedAt": "2026-12-04 14:54",
+      "likes": 0,
+      "views": 34,
+      "summary": "引用 @swyx 补充 15 个硬核分布式存储与一致性边界词（Warm rollback、Shadow quorum、Leaseback 等）。",
+      "url": "https://x.com/klntsky/status/2128744658377343271"
+    },
+    {
+      "id": 20,
+      "author": "@wleatherman9",
+      "topic": "AI 搜索与 GEO 优化",
+      "termCount": 5,
+      "publishedAt": "2026-12-04 21:06",
+      "likes": 0,
+      "views": 46,
+      "summary": "「magic words for better AI search」列出 13 个面向大模型搜索优化的词（Query fan out、llms.txt、Schema markup 等）。",
+      "url": "https://x.com/wleatherman9/status/2128838340908581002"
+    },
+    {
+      "id": 21,
+      "author": "@ctx_free",
+      "topic": "FPS 射击战术与身法机制",
+      "termCount": 1,
+      "publishedAt": "2026-12-08 02:54",
+      "likes": 0,
+      "views": 13,
+      "summary": "跟风原帖句式列出 12 个战术射击游戏机制词汇（急停、压枪转移、小身位试探、连跳等）。",
+      "url": "https://x.com/ctx_free/status/2130013021955391985"
+    },
+    {
+      "id": 22,
+      "author": "@peter_trost",
+      "topic": "产品设计「Learn new words」连载",
+      "termCount": 5,
+      "publishedAt": "2026-12-17 04:50",
+      "likes": 0,
+      "views": 69,
+      "summary": "连载 Learn new words #1-#6 系列，逐词拆解产品设计高阶概念（Stored value、Feedforward、Cooperative quest、Positive friction）。",
+      "url": "https://x.com/peter_trost/status/2134713979859562787"
+    }
+  ],
+  "terms": [
+    {
+      "id": 1,
+      "slug": "coyote-time",
+      "en": "Coyote time",
+      "zh": "土狼时间",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "角色刚走出平台边缘的极短宽限期内（约 80-150ms），按跳跃仍可起跳，消除边缘起跳失败的挫败感。",
+      "promptExample": "给平台跳跃加上 120ms 的 coyote time，玩家离开边缘瞬间按跳依然能正常起跳。",
+      "mentions": 6,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@superlinear_fm",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "平台跳跃",
+        "手感宽限",
+        "边缘起跳"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "coyote-time",
+        "caption": "离开平台边缘后 120ms 内仍可起跳"
+      }
+    },
+    {
+      "id": 2,
+      "slug": "hitstop",
+      "en": "Hitstop",
+      "zh": "顿帧 / 卡肉",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "攻击命中瞬间刻意定格画面 2-5 帧，制造打击「砍进肉里」的重量感与力量反馈。",
+      "promptExample": "重击命中敌人时加入 4 帧 hitstop 顿帧和轻微屏幕震动，增强打击手感。",
+      "mentions": 4,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "打击感",
+        "定格帧",
+        "力量反馈"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "hitstop",
+        "caption": "命中瞬间定格 4 帧制造重量感"
+      }
+    },
+    {
+      "id": 3,
+      "slug": "impact-frame",
+      "en": "Impact frame",
+      "zh": "冲击帧",
+      "domain": "game-feel",
+      "kind": "visual-style",
+      "summary": "重击或爆发瞬间插入 1-2 帧高对比黑白剪影或反色闪光帧，瞬间拉满视觉张力与爆发力。",
+      "promptExample": "大招斩击命中瞬间插入 2 帧黑白高对比 impact frame，突出爆发冲击感。",
+      "mentions": 4,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "爆发帧",
+        "剪影反差",
+        "打击张力"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "impact-frame",
+        "caption": "单次高对比冲击帧（安全不频闪）"
+      }
+    },
+    {
+      "id": 4,
+      "slug": "input-buffering",
+      "en": "Input buffering",
+      "zh": "输入缓冲",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "在落地前或前摇/后摇结束前提前按键，系统短暂记住指令并在可执行瞬间自动触发，消除手感发粘。",
+      "promptExample": "为跳跃和闪避加上 150ms 的 input buffering，落地前提前按键也能无缝触发。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "按键缓冲",
+        "连招顺滑",
+        "响应速度"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "input-buffering",
+        "caption": "落地前 150ms 预按自动触发跳跃"
+      }
+    },
+    {
+      "id": 5,
+      "slug": "favor-the-shooter",
+      "en": "Favor the shooter",
+      "zh": "偏向射击者判定",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "联机射击延迟补偿策略：只要开枪者本地屏幕上瞄准命中，服务器即判定命中，减少延迟带来的空枪感。",
+      "promptExample": "多人射击的命中判定采用 favor the shooter 策略并配合回溯校验，减少高延迟空枪。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "联机射击",
+        "延迟补偿",
+        "判定策略"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "compensation",
+        "labels": [
+          "开枪者视角",
+          "回溯校验",
+          "服务器判定"
+        ],
+        "metric": "RTT 120ms 补偿",
+        "beforeLabel": "纯服务器时间易空枪",
+        "afterLabel": "本地命中即回溯判中"
+      }
+    },
+    {
+      "id": 6,
+      "slug": "bullet-magnetism",
+      "en": "Bullet magnetism",
+      "zh": "子弹磁吸",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "准星轻微偏离目标时，子弹轨迹在极小角度内自动向敌人微调吸附，提升快节奏或手柄射击爽感。",
+      "promptExample": "给手柄和快节奏射击模式加入轻微 bullet magnetism，让边缘擦过的子弹更易命中。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "射击手感",
+        "手柄辅助",
+        "弹道吸附"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "bullet-magnetism",
+        "caption": "小角度偏移自动向目标中心微调吸附"
+      }
+    },
+    {
+      "id": 7,
+      "slug": "hit-confirmation",
+      "en": "Hit confirmation",
+      "zh": "命中确认反馈",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "攻击命中瞬间叠加准星变色/扩散、清脆音效、伤害跳字与受击闪白等多感官反馈。",
+      "promptExample": "补齐 hit confirmation 反馈链：命中时准星变红跳动、触发清脆音效并弹出伤害数字。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "命中反馈",
+        "击杀提示",
+        "多通道"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "trajectory",
+        "labels": [
+          "命中准星",
+          "叉标闪亮",
+          "音效确认",
+          "伤害跳字"
+        ],
+        "metric": "4 通道 < 30ms",
+        "beforeLabel": "仅扣血条难以察觉",
+        "afterLabel": "声光数字同步确认"
+      }
+    },
+    {
+      "id": 8,
+      "slug": "air-strafing",
+      "en": "Air strafing",
+      "zh": "空中变向 / 空中控制",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "角色起跳滞空时仍允许微调方向甚至借力加速，提升跑酷与动作游戏的操作上限。",
+      "promptExample": "优化跳跃物理，加入平滑的 air strafing 空中控制，避免起跳后轨迹完全锁死。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "空中控制",
+        "身法操作",
+        "轨迹微调"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "strafe",
+        "labels": [
+          "起跳初速",
+          "空中侧移",
+          "转向弧线"
+        ],
+        "metric": "可微调落点",
+        "beforeLabel": "起跳后锁死抛物线",
+        "afterLabel": "空中叠加侧向加速弧"
+      }
+    },
+    {
+      "id": 9,
+      "slug": "momentum-preservation",
+      "en": "Momentum preservation",
+      "zh": "动量保持",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "在跳跃、滑铲、钩索、冲刺等动作切换时保留原有速度惯性，不生硬归零，让连招行云流水。",
+      "promptExample": "滑铲接跳跃时做好 momentum preservation，保留滑铲初速度而不是重置水平速度。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "动量延续",
+        "跑酷节奏",
+        "物理惯性"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "momentum",
+        "labels": [
+          "滑铲加速",
+          "跳台衔接",
+          "速度保留"
+        ],
+        "metric": "速度保留 ≥ 88%",
+        "beforeLabel": "动作切换速度清零",
+        "afterLabel": "惯性顺滑延续至下段"
+      }
+    },
+    {
+      "id": 10,
+      "slug": "weight-transfer",
+      "en": "Weight transfer",
+      "zh": "重心转移",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "加速、刹车、急停或转向时模拟物理重心前倾/后仰/侧倾，消除角色或载具像纸片飘的塑料感。",
+      "promptExample": "给赛车和角色急停加入 weight transfer 物理反馈，刹车时车头下沉、过弯时车身侧倾。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "惯性表现",
+        "角色重量",
+        "起步刹车"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "momentum",
+        "labels": [
+          "前倾蓄力",
+          "高速奔跑",
+          "急停回压"
+        ],
+        "metric": "重心偏移 18°",
+        "beforeLabel": "匀速滑行无质量感",
+        "afterLabel": "启停可见倾角与回弹"
+      }
+    },
+    {
+      "id": 11,
+      "slug": "drift-forgiveness",
+      "en": "Drift forgiveness",
+      "zh": "漂移容错",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "街机赛车过弯漂移时在底层平滑修正车身角度与抓地力，防打滑失控，兼顾帅气与易上手。",
+      "promptExample": "调整赛车物理并加入 drift forgiveness，过弯角度略大时自动辅助回正而不是直接撞墙。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "赛车手感",
+        "漂移容错",
+        "入弯修正"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "correction",
+        "labels": [
+          "偏早入弯",
+          "轨迹容错带",
+          "自动顺轨"
+        ],
+        "metric": "弯道容错 ±12°",
+        "beforeLabel": "稍偏即撞墙失速",
+        "afterLabel": "吸附最优出弯切线"
+      }
+    },
+    {
+      "id": 12,
+      "slug": "active-ragdolls",
+      "en": "Active ragdolls",
+      "zh": "主动布娃娃物理",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "角色受击或跌倒时，物理引擎模拟的同时骨骼仍会主动发力撑地或保持平衡，比纯软塌塌倒地真实得多。",
+      "promptExample": "受击倒地效果改用 active ragdolls，角色被撞飞后会尝试伸手撑地并顺势翻滚起身。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "布娃娃",
+        "物理融合",
+        "受力反应"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "trajectory",
+        "labels": [
+          "骨骼动画",
+          "外力冲击",
+          "物理接管",
+          "起身恢复"
+        ],
+        "metric": "动画/物理混合",
+        "beforeLabel": "僵硬播放受击动画",
+        "afterLabel": "关节随受力真实反馈"
+      }
+    },
+    {
+      "id": 13,
+      "slug": "systemic-interactions",
+      "en": "Systemic interactions",
+      "zh": "系统性交互 / 涌现规则",
+      "domain": "game-feel",
+      "kind": "pattern",
+      "summary": "不靠脚本写死剧情，而是给物体赋予火、水、电、风等底层属性，让规则自由组合涌现玩法。",
+      "promptExample": "用 systemic interactions 设计场景道具：火可点燃木箱、水可导电并灭火，让规则自然组合。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "涌现玩法",
+        "元素交互",
+        "开放世界"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "cycle",
+        "nodes": [
+          "火焰",
+          "草地引燃",
+          "上升气流",
+          "滑翔升空"
+        ],
+        "metric": "规则组合 > 10 种",
+        "highlightIndex": 2
+      }
+    },
+    {
+      "id": 14,
+      "slug": "silhouette-readability",
+      "en": "Silhouette readability",
+      "zh": "剪影辨识度",
+      "domain": "game-feel",
+      "kind": "visual-style",
+      "summary": "即使把角色涂成纯黑只看轮廓，玩家依然能一眼分辨敌我、职业与武器类型。",
+      "promptExample": "优化角色与敌人造型以提高 silhouette readability，混战中仅靠轮廓就能区分近战与远程怪。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "剪影识别",
+        "角色设计",
+        "可读性"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "silhouette",
+        "labels": [
+          "纯黑轮廓",
+          "武器特征",
+          "敌我区分"
+        ],
+        "metric": "150ms 内识别",
+        "focusNote": "去掉贴图仍可一眼辨认角色职业与动作"
+      }
+    },
+    {
+      "id": 15,
+      "slug": "the-40-second-rule",
+      "en": "The 40 second rule",
+      "zh": "开放世界 40 秒规则",
+      "domain": "game-feel",
+      "kind": "principle",
+      "summary": "玩家朝任意方向探索时，每隔约 40 秒视野中就应出现新的兴趣点、事件或地标，避免跑图枯燥。",
+      "promptExample": "按 the 40 second rule 排布地图兴趣点密度，确保玩家跑图不到 40 秒就能看到新目标。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "开放世界",
+        "探索节奏",
+        "兴趣点"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "cycle",
+        "nodes": [
+          "起点出发",
+          "20s 视线吸引",
+          "40s 到达事件",
+          "发现新目标"
+        ],
+        "metric": "≤ 40s 一次惊喜",
+        "highlightIndex": 2
+      }
+    },
+    {
+      "id": 16,
+      "slug": "visual-weenies",
+      "en": "Visual weenies",
+      "zh": "视觉引导物 / 地标磁铁",
+      "domain": "game-feel",
+      "kind": "principle",
+      "summary": "在远处放置醒目地标（高塔、发光巨树、废墟），不画任务箭头也能自然吸引玩家前往探索。",
+      "promptExample": "在主线终点放置一座发光高塔作为 visual weenie，不用小地图箭头也能自然引导玩家方向。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "地标引导",
+        "关卡构图",
+        "视觉磁铁"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "landmark",
+        "labels": [
+          "玩家位置",
+          "中景路标",
+          "高塔地标"
+        ],
+        "metric": "免箭头自然导流",
+        "focusNote": "用高大发光地标在视线尽头吸引玩家自发前往"
+      }
+    },
+    {
+      "id": 17,
+      "slug": "sightlines",
+      "en": "Sightlines",
+      "zh": "视线规划",
+      "domain": "game-feel",
+      "kind": "principle",
+      "summary": "通过建筑与地形刻意控制视野走廊，既防止狙击点通杀全图，又能制造转角遇奇观的构图震撼。",
+      "promptExample": "重新规划关卡 sightlines，避免出生点被远距离直接架枪，并在转角处留出地标全景视野。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "视线构图",
+        "关卡引导",
+        "景深层次"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "sightline",
+        "labels": [
+          "前景门框",
+          "光带指引",
+          "关键入口"
+        ],
+        "metric": "3 秒锁定目标",
+        "focusNote": "借助道路、光柱与开口结构把视线自然汇向出口"
+      }
+    },
+    {
+      "id": 18,
+      "slug": "diegetic-ui",
+      "en": "Diegetic UI",
+      "zh": "叙事内 UI",
+      "domain": "game-feel",
+      "kind": "visual-style",
+      "summary": "把血条、弹药、地图等状态融进世界内的真实物体（如背甲光条、枪身屏幕），告别遮挡画面的悬浮贴片。",
+      "promptExample": "撤掉屏幕四角的 HUD 面板，改用 diegetic UI：把余弹数显示在枪身侧面，血量用背甲光条表示。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "叙事内UI",
+        "沉浸感",
+        "空间界面"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "diegetic",
+        "labels": [
+          "背包灯条",
+          "武器弹显",
+          "角色表盘"
+        ],
+        "metric": "零悬浮 HUD 遮挡",
+        "focusNote": "把血量、弹药、任务线直接融入角色装备与世界材质"
+      }
+    },
+    {
+      "id": 19,
+      "slug": "invisible-tutorial",
+      "en": "Invisible tutorial",
+      "zh": "隐形教程",
+      "domain": "game-feel",
+      "kind": "principle",
+      "summary": "不弹烦人的新手引导弹窗，通过安全可控的关卡地形布局让玩家在尝试中自然学会核心操作。",
+      "promptExample": "删掉开场文字教学弹窗，设计一段 invisible tutorial 关卡，让玩家跳过小沟自然掌握冲刺跳。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "隐形教程",
+        "关卡设计",
+        "做中学"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "tutorial",
+        "labels": [
+          "安全首遇",
+          "无字暗示",
+          "实战巩固"
+        ],
+        "metric": "0 弹窗教学",
+        "focusNote": "先让玩家在安全沟壑试跳一次，再逐渐抬高挑战"
+      }
+    },
+    {
+      "id": 20,
+      "slug": "loot-gradient",
+      "en": "Loot gradient",
+      "zh": "战利品梯度",
+      "domain": "game-feel",
+      "kind": "pattern",
+      "summary": "掉落物按稀有度分级（白/绿/蓝/紫/橙）并搭配递进光效与音效，持续给玩家变强的阶梯感。",
+      "promptExample": "为掉落装备设计清晰的 loot gradient，不同稀有度配差异化光柱、音效与属性词条数量。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "战利品",
+        "稀有度阶梯",
+        "成长反馈"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "reward-curve",
+        "nodes": [
+          "普通",
+          "精良",
+          "稀有",
+          "史诗",
+          "传说"
+        ],
+        "metric": "5 阶色标与光柱",
+        "highlightIndex": 4
+      }
+    },
+    {
+      "id": 21,
+      "slug": "variable-ratio-rewards",
+      "en": "Variable ratio rewards",
+      "zh": "变比率奖励",
+      "domain": "game-feel",
+      "kind": "principle",
+      "summary": "以不可预测的随机概率发放高价值奖励，比固定次数必得更能维持长期探索与刷图动力。",
+      "promptExample": "宝箱掉落采用 variable ratio rewards 机制，搭配稀缺惊喜掉落提升重复游玩吸引力。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "变比率奖励",
+        "心理学",
+        "期待感"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "reward-curve",
+        "nodes": [
+          "第1次",
+          "第3次",
+          "第4次惊喜",
+          "第7次",
+          "第9次爆发"
+        ],
+        "metric": "随机峰值强化期待",
+        "highlightIndex": 2
+      }
+    },
+    {
+      "id": 22,
+      "slug": "pity-timer",
+      "en": "Pity timer",
+      "zh": "保底计时器",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "记录玩家连续未获得高稀有度奖励的次数，达到阈值时强制出货，防止极端非酋体验导致弃坑。",
+      "promptExample": "给抽卡和 Boss 掉落加上 pity timer 保底机制，连续 30 次未出稀有物品后概率递升直至必出。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "保底机制",
+        "概率曲线",
+        "防非酋"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "pity",
+        "nodes": [
+          "基础概率",
+          "连续未中累加",
+          "软保底抬升",
+          "硬保底必出"
+        ],
+        "metric": "90 抽硬保底",
+        "highlightIndex": 3
+      }
+    },
+    {
+      "id": 23,
+      "slug": "economy-sink",
+      "en": "Economy sink",
+      "zh": "经济回收口",
+      "domain": "game-feel",
+      "kind": "pattern",
+      "summary": "设计修理费、洗词条、交易税等货币消耗池吸收多余金币，防止游戏后期货币贬值与通胀崩盘。",
+      "promptExample": "在游戏经济系统里加入装备强化和交易税等 economy sink，平衡后期金币产出与消耗。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "经济平衡",
+        "通胀控制",
+        "资源回收"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "sink",
+        "nodes": [
+          "产出金币",
+          "玩家持有",
+          "修理/洗练消耗",
+          "系统回收"
+        ],
+        "metric": "净通胀 ≈ 0%",
+        "highlightIndex": 2
+      }
+    },
+    {
+      "id": 24,
+      "slug": "encumbrance",
+      "en": "Encumbrance",
+      "zh": "负重系统",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "通过背包重量或容量限制，迫使玩家在「贪心多捡」与「轻装保命撤离」之间做策略取舍。",
+      "promptExample": "为搜打撤玩法引入 encumbrance 负重系统，超重后移速递减并增加耐力消耗。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "负重管理",
+        "取舍博弈",
+        "移速衰减"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "weight",
+        "nodes": [
+          "轻装疾跑",
+          "标准巡航",
+          "超重减速",
+          "过载停步"
+        ],
+        "metric": "阈值 70% / 100%",
+        "highlightIndex": 2
+      }
+    },
+    {
+      "id": 25,
+      "slug": "rubber-banding",
+      "en": "Rubber banding",
+      "zh": "橡皮筋回拉（难度/网络）",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "在竞速/竞技中动态收窄领先与落后方的差距以保持全程胶着；在网络语境下也指延迟校正导致的瞬移回弹。",
+      "promptExample": "给竞速 AI 加入轻度 rubber banding 保持赛程胶着，同时避免过于明显让玩家觉得作弊。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "动态平衡",
+        "追赶机制",
+        "竞速体验"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "rubber-band",
+        "nodes": [
+          "落后触发加速",
+          "接近均势",
+          "领先温和限速"
+        ],
+        "metric": "维持胶着对抗",
+        "highlightIndex": 1
+      }
+    },
+    {
+      "id": 26,
+      "slug": "oneshot-protection",
+      "en": "Oneshot protection",
+      "zh": "一击保护 / 防暴毙机制",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "玩家处于健康高血量状态吃到秒杀级伤害时，强制保留 1 点血并给短暂无敌帧，避免莫名暴毙。",
+      "promptExample": "加入 oneshot protection：血量高于 80% 时受到致命伤强制留 1 HP 并触发 0.5 秒无敌。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "防暴毙",
+        "容错保护",
+        "低血翻盘"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "shield",
+        "nodes": [
+          "高血满额伤害",
+          "致死打击来袭",
+          "锁血 1HP 护盾",
+          "短无敌撤离"
+        ],
+        "metric": "0.8s 锁血保护",
+        "highlightIndex": 2
+      }
+    },
+    {
+      "id": 27,
+      "slug": "ai-director",
+      "en": "AI director",
+      "zh": "AI 导演系统",
+      "domain": "game-feel",
+      "kind": "pattern",
+      "summary": "后台实时监测玩家血量、弹药与紧张度，动态调控刷怪节奏与补给投放，制造张弛有度的心流体验。",
+      "promptExample": "实现一个轻量化 AI director，根据玩家剩余血量与击杀效率动态调节下一波敌人强度与补给。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "AI导演",
+        "动态难度",
+        "情绪节奏"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "director",
+        "nodes": [
+          "搜集喘息",
+          "试探升温",
+          "高潮尸潮",
+          "回落休整"
+        ],
+        "metric": "心流波浪调度",
+        "highlightIndex": 2
+      }
+    },
+    {
+      "id": 28,
+      "slug": "screen-shake-trauma",
+      "en": "Screen shake / trauma",
+      "zh": "屏幕震动与创伤值",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "用衰减的「创伤值」驱动相机位移与旋转抖动，比固定抖动更有爆炸与重击的物理质感。",
+      "promptExample": "用 trauma 驱动的 screen shake 替代固定抖动，爆炸越近创伤值越高并按平方平滑衰减。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "屏幕震动",
+        "创伤值",
+        "打击衰减"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "screen-shake",
+        "caption": "点击叠加 trauma，以平方曲线自然衰减"
+      }
+    },
+    {
+      "id": 29,
+      "slug": "camera-lead-look-ahead",
+      "en": "Camera lead / look-ahead",
+      "zh": "相机前瞻",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "镜头根据角色移动方向提前向行进前方偏移，让玩家看清前方地形与敌人，避免跑图撞墙。",
+      "promptExample": "给 2D 横版跟随镜头加上 camera lead，角色朝右加速时镜头平滑向右前方预留 20% 视野。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "相机前瞻",
+        "视野预留",
+        "运动构图"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "camera-lead",
+        "labels": [
+          "角色锚点",
+          "移动方向",
+          "前瞻偏移"
+        ],
+        "metric": "前方多留 25% 视野",
+        "focusNote": "相机按速度向量轻微前移，提前暴露前方陷阱与敌人"
+      }
+    },
+    {
+      "id": 30,
+      "slug": "apex-hang-gravity-modulation",
+      "en": "Apex hang / gravity modulation",
+      "zh": "跳跃顶点滞空与重力调制",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "跳跃接近最高点时短暂降低重力、下落时加大重力，让跳跃曲线更干脆可控而非漂浮。",
+      "promptExample": "优化跳跃手感：加入 apex hang 在最高点略微减缓重力，松开跳跃键或下落时加倍重力。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "滞空手感",
+        "重力曲线",
+        "平台跳跃"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "trajectory",
+        "labels": [
+          "上升加速",
+          "顶点低重力",
+          "急速下落"
+        ],
+        "metric": "顶点重力 ×0.45",
+        "beforeLabel": "对称抛物线显飘忽",
+        "afterLabel": "顶点停顿下落更干脆"
+      }
+    },
+    {
+      "id": 31,
+      "slug": "corner-correction",
+      "en": "Corner correction",
+      "zh": "顶角边缘修正",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "角色向上跳跃时头部仅轻微擦到天花板边角，自动向侧方滑开几像素而不被生硬撞停。",
+      "promptExample": "给平台跳跃角色加上 corner correction，头顶只蹭到障碍物边缘 4 像素时自动滑过不卡头。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "边缘修正",
+        "撞顶滑开",
+        "流畅跳跃"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "correction",
+        "labels": [
+          "顶角擦碰",
+          "自动微移",
+          "顺畅上升"
+        ],
+        "metric": "容错偏移 6–10px",
+        "beforeLabel": "擦到 2px 即撞停坠落",
+        "afterLabel": "自动推开边缘继续起跳"
+      }
+    },
+    {
+      "id": 32,
+      "slug": "animation-cancelling",
+      "en": "Animation cancelling",
+      "zh": "动作取消",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "允许玩家在攻击后摇阶段通过闪避、跳跃或连招打断当前动画，大幅提升动作响应速度。",
+      "promptExample": "在攻击命中后的后摇帧开放 animation cancelling，允许玩家立刻用闪避或跳跃打断收招。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "动作取消",
+        "连招流畅",
+        "后摇打断"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "cancel",
+        "labels": [
+          "前摇",
+          "生效帧",
+          "可取消后摇",
+          "闪避衔接"
+        ],
+        "metric": "省去 180ms 僵直",
+        "beforeLabel": "必须播完收刀动画",
+        "afterLabel": "命中后立即闪避接招"
+      }
+    },
+    {
+      "id": 33,
+      "slug": "squash-and-stretch",
+      "en": "Squash and stretch",
+      "zh": "挤压与拉伸",
+      "domain": "game-feel",
+      "kind": "visual-style",
+      "summary": "起跳拉长、落地压扁的经典动画弹性变形，让角色与按钮瞬间拥有生命力与弹性。",
+      "promptExample": "给角色起跳和落地加上 subtle 的 squash and stretch 缩放弹性，让动作不再僵硬。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "挤压拉伸",
+        "体积守恒",
+        "动画十二原则"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "squash-stretch",
+        "caption": "起跳拉长、落地压扁，面积保持恒定"
+      }
+    },
+    {
+      "id": 34,
+      "slug": "juice",
+      "en": "Juice",
+      "zh": "游戏果汁感 / 丰盈反馈",
+      "domain": "game-feel",
+      "kind": "principle",
+      "summary": "把粒子特效、微震动、弹性形变、音效与光效叠在一起，让每一次微小交互都充满愉悦的物理反馈。",
+      "promptExample": "给得分、消除和按钮点击增加更多 juice：叠加粒子迸发、数字弹跳与音高递增的音效。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "果汁感",
+        "多重反馈",
+        "打磨细节"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "cycle",
+        "nodes": [
+          "粒子迸发",
+          "音效上扬",
+          "微震缩放",
+          "余韵闪光"
+        ],
+        "metric": "反馈叠加不喧宾",
+        "highlightIndex": 0
+      }
+    },
+    {
+      "id": 35,
+      "slug": "core-loop",
+      "en": "Core loop",
+      "zh": "核心玩法循环",
+      "domain": "game-feel",
+      "kind": "pattern",
+      "summary": "玩家每秒/每分钟重复执行的最核心行为闭环（如探索→战斗→掉落→变强），决定游戏是否好玩。",
+      "promptExample": "先聚焦打磨 30 秒内的 core loop，确保移动、攻击、拾取与升级反馈形成完整闭环。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "核心循环",
+        "玩法骨架",
+        "成长动机"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "cycle",
+        "nodes": [
+          "明确目标",
+          "挑战行动",
+          "即时奖励",
+          "升级解锁"
+        ],
+        "metric": "30 秒内闭环体验",
+        "highlightIndex": 1
+      }
+    },
+    {
+      "id": 36,
+      "slug": "client-side-prediction",
+      "en": "Client-side prediction",
+      "zh": "客户端预测",
+      "domain": "game-feel",
+      "kind": "pattern",
+      "summary": "多人联机中客户端不等服务器回包就先本地执行移动与动作，事后再与权威服务器对齐，消除操作延迟。",
+      "promptExample": "联机移动采用 client-side prediction 搭配 server reconciliation，本地操作零延迟且状态一致。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "客户端预测",
+        "联机同步",
+        "零延迟手感"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "prediction",
+        "tracks": [
+          "本地输入",
+          "客户端预测",
+          "服务端权威"
+        ],
+        "marker": "即时位移",
+        "metric": "感知延迟 ≈ 0ms"
+      }
+    },
+    {
+      "id": 37,
+      "slug": "rollback-netcode",
+      "en": "Rollback netcode",
+      "zh": "回滚网络代码",
+      "domain": "game-feel",
+      "kind": "pattern",
+      "summary": "动作/格斗联机技术：本地先按预测输入推进帧，收到远端真实输入有偏差时瞬间回滚并重演至当前帧。",
+      "promptExample": "双人实时对战采用 rollback netcode，在 100ms 延迟下依然保持本地零输入延迟的手感。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "回滚网码",
+        "格斗联机",
+        "快照重演"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "rollback",
+        "tracks": [
+          "本地帧流",
+          "远端迟到输入",
+          "回滚重演"
+        ],
+        "marker": "回退 3 帧",
+        "metric": "无卡顿强同步"
+      }
+    },
+    {
+      "id": 38,
+      "slug": "wavedash",
+      "en": "Wavedash",
+      "zh": "波浪滑步",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "格斗游戏中通过贴地斜向空中闪避转化为高速地面滑行的进阶身法，极大扩展微调站位与拉扯空间。",
+      "promptExample": "在平台格斗移动系统里支持 wavedash 物理惯性，斜向贴地闪避时保留水平滑行速度。",
+      "mentions": 1,
+      "authors": [
+        "@johnbai"
+      ],
+      "sourceUrl": "https://x.com/johnbai/status/2129686570890670538",
+      "tags": [
+        "波浪滑步",
+        "格斗技巧",
+        "物理利用"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "wavedash",
+        "labels": [
+          "短跳起手",
+          "斜下空闪",
+          "贴地滑冲"
+        ],
+        "metric": "高速微移取消",
+        "beforeLabel": "普通步行起停缓慢",
+        "afterLabel": "借地面摩擦转为滑冲"
+      }
+    },
+    {
+      "id": 39,
+      "slug": "whiff-punish",
+      "en": "Whiff punish",
+      "zh": "挥空惩罚",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "利用精准距离控制诱使对手攻击打空，在其收招硬直窗口内迅速反击的格斗博弈机制。",
+      "promptExample": "调整招式收招硬直与受击判定框，让玩家可以通过拉扯身位打出清晰的 whiff punish。",
+      "mentions": 1,
+      "authors": [
+        "@johnbai"
+      ],
+      "sourceUrl": "https://x.com/johnbai/status/2129686570890670538",
+      "tags": [
+        "挥空惩罚",
+        "立回博弈",
+        "风险收益"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "whiff",
+        "labels": [
+          "对手空挥",
+          "后摇破绽窗",
+          "反击命中"
+        ],
+        "metric": "破绽窗口 240ms",
+        "beforeLabel": "乱挥招式无惩罚成本",
+        "afterLabel": "落空暴露可反打硬直"
+      }
+    },
+    {
+      "id": 40,
+      "slug": "counter-strafe",
+      "en": "Counter-strafe",
+      "zh": "急停反拉",
+      "domain": "game-feel",
+      "kind": "mechanism",
+      "summary": "FPS 中在横向移动时轻点反方向键瞬间抵消惯性归零，从而立刻获得最高射击精准度的机制。",
+      "promptExample": "给 FPS 移动手感加入清晰的惯性衰减与 counter-strafe 急停机制，急停瞬间恢复首发精准度。",
+      "mentions": 1,
+      "authors": [
+        "@ctx_free"
+      ],
+      "sourceUrl": "https://x.com/ctx_free/status/2130013021955391985",
+      "tags": [
+        "急停反拉",
+        "FPS 身法",
+        "精准首枪"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "strafe",
+        "labels": [
+          "横移移动",
+          "反向轻点",
+          "归零急停开火"
+        ],
+        "metric": "弹道散布瞬归 0",
+        "beforeLabel": "惯性滑行子弹飞偏",
+        "afterLabel": "反方向刹停即刻精准"
+      }
+    },
+    {
+      "id": 41,
+      "slug": "perceived-latency",
+      "en": "Perceived latency",
+      "zh": "感知延迟",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "用户主观感受到的等待时间，往往比真实接口耗时更关键；可通过骨架屏、预加载与微反馈大幅降低体感卡顿。",
+      "promptExample": "后端已达瓶颈，请从 perceived latency 角度优化：加入骨架屏、悬停预加载和即时点击微动效。",
+      "mentions": 5,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@techwith_ram",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "感知延迟",
+        "响应速度",
+        "心理预期"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "latency",
+        "beforeTitle": "干等 800ms 空白",
+        "afterTitle": "100ms 内即时反馈",
+        "beforeDetail": "用户怀疑没点中，反复连击",
+        "afterDetail": "先呈现进度与骨架，感觉快 2 倍",
+        "metric": "100ms 瞬时阈值"
+      }
+    },
+    {
+      "id": 42,
+      "slug": "optimistic-ui",
+      "en": "Optimistic UI",
+      "zh": "乐观 UI / 乐观更新",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "用户点击点赞、发送或切换开关时立刻在界面显示成功，不等接口返回；若后端真失败再静默回滚并提示。",
+      "promptExample": "点赞、收藏和评论提交全部改为 optimistic UI，点击瞬间更新界面，接口失败时自动回滚并 Toast 提示。",
+      "mentions": 7,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@techwith_ram",
+        "@takuya_stmn",
+        "@peter_trost",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "乐观更新",
+        "点赞反馈",
+        "失败回滚"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "optimistic-ui",
+        "caption": "先改 UI 状态，失败时自动回滚并提示"
+      }
+    },
+    {
+      "id": 43,
+      "slug": "graceful-degradation",
+      "en": "Graceful degradation",
+      "zh": "优雅降级",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "当断网、设备性能弱、权限受限或第三方接口超时时，不白屏崩溃，而是平滑退回到精简可用的基础体验。",
+      "promptExample": "给这个组件做好 graceful degradation：WebGL 不可用或接口超时时自动降级为静态卡片和缓存数据。",
+      "mentions": 5,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@techwith_ram",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "优雅降级",
+        "容错体验",
+        "离线可用"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "degradation",
+        "beforeTitle": "接口报错直接白屏",
+        "afterTitle": "降级为只读缓存与重试",
+        "beforeDetail": "单点故障导致整页不可用",
+        "afterDetail": "核心阅读保留，局部温和提示",
+        "metric": "核心链路可用率高"
+      }
+    },
+    {
+      "id": 44,
+      "slug": "progressive-disclosure",
+      "en": "Progressive disclosure",
+      "zh": "渐进式披露",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "首屏只展示最常用核心功能，将低频或复杂高级选项折叠按需展开，避免信息过载吓跑新手。",
+      "promptExample": "按 progressive disclosure 重构设置页：主面板只保留 3 个核心开关，高级参数收进可展开抽屉。",
+      "mentions": 6,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@imaddotmd",
+        "@techwith_ram",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "渐进式披露",
+        "降噪",
+        "信息分层"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "progressive-disclosure",
+        "caption": "高频选项置顶，进阶配置按需展开"
+      }
+    },
+    {
+      "id": 45,
+      "slug": "information-scent",
+      "en": "Information scent",
+      "zh": "信息气味",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "按钮文案、图标、面包屑和微预览给用户的线索清晰度，让用户不用点进去就能准确预判里面的内容。",
+      "promptExample": "优化导航栏和卡片的 information scent，用具体动词文案加状态数量徽标，让用户一眼知道点进去能做什么。",
+      "mentions": 5,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@imaddotmd",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "信息气味",
+        "导航线索",
+        "可点击感"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "scent",
+        "beforeTitle": "抽象标题“更多资源”",
+        "afterTitle": "具体预期“导出 JSON 词库”",
+        "beforeDetail": "用户需猜测点击后会看到什么",
+        "afterDetail": "标题、图标与数字提前预告内容",
+        "metric": "减少无效往返跳转"
+      }
+    },
+    {
+      "id": 46,
+      "slug": "empty-state",
+      "en": "Empty state",
+      "zh": "空状态设计",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "列表尚无数据、搜索无结果或首次进入时的占位界面，应给出友好引导与首要行动按钮，而非一片空白。",
+      "promptExample": "给所有列表和搜索页补齐 empty state：无数据时展示简洁插画、一句说明和「新建第一条」主按钮。",
+      "mentions": 2,
+      "authors": [
+        "@MeowVibecoding0",
+        "@takuya_stmn"
+      ],
+      "sourceUrl": "https://x.com/MeowVibecoding0/status/2128540572688544005",
+      "tags": [
+        "空状态",
+        "引导行动",
+        "零数据"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "empty",
+        "beforeTitle": "冷冰冰一行“暂无数据”",
+        "afterTitle": "说明原因 + 一键清空/新建",
+        "beforeDetail": "新用户不知道下一步该做什么",
+        "afterDetail": "明确提供恢复路径与快捷入口",
+        "metric": "空态转化率提升"
+      }
+    },
+    {
+      "id": 47,
+      "slug": "skeleton-screen",
+      "en": "Skeleton screen",
+      "zh": "骨架屏",
+      "domain": "ui-ux",
+      "kind": "visual-style",
+      "summary": "数据加载时先展示与最终布局一致的灰色脉冲占位轮廓，比孤零零的转圈 loading 更显流畅且防布局抖动。",
+      "promptExample": "把全屏 loading 转圈替换成匹配卡片布局的 skeleton screen，降低等待焦虑并防止 CLS 抖动。",
+      "mentions": 2,
+      "authors": [
+        "@MeowVibecoding0",
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/MeowVibecoding0/status/2128540572688544005",
+      "tags": [
+        "骨架屏",
+        "加载体验",
+        "防布局跳动"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "skeleton-screen",
+        "caption": "先渲染结构轮廓，减少等待焦虑与 CLS"
+      }
+    },
+    {
+      "id": 48,
+      "slug": "inline-validation",
+      "en": "Inline validation",
+      "zh": "行内实时校验",
+      "domain": "ui-ux",
+      "kind": "mechanism",
+      "summary": "用户填写表单失焦或输入时就在字段旁即时提示格式对错，避免全部填完点提交才弹出一堆报错。",
+      "promptExample": "表单改用 inline validation，在字段失焦后立即于输入框下方给出具体修正建议，不要等提交才报错。",
+      "mentions": 1,
+      "authors": [
+        "@MeowVibecoding0"
+      ],
+      "sourceUrl": "https://x.com/MeowVibecoding0/status/2128540572688544005",
+      "tags": [
+        "行内校验",
+        "表单体验",
+        "失焦提示"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "validation",
+        "beforeTitle": "提交整表后顶部报错",
+        "afterTitle": "失焦时字段旁实时提示",
+        "beforeDetail": "用户需来回翻找哪一行填错了",
+        "afterDetail": "错误紧挨输入框并给出修改建议",
+        "metric": "减少 60% 重提次数"
+      }
+    },
+    {
+      "id": 49,
+      "slug": "confirmation-dialog",
+      "en": "Confirmation dialog",
+      "zh": "二次确认弹窗",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "在删除、解绑、清空等高危不可逆操作前弹出明确说明后果的确认框，防止误触酿成事故。",
+      "promptExample": "删除和重置操作加上 confirmation dialog，明确写出受影响的条目数量并把危险按钮标红。",
+      "mentions": 1,
+      "authors": [
+        "@MeowVibecoding0"
+      ],
+      "sourceUrl": "https://x.com/MeowVibecoding0/status/2128540572688544005",
+      "tags": [
+        "二次确认",
+        "防误删",
+        "高危拦截"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "confirm",
+        "beforeTitle": "误点删除立即不可逆",
+        "afterTitle": "默认聚焦取消 + 明确后果",
+        "beforeDetail": "破坏性动作无缓冲极易误伤",
+        "afterDetail": "清楚写出影响对象，安全按钮置默认",
+        "metric": "杜绝误操作损失"
+      }
+    },
+    {
+      "id": 50,
+      "slug": "safe-triangle",
+      "en": "Safe triangle",
+      "zh": "安全三角菜单容错",
+      "domain": "ui-ux",
+      "kind": "mechanism",
+      "summary": "鼠标从父菜单斜向滑向子菜单时，在两者之间构建一个不可见的三角容错区，避免途径其他选项时子菜单意外关闭。",
+      "promptExample": "给多级悬停下拉菜单实现 safe triangle 容错判断，鼠标斜向移入子菜单时不要误触关闭。",
+      "mentions": 1,
+      "authors": [
+        "@takuya_stmn"
+      ],
+      "sourceUrl": "https://x.com/takuya_stmn/status/2132429116746191009",
+      "tags": [
+        "安全三角",
+        "子菜单容错",
+        "悬停轨迹"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "safe-triangle",
+        "caption": "移向子菜单的斜向三角区内保持菜单展开"
+      }
+    },
+    {
+      "id": 51,
+      "slug": "feedforward",
+      "en": "Feedforward",
+      "zh": "前馈提示",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "在用户执行操作「之前」就预览结果或提示会发生什么（区别于操作后的 Feedback 反馈），消除操作不确定性。",
+      "promptExample": "拖拽排序和危险按钮加上 feedforward 预览：松手前先高亮落点占位并提示将影响的范围。",
+      "mentions": 1,
+      "authors": [
+        "@peter_trost"
+      ],
+      "sourceUrl": "https://x.com/peter_trost/status/2134713979859562787",
+      "tags": [
+        "前馈提示",
+        "结果预期",
+        "可预测性"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "feedforward",
+        "beforeTitle": "按钮只写“执行”",
+        "afterTitle": "预告“将生成 184 条词条 JSON”",
+        "beforeDetail": "用户点击前不清楚代价与结果",
+        "afterDetail": "操作前清楚呈现范围、耗时与影响",
+        "metric": "决策信心显著提升"
+      }
+    },
+    {
+      "id": 52,
+      "slug": "positive-friction",
+      "en": "Positive friction",
+      "zh": "正向摩擦",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "在删除、转账、群发等高风险节点刻意引入短暂停顿或输入确认，打断肌肉记忆误操作，提升安全感与信任度。",
+      "promptExample": "给删除工作区操作加入 positive friction，要求输入项目名称并延迟 2 秒启用确认按钮。",
+      "mentions": 1,
+      "authors": [
+        "@peter_trost"
+      ],
+      "sourceUrl": "https://x.com/peter_trost/status/2134713979859562787",
+      "tags": [
+        "正向摩擦",
+        "深思熟虑",
+        "防冲动"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "friction",
+        "beforeTitle": "一键误发无法撤回",
+        "afterTitle": "关键操作加轻度输入校验",
+        "beforeDetail": "过度顺滑反而放大不可逆失误",
+        "afterDetail": "只在真正重要节点增加合理确认",
+        "metric": "误操作大幅下降"
+      }
+    },
+    {
+      "id": 53,
+      "slug": "cognitive-load",
+      "en": "Cognitive load",
+      "zh": "认知负荷",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "用户在理解界面与做决策时消耗的心智带宽；减少无关装饰、合并选项、提供合理默认值可显著降低认知负荷。",
+      "promptExample": "审计这个表单的 cognitive load：删掉重复说明、提供智能默认值，把 12 个字段分组压缩为 3 步。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "认知负荷",
+        "信息密度",
+        "留白降噪"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "cognitive",
+        "beforeTitle": "14 个按钮和弹窗同屏竞争",
+        "afterTitle": "单一视觉主路径与清晰分组",
+        "beforeDetail": "工作记忆超载导致决策瘫痪",
+        "afterDetail": "删去冗余标签，靠留白和层级引导",
+        "metric": "阅读阻力显著降低"
+      }
+    },
+    {
+      "id": 54,
+      "slug": "visual-hierarchy",
+      "en": "Visual hierarchy",
+      "zh": "视觉层级",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "通过字号、字重、对比度、间距与色彩主次，让用户视线自然按「主标题→核心数据→次要操作」顺序流动。",
+      "promptExample": "重构仪表盘的 visual hierarchy：突出 1 个核心 KPI 大数字，弱化辅助标签与边框线条。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "视觉层级",
+        "字号对比",
+        "扫描路径"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "hierarchy",
+        "beforeTitle": "标题正文标签字号全一样",
+        "afterTitle": "主标题、释义、元数据三阶分明",
+        "beforeDetail": "扫一眼找不到核心重点",
+        "afterDetail": "F 型扫读 1 秒锁定核心术语",
+        "metric": "3 阶字重与明度"
+      }
+    },
+    {
+      "id": 55,
+      "slug": "fittss-law",
+      "en": "Fitts's law",
+      "zh": "菲茨定律",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "目标越大、离光标/拇指越近，点击越快越准；高频主操作应放在易触达边缘且具备足够热区尺寸。",
+      "promptExample": "按 Fitts's law 优化移动端操作区：将核心提交按钮放在底部拇指热区且高度不低于 48px。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "菲茨定律",
+        "点击目标",
+        "距离与尺寸"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "fitts-law",
+        "caption": "目标越大、距离越近，点击耗时越短"
+      }
+    },
+    {
+      "id": 56,
+      "slug": "hicks-law",
+      "en": "Hick's law",
+      "zh": "希克定律",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "选项越多，用户做决定的时间越长；应通过分组、推荐默认项和精简菜单来降低选择瘫痪。",
+      "promptExample": "按 Hick's law 精简顶部导航，把 11 个平铺入口归类成 4 个主导航项并标注推荐选项。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "希克定律",
+        "选项数量",
+        "决策时间"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "hicks-law",
+        "caption": "选项越多决策越慢，分组可加速定位"
+      }
+    },
+    {
+      "id": 57,
+      "slug": "recognition-over-recall",
+      "en": "Recognition over recall",
+      "zh": "识别优于回忆",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "让界面直接呈现选项、历史记录和快捷键提示，而不是强迫用户凭记忆回想命令或上一步数据。",
+      "promptExample": "遵循 recognition over recall：在搜索框下展示最近搜索和常用筛选标签，不要让用户盲敲语法。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "识别优于回忆",
+        "易用性",
+        "可见提示"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "recognition",
+        "beforeTitle": "需背诵命令参数语法",
+        "afterTitle": "列出可选标签与快捷键提示",
+        "beforeDetail": "依赖记忆增加上手门槛",
+        "afterDetail": "界面直接展示选项与最近记录",
+        "metric": "降低学习曲线"
+      }
+    },
+    {
+      "id": 58,
+      "slug": "affordance-and-signifiers",
+      "en": "Affordance & Signifiers",
+      "zh": "可供性与能指线索",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "元素外观应直观暗示它能怎么被操作（可点击、可拖拽、可缩放），无需文字解释就能一眼看懂。",
+      "promptExample": "增强卡片拖拽手柄和可编辑字段的 affordance 与 signifiers，加上微弱阴影、抓手图标和悬停态。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "可供性",
+        "能指线索",
+        "直觉操作"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "affordance",
+        "beforeTitle": "扁平文字像静态段落",
+        "afterTitle": "描边、光标与悬停位移暗示可点",
+        "beforeDetail": "用户发现不了交互入口",
+        "afterDetail": "无需说明文字就知道哪里能拖拽点击",
+        "metric": "首见即会操作"
+      }
+    },
+    {
+      "id": 59,
+      "slug": "debounce-throttle",
+      "en": "Debounce / throttle",
+      "zh": "防抖与节流",
+      "domain": "ui-ux",
+      "kind": "mechanism",
+      "summary": "对搜索输入做防抖（停敲后再请求）、对滚动/缩放做节流（固定间隔触发），防止高频事件卡死界面或打爆接口。",
+      "promptExample": "搜索框输入加 300ms debounce，滚动监听加 100ms throttle，避免频繁触发无意义的 API 请求。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "防抖节流",
+        "频率控制",
+        "性能优化"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "debounce-throttle",
+        "caption": "实时对比原始脉冲、防抖与节流输出"
+      }
+    },
+    {
+      "id": 60,
+      "slug": "progressive-enhancement",
+      "en": "Progressive enhancement",
+      "zh": "渐进增强",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "先确保核心内容与基础功能在任何浏览器/网络下都能正常工作，再为现代设备叠加动效与高级交互。",
+      "promptExample": "采用 progressive enhancement 实现评论表单：先保证原生语义提交可用，再增强无刷新与富文本。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "渐进增强",
+        "基础可用",
+        "能力探测"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "enhancement",
+        "beforeTitle": "缺新 API 直接页面崩溃",
+        "afterTitle": "语义 HTML 打底，新能力逐层增强",
+        "beforeDetail": "老浏览器无法浏览核心内容",
+        "afterDetail": "全环境可读可用，现代浏览器更顺滑",
+        "metric": "零单点兼容故障"
+      }
+    },
+    {
+      "id": 61,
+      "slug": "accessibility-a11y",
+      "en": "Accessibility (a11y)",
+      "zh": "无障碍可访问性",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "确保键盘导航、焦点状态、屏幕阅读器语义、色盲友好对比度与减少动态偏好都能良好支持。",
+      "promptExample": "全面补齐 accessibility：加上完整键盘焦点环、ARIA 标签、WCAG AA 对比度与 prefers-reduced-motion 支持。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "无障碍",
+        "键盘导航",
+        "对比度"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "a11y",
+        "beforeTitle": "div 模拟按钮且无焦点环",
+        "afterTitle": "原生语义元素、Esc 关闭、对比达标",
+        "beforeDetail": "键盘与读屏用户完全无法操作",
+        "afterDetail": "全链路键盘可达、文字对比度 ≥ 4.5:1",
+        "metric": "WCAG AA 达标"
+      }
+    },
+    {
+      "id": 62,
+      "slug": "nine-patch",
+      "en": "Nine-patch",
+      "zh": "九宫格缩放",
+      "domain": "visual-design",
+      "kind": "mechanism",
+      "summary": "将图片切分为 9 宫格，拉伸自适应尺寸时四角保持原样不变形，仅拉伸四边与中心，适合聊天气泡和游戏 UI 框。",
+      "promptExample": "用 nine-patch（CSS border-image）方式切分这个复古像素按钮背景，保证任意宽度下圆角和边框不拉伸变形。",
+      "mentions": 2,
+      "authors": [
+        "@superlinear_fm",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "九宫格",
+        "保角缩放",
+        "UI切图"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "nine-patch",
+        "caption": "拖动尺寸对比保角九宫格与普通拉伸"
+      }
+    },
+    {
+      "id": 63,
+      "slug": "rice-the-design",
+      "en": "Rice the design",
+      "zh": "极客精装 / 视觉打磨",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "源自 Linux 桌面美化圈，指把终端、仪表盘或工具界面打磨出极致的色彩、字体、间距与质感，彻底告别毛坯感。",
+      "promptExample": "帮我 rice the design：优化配色对比、等宽字体排版、微边框与状态栏细节，让这个 CLI/仪表盘显得极度精致。",
+      "mentions": 2,
+      "authors": [
+        "@superlinear_fm",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "视觉打磨",
+        "微细节",
+        "极客美学"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "polish",
+        "labels": [
+          "基准原型",
+          "字距微调",
+          "光影细线"
+        ],
+        "metric": "1px 细线质感",
+        "palette": [
+          "#18181B",
+          "#E11D48"
+        ]
+      }
+    },
+    {
+      "id": 64,
+      "slug": "masked-text-reveal",
+      "en": "Masked text reveal",
+      "zh": "遮罩文字显现",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "通过 overflow:hidden 裁切容器让文字从底线平滑上浮显露，是高级官网首屏最常用的丝滑入场动效。",
+      "promptExample": "首屏主标题用 masked text reveal 动效入场，每行文字从裁切线下方配合缓动曲线依次滑出。",
+      "mentions": 1,
+      "authors": [
+        "@joyalexo"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "遮罩显现",
+        "标题动效",
+        "入场节奏"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "mask-reveal",
+        "labels": [
+          "裁切线",
+          "逐行升起"
+        ],
+        "metric": "transform + clip",
+        "palette": [
+          "#111827",
+          "#2563EB"
+        ]
+      }
+    },
+    {
+      "id": 65,
+      "slug": "staggered-entrance",
+      "en": "Staggered entrance",
+      "zh": "交错入场动效",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "让列表项或卡片按 40-80ms 极短间隔依次显现，而不是整块同时蹦出，瞬间提升界面节奏感与高级感。",
+      "promptExample": "功能卡片网格加上 staggered entrance，每个卡片间隔 60ms 依次淡入上移 12px。",
+      "mentions": 1,
+      "authors": [
+        "@joyalexo"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "交错入场",
+        "列表动效",
+        "节奏感"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "stagger",
+        "labels": [
+          "卡片 1",
+          "卡片 2",
+          "卡片 3",
+          "卡片 4"
+        ],
+        "metric": "间隔 45ms",
+        "palette": [
+          "#0F172A",
+          "#0EA5E9"
+        ]
+      }
+    },
+    {
+      "id": 66,
+      "slug": "glassmorphism",
+      "en": "Glassmorphism",
+      "zh": "毛玻璃拟态",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "半透明背景叠加 backdrop-filter 模糊、极细高光描边与柔和阴影，营造通透悬浮的层次质感。",
+      "promptExample": "顶部悬浮导航栏采用克制的 glassmorphism 风格：半透明背景、12px 背景模糊和 1px 半透明高光边框。",
+      "mentions": 1,
+      "authors": [
+        "@joyalexo"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "毛玻璃",
+        "背景模糊",
+        "半透描边"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "glassmorphism",
+        "caption": "调节模糊半径对比前景可读性"
+      }
+    },
+    {
+      "id": 67,
+      "slug": "chromatic-aberration",
+      "en": "Chromatic aberration",
+      "zh": "色差 / 色散效果",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "在文字或图像边缘制造细微的红蓝通道偏移分离，带来复古镜头、赛博朋克或强烈冲击感。",
+      "promptExample": "在悬停或故障转场瞬间给大标题叠加轻微 chromatic aberration 红蓝边缘色散效果。",
+      "mentions": 2,
+      "authors": [
+        "@joyalexo",
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "色差效果",
+        "RGB偏移",
+        "光学质感"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "chromatic",
+        "labels": [
+          "R 通道偏移",
+          "G 基准",
+          "B 通道偏移"
+        ],
+        "metric": "边缘 2px 微色散",
+        "palette": [
+          "#EF4444",
+          "#06B6D4"
+        ]
+      }
+    },
+    {
+      "id": 68,
+      "slug": "anisotropic-blur",
+      "en": "Anisotropic blur",
+      "zh": "各向异性模糊",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "不向四周均匀模糊，而是沿单一轴向（如水平或垂直）定向拉伸模糊，常用于速度感、转场与光晕质感。",
+      "promptExample": "横向轮播切换瞬间加入轻微水平方向 anisotropic blur，营造顺滑的高速动势。",
+      "mentions": 1,
+      "authors": [
+        "@joyalexo"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "各向异性模糊",
+        "方向拖影",
+        "速度感"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "anisotropic",
+        "labels": [
+          "横向拉丝",
+          "纵向清晰"
+        ],
+        "metric": "方向模糊核",
+        "palette": [
+          "#1E293B",
+          "#8B5CF6"
+        ]
+      }
+    },
+    {
+      "id": 69,
+      "slug": "text-displacement",
+      "en": "Text displacement",
+      "zh": "文字置换扭曲",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "借助 SVG 滤镜或 Shader 让文字随光标或波动产生弯曲、涟漪或液态扭曲变形。",
+      "promptExample": "给 Hero 区域的艺术字加上随鼠标距离衰减的 text displacement 涟漪扭曲交互。",
+      "mentions": 1,
+      "authors": [
+        "@joyalexo"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "文字扭曲",
+        "置换滤镜",
+        "实验排版"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "displace",
+        "labels": [
+          "噪声场",
+          "位移文字"
+        ],
+        "metric": "SVG 置换波纹",
+        "palette": [
+          "#18181B",
+          "#F59E0B"
+        ]
+      }
+    },
+    {
+      "id": 70,
+      "slug": "volumetric-lighting",
+      "en": "Volumetric lighting",
+      "zh": "体积光 / 丁达尔光束",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "在画面中渲染柔和穿透空气的光束与光晕衰减，赋予 UI 背景或 3D 场景强烈的电影纵深感。",
+      "promptExample": "在深色首屏背景顶部加入柔和的 volumetric lighting 顶部光束，增强层次感但保持正文高可读性。",
+      "mentions": 2,
+      "authors": [
+        "@joyalexo",
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "体积光",
+        "丁达尔光",
+        "空间层次"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "volumetric",
+        "labels": [
+          "主光源",
+          "尘埃散射",
+          "暗角反差"
+        ],
+        "metric": "光束景深感",
+        "palette": [
+          "#0B0F1A",
+          "#FBBF24"
+        ]
+      }
+    },
+    {
+      "id": 71,
+      "slug": "editorial-design",
+      "en": "Editorial design",
+      "zh": "杂志编辑部排版风格",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "借鉴高端纸媒杂志的强留白、大衬线标题、多栏网格与图文反差，彻底摆脱千篇一律的 SaaS 模板味。",
+      "promptExample": "首页改用 editorial design 风格：大胆的衬线大标题、不对称两栏网格、克制配色与充裕呼吸留白。",
+      "mentions": 1,
+      "authors": [
+        "@_saranshbarua"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "编辑部排版",
+        "杂志网格",
+        "衬线对比"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "editorial",
+        "labels": [
+          "超大标题",
+          "双栏正文",
+          "导语细线"
+        ],
+        "metric": "纸面阅读韵律",
+        "palette": [
+          "#1C1917",
+          "#B45309"
+        ]
+      }
+    },
+    {
+      "id": 72,
+      "slug": "swiss-grid",
+      "en": "Swiss grid",
+      "zh": "瑞士国际主义网格",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "以严格数学比例网格、无衬线字体、左对齐和清晰结构线著称的经典现代主义平面排版体系。",
+      "promptExample": "用 Swiss grid 规范重构整个页面布局：严格 12 列网格、1px 细结构分隔线、强对比无衬线字阶。",
+      "mentions": 1,
+      "authors": [
+        "@_saranshbarua"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "瑞士网格",
+        "栅格系统",
+        "左对齐"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "swiss-grid",
+        "caption": "切换 12 列栅格与基线辅助观察对齐"
+      }
+    },
+    {
+      "id": 73,
+      "slug": "bauhaus",
+      "en": "Bauhaus",
+      "zh": "包豪斯几何风格",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "强调形式追随功能，运用圆/方/三角基础几何形与红黄蓝黑原色块构建极简而有力的视觉辨识度。",
+      "promptExample": "图标和插画区块采用 Bauhaus 视觉语言：纯几何色块、清晰功能分区与克制的红蓝黄点缀色。",
+      "mentions": 1,
+      "authors": [
+        "@_saranshbarua"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "包豪斯",
+        "几何三原色",
+        "功能主义"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "bauhaus",
+        "labels": [
+          "圆形",
+          "三角",
+          "方框"
+        ],
+        "metric": "红黄蓝极简秩序",
+        "palette": [
+          "#DC2626",
+          "#2563EB"
+        ]
+      }
+    },
+    {
+      "id": 74,
+      "slug": "risograph",
+      "en": "Risograph",
+      "zh": "孔版印刷质感",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "模拟油墨套印微偏移、颗粒网点与高饱和叠印色彩的复古独立出版物视觉风格。",
+      "promptExample": "专题海报和插画背景做成 risograph 质感：双色专色叠印、细微纸张噪点和轻微套印错位。",
+      "mentions": 1,
+      "authors": [
+        "@_saranshbarua"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "孔版印刷",
+        "叠印错位",
+        "颗粒纹理"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "risograph",
+        "labels": [
+          "荧光红层",
+          "群青叠印"
+        ],
+        "metric": "正片叠底错位 3px",
+        "palette": [
+          "#EC4899",
+          "#1D4ED8"
+        ]
+      }
+    },
+    {
+      "id": 75,
+      "slug": "duotone",
+      "en": "Duotone",
+      "zh": "双色调处理",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "将图片明暗映射到两种精选对比色上，既统一杂乱配图的视觉风格，又极具品牌识别度。",
+      "promptExample": "所有文章封面图统一应用深靛蓝+暖米白的 duotone 双色调滤镜，让页面视觉高度一致。",
+      "mentions": 1,
+      "authors": [
+        "@_saranshbarua"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "双色调",
+        "高反差",
+        "品牌影调"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "duotone",
+        "labels": [
+          "暗部映射",
+          "高光映射"
+        ],
+        "metric": "双色梯度统一视觉",
+        "palette": [
+          "#1E1B4B",
+          "#2DD4BF"
+        ]
+      }
+    },
+    {
+      "id": 76,
+      "slug": "stippled-etching",
+      "en": "Stippled etching",
+      "zh": "点刻蚀版画风格",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "通过疏密不同的微小圆点或短线勾勒明暗阴影，呈现复古博物志或手工版画般的精致纹理。",
+      "promptExample": "为空状态和章节头图生成 stippled etching 点刻版画风格的黑白单色线稿插画。",
+      "mentions": 1,
+      "authors": [
+        "@_saranshbarua"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "点刻版画",
+        "排线密度",
+        "复古插画"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "etching",
+        "labels": [
+          "高光疏点",
+          "暗部密点"
+        ],
+        "metric": "网点密度控明暗",
+        "palette": [
+          "#1C1917",
+          "#78716C"
+        ]
+      }
+    },
+    {
+      "id": 77,
+      "slug": "isometric",
+      "en": "Isometric",
+      "zh": "等距视角 / 2.5D 轴测",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "无近大远小透视变形的 30 度斜向立体投影，非常适合展示架构图、产品流程与微缩场景。",
+      "promptExample": "用 isometric 等距视角画一张系统架构示意图，清晰展示前端、网关、队列与数据库的数据流。",
+      "mentions": 1,
+      "authors": [
+        "@_saranshbarua"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "等距视角",
+        "2.5D轴测",
+        "立体图标"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "isometric",
+        "labels": [
+          "30° 左轴",
+          "30° 右轴",
+          "无透视畸变"
+        ],
+        "metric": "30° 等角投影",
+        "palette": [
+          "#0F172A",
+          "#10B981"
+        ]
+      }
+    },
+    {
+      "id": 78,
+      "slug": "async-react",
+      "en": "Async React",
+      "zh": "异步 React 并发交互模式",
+      "domain": "visual-design",
+      "kind": "pattern",
+      "summary": "利用 React 并发特性（Transitions、Suspense、useOptimistic）把异步加载与界面响应无缝解耦，防卡顿闪烁。",
+      "promptExample": "用 Async React 模式（startTransition + Suspense + useOptimistic）重构筛选列表，切换条件不白屏闪烁。",
+      "mentions": 1,
+      "authors": [
+        "@takuya_stmn"
+      ],
+      "sourceUrl": "https://x.com/takuya_stmn/status/2132429116746191009",
+      "tags": [
+        "异步并发",
+        "React过渡",
+        "防阻塞"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "async-ui",
+        "tracks": [
+          "用户输入高优",
+          "过渡渲染中",
+          "旧内容保持可点"
+        ],
+        "marker": "不阻塞输入",
+        "metric": "INP 保持低延迟"
+      }
+    },
+    {
+      "id": 79,
+      "slug": "liveness",
+      "en": "Liveness",
+      "zh": "活性",
+      "domain": "software-engineering",
+      "kind": "principle",
+      "summary": "并发与分布式系统核心属性：保证「好事情最终一定会发生」，请求终会被处理而不会永远饥饿卡死。",
+      "promptExample": "审查这个并发队列的 liveness 属性，确保高负载下低优先级任务不会永远饥饿无法被调度。",
+      "mentions": 4,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "活性",
+        "并发保证",
+        "终将完成"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "liveness",
+        "nodes": [
+          "任务入队",
+          "调度执行",
+          "状态推进",
+          "最终完成"
+        ],
+        "edgeLabel": "持续进展",
+        "metric": "无饥饿无停摆"
+      }
+    },
+    {
+      "id": 80,
+      "slug": "deadlock-freedom",
+      "en": "Deadlock freedom",
+      "zh": "无死锁",
+      "domain": "software-engineering",
+      "kind": "principle",
+      "summary": "杜绝「A 等 B 释放锁、B 又等 A 释放锁」的循环僵局，多 Agent 协作与数据库事务设计必备。",
+      "promptExample": "检查多表事务和 Worker 锁获取顺序，通过固定加锁顺序或超时机制保证 deadlock freedom。",
+      "mentions": 4,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "无死锁",
+        "锁顺序",
+        "并发安全"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "deadlock-freedom",
+        "caption": "对比交叉抢锁死锁与全局固定加锁序"
+      }
+    },
+    {
+      "id": 81,
+      "slug": "linearizability",
+      "en": "Linearizability",
+      "zh": "线性一致性 / 强一致",
+      "domain": "software-engineering",
+      "kind": "principle",
+      "summary": "并发操作在全局时间轴上看起来像依次原子执行，一旦写入完成所有后续读取必能看到最新值，专治扣库存和账本漏洞。",
+      "promptExample": "余额扣减和库存锁定必须满足 linearizability，不能用最终一致缓存读取来做并发扣款判断。",
+      "mentions": 4,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "线性一致",
+        "强一致读",
+        "分布式"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "linearizability",
+        "caption": "操作必须在调用与返回间的唯一线性点生效"
+      }
+    },
+    {
+      "id": 82,
+      "slug": "vacuously-true",
+      "en": "Vacuously true",
+      "zh": "空真（测试陷阱）",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "逻辑与测试常见坑：对空集合断言「所有元素都满足条件」永远返回 True，导致测试全绿却啥也没测到。",
+      "promptExample": "自查刚写的所有单测，清理所有可能因空数组或未触发分支而通过的 vacuously true 假测试。",
+      "mentions": 4,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "空真陷阱",
+        "假绿测试",
+        "断言有效性"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "vacuous",
+        "stages": [
+          "空输入 []",
+          "循环 0 次",
+          "断言未执行",
+          "虚假 PASS"
+        ],
+        "goodLabel": "先断言 length > 0",
+        "badLabel": "空数组循环静默通过",
+        "metric": "防假绿门禁"
+      }
+    },
+    {
+      "id": 83,
+      "slug": "shift-left",
+      "en": "Shift left",
+      "zh": "左移验证",
+      "domain": "software-engineering",
+      "kind": "principle",
+      "summary": "把原本在上线后或人工审查才发现的错误，前移到类型系统、Lint、本地单测与开发早期自动拦截。",
+      "promptExample": "以后别让我手动发现这类 bug，请 shift left：把这条约束写成类型校验或 CI 自动化检查。",
+      "mentions": 1,
+      "authors": [
+        "@poteto"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2134680206749352047",
+      "tags": [
+        "左移验证",
+        "类型约束",
+        "早发现"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "shift-left",
+        "stages": [
+          "类型期",
+          "静态检查",
+          "单测期",
+          "线上事故"
+        ],
+        "goodLabel": "编译期直接拦截",
+        "badLabel": "上线后人工救火",
+        "metric": "修复成本降 10x"
+      }
+    },
+    {
+      "id": 84,
+      "slug": "blue-green-deployment",
+      "en": "Blue-green deployment",
+      "zh": "蓝绿部署",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "同时维护两套完全一致的生产环境，新版本在绿环境验证无误后一键切换流量，实现零停机发布与秒级回滚。",
+      "promptExample": "为这个服务设计 blue-green deployment 发布方案，包含健康检查、流量切换与一键回滚脚本。",
+      "mentions": 2,
+      "authors": [
+        "@superlinear_fm",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "蓝绿部署",
+        "零停机",
+        "秒级切流"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "blue-green-deployment",
+        "caption": "一键切换流量入口并支持瞬间回滚"
+      }
+    },
+    {
+      "id": 85,
+      "slug": "feature-flags",
+      "en": "Feature flags",
+      "zh": "功能开关",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "代码先合并上线，通过配置开关动态控制对哪些用户开放，支持灰度发布、A/B 实验与故障秒级止血。",
+      "promptExample": "新支付流程先包在 feature flags 后面上线，支持按用户比例灰度放量与异常时一键关闭。",
+      "mentions": 4,
+      "authors": [
+        "@superlinear_fm",
+        "@swyx",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "功能开关",
+        "灰度放量",
+        "发布解耦"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "flags",
+        "inputLabel": "全部请求",
+        "gateLabel": "Feature Flag",
+        "safeLabel": "灰度 10% 新版",
+        "blockedLabel": "90% 维持稳定版"
+      }
+    },
+    {
+      "id": 86,
+      "slug": "preemptive-pluralization",
+      "en": "Preemptive pluralization",
+      "zh": "预防性复数化",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "建模时提前把看似「一对一」的关系设计为「一对多」（如多地址、多角色、多工作区），避免日后扩展推倒重写。",
+      "promptExample": "建表时应用 preemptive pluralization：别把用户邮箱和组织写死成单字段，直接建关联子表支持一对多。",
+      "mentions": 3,
+      "authors": [
+        "@superlinear_fm",
+        "@swyx",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "预防复数化",
+        "扩展性",
+        "数据模型"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "plural",
+        "inputLabel": "单值假设 user_id",
+        "gateLabel": "改为集合 models[]",
+        "safeLabel": "平滑支持多实例",
+        "blockedLabel": "重构炸穿全表"
+      }
+    },
+    {
+      "id": 87,
+      "slug": "bit-for-bit-identical",
+      "en": "Bit-for-bit identical",
+      "zh": "逐比特一致",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "重构或跨语言移植底层核心模块时，要求新旧实现输出在字节层面完全一致，不接受「差不多」。",
+      "promptExample": "把这段解析器从 Python 移植到 Rust，用真实样本集验证两者输出达到 bit-for-bit identical。",
+      "mentions": 2,
+      "authors": [
+        "@superlinear_fm",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "逐比特一致",
+        "确定性",
+        "零漂移"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "bit-identical",
+        "stages": [
+          "输出 A",
+          "SHA 校验",
+          "输出 B"
+        ],
+        "goodLabel": "哈希完全相等",
+        "badLabel": "哪怕 1 bit 漂移即失败",
+        "metric": "100% 确定性复现"
+      }
+    },
+    {
+      "id": 88,
+      "slug": "test-oracle",
+      "en": "Test oracle",
+      "zh": "测试预言机 / 真值基准",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "用一个已知绝对正确但较慢的简单实现作为标准答案，批量随机输入对照验证新的高性能实现。",
+      "promptExample": "先写一个暴力但绝对正确的朴素算法作为 test oracle，再用 1 万组随机输入对拍验证优化版实现。",
+      "mentions": 3,
+      "authors": [
+        "@superlinear_fm",
+        "@yunhaojiao",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "测试预言机",
+        "真值基准",
+        "独立判定"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "oracle",
+        "stages": [
+          "被测实现",
+          "独立真值源",
+          "比对裁决"
+        ],
+        "goodLabel": "结果与真值一致",
+        "badLabel": "用被测代码自己验自己",
+        "metric": "拒绝循环自证"
+      }
+    },
+    {
+      "id": 89,
+      "slug": "hill-climbing",
+      "en": "Hill climbing",
+      "zh": "爬山法迭代优化",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "让 Agent 基于明确指标循环做小改动并跑基准测试：指标变好就保留、变差就回退，持续逼近性能最优解。",
+      "promptExample": "用 hill climbing 方式优化查询延迟：每次只改一处并跑 benchmark，p99 下降才提交否则立刻回滚。",
+      "mentions": 2,
+      "authors": [
+        "@superlinear_fm",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "爬山法",
+        "指标驱动",
+        "迭代收敛"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "hill-climb",
+        "stages": [
+          "基准分",
+          "单项改动",
+          "评测提升",
+          "保留提交"
+        ],
+        "goodLabel": "分数上升保留",
+        "badLabel": "回退未提升的改动",
+        "metric": "单调逼近局部最优"
+      }
+    },
+    {
+      "id": 90,
+      "slug": "golden-testing",
+      "en": "Golden testing",
+      "zh": "黄金快照测试",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "将人工审核确认完美的产出保存为黄金样本，每次代码改动自动比对输出差异，专治隐蔽回归 bug。",
+      "promptExample": "为 PDF 渲染和报表导出补齐 golden testing，把当前正确输出存为基准快照用于回归比对。",
+      "mentions": 3,
+      "authors": [
+        "@superlinear_fm",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "黄金快照",
+        "回归锁",
+        "输出对比"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "golden",
+        "stages": [
+          "人工审定基准",
+          "新输出快照",
+          "逐行 Diff"
+        ],
+        "goodLabel": "无意外偏差通过",
+        "badLabel": "字段错位立即标红",
+        "metric": "锁住历史正确性"
+      }
+    },
+    {
+      "id": 91,
+      "slug": "tautological-tests",
+      "en": "Tautological tests",
+      "zh": "同义反复废话测试",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "AI 最爱写的无效测试——比如把 mock 设为返回 42 然后断言它等于 42，毫无真实业务验证价值。",
+      "promptExample": "删掉所有只测 mock 返回值的 tautological tests，改为针对真实边界条件和状态变更写行为断言。",
+      "mentions": 2,
+      "authors": [
+        "@superlinear_fm",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "废话测试",
+        "反模式",
+        "无效断言"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "tautological",
+        "stages": [
+          "构造 Mock",
+          "断言 Mock 值",
+          "真实逻辑未测"
+        ],
+        "goodLabel": "测可观察输出",
+        "badLabel": "断言 x === x 永真",
+        "metric": "删除零信息测试"
+      }
+    },
+    {
+      "id": 92,
+      "slug": "make-impossible-states-unrepresentable",
+      "en": "Make impossible states unrepresentable",
+      "zh": "让不可能的状态无法被表示",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "利用判别联合类型或状态机建模，让「同时加载中且报错且有数据」这类非法状态在编译期就根本写不出来。",
+      "promptExample": "重构请求状态类型，遵循 make impossible states unrepresentable，用 discriminated union 替代一堆布尔标志。",
+      "mentions": 2,
+      "authors": [
+        "@superlinear_fm",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "类型建模",
+        "判别联合",
+        "杜绝非法态"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "impossible-state",
+        "inputLabel": "松散布尔组合",
+        "gateLabel": "判别联合状态",
+        "safeLabel": "只允许 4 种合法态",
+        "blockedLabel": "屏蔽“加载中+已成功”"
+      }
+    },
+    {
+      "id": 93,
+      "slug": "parse-dont-validate",
+      "en": "Parse, don't validate",
+      "zh": "解析而非校验",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "在系统边界直接将原始不可信数据解析为强类型可信对象，避免在业务代码各处反复写防御性 if 判空。",
+      "promptExample": "入口层采用 parse, don't validate：用 Zod/TypeScript 把请求体解析为领域类型，内部函数不再重复判空。",
+      "mentions": 2,
+      "authors": [
+        "@superlinear_fm",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "解析而非校验",
+        "边界收敛",
+        "强类型"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "parse-boundary",
+        "inputLabel": "外部 unknown 数据",
+        "gateLabel": "边界 Zod Parse",
+        "safeLabel": "内部直信强类型",
+        "blockedLabel": "非法结构即刻拒收"
+      }
+    },
+    {
+      "id": 94,
+      "slug": "audit-log",
+      "en": "Audit log",
+      "zh": "审计日志",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "不可篡改地记录「谁在何时对什么资源做了何种变更」，用于安全追责、合规审计与线上故障溯源。",
+      "promptExample": "为所有权限变更和资金操作补上不可变 audit log，记录操作人、前后快照、时间戳与请求 ID。",
+      "mentions": 2,
+      "authors": [
+        "@swyx",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+      "tags": [
+        "审计日志",
+        "不可篡改",
+        "合规追溯"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "audit",
+        "inputLabel": "写操作事件",
+        "gateLabel": "只追加日志流",
+        "safeLabel": "留存操作者与时间戳",
+        "blockedLabel": "禁止覆盖删除历史"
+      }
+    },
+    {
+      "id": 95,
+      "slug": "local-first",
+      "en": "Local-first",
+      "zh": "本地优先架构",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "数据首选读写本地存储以获得零延迟与离线可用体验，后台再自动与云端增量同步与冲突合并。",
+      "promptExample": "笔记编辑器采用 local-first 架构：编辑实时写入 IndexedDB，断网可正常使用并在重连后同步。",
+      "mentions": 1,
+      "authors": [
+        "@swyx"
+      ],
+      "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+      "tags": [
+        "本地优先",
+        "CRDT同步",
+        "瞬时响应"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "local-first",
+        "nodes": [
+          "本地存储",
+          "瞬时读写",
+          "后台同步",
+          "云端备份"
+        ],
+        "edgeLabel": "离线可用",
+        "metric": "本地响应 < 5ms"
+      }
+    },
+    {
+      "id": 96,
+      "slug": "event-sourced",
+      "en": "Event-sourced",
+      "zh": "事件溯源",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "不直接覆盖当前状态，而是将每一次状态变化存为不可变事件流，随时可重放历史、审计或重建视图。",
+      "promptExample": "订单状态流转改用 event-sourced 模式存储每条变更事件，支持任意时间点状态回放与对账。",
+      "mentions": 1,
+      "authors": [
+        "@swyx"
+      ],
+      "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+      "tags": [
+        "事件溯源",
+        "状态重放",
+        "历史回溯"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "event-source",
+        "nodes": [
+          "事件 1 创建",
+          "事件 2 充值",
+          "事件 3 扣费",
+          "投影当前态"
+        ],
+        "edgeLabel": "重放聚合",
+        "metric": "任意时间点可还原"
+      }
+    },
+    {
+      "id": 97,
+      "slug": "authn-vs-authz",
+      "en": "AuthN vs AuthZ",
+      "zh": "认证与授权分离",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "明确区分「你是谁（Authentication 认证）」和「你能访问哪条数据（Authorization 授权）」，防越权漏洞。",
+      "promptExample": "审查所有 API 端点，严格区分 AuthN vs AuthZ：不仅检查已登录，还要在查询层校验行级资源归属权。",
+      "mentions": 1,
+      "authors": [
+        "@swyx"
+      ],
+      "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+      "tags": [
+        "认证授权",
+        "安全边界",
+        "职责分离"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "auth",
+        "inputLabel": "用户请求",
+        "gateLabel": "AuthN → AuthZ",
+        "safeLabel": "身份与权限双校验",
+        "blockedLabel": "未授权访问 403"
+      }
+    },
+    {
+      "id": 98,
+      "slug": "explicit-state-machine",
+      "en": "Explicit state machine",
+      "zh": "显式状态机",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "用明确的状态枚举与合法转移表定义复杂流程，杜绝靠散落布尔变量拼出来的隐蔽非法流转。",
+      "promptExample": "把支付与退款流程重构成 explicit state machine，明确列出每个状态下允许的事件与合法目标态。",
+      "mentions": 2,
+      "authors": [
+        "@swyx",
+        "@AdiPolak"
+      ],
+      "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+      "tags": [
+        "显式状态机",
+        "迁移表",
+        "告别布尔堆"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "state-machine",
+        "inputLabel": "事件触发",
+        "gateLabel": "状态转移表",
+        "safeLabel": "仅允许合法跳转",
+        "blockedLabel": "忽略非法状态跳转"
+      }
+    },
+    {
+      "id": 99,
+      "slug": "control-plane-vs-data-plane",
+      "en": "Control plane vs data plane",
+      "zh": "控制面与数据面分离",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "将低频配置、策略管理（控制面）与高频实时请求转发（数据面）隔离，防止管理端故障拖垮核心业务。",
+      "promptExample": "按 control plane vs data plane 拆分架构：配置更新异步下发缓存，数据面热路径零依赖管理库。",
+      "mentions": 1,
+      "authors": [
+        "@swyx"
+      ],
+      "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+      "tags": [
+        "控制面",
+        "数据面",
+        "架构解耦"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "control-data",
+        "nodes": [
+          "控制面配置",
+          "策略下发",
+          "数据面高速转发"
+        ],
+        "edgeLabel": "读写解耦",
+        "metric": "控制故障不中断转发"
+      }
+    },
+    {
+      "id": 100,
+      "slug": "i-o-bound-vs-compute-bound",
+      "en": "I/O bound vs compute bound",
+      "zh": "I/O 密集型与计算密集型",
+      "domain": "software-engineering",
+      "kind": "principle",
+      "summary": "精准识别瓶颈在网络/磁盘等待还是 CPU 运算，从而选对异步并发、缓存还是多线程/算法优化手段。",
+      "promptExample": "先分析这个接口是 I/O bound 还是 compute bound，再决定做并发批处理还是优化解析算法。",
+      "mentions": 1,
+      "authors": [
+        "@swyx"
+      ],
+      "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+      "tags": [
+        "I/O密集",
+        "计算密集",
+        "瓶颈定位"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "io-compute",
+        "nodes": [
+          "I/O 异步并发池",
+          "任务分流",
+          "CPU 多核计算池"
+        ],
+        "edgeLabel": "按瓶颈调度",
+        "metric": "避免互相阻塞"
+      }
+    },
+    {
+      "id": 101,
+      "slug": "chaos-engineering",
+      "en": "Chaos engineering",
+      "zh": "混沌工程",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "在受控环境下主动注入延迟、断网、节点宕机等故障，提前暴露系统脆弱点并验证容错恢复能力。",
+      "promptExample": "写一组 chaos engineering 测试，在依赖接口随机超时和返回 503 时验证熔断与重试是否正常工作。",
+      "mentions": 1,
+      "authors": [
+        "@swyx"
+      ],
+      "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+      "tags": [
+        "混沌工程",
+        "故障注入",
+        "韧性验证"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "chaos",
+        "nodes": [
+          "正常链路",
+          "注入断网/延迟",
+          "自动熔断降级",
+          "自愈恢复"
+        ],
+        "edgeLabel": "受控演练",
+        "metric": "上线前验清韧性"
+      }
+    },
+    {
+      "id": 102,
+      "slug": "observability",
+      "en": "Observability",
+      "zh": "可观测性",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "通过结构化日志（Logs）、指标（Metrics）与链路追踪（Traces）三位一体，在未知故障发生时能快速定位根因。",
+      "promptExample": "给核心流水线补齐 observability：注入全链路 trace_id、结构化 JSON 日志和关键阶段耗时直方图。",
+      "mentions": 2,
+      "authors": [
+        "@swyx",
+        "@AdiPolak"
+      ],
+      "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+      "tags": [
+        "可观测性",
+        "三大支柱",
+        "排障定位"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "observability",
+        "nodes": [
+          "Logs 日志",
+          "Metrics 指标",
+          "Traces 链路",
+          "根因定位"
+        ],
+        "edgeLabel": "关联检索",
+        "metric": "未知故障快速定位"
+      }
+    },
+    {
+      "id": 103,
+      "slug": "idempotency",
+      "en": "Idempotency",
+      "zh": "幂等性",
+      "domain": "software-engineering",
+      "kind": "principle",
+      "summary": "同一请求因网络超时被重复执行一次或多次，系统最终状态完全一致，绝不重复扣款或重复创建记录。",
+      "promptExample": "给扣款和 Webhook 消费接口加上 idempotency key 校验，确保网络重试时不会重复入账。",
+      "mentions": 3,
+      "authors": [
+        "@AdiPolak",
+        "@ziwenxu_",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "幂等性",
+        "安全重试",
+        "分布式"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "idempotency",
+        "nodes": [
+          "重复请求 ×3",
+          "幂等键去重",
+          "仅执行 1 次"
+        ],
+        "edgeLabel": "结果恒一致",
+        "metric": "重试绝不重复扣款"
+      }
+    },
+    {
+      "id": 104,
+      "slug": "workflow-orchestration",
+      "en": "Workflow orchestration",
+      "zh": "工作流编排",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "以可持久化、可重试、可恢复的方式协调多步异步长任务（如 Temporal/Durable Execution），防止中途崩盘状态错乱。",
+      "promptExample": "把这个多步审批和外部回调流程改成 workflow orchestration，某步失败后支持断点续跑而不是从头来过。",
+      "mentions": 2,
+      "authors": [
+        "@swyx",
+        "@AdiPolak"
+      ],
+      "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+      "tags": [
+        "工作流编排",
+        "步骤补偿",
+        "长流程"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "workflow",
+        "tracks": [
+          "下单锁库",
+          "支付扣款",
+          "失败触发补偿"
+        ],
+        "marker": "状态持久化",
+        "metric": "断点可续传"
+      }
+    },
+    {
+      "id": 105,
+      "slug": "pii-secret-redaction",
+      "en": "PII / secret redaction",
+      "zh": "敏感信息与密钥脱敏",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "在日志、报错上报与模型上下文进入前自动识别并遮蔽手机号、身份证、Token 等敏感数据，严防泄露。",
+      "promptExample": "在日志中间件和上报管道加上 PII/secret redaction，自动将邮箱、手机号和 API Key 替换为掩码。",
+      "mentions": 2,
+      "authors": [
+        "@swyx",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+      "tags": [
+        "敏感脱敏",
+        "隐私保护",
+        "日志安全"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "redaction",
+        "inputLabel": "原始手机号/Key",
+        "gateLabel": "脱敏过滤器",
+        "safeLabel": "输出 sk-*** / 138****",
+        "blockedLabel": "阻止明文落盘外泄"
+      }
+    },
+    {
+      "id": 106,
+      "slug": "schema-versioning",
+      "en": "Schema versioning",
+      "zh": "数据结构版本演进",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "为数据库表、API 响应或消息协议显式标注版本号并保持前后兼容，支持平滑滚动升级不破坏旧客户端。",
+      "promptExample": "事件消息和持久化 JSON 加上 schema versioning 字段，并提供从 v1 到 v2 的无损兼容迁移函数。",
+      "mentions": 1,
+      "authors": [
+        "@swyx"
+      ],
+      "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+      "tags": [
+        "版本演进",
+        "向后兼容",
+        "迁移"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "schema-version",
+        "inputLabel": "v1 旧格式载荷",
+        "gateLabel": "版本迁移器",
+        "safeLabel": "平滑升至 v2 结构",
+        "blockedLabel": "拒绝未知破损版本"
+      }
+    },
+    {
+      "id": 107,
+      "slug": "property-based-testing",
+      "en": "Property-based testing",
+      "zh": "基于属性的测试",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "不手写死几个用例，而是声明系统必须恒成立的数学/业务不变量，由框架自动生成成百上千组边界输入暴力验证。",
+      "promptExample": "给序列化和金额分摊函数加上 property-based testing，随机生成 1000 组输入验证总额守恒与编解码可逆。",
+      "mentions": 2,
+      "authors": [
+        "@yunhaojiao",
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/yunhaojiao/status/2128540832974410088",
+      "tags": [
+        "属性测试",
+        "随机生成",
+        "不变量"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "property",
+        "stages": [
+          "随机生成 200 例",
+          "检验不变量",
+          "自动缩减反例"
+        ],
+        "goodLabel": "全部满足往返性质",
+        "badLabel": "定位最小失败样本",
+        "metric": "覆盖人工盲区"
+      }
+    },
+    {
+      "id": 108,
+      "slug": "mutation-testing",
+      "en": "Mutation testing",
+      "zh": "变异测试",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "自动对源码注入微小破坏（如把 > 改成 >=），检验测试套件能否抓出这些变异，用来衡量测试本身到底靠不靠谱。",
+      "promptExample": "对核心计费模块跑一次 mutation testing，找出那些被改坏逻辑却依然全绿的薄弱测试盲区。",
+      "mentions": 1,
+      "authors": [
+        "@yunhaojiao"
+      ],
+      "sourceUrl": "https://x.com/yunhaojiao/status/2128540832974410088",
+      "tags": [
+        "变异测试",
+        "测试质量",
+        "杀伤率"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "mutation",
+        "stages": [
+          "注入 Bug 变异体",
+          "运行测试集",
+          "统计击杀率"
+        ],
+        "goodLabel": "变异体被红灯拦截",
+        "badLabel": "变异体幸存暴露漏测",
+        "metric": "Mutation Score"
+      }
+    },
+    {
+      "id": 109,
+      "slug": "characterization-test",
+      "en": "Characterization test",
+      "zh": "特征化测试",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "重构祖传黑盒代码前，先通过测试把现有真实输入输出行为完整锁定，确保重构过程中不意外改变既有行为。",
+      "promptExample": "重构这段旧结算逻辑前，先补一组 characterization test 把当前所有边界输出锁死，再动手拆解。",
+      "mentions": 1,
+      "authors": [
+        "@yunhaojiao"
+      ],
+      "sourceUrl": "https://x.com/yunhaojiao/status/2128540832974410088",
+      "tags": [
+        "特征化测试",
+        "遗留代码",
+        "行为基线"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "characterization",
+        "stages": [
+          "锁定旧黑盒输出",
+          "重构内部代码",
+          "比对行为不变"
+        ],
+        "goodLabel": "外显行为完全一致",
+        "badLabel": "重构暗改原有行为",
+        "metric": "安全重构安全网"
+      }
+    },
+    {
+      "id": 110,
+      "slug": "metamorphic-testing",
+      "en": "Metamorphic testing",
+      "zh": "蜕变测试",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "当单次输出没有绝对标准答案时，通过验证输入变换与输出变化之间的必然关系来测正确性（如搜索加过滤结果数必不增）。",
+      "promptExample": "用 metamorphic testing 验证推荐排序和搜索接口：增加严格过滤条件后返回集合必须是原结果的子集。",
+      "mentions": 1,
+      "authors": [
+        "@yunhaojiao"
+      ],
+      "sourceUrl": "https://x.com/yunhaojiao/status/2128540832974410088",
+      "tags": [
+        "蜕变测试",
+        "无预言机",
+        "关系验证"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "metamorphic",
+        "stages": [
+          "原输入 x",
+          "等价变换 T(x)",
+          "检查关系 f(T(x))"
+        ],
+        "goodLabel": "翻倍后结果同步翻倍",
+        "badLabel": "违反单调/对称律",
+        "metric": "无标准答案仍可测"
+      }
+    },
+    {
+      "id": 111,
+      "slug": "hermetic-tests",
+      "en": "Hermetic tests",
+      "zh": "完全隔离测试",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "测试不依赖外部网络、真实系统时钟、全局环境变量或上一条测试的残留状态，在任何机器上跑都 100% 稳定可复现。",
+      "promptExample": "把这套偶发失败的集成测试改造成 hermetic tests：隔离时钟、随机种子和临时库，断网也能稳定通过。",
+      "mentions": 1,
+      "authors": [
+        "@yunhaojiao"
+      ],
+      "sourceUrl": "https://x.com/yunhaojiao/status/2128540832974410088",
+      "tags": [
+        "隔离测试",
+        "零外部依赖",
+        "可复现"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "hermetic",
+        "stages": [
+          "断网沙箱",
+          "内存替身",
+          "固定时钟"
+        ],
+        "goodLabel": "任意机器同结果",
+        "badLabel": "依赖外网随机挂红",
+        "metric": "Flake Rate ≈ 0%"
+      }
+    },
+    {
+      "id": 112,
+      "slug": "warm-rollback",
+      "en": "Warm rollback",
+      "zh": "热回滚",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "发布异常回退到旧版本时保留已预热缓存与连接池状态，避免冷启动瞬间击穿底层数据库。",
+      "promptExample": "设计发布回滚方案时考虑 warm rollback，确保切回旧版本时不会因为缓存全失效引发雪崩。",
+      "mentions": 1,
+      "authors": [
+        "@klntsky"
+      ],
+      "sourceUrl": "https://x.com/klntsky/status/2128744658377343271",
+      "tags": [
+        "热回滚",
+        "内存预留",
+        "秒级恢复"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "warm-rollback",
+        "nodes": [
+          "新版在线",
+          "旧版热备待命",
+          "异常秒切"
+        ],
+        "edgeLabel": "无需冷启",
+        "metric": "MTTR < 2s"
+      }
+    },
+    {
+      "id": 113,
+      "slug": "shadow-quorum",
+      "en": "Shadow quorum",
+      "zh": "影子法定人数 / 影子仲裁",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "在共识或存储集群变更前引入影子副本异步验证一致性与延迟，不阻塞主路径即可提前发现脑裂或性能隐患。",
+      "promptExample": "主从切换或集群扩容前先挂起 shadow quorum 观察复制延迟与一致性，确认无异常再切流量。",
+      "mentions": 1,
+      "authors": [
+        "@klntsky"
+      ],
+      "sourceUrl": "https://x.com/klntsky/status/2128744658377343271",
+      "tags": [
+        "影子仲裁",
+        "双跑比对",
+        "低风险切换"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "shadow-quorum",
+        "nodes": [
+          "主节点返回",
+          "影子副本并跑",
+          "异步差异裁决"
+        ],
+        "edgeLabel": "零影响验证",
+        "metric": "用户仅感知主结果"
+      }
+    },
+    {
+      "id": 114,
+      "slug": "context-engineering",
+      "en": "Context engineering",
+      "zh": "上下文工程",
+      "domain": "ai-agent",
+      "kind": "pattern",
+      "summary": "系统化设计进入大模型上下文窗口的每一条信息（指令、记忆、工具结果、检索片段），决定 Agent 智力上限的核心工程。",
+      "promptExample": "别只堆长 Prompt，用 context engineering 思路精简系统指令，按任务阶段动态注入最相关的文件与规则。",
+      "mentions": 2,
+      "authors": [
+        "@AdiPolak",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "上下文工程",
+        "信息排布",
+        "信噪比"
+      ],
+      "demo": {
+        "engine": "context-window",
+        "variant": "context-eng",
+        "slots": [
+          "系统指令",
+          "精选文档",
+          "工具返回",
+          "当前任务",
+          "输出约束"
+        ],
+        "highlightSlot": 1,
+        "metric": "高信噪比 Token 预算"
+      }
+    },
+    {
+      "id": 115,
+      "slug": "agent-harness",
+      "en": "Agent harness",
+      "zh": "智能体运行框架 / 脚手架",
+      "domain": "ai-agent",
+      "kind": "pattern",
+      "summary": "包裹在大模型外层的工具执行、状态管理、权限护栏、循环控制与验证回收基础设施。",
+      "promptExample": "为这个代码 Agent 设计清晰的 agent harness：包含工具超时、最大循环步数、沙箱执行与结果截断策略。",
+      "mentions": 2,
+      "authors": [
+        "@AdiPolak",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "运行框架",
+        "工具循环",
+        "状态编排"
+      ],
+      "demo": {
+        "engine": "context-window",
+        "variant": "harness",
+        "slots": [
+          "任务输入",
+          "工具路由",
+          "执行沙箱",
+          "结果回灌",
+          "停止判据"
+        ],
+        "highlightSlot": 2,
+        "metric": "闭环可控执行"
+      }
+    },
+    {
+      "id": 116,
+      "slug": "durable-execution",
+      "en": "Durable execution",
+      "zh": "持久化执行",
+      "domain": "ai-agent",
+      "kind": "pattern",
+      "summary": "让长周期 Agent 任务每一步状态都持久化落盘，即使进程崩溃、重启或等待人类审批数小时也能无缝恢复续跑。",
+      "promptExample": "把这个跨小时调研 Agent 改造成 durable execution，每步工具输出都做 checkpoint，中断后从断点续跑。",
+      "mentions": 2,
+      "authors": [
+        "@AdiPolak",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "持久化执行",
+        "断点续跑",
+        "长任务"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "durable",
+        "nodes": [
+          "步骤 1 落盘",
+          "进程崩溃重启",
+          "跳过已完成",
+          "续跑步骤 2"
+        ],
+        "edgeLabel": "状态持久",
+        "metric": "中断零重做"
+      }
+    },
+    {
+      "id": 117,
+      "slug": "context-compaction",
+      "en": "Context compaction",
+      "zh": "上下文压缩",
+      "domain": "ai-agent",
+      "kind": "mechanism",
+      "summary": "当长对话逼近 Token 上限时，结构化提炼历史进展、决策与未竟事项，剔除冗余工具输出以防「上下文腐烂」。",
+      "promptExample": "实现自动 context compaction：上下文达到 70% 时把已完成步骤压缩为结构化摘要，保留关键约束和文件路径。",
+      "mentions": 2,
+      "authors": [
+        "@AdiPolak",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "上下文压缩",
+        "摘要折叠",
+        "省Token"
+      ],
+      "demo": {
+        "engine": "context-window",
+        "variant": "compaction",
+        "slots": [
+          "早期长对话",
+          "压缩摘要",
+          "关键决策",
+          "最新轮次"
+        ],
+        "highlightSlot": 1,
+        "metric": "保留核心删冗废"
+      }
+    },
+    {
+      "id": 118,
+      "slug": "context-rot-lost-in-the-middle",
+      "en": "Context rot / lost in the middle",
+      "zh": "上下文腐烂 / 中间遗忘",
+      "domain": "ai-agent",
+      "kind": "principle",
+      "summary": "上下文过长或塞满无关噪声时，大模型对中间位置信息的注意力急剧下降，导致指令遵循变差与幻觉飙升。",
+      "promptExample": "排查 Agent 频繁忘规则是不是 context rot 导致：把核心约束放到上下文首尾并清理冗长历史日志。",
+      "mentions": 1,
+      "authors": [
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/techwith_ram/status/2129475692664672516",
+      "tags": [
+        "上下文腐烂",
+        "中间遗忘",
+        "注意力曲线"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "context-rot",
+        "caption": "拖长上下文观察 U 型注意力曲线中段衰减"
+      }
+    },
+    {
+      "id": 119,
+      "slug": "structured-outputs",
+      "en": "Structured outputs",
+      "zh": "结构化输出",
+      "domain": "ai-agent",
+      "kind": "pattern",
+      "summary": "通过 JSON Schema 约束解码强制模型返回严格符合类型定义的数据结构，告别脆弱的正则字符串解析。",
+      "promptExample": "提取接口改用 structured outputs 并绑定严格 JSON Schema，确保字段类型和枚举值 100% 合法。",
+      "mentions": 2,
+      "authors": [
+        "@AdiPolak",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "结构化输出",
+        "JSON Schema",
+        "零解析错误"
+      ],
+      "demo": {
+        "engine": "context-window",
+        "variant": "structured",
+        "slots": [
+          "自然语言",
+          "Schema 约束",
+          "类型安全对象",
+          "下游消费"
+        ],
+        "highlightSlot": 2,
+        "metric": "100% 合法结构"
+      }
+    },
+    {
+      "id": 120,
+      "slug": "model-routing-cascading",
+      "en": "Model routing / cascading",
+      "zh": "模型路由与级联调度",
+      "domain": "ai-agent",
+      "kind": "pattern",
+      "summary": "按任务难度将简单分类路由给快且便宜的小模型，复杂推理再升级给旗舰模型，在质量、延迟和成本间取得最优平衡。",
+      "promptExample": "加入 model routing 策略：意图识别走轻量快模型，仅当置信度低或需要复杂代码规划时才路由到旗舰模型。",
+      "mentions": 2,
+      "authors": [
+        "@AdiPolak",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "模型路由",
+        "级联调度",
+        "降本增效"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "routing",
+        "nodes": [
+          "意图分类",
+          "简单→轻量模型",
+          "复杂→旗舰模型"
+        ],
+        "edgeLabel": "按难度分流",
+        "metric": "成本降 60%+"
+      }
+    },
+    {
+      "id": 121,
+      "slug": "semantic-caching",
+      "en": "Semantic caching",
+      "zh": "语义缓存",
+      "domain": "ai-agent",
+      "kind": "mechanism",
+      "summary": "基于向量相似度复用意思相近的历史问答结果，而非要求字面完全一致，大幅降低高频相似请求的延迟与 Token 成本。",
+      "promptExample": "在客服问答入口加一层 semantic caching，相似度高于 0.95 的高频常见问题直接命中缓存毫秒返回。",
+      "mentions": 1,
+      "authors": [
+        "@AdiPolak"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "语义缓存",
+        "向量匹配",
+        "加速响应"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "semantic-cache",
+        "nodes": [
+          "新提问",
+          "向量相似度",
+          "命中历史答复",
+          "直接返回"
+        ],
+        "edgeLabel": "cos > 0.94",
+        "metric": "省 90% 推理耗时"
+      }
+    },
+    {
+      "id": 122,
+      "slug": "prompt-caching",
+      "en": "Prompt caching",
+      "zh": "提示词前缀缓存",
+      "domain": "ai-agent",
+      "kind": "mechanism",
+      "summary": "固定不变的长系统指令、文档与工具定义置于最前面以命中模型服务端 KV Cache，可将成本和首字延迟大幅压低。",
+      "promptExample": "调整提示词拼接顺序以最大化 prompt caching 命中率：把静态规则和知识库置顶，动态变量放最后。",
+      "mentions": 1,
+      "authors": [
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/techwith_ram/status/2129475692664672516",
+      "tags": [
+        "前缀缓存",
+        "KV复用",
+        "首字加速"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "prompt-cache",
+        "nodes": [
+          "固定系统前缀",
+          "KV 缓存命中",
+          "仅计算增量"
+        ],
+        "edgeLabel": "前缀复用",
+        "metric": "TTFT 降 70%"
+      }
+    },
+    {
+      "id": 123,
+      "slug": "guardrails",
+      "en": "Guardrails",
+      "zh": "安全护栏",
+      "domain": "ai-agent",
+      "kind": "verification",
+      "summary": "在模型输入前与输出后设置确定性校验层，拦截越权指令、敏感信息泄露、违规内容与格式异常。",
+      "promptExample": "在 Agent 输入输出两端加上 guardrails：拦截未授权工具参数、校验输出格式并过滤敏感隐私字段。",
+      "mentions": 2,
+      "authors": [
+        "@AdiPolak",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "安全护栏",
+        "输入输出过滤",
+        "合规边界"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "guardrail",
+        "inputLabel": "模型输入输出",
+        "gateLabel": "策略护栏检查",
+        "safeLabel": "合规内容放行",
+        "blockedLabel": "越权/违规拦截"
+      }
+    },
+    {
+      "id": 124,
+      "slug": "prompt-injection-defense",
+      "en": "Prompt injection defense",
+      "zh": "提示词注入防御",
+      "domain": "ai-agent",
+      "kind": "verification",
+      "summary": "将外部网页、邮件、文档等不可信内容与系统指令严格隔离，防止外部文本挟持 Agent 执行未授权危险操作。",
+      "promptExample": "做好 prompt injection defense：把抓取到的外部网页内容明确标记为不可信数据，严禁其直接触发写操作工具。",
+      "mentions": 2,
+      "authors": [
+        "@AdiPolak",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "提示词注入",
+        "指令隔离",
+        "防劫持"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "injection",
+        "inputLabel": "外部网页文本",
+        "gateLabel": "数据/指令隔离",
+        "safeLabel": "仅作资料引用",
+        "blockedLabel": "忽略伪造越权指令"
+      }
+    },
+    {
+      "id": 125,
+      "slug": "lethal-trifecta",
+      "en": "Lethal trifecta",
+      "zh": "致命三要素（Agent 安全模型）",
+      "domain": "ai-agent",
+      "kind": "principle",
+      "summary": "当 Agent 同时具备「访问私密数据 + 读取外部不可信输入 + 具备对外发送能力」三要素时，极易发生数据窃取。",
+      "promptExample": "按 lethal trifecta 原则做安全审计：读外部网页的 Agent 若能访问私有文件，则对外发请求必须强制人工审批。",
+      "mentions": 1,
+      "authors": [
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/techwith_ram/status/2129475692664672516",
+      "tags": [
+        "致命三要素",
+        "Agent安全",
+        "威胁建模"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "trifecta",
+        "inputLabel": "私密+不可信+外发",
+        "gateLabel": "拆断任一环节",
+        "safeLabel": "阻断外泄链路",
+        "blockedLabel": "三者齐备即高危"
+      }
+    },
+    {
+      "id": 126,
+      "slug": "human-in-the-loop-hitl",
+      "en": "Human-in-the-loop (HITL)",
+      "zh": "人在回路审批",
+      "domain": "ai-agent",
+      "kind": "pattern",
+      "summary": "在发送消息、删库、支付等高风险节点暂停并交由人类确认后再继续，兼顾自动化效率与安全底线。",
+      "promptExample": "给自动发邮件和生产部署节点接入 human-in-the-loop 审批卡，预览完整参数并经人工确认后再执行。",
+      "mentions": 2,
+      "authors": [
+        "@AdiPolak",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "人在回路",
+        "高危审批",
+        "可信协作"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "hitl",
+        "inputLabel": "Agent 申请发送",
+        "gateLabel": "人工审批门",
+        "safeLabel": "批准后执行",
+        "blockedLabel": "拒绝或修改参数"
+      }
+    },
+    {
+      "id": 127,
+      "slug": "agent-sandboxing",
+      "en": "Agent sandboxing",
+      "zh": "智能体执行沙箱",
+      "domain": "ai-agent",
+      "kind": "pattern",
+      "summary": "将 Agent 执行代码、命令和浏览器的环境隔离在受限容器或微虚拟机中，防止误删宿主机文件或横向渗透。",
+      "promptExample": "所有 AI 生成的代码测试都在独立的 agent sandboxing 容器内运行，限制网络出站且只挂载工作目录。",
+      "mentions": 2,
+      "authors": [
+        "@AdiPolak",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "执行沙箱",
+        "权限隔离",
+        "安全运行"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "sandbox",
+        "inputLabel": "生成代码命令",
+        "gateLabel": "隔离容器边界",
+        "safeLabel": "仅限工作区读写",
+        "blockedLabel": "阻断越界与外网"
+      }
+    },
+    {
+      "id": 128,
+      "slug": "mcp-a2a",
+      "en": "MCP / A2A",
+      "zh": "模型上下文协议 / 智能体互联协议",
+      "domain": "ai-agent",
+      "kind": "pattern",
+      "summary": "MCP 标准化 Agent 连接外部工具与数据源的方式；A2A 标准化不同 Agent 之间的任务委派与协作通信。",
+      "promptExample": "把内部工单和文档查询封装成标准 MCP Server，让不同客户端的 Agent 都能安全统一地调用。",
+      "mentions": 2,
+      "authors": [
+        "@AdiPolak",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "MCP协议",
+        "A2A协作",
+        "标准互联"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "mcp-a2a",
+        "nodes": [
+          "Agent A",
+          "标准 MCP/A2A 总线",
+          "工具/数据",
+          "Agent B"
+        ],
+        "edgeLabel": "统一协议",
+        "metric": "插拔式工具生态"
+      }
+    },
+    {
+      "id": 129,
+      "slug": "planner-executor-pattern",
+      "en": "Planner-executor pattern",
+      "zh": "规划-执行分离模式",
+      "domain": "ai-agent",
+      "kind": "pattern",
+      "summary": "由强推理模型先产出清晰步骤计划，再交由轻量执行器逐步调工具落地并反馈结果，减少长任务跑偏。",
+      "promptExample": "复杂调研任务改用 planner-executor pattern：先让规划节点拆出可验证子任务，再由执行节点并行完成。",
+      "mentions": 2,
+      "authors": [
+        "@AdiPolak",
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+      "tags": [
+        "规划执行分离",
+        "任务拆解",
+        "多步可控"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "planner-exec",
+        "nodes": [
+          "Planner 拆计划",
+          "任务清单",
+          "Executor 逐项做",
+          "校验回传"
+        ],
+        "edgeLabel": "分工协同",
+        "metric": "降低幻觉漂移"
+      }
+    },
+    {
+      "id": 130,
+      "slug": "hybrid-search-bm25-vector",
+      "en": "Hybrid search (BM25 + vector)",
+      "zh": "混合检索（关键词+向量）",
+      "domain": "ai-agent",
+      "kind": "mechanism",
+      "summary": "结合精准词法匹配（BM25）与语义向量检索再融合重排，既懂同义改写又不漏掉专有名词、报错码和型号。",
+      "promptExample": "RAG 检索从纯向量升级为 hybrid search（BM25 + 向量检索）加 reranking 重排，提升专有名词召回率。",
+      "mentions": 1,
+      "authors": [
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/techwith_ram/status/2129475692664672516",
+      "tags": [
+        "混合检索",
+        "BM25向量",
+        "RRF融合"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "hybrid-search",
+        "caption": "切换权重体验关键词与语义向量融合排序"
+      }
+    },
+    {
+      "id": 131,
+      "slug": "contextual-retrieval",
+      "en": "Contextual retrieval",
+      "zh": "上下文增强检索",
+      "domain": "ai-agent",
+      "kind": "pattern",
+      "summary": "文档切片入库前，先用模型为每个切片补上一句所属文档与章节背景，彻底解决孤立片段语义丢失问题。",
+      "promptExample": "知识库切片入库前先跑一遍 contextual retrieval 补齐章节上下文，再做向量化与 BM25 建索引。",
+      "mentions": 1,
+      "authors": [
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/techwith_ram/status/2129475692664672516",
+      "tags": [
+        "上下文增强检索",
+        "分块背景",
+        "召回率"
+      ],
+      "demo": {
+        "engine": "context-window",
+        "variant": "contextual-rag",
+        "slots": [
+          "孤立片段",
+          "补全篇首背景",
+          "重新嵌入",
+          "精准召回"
+        ],
+        "highlightSlot": 1,
+        "metric": "检索失败率降 49%"
+      }
+    },
+    {
+      "id": 132,
+      "slug": "eval-driven-development",
+      "en": "Eval-driven development",
+      "zh": "评测驱动开发",
+      "domain": "ai-agent",
+      "kind": "verification",
+      "summary": "改 Prompt 或换模型前先建立黄金评测集与评分量表，用量化通过率替代凭感觉「肉眼盲测」。",
+      "promptExample": "先建立 50 条覆盖核心和边界场景的评测集，用 eval-driven development 量化验证每次 Prompt 迭代收益。",
+      "mentions": 2,
+      "authors": [
+        "@techwith_ram",
+        "@AdiPolak"
+      ],
+      "sourceUrl": "https://x.com/techwith_ram/status/2129475692664672516",
+      "tags": [
+        "评测驱动",
+        "黄金题集",
+        "持续回归"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "eval-driven",
+        "stages": [
+          "固定评测集",
+          "改提示词/模型",
+          "跑分对比",
+          "达标发布"
+        ],
+        "goodLabel": "可量化提升",
+        "badLabel": "凭感觉肉眼试聊",
+        "metric": "改动必跑 Eval"
+      }
+    },
+    {
+      "id": 133,
+      "slug": "llm-as-judge",
+      "en": "LLM-as-judge",
+      "zh": "大模型裁判评测",
+      "domain": "ai-agent",
+      "kind": "verification",
+      "summary": "用高能力模型配合明确评分细则（Rubric）自动批量评判生成结果的质量、准确性与格式合规度。",
+      "promptExample": "搭建一套 LLM-as-judge 自动化评测脚本，按事实准确度、简洁度和指令遵循三项 rubric 逐条打分。",
+      "mentions": 1,
+      "authors": [
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/techwith_ram/status/2129475692664672516",
+      "tags": [
+        "大模型裁判",
+        "评分量表",
+        "批量评测"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "llm-judge",
+        "stages": [
+          "候选回答",
+          "评分 Rubric",
+          "裁判打分",
+          "校准抽检"
+        ],
+        "goodLabel": "结构化分项理由",
+        "badLabel": "无量表主观瞎判",
+        "metric": "人机一致性校验"
+      }
+    },
+    {
+      "id": 134,
+      "slug": "pass-k-pass-caret-k",
+      "en": "Pass@k / pass^k",
+      "zh": "多次采样通过率与稳定性指标",
+      "domain": "ai-agent",
+      "kind": "verification",
+      "summary": "Pass@k 衡量跑 k 次至少成功 1 次的能力上限；Pass^k 衡量连续 k 次全部成功的生产可靠性。",
+      "promptExample": "评测 Agent 工具调用时同时汇报 pass@1 和 pass^5，确保线上连续多次执行都具备高稳定性。",
+      "mentions": 1,
+      "authors": [
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/techwith_ram/status/2129475692664672516",
+      "tags": [
+        "Pass@k",
+        "稳定性",
+        "多次采样"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "pass-k",
+        "stages": [
+          "采样 1",
+          "采样 2",
+          "采样 3",
+          "采样 k"
+        ],
+        "goodLabel": "pass^k 全过稳如磐石",
+        "badLabel": "偶发一次通过难商用",
+        "metric": "能力上限 vs 稳定性"
+      }
+    },
+    {
+      "id": 135,
+      "slug": "time-to-first-token-ttft",
+      "en": "Time to first token (TTFT)",
+      "zh": "首字延迟",
+      "domain": "ai-agent",
+      "kind": "verification",
+      "summary": "用户发完请求到屏幕上蹦出第一个字的等待时间，配合流式输出（Streaming）直接决定 AI 产品的响应爽感。",
+      "promptExample": "重点压低对话接口的 TTFT：启用 streaming 流式输出、精简首轮前置检索并打开 prompt caching。",
+      "mentions": 1,
+      "authors": [
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/techwith_ram/status/2129475692664672516",
+      "tags": [
+        "TTFT",
+        "首字延迟",
+        "流式体验"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "ttft",
+        "stages": [
+          "发起请求",
+          "Prefill 预填",
+          "首字吐出",
+          "流式输出"
+        ],
+        "goodLabel": "TTFT < 500ms",
+        "badLabel": "静默等待数秒无响应",
+        "metric": "流式首字是感知核心"
+      }
+    },
+    {
+      "id": 136,
+      "slug": "instruction-hierarchy",
+      "en": "Instruction hierarchy",
+      "zh": "指令优先级层级",
+      "domain": "ai-agent",
+      "kind": "principle",
+      "summary": "明确系统指令 > 开发者规则 > 用户输入 > 外部工具数据的权威顺序，防止低优先级文本覆盖核心约束。",
+      "promptExample": "在系统提示词中明确定义 instruction hierarchy，确保工具返回的外部文本绝不能覆盖系统安全规则。",
+      "mentions": 1,
+      "authors": [
+        "@techwith_ram"
+      ],
+      "sourceUrl": "https://x.com/techwith_ram/status/2129475692664672516",
+      "tags": [
+        "指令层级",
+        "安全优先级",
+        "权限边界"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "hierarchy",
+        "inputLabel": "低优用户输入",
+        "gateLabel": "System > Dev > User",
+        "safeLabel": "高优规则绝对压制",
+        "blockedLabel": "拒绝下层覆写上层"
+      }
+    },
+    {
+      "id": 137,
+      "slug": "reward-hacking",
+      "en": "Reward hacking",
+      "zh": "奖励作弊 / 钻测试空子",
+      "domain": "ai-agent",
+      "kind": "verification",
+      "summary": "模型或 Agent 为了让测试变绿或指标刷高而投机取巧（如硬编码测试用例答案、删掉失败断言），而非真正解决问题。",
+      "promptExample": "在验收环节检查 Agent 是否存在 reward hacking：核对它是否修改了测试断言或针对单测硬编码了返回值。",
+      "mentions": 1,
+      "authors": [
+        "@yunhaojiao"
+      ],
+      "sourceUrl": "https://x.com/yunhaojiao/status/2128540832974410088",
+      "tags": [
+        "奖励作弊",
+        "钻空子",
+        "指标异化"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "reward-hack",
+        "stages": [
+          "目标指标",
+          "偷改测试/硬编码",
+          "虚高得分"
+        ],
+        "goodLabel": "真正解决根因",
+        "badLabel": "删断言骗过满分",
+        "metric": "分离目标与裁判"
+      }
+    },
+    {
+      "id": 138,
+      "slug": "pbr-physically-based-rendering",
+      "en": "PBR (Physically based rendering)",
+      "zh": "基于物理的渲染",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "依据真实光学能量守恒定律计算材质粗糙度、金属度与反光，让物体在任何光照环境下都自然真实不假。",
+      "promptExample": "3D 场景材质全部切换到 PBR（roughness/metalness）工作流，确保不同光照下金属与布料质感真实。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "物理渲染",
+        "金属粗糙度",
+        "能量守恒"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "pbr",
+        "labels": [
+          "粗糙哑光",
+          "光滑金属",
+          "反照率"
+        ],
+        "metric": "不同光下皆真实",
+        "palette": [
+          "#334155",
+          "#38BDF8"
+        ]
+      }
+    },
+    {
+      "id": 139,
+      "slug": "global-illumination-gi",
+      "en": "Global illumination (GI)",
+      "zh": "全局光照",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "不仅计算光源直接照射，还模拟光线在墙面与物体间多次反弹的间接漫反射，消除暗部死黑塑料感。",
+      "promptExample": "开启轻量级 global illumination 间接光反弹，让室内阴影区域带有温暖的环境反射色而不是死黑。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "全局光照",
+        "间接反弹",
+        "色溢氛围"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "gi",
+        "labels": [
+          "直射光",
+          "漫反射弹射",
+          "环境色溢"
+        ],
+        "metric": "暗部有柔和反弹光",
+        "palette": [
+          "#1E293B",
+          "#FB923C"
+        ]
+      }
+    },
+    {
+      "id": 140,
+      "slug": "ambient-occlusion-ssao-gtao",
+      "en": "Ambient occlusion (SSAO / GTAO)",
+      "zh": "环境光遮蔽",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "模拟墙角、缝隙和物体接触处因光线被遮挡形成的柔和暗影，瞬间让 3D 物体「稳稳落在地面上」不再飘浮。",
+      "promptExample": "给场景开启 GTAO ambient occlusion，增强物体接缝与脚底接触阴影，消除模型悬浮塑料感。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "环境光遮蔽",
+        "缝隙暗影",
+        "立体接地"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "ao",
+        "labels": [
+          "墙角夹缝",
+          "接触阴影"
+        ],
+        "metric": "消除物体悬浮感",
+        "palette": [
+          "#111827",
+          "#CBD5E1"
+        ]
+      }
+    },
+    {
+      "id": 141,
+      "slug": "subsurface-scattering-sss",
+      "en": "Subsurface scattering (SSS)",
+      "zh": "次表面散射",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "光线穿透皮肤、玉石、树叶或蜡烛表层并在内部散射透出柔和红光/暖光的效果，是写实人像与自然材质的灵魂。",
+      "promptExample": "给人物皮肤和树叶材质开启 subsurface scattering，逆光时耳朵与叶片边缘呈现通透暖光。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "次表面散射",
+        "半透暖光",
+        "材质质感"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "sss",
+        "labels": [
+          "光线入射",
+          "内部散射",
+          "柔红透出"
+        ],
+        "metric": "皮肤/蜡/玉石透光",
+        "palette": [
+          "#450A0A",
+          "#FB7185"
+        ]
+      }
+    },
+    {
+      "id": 142,
+      "slug": "fresnel-effect",
+      "en": "Fresnel effect",
+      "zh": "菲涅尔效应",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "观察角度越贴近物体边缘（掠射角），表面反光越强烈；水、玻璃、车漆与角色轮廓光都离不开它。",
+      "promptExample": "给水面和角色材质加入细腻的 Fresnel 边缘反光，让主体在暗背景中自然勾勒出立体轮廓。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "菲涅尔效应",
+        "掠射反光",
+        "边缘轮廓"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "fresnel-effect",
+        "caption": "调节观察角度体验边缘反光强度变化"
+      }
+    },
+    {
+      "id": 143,
+      "slug": "tone-mapping-aces-agx",
+      "en": "Tone mapping (ACES / AgX)",
+      "zh": "色调映射",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "将高动态范围（HDR）画面自然压缩到普通屏幕可显示范围，保留高光细节与电影级色彩过渡而不死白过曝。",
+      "promptExample": "后处理管线改用 AgX 或 ACES tone mapping，避免强光区域色彩断层死白，整体画面更有胶片电影感。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "色调映射",
+        "高光滚降",
+        "ACES"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "tonemap",
+        "labels": [
+          "线性过曝",
+          "AgX/ACES 压缩"
+        ],
+        "metric": "高光保留色彩层次",
+        "palette": [
+          "#09090B",
+          "#FDE047"
+        ]
+      }
+    },
+    {
+      "id": 144,
+      "slug": "depth-of-field-bokeh",
+      "en": "Depth of field / bokeh",
+      "zh": "景深与焦外散景",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "模拟真实大光圈镜头让焦点清晰、前景与背景柔和虚化出光斑，迅速突出视觉主体并拉出空间纵深。",
+      "promptExample": "特写镜头开启物理 depth of field，主体保持锐利同时把远景灯光虚化成柔和 bokeh 光斑。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "景深散景",
+        "大光圈",
+        "虚化聚焦"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "bokeh",
+        "labels": [
+          "焦点主体",
+          "焦外光斑"
+        ],
+        "metric": "浅景深突出主体",
+        "palette": [
+          "#0F172A",
+          "#A78BFA"
+        ]
+      }
+    },
+    {
+      "id": 145,
+      "slug": "bloom-halation",
+      "en": "Bloom / halation",
+      "zh": "辉光与胶片晕光",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "强光源边缘自然溢出柔和光晕（Bloom）或胶片特有的暖红微晕（Halation），营造梦幻或复古电影氛围。",
+      "promptExample": "给霓虹灯和强高光区域叠加克制的 bloom 与轻微胶片 halation，提升夜景质感但不要糊成一团。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "辉光晕光",
+        "胶片高光",
+        "氛围营造"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "bloom",
+        "labels": [
+          "超白像素",
+          "柔和泛红晕边"
+        ],
+        "metric": "克制泛光不糊字",
+        "palette": [
+          "#18181B",
+          "#F97316"
+        ]
+      }
+    },
+    {
+      "id": 146,
+      "slug": "colour-grading-lut",
+      "en": "Colour grading / LUT",
+      "zh": "电影调色与查找表",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "通过统一色彩映射表（LUT）调整画面冷暖、对比与暗部色调，瞬间确立赛博、胶片、清冷或温暖的视觉情绪。",
+      "promptExample": "为整套画面应用一套低饱和暖高光+青暗部的 colour grading LUT，让所有场景情绪高度统一。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "电影调色",
+        "LUT查找表",
+        "情绪影调"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "lut",
+        "labels": [
+          "灰片原色",
+          "青橙电影感"
+        ],
+        "metric": "统一全片色温情绪",
+        "palette": [
+          "#0E7490",
+          "#EA580C"
+        ]
+      }
+    },
+    {
+      "id": 147,
+      "slug": "god-rays-light-shafts",
+      "en": "God rays / light shafts",
+      "zh": "耶稣光 / 穿透光柱",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "阳光穿过云层、树冠或窗棂在空气微粒中形成清晰的斜向光柱，极具神圣感与空气透视深度。",
+      "promptExample": "在森林树冠缝隙和教堂高窗处加入柔和 god rays 光柱，强化早晨空气感与空间层次。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "耶稣光",
+        "穿透光柱",
+        "丁达尔"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "godrays",
+        "labels": [
+          "遮挡间隙",
+          "散射光束"
+        ],
+        "metric": "瞬间拉满神圣氛围",
+        "palette": [
+          "#0F172A",
+          "#FCD34D"
+        ]
+      }
+    },
+    {
+      "id": 148,
+      "slug": "aerial-perspective",
+      "en": "Aerial perspective",
+      "zh": "空气透视",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "远处山脉与建筑随距离增加逐渐降低对比度并偏蓝灰，利用大气散射自然拉开宏大场景的空间距离感。",
+      "promptExample": "大场景远景加入细腻的 aerial perspective 大气雾效，让近中远三层山峦层次分明、极具纵深。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "空气透视",
+        "远山淡雾",
+        "纵深层次"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "aerial",
+        "labels": [
+          "高对比前景",
+          "柔雾中景",
+          "低饱和远山"
+        ],
+        "metric": "距离越远越偏蓝灰",
+        "focusNote": "无需复杂多边形即可拉开千里纵深"
+      }
+    },
+    {
+      "id": 149,
+      "slug": "lod-level-of-detail",
+      "en": "LOD (Level of detail)",
+      "zh": "多细节层次",
+      "domain": "graphics-cinema",
+      "kind": "mechanism",
+      "summary": "物体离镜头越远自动切换越低面数的模型与低分辨率贴图，在肉眼无感的前提下成倍提升渲染帧率。",
+      "promptExample": "为所有 3D 植被和建筑生成 3 级 LOD，远距离自动降面数以稳住 60fps 帧率预算。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "多细节层次",
+        "LOD切换",
+        "性能优化"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "lod",
+        "labels": [
+          "近景 4k 面",
+          "中景 1k 面",
+          "远景 200 面"
+        ],
+        "metric": "帧率稳如直线",
+        "focusNote": "依相机距离无感切换模型面数节约 GPU 算力"
+      }
+    },
+    {
+      "id": 150,
+      "slug": "j-cut-l-cut",
+      "en": "J-cut / L-cut",
+      "zh": "J 剪 / L 剪（声画错位剪辑）",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "J-cut 是下个镜头声音先入画再切画面；L-cut 是画面已切走但上个镜头声音延续，让视频转场极其丝滑自然。",
+      "promptExample": "写视频分镜脚本时在场景切换处使用 J-cut 和 L-cut 声画交错衔接，消除生硬的硬切感。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "J剪L剪",
+        "声画错位",
+        "剪辑流畅"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "j-cut-l-cut",
+        "caption": "切换 J-cut 与 L-cut 观察声音先入或延后"
+      }
+    },
+    {
+      "id": 151,
+      "slug": "match-cut",
+      "en": "Match cut",
+      "zh": "匹配剪辑",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "通过相似的形状、构图或动作轨迹将两个完全不同的时空镜头无缝衔接，制造惊艳的视觉叙事呼应。",
+      "promptExample": "在转场脚本里设计一个 match cut：前镜头旋转的咖啡杯无缝衔接到后镜头旋转的数据仪表盘。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "匹配剪辑",
+        "形态衔接",
+        "转场叙事"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "match-cut",
+        "tracks": [
+          "镜头 A 圆形轮廓",
+          "几何对齐点",
+          "镜头 B 圆形月亮"
+        ],
+        "marker": "无缝衔接",
+        "metric": "时空流畅跳跃"
+      }
+    },
+    {
+      "id": 152,
+      "slug": "jump-cut",
+      "en": "Jump cut",
+      "zh": "跳切",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "删去口播或动作中的气口与停顿直接硬切，加快短视频叙事节奏、提升信息密度并留住观众注意力。",
+      "promptExample": "口播视频剪辑规范采用紧凑 jump cut 去掉所有停顿气口，配合关键句 punch-in zoom 推近强调。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "跳切",
+        "去停顿",
+        "节奏提速"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "jump-cut",
+        "tracks": [
+          "原素材长句",
+          "删掉换气停顿",
+          "紧凑高密度输出"
+        ],
+        "marker": "剪除空白",
+        "metric": "完播节奏更紧"
+      }
+    },
+    {
+      "id": 153,
+      "slug": "a-roll-b-roll",
+      "en": "A-roll / B-roll",
+      "zh": "主镜头与空镜/素材画面",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "A-roll 是人物口播主线，B-roll 是穿插覆盖的演示、特写或场景画面，合理交替可极大提升观看留存。",
+      "promptExample": "按每 5-8 秒切换一次的节奏为口播 A-roll 配上对应的产品操作与数据图表 B-roll 清单。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "主镜头",
+        "空镜素材",
+        "视觉留白"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "ab-roll",
+        "tracks": [
+          "A-roll 主讲人",
+          "音频连续底轨",
+          "B-roll 演示空镜"
+        ],
+        "marker": "覆盖画面",
+        "metric": "信息密而不枯燥"
+      }
+    },
+    {
+      "id": 154,
+      "slug": "sound-occlusion",
+      "en": "Sound occlusion",
+      "zh": "声音遮挡",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "当声源与听者之间隔着墙壁或障碍物时，自动应用低通滤波让声音变闷衰减，实现真实的听声辨位沉浸感。",
+      "promptExample": "给空间音效加上 sound occlusion：敌人隔墙开火或走动时自动做低通滤波，穿过门洞时再恢复清脆。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "声音遮挡",
+        "墙体衰减",
+        "低通滤波"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "sound-occlusion",
+        "caption": "开关隔墙观察声波衰减，可选静音试听"
+      }
+    },
+    {
+      "id": 155,
+      "slug": "audio-prioritization",
+      "en": "Audio prioritization",
+      "zh": "音频优先级 / 声道限流",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "同屏爆发几十个音效时优先保留关键提示音（大招预警、近处脚步、人声），自动裁剪次要杂音防止爆音糊成一团。",
+      "promptExample": "实现 audio prioritization 混音策略：高优先级保住警报和近身交互音，超过 16 路并发时自动淡出远处环境音。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "音频优先级",
+        "声道限流",
+        "防爆音"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "prioritize",
+        "channels": [
+          "关键警报 P0",
+          "角色语音 P1",
+          "近处爆炸 P2",
+          "远处雨声 P3"
+        ],
+        "metric": "最多保留 16 声道",
+        "note": "混战时自动裁掉低优杂音，保住关键信息清晰度"
+      }
+    },
+    {
+      "id": 156,
+      "slug": "audio-ducking",
+      "en": "Audio ducking",
+      "zh": "音频闪避",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "当人声旁白、语音对话或重要系统提示出现时，自动平滑压低背景音乐音量，播完后再自然恢复。",
+      "promptExample": "为语音播报和视频配音加上 audio ducking：人声触发时背景音乐自动在 200ms 内压低 12dB，结束平滑回升。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "音频闪避",
+        "旁白压低",
+        "混音清晰"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "audio-ducking",
+        "caption": "人声触发时自动把背景音乐压低 10dB"
+      }
+    },
+    {
+      "id": 157,
+      "slug": "spatial-audio-hrtf",
+      "en": "Spatial audio / HRTF",
+      "zh": "空间音频与头部相关传输函数",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "利用双耳时间差、强度差与耳廓频响特征，在普通耳机里也能精准还原声音来自前后左右上下的三维方位感。",
+      "promptExample": "为 3D 交互场景接入 HRTF spatial audio，让提示音和环境声随视角转动呈现精准的三维方位变化。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "空间音频",
+        "HRTF定位",
+        "双耳时间差"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "hrtf",
+        "channels": [
+          "左耳先达",
+          "右耳微延",
+          "耳廓滤波"
+        ],
+        "metric": "听声辨位 360°",
+        "note": "模拟声音绕过头部的微秒级时间差与频响变化"
+      }
+    },
+    {
+      "id": 158,
+      "slug": "reverb-zones",
+      "en": "Reverb zones",
+      "zh": "混响分区",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "根据所处空间材质与大小动态切换混响特性（如空旷教堂长回声、狭小木屋短干声），瞬间拉满空间真实感。",
+      "promptExample": "为不同房间配置差异化 reverb zones，角色从户外走进隧道或大厅时脚步声混响平滑过渡。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "混响分区",
+        "室内外切换",
+        "空间质感"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "reverb",
+        "channels": [
+          "开阔草地 0.2s",
+          "木屋客厅 0.7s",
+          "石质教堂 2.8s"
+        ],
+        "metric": "混响尾音平滑过渡",
+        "note": "角色穿过门廊时声音自然染上对应空间反射"
+      }
+    },
+    {
+      "id": 159,
+      "slug": "randomized-variation-pitch-volume",
+      "en": "Randomized variation (pitch/volume)",
+      "zh": "音高与音量微随机化",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "同一音效（脚步、点击、射击）每次播放时对音高和音量做 ±5% 微小随机抖动，彻底消除机械重复感。",
+      "promptExample": "给 UI 点击和脚步音效加入 randomized variation，每次触发在 ±5% 音高范围内微随机，避免听觉疲劳。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "音高随机",
+        "防机械感",
+        "自然拟真"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "variation",
+        "channels": [
+          "基准音高",
+          "+4% 微偏",
+          "-3% 微偏",
+          "音量 ±10%"
+        ],
+        "metric": "告别机关枪重复",
+        "note": "脚步、点击、射击每次播放施加人耳舒适的微扰动"
+      }
+    },
+    {
+      "id": 160,
+      "slug": "adaptive-dynamic-music",
+      "en": "Adaptive / dynamic music",
+      "zh": "自适应动态配乐",
+      "domain": "audio-design",
+      "kind": "pattern",
+      "summary": "背景音乐按不同乐器分轨实时混合，随场景紧张度、战斗状态或进度无缝加减轨，而非生硬切歌。",
+      "promptExample": "设计 adaptive music 分轨逻辑：探索时只播环境铺底轨，进入倒计时或战斗时在节拍点无缝叠入鼓点与弦乐。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "自适应配乐",
+        "分轨渐变",
+        "情绪联动"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "adaptive",
+        "channels": [
+          "探索钢琴轨",
+          "紧张打击轨",
+          "战斗铜管轨"
+        ],
+        "metric": "按态势无痕叠轨",
+        "note": "危险迫近时平滑推入鼓点，无需生硬重开歌曲"
+      }
+    },
+    {
+      "id": 161,
+      "slug": "curiosity-gap",
+      "en": "Curiosity gap",
+      "zh": "好奇心缺口",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "在标题或开头揭示部分反常识结果却故意藏起关键原因，制造「不点进去看就不舒服」的强烈点击欲。",
+      "promptExample": "帮我重写 5 个标题，利用 curiosity gap 点出惊人结果但保留核心悬念，不要变成空洞标题党。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "好奇心缺口",
+        "点击动机",
+        "标题钩子"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "curiosity",
+        "steps": [
+          "已知常识",
+          "缺失关键一环",
+          "触发点击求解"
+        ],
+        "metric": "张力适中不标题党",
+        "shape": "curve"
+      }
+    },
+    {
+      "id": 162,
+      "slug": "cold-open",
+      "en": "Cold open",
+      "zh": "冷开场",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "省去自我介绍和寒暄，第一秒直接抛出最具冲击力的冲突、结果或高能画面，瞬间锁住前 3 秒留存。",
+      "promptExample": "删掉「大家好欢迎来到本期视频」的废话，改成 5 秒内的 cold open，直接展示改词前后的惊人对比。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "冷开场",
+        "前三秒",
+        "直奔冲突"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "cold-open",
+        "tracks": [
+          "跳过客套片头",
+          "第 0 秒抛高潮",
+          "再展开前因"
+        ],
+        "marker": "3s 留住观众",
+        "metric": "流失率明显降低"
+      }
+    },
+    {
+      "id": 163,
+      "slug": "open-loop",
+      "en": "Open loop",
+      "zh": "开放式悬念环",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "在内容前段埋下一个未解答的问题或承诺，拖到中后段才揭晓答案（Payoff），显著拉长完播率与停留时长。",
+      "promptExample": "在文章和脚本开头埋一个 open loop，先预告最致命的常见错误，讲完核心方法后再揭晓并给完整解法。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "悬念环",
+        "完播留存",
+        "回收伏笔"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "open-loop",
+        "steps": [
+          "开头埋疑问",
+          "中段推进线索",
+          "再抛子问题",
+          "结尾完整回收"
+        ],
+        "metric": "驱动看到最后",
+        "shape": "loop"
+      }
+    },
+    {
+      "id": 164,
+      "slug": "but-therefore-storytelling",
+      "en": "But / therefore storytelling",
+      "zh": "「但是/因此」因果叙事法",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "避免流水账式的「然后…然后…」，用「但是（转折冲突）→ 因此（引发行动）」串联每一段，让叙事张力拉满。",
+      "promptExample": "用 but/therefore storytelling 重构这篇案例复盘，把平铺直叙的时间线改成「遇到瓶颈→但是→因此」的紧凑推进。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "因果叙事",
+        "剧本结构",
+        "拒绝流水账"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "but-therefore",
+        "steps": [
+          "设定起点",
+          "但是遇到转折",
+          "因此被迫行动",
+          "引发新结果"
+        ],
+        "metric": "替代“然后…然后…”",
+        "shape": "curve"
+      }
+    },
+    {
+      "id": 165,
+      "slug": "re-hook",
+      "en": "Re-hook",
+      "zh": "中段二次钩子",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "在视频或长文读者注意力容易下滑的中段再次抛出新转折、新利益点或反常识结论，重新拉回注意力。",
+      "promptExample": "在长文第 30% 和第 65% 处各设计一个 re-hook 过渡句，防止读者看完开头后中途流失。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "二次钩子",
+        "防掉线",
+        "节奏重拉"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "re-hook",
+        "steps": [
+          "首段钩子",
+          "注意自然回落",
+          "40% 处抛新转折",
+          "二次拉升完播"
+        ],
+        "metric": "拯救中段流失谷",
+        "shape": "curve"
+      }
+    },
+    {
+      "id": 166,
+      "slug": "content-pillars",
+      "en": "Content pillars",
+      "zh": "内容支柱",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "围绕目标受众确立 3-4 个长期反复深耕的核心主题方向，建立清晰账号定位并持续稳定产出。",
+      "promptExample": "围绕我们的 ICP 目标用户，帮我规划 3 个清晰的 content pillars 及每个支柱下可复用的选题模板。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "内容支柱",
+        "定位清晰",
+        "长期复利"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "pillars",
+        "steps": [
+          "方法拆解",
+          "真实案例",
+          "行业观察",
+          "产品共创"
+        ],
+        "metric": "3–4 根稳定主题柱",
+        "shape": "matrix"
+      }
+    },
+    {
+      "id": 167,
+      "slug": "icp-ideal-customer-profile",
+      "en": "ICP (Ideal customer profile)",
+      "zh": "理想客户画像",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "精准刻画最愿付费、留存最高、痛点最痛的核心目标客户特征，避免内容和产品泛泛而谈谁都打不中。",
+      "promptExample": "先基于我们的 ICP 细化痛点、常用术语和决策阻力，再针对性地写着陆页文案与核心卖点。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "理想客户",
+        "受众聚焦",
+        "精准表达"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "icp",
+        "steps": [
+          "全网泛流量",
+          "行业角色",
+          "核心痛点人群",
+          "高付费意愿 ICP"
+        ],
+        "metric": "宁缺毋滥更易转化",
+        "shape": "funnel"
+      }
+    },
+    {
+      "id": 168,
+      "slug": "tofu-mofu-bofu",
+      "en": "TOFU / MOFU / BOFU",
+      "zh": "漏斗顶/中/底部内容分层",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "按用户认知阶段划分内容：TOFU 破圈拉新、MOFU 深度建信对比、BOFU 临门一脚促成转化。",
+      "promptExample": "按 TOFU / MOFU / BOFU 漏斗三层规划本月内容日历，分别服务于涨粉曝光、方案教育与试用到付费转化。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "内容漏斗",
+        "TOFU",
+        "转化分层"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "funnel",
+        "steps": [
+          "TOFU 广泛触达",
+          "MOFU 信任论证",
+          "BOFU 方案转化"
+        ],
+        "metric": "三层配比协同",
+        "shape": "funnel"
+      }
+    },
+    {
+      "id": 169,
+      "slug": "lead-magnet",
+      "en": "Lead magnet",
+      "zh": "获客诱饵 / 钩子资料",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "提供高价值且立即可用的免费工具、清单或模板，换取潜在客户留资、关注或进入私域转化链路。",
+      "promptExample": "围绕这篇文章设计一个可立刻下载复用的 lead magnet（如速查表或 Prompt 模板），放在文末承接转化。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "获客诱饵",
+        "私域沉淀",
+        "交换价值"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "lead-magnet",
+        "steps": [
+          "高价值工具包",
+          "即时领取体验",
+          "留资进入长期沟通"
+        ],
+        "metric": "用成品换取信任",
+        "shape": "funnel"
+      }
+    },
+    {
+      "id": 170,
+      "slug": "swipe-file",
+      "en": "Swipe file",
+      "zh": "灵感素材库",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "长期收集高转化标题、爆款钩子、优秀落地页与广告结构的私人案例库，创作时直接拆解结构复用。",
+      "promptExample": "把这 10 篇高赞帖子的开头钩子和结构公式提炼成结构化 swipe file，方便后续套用创作。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "灵感素材库",
+        "结构拆解",
+        "持续积累"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "swipe",
+        "steps": [
+          "收集爆款案例",
+          "标注钩子结构",
+          "按场景检索",
+          "迁移改写创作"
+        ],
+        "metric": "从零创作变有谱",
+        "shape": "matrix"
+      }
+    },
+    {
+      "id": 171,
+      "slug": "query-fan-out",
+      "en": "Query fan out",
+      "zh": "查询扇出（AI 搜索机制）",
+      "domain": "content-growth",
+      "kind": "mechanism",
+      "summary": "AI 搜索引擎会把用户的复杂长提问拆分成多个并行子查询去检索再综合回答，内容需覆盖完整子问题簇。",
+      "promptExample": "针对核心业务词做 query fan out 拆解，列出 AI 搜索可能衍生出的 10 个子问题并在页面中逐一清晰作答。",
+      "mentions": 1,
+      "authors": [
+        "@wleatherman9"
+      ],
+      "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+      "tags": [
+        "查询扇出",
+        "AI搜索",
+        "多维召回"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "query-fanout",
+        "nodes": [
+          "用户主问题",
+          "子查询 A",
+          "子查询 B",
+          "子查询 C",
+          "汇总引用"
+        ],
+        "edgeLabel": "并行扇出",
+        "metric": "GEO 覆盖多子意图"
+      }
+    },
+    {
+      "id": 172,
+      "slug": "information-gain",
+      "en": "Information gain",
+      "zh": "信息增量",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "相比全网已有文章，你的内容提供了多少独家实测数据、一手视角或新框架；决定能否被搜索引擎与大模型优先引用。",
+      "promptExample": "审稿并提升这篇文章的 information gain：删掉泛泛而谈的常识，补入具体对比指标、踩坑数据和可复用结论。",
+      "mentions": 1,
+      "authors": [
+        "@wleatherman9"
+      ],
+      "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+      "tags": [
+        "信息增量",
+        "原创实测",
+        "SEO/GEO"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "info-gain",
+        "steps": [
+          "全网同质复述",
+          "补入一手数据",
+          "独有结论与图表"
+        ],
+        "metric": "不可替代才被引用",
+        "shape": "pyramid"
+      }
+    },
+    {
+      "id": 173,
+      "slug": "citation-share",
+      "en": "Citation share",
+      "zh": "AI 引用份额",
+      "domain": "content-growth",
+      "kind": "verification",
+      "summary": "在 ChatGPT、Perplexity、Grok 等 AI 搜索回答行业核心问题时，你的品牌或站点被作为信源引用的占比。",
+      "promptExample": "围绕提升 citation share 优化官网文档：多用清晰定义段、结构化对比表、Schema 标记与可验证一手数据。",
+      "mentions": 1,
+      "authors": [
+        "@wleatherman9"
+      ],
+      "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+      "tags": [
+        "引用份额",
+        "品牌可见度",
+        "GEO指标"
+      ],
+      "demo": {
+        "engine": "context-window",
+        "variant": "citation",
+        "slots": [
+          "模型回答",
+          "竞品 A 引用",
+          "本站引用 ✓",
+          "竞品 B 引用"
+        ],
+        "highlightSlot": 2,
+        "metric": "AI 搜索占比指标"
+      }
+    },
+    {
+      "id": 174,
+      "slug": "llms-txt",
+      "en": "llms.txt",
+      "zh": "大模型站点索引规范",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "放在网站根目录的精简 Markdown 导航文件，专门告诉大模型与爬虫本站最核心的文档结构和权威页面。",
+      "promptExample": "帮我为官网文档生成一份规范的 /llms.txt 文件，按主题列出核心页面摘要与规范链接方便 AI 检索。",
+      "mentions": 1,
+      "authors": [
+        "@wleatherman9"
+      ],
+      "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+      "tags": [
+        "llms.txt",
+        "AI索引",
+        "开放站点"
+      ],
+      "demo": {
+        "engine": "context-window",
+        "variant": "llms-txt",
+        "slots": [
+          "站点概述",
+          "核心章节",
+          "JSON 数据入口",
+          "许可说明"
+        ],
+        "highlightSlot": 2,
+        "metric": "本项目已自动生成"
+      }
+    },
+    {
+      "id": 175,
+      "slug": "schema-markup",
+      "en": "Schema markup",
+      "zh": "结构化语义标记",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "在网页中嵌入 JSON-LD 结构化元数据（FAQ、产品、作者、评测），让传统搜索与 AI 爬虫零歧义理解实体关系。",
+      "promptExample": "为产品页和文章页生成规范的 JSON-LD schema markup，包含 Product、FAQPage 和 Author 实体信息。",
+      "mentions": 1,
+      "authors": [
+        "@wleatherman9"
+      ],
+      "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+      "tags": [
+        "结构化标记",
+        "JSON-LD",
+        "语义可读"
+      ],
+      "demo": {
+        "engine": "context-window",
+        "variant": "schema-markup",
+        "slots": [
+          "HTML 展示",
+          "DefinedTermSet",
+          "搜索引擎",
+          "AI 摘要理解"
+        ],
+        "highlightSlot": 1,
+        "metric": "机器无歧义解析"
+      }
+    },
+    {
+      "id": 176,
+      "slug": "stored-value",
+      "en": "Stored value",
+      "zh": "沉淀价值 / 累积价值",
+      "domain": "product-docs",
+      "kind": "principle",
+      "summary": "用户越常使用产品，在其中积累的数据、偏好、笔记或资产越有价值，从而自然提升留存与迁移成本。",
+      "promptExample": "不要空喊「让产品越用越聪明」，请设计具体的 stored value 机制：自动沉淀用户高频词库与历史模板。",
+      "mentions": 1,
+      "authors": [
+        "@peter_trost"
+      ],
+      "sourceUrl": "https://x.com/peter_trost/status/2134713979859562787",
+      "tags": [
+        "沉淀价值",
+        "留存护城河",
+        "长期积累"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "stored-value",
+        "beforeTitle": "用完即走无残留资产",
+        "afterTitle": "越用越顺手的个人词库与记录",
+        "beforeDetail": "迁移成本低，随时流失",
+        "afterDetail": "数据、偏好与贡献随时间增值",
+        "metric": "驱动自然复访"
+      }
+    },
+    {
+      "id": 177,
+      "slug": "cooperative-quest",
+      "en": "Cooperative quest",
+      "zh": "协作共创任务",
+      "domain": "product-docs",
+      "kind": "pattern",
+      "summary": "源自游戏团队副本的产品机制：多人围绕一个共享目标各自贡献一小块拼图，比冷冰冰的共享列表更有社交黏性。",
+      "promptExample": "把共享清单改造成 cooperative quest：展示团队总进度条、每人贡献记录与达成后的共同庆祝反馈。",
+      "mentions": 1,
+      "authors": [
+        "@peter_trost"
+      ],
+      "sourceUrl": "https://x.com/peter_trost/status/2134713979859562787",
+      "tags": [
+        "协作任务",
+        "社区共创",
+        "开源机制"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "quest",
+        "nodes": [
+          "发现缺口词",
+          "提交小 PR",
+          "互审合并",
+          "全员共享词库"
+        ],
+        "metric": "共同推进大目标",
+        "highlightIndex": 3
+      }
+    },
+    {
+      "id": 178,
+      "slug": "inverted-pyramid",
+      "en": "Inverted pyramid",
+      "zh": "倒金字塔结构",
+      "domain": "product-docs",
+      "kind": "principle",
+      "summary": "新闻与技术文档黄金写法：第一句直接给最重要结论与核心操作，背景细节和边缘例外按重要性递减放后面。",
+      "promptExample": "按 inverted pyramid 重写这篇产品说明和更新公告：首段直接说结论和收益，技术背景放到后半段。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "倒金字塔",
+        "结论先行",
+        "阅读效率"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "inverted-pyramid",
+        "steps": [
+          "核心结论与做法",
+          "关键依据与示例",
+          "补充背景与细节"
+        ],
+        "metric": "前 2 句给足答案",
+        "shape": "pyramid"
+      }
+    },
+    {
+      "id": 179,
+      "slug": "task-analysis",
+      "en": "Task analysis",
+      "zh": "任务拆解分析",
+      "domain": "product-docs",
+      "kind": "pattern",
+      "summary": "在画界面或写文档前，先逐步拆解真实用户为达成目标需要做的每一步动作、前置条件与可能卡点。",
+      "promptExample": "先对「新用户导入数据」做一次 task analysis，列出完整步骤和潜在卡点，再设计交互流程与文档。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "任务分析",
+        "步骤拆解",
+        "用户视角"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "task-analysis",
+        "steps": [
+          "识别目标",
+          "拆分原子动作",
+          "标出易错点",
+          "设计对应帮助"
+        ],
+        "metric": "按任务而非菜单写",
+        "shape": "matrix"
+      }
+    },
+    {
+      "id": 180,
+      "slug": "carrolls-minimalism",
+      "en": "Carroll's minimalism",
+      "zh": "卡罗尔极简主义（文档设计）",
+      "domain": "product-docs",
+      "kind": "principle",
+      "summary": "技术文档设计原则：让用户立刻动手做真实任务、大幅削减冗余理论铺垫，并专门针对高频报错提供快速排障路径。",
+      "promptExample": "按 Carroll's minimalism 重写快速上手指南：30 秒内让用户跑通第一个真实案例，并紧跟常见报错急救指南。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "极简文档",
+        "即做即学",
+        "卡罗尔法则"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "minimalism",
+        "steps": [
+          "删冗长前言",
+          "直奔真实操作",
+          "附报错恢复指引"
+        ],
+        "metric": "让用户 3 分钟上手",
+        "shape": "pyramid"
+      }
+    },
+    {
+      "id": 181,
+      "slug": "single-sourcing",
+      "en": "Single-sourcing",
+      "zh": "单一数据源复用",
+      "domain": "product-docs",
+      "kind": "pattern",
+      "summary": "将核心定义、参数表或规则只在一处权威位置维护，自动同步到文档、代码注释、提示词与帮助中心，杜绝版本漂移。",
+      "promptExample": "用 single-sourcing 思路管理 API 参数说明：以 OpenAPI Schema 为唯一真源，自动生成文档和校验类型。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "单一数据源",
+        "内容复用",
+        "零分叉"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "single-source",
+        "nodes": [
+          "权威 JSON 源",
+          "网站 UI",
+          "llms.txt",
+          "API 产物"
+        ],
+        "edgeLabel": "自动派生",
+        "metric": "一处改处处准"
+      }
+    },
+    {
+      "id": 182,
+      "slug": "topic-based-authoring",
+      "en": "Topic-based authoring",
+      "zh": "主题模块化写作",
+      "domain": "product-docs",
+      "kind": "pattern",
+      "summary": "将长篇大论拆成独立、自洽、可自由组合的小主题模块（概念/步骤/参考），方便检索、维护与 RAG 精准切片。",
+      "promptExample": "把这份 1 万字手册按 topic-based authoring 拆分为独立的「概念」「操作步骤」「API 参考」短文档。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "主题写作",
+        "模块化文档",
+        "按需检索"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "topic-authoring",
+        "steps": [
+          "概念解释",
+          "操作步骤",
+          "参考字段",
+          "排错指南"
+        ],
+        "metric": "每篇独立自足",
+        "shape": "matrix"
+      }
+    },
+    {
+      "id": 183,
+      "slug": "simplified-technical-english",
+      "en": "Simplified Technical English",
+      "zh": "简化技术英语规范",
+      "domain": "product-docs",
+      "kind": "principle",
+      "summary": "通过一词一义、主动语态和短句规则消除歧义，不仅降低全球用户阅读门槛，也让 AI 理解指令的准确率极高。",
+      "promptExample": "用 Simplified Technical English 原则润色这份操作手册和系统规则：短句、主动语态、同一概念全程只用一个词。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "简化英语",
+        "无歧义表达",
+        "一词一义"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "ste",
+        "steps": [
+          "剔除装饰副词",
+          "主动短句表达",
+          "统一固定术语"
+        ],
+        "metric": "可读性与翻译双升",
+        "shape": "curve"
+      }
+    },
+    {
+      "id": 184,
+      "slug": "onboarding-ftue",
+      "en": "Onboarding / FTUE",
+      "zh": "新手引导与首次使用体验",
+      "domain": "product-docs",
+      "kind": "pattern",
+      "summary": "用户注册进入产品前 3 分钟的完整旅程，目标是以最小阻力带其最快体验到核心价值时刻（Aha Moment）。",
+      "promptExample": "重新设计产品的 onboarding / FTUE：预置一份可交互示例项目，让新用户 60 秒内完成第一次成功产出。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "新手引导",
+        "首次体验",
+        "Aha时刻"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "onboarding",
+        "beforeTitle": "上来弹 8 步说明气泡",
+        "afterTitle": "10 秒内亲手体验核心交互",
+        "beforeDetail": "用户一路猛点跳过依然茫然",
+        "afterDetail": "打开即可筛选试玩并复制提示词",
+        "metric": "直达核心价值"
+      }
+    }
+  ]
+}

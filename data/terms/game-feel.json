@@ -1,0 +1,1275 @@
+[
+  {
+    "id": 1,
+    "slug": "coyote-time",
+    "en": "Coyote time",
+    "zh": "土狼时间",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "角色刚走出平台边缘的极短宽限期内（约 80-150ms），按跳跃仍可起跳，消除边缘起跳失败的挫败感。",
+    "promptExample": "给平台跳跃加上 120ms 的 coyote time，玩家离开边缘瞬间按跳依然能正常起跳。",
+    "mentions": 6,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@superlinear_fm",
+      "@dotey",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+    "tags": [
+      "平台跳跃",
+      "手感宽限",
+      "边缘起跳"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "coyote-time",
+      "caption": "离开平台边缘后 120ms 内仍可起跳"
+    }
+  },
+  {
+    "id": 2,
+    "slug": "hitstop",
+    "en": "Hitstop",
+    "zh": "顿帧 / 卡肉",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "攻击命中瞬间刻意定格画面 2-5 帧，制造打击「砍进肉里」的重量感与力量反馈。",
+    "promptExample": "重击命中敌人时加入 4 帧 hitstop 顿帧和轻微屏幕震动，增强打击手感。",
+    "mentions": 4,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@dotey",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+    "tags": [
+      "打击感",
+      "定格帧",
+      "力量反馈"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "hitstop",
+      "caption": "命中瞬间定格 4 帧制造重量感"
+    }
+  },
+  {
+    "id": 3,
+    "slug": "impact-frame",
+    "en": "Impact frame",
+    "zh": "冲击帧",
+    "domain": "game-feel",
+    "kind": "visual-style",
+    "summary": "重击或爆发瞬间插入 1-2 帧高对比黑白剪影或反色闪光帧，瞬间拉满视觉张力与爆发力。",
+    "promptExample": "大招斩击命中瞬间插入 2 帧黑白高对比 impact frame，突出爆发冲击感。",
+    "mentions": 4,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@dotey",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+    "tags": [
+      "爆发帧",
+      "剪影反差",
+      "打击张力"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "impact-frame",
+      "caption": "单次高对比冲击帧（安全不频闪）"
+    }
+  },
+  {
+    "id": 4,
+    "slug": "input-buffering",
+    "en": "Input buffering",
+    "zh": "输入缓冲",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "在落地前或前摇/后摇结束前提前按键，系统短暂记住指令并在可执行瞬间自动触发，消除手感发粘。",
+    "promptExample": "为跳跃和闪避加上 150ms 的 input buffering，落地前提前按键也能无缝触发。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "按键缓冲",
+      "连招顺滑",
+      "响应速度"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "input-buffering",
+      "caption": "落地前 150ms 预按自动触发跳跃"
+    }
+  },
+  {
+    "id": 5,
+    "slug": "favor-the-shooter",
+    "en": "Favor the shooter",
+    "zh": "偏向射击者判定",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "联机射击延迟补偿策略：只要开枪者本地屏幕上瞄准命中，服务器即判定命中，减少延迟带来的空枪感。",
+    "promptExample": "多人射击的命中判定采用 favor the shooter 策略并配合回溯校验，减少高延迟空枪。",
+    "mentions": 2,
+    "authors": [
+      "@poteto",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "联机射击",
+      "延迟补偿",
+      "判定策略"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "compensation",
+      "labels": [
+        "开枪者视角",
+        "回溯校验",
+        "服务器判定"
+      ],
+      "metric": "RTT 120ms 补偿",
+      "beforeLabel": "纯服务器时间易空枪",
+      "afterLabel": "本地命中即回溯判中"
+    }
+  },
+  {
+    "id": 6,
+    "slug": "bullet-magnetism",
+    "en": "Bullet magnetism",
+    "zh": "子弹磁吸",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "准星轻微偏离目标时，子弹轨迹在极小角度内自动向敌人微调吸附，提升快节奏或手柄射击爽感。",
+    "promptExample": "给手柄和快节奏射击模式加入轻微 bullet magnetism，让边缘擦过的子弹更易命中。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "射击手感",
+      "手柄辅助",
+      "弹道吸附"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "bullet-magnetism",
+      "caption": "小角度偏移自动向目标中心微调吸附"
+    }
+  },
+  {
+    "id": 7,
+    "slug": "hit-confirmation",
+    "en": "Hit confirmation",
+    "zh": "命中确认反馈",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "攻击命中瞬间叠加准星变色/扩散、清脆音效、伤害跳字与受击闪白等多感官反馈。",
+    "promptExample": "补齐 hit confirmation 反馈链：命中时准星变红跳动、触发清脆音效并弹出伤害数字。",
+    "mentions": 2,
+    "authors": [
+      "@poteto",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "命中反馈",
+      "击杀提示",
+      "多通道"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "trajectory",
+      "labels": [
+        "命中准星",
+        "叉标闪亮",
+        "音效确认",
+        "伤害跳字"
+      ],
+      "metric": "4 通道 < 30ms",
+      "beforeLabel": "仅扣血条难以察觉",
+      "afterLabel": "声光数字同步确认"
+    }
+  },
+  {
+    "id": 8,
+    "slug": "air-strafing",
+    "en": "Air strafing",
+    "zh": "空中变向 / 空中控制",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "角色起跳滞空时仍允许微调方向甚至借力加速，提升跑酷与动作游戏的操作上限。",
+    "promptExample": "优化跳跃物理，加入平滑的 air strafing 空中控制，避免起跳后轨迹完全锁死。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "空中控制",
+      "身法操作",
+      "轨迹微调"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "strafe",
+      "labels": [
+        "起跳初速",
+        "空中侧移",
+        "转向弧线"
+      ],
+      "metric": "可微调落点",
+      "beforeLabel": "起跳后锁死抛物线",
+      "afterLabel": "空中叠加侧向加速弧"
+    }
+  },
+  {
+    "id": 9,
+    "slug": "momentum-preservation",
+    "en": "Momentum preservation",
+    "zh": "动量保持",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "在跳跃、滑铲、钩索、冲刺等动作切换时保留原有速度惯性，不生硬归零，让连招行云流水。",
+    "promptExample": "滑铲接跳跃时做好 momentum preservation，保留滑铲初速度而不是重置水平速度。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "动量延续",
+      "跑酷节奏",
+      "物理惯性"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "momentum",
+      "labels": [
+        "滑铲加速",
+        "跳台衔接",
+        "速度保留"
+      ],
+      "metric": "速度保留 ≥ 88%",
+      "beforeLabel": "动作切换速度清零",
+      "afterLabel": "惯性顺滑延续至下段"
+    }
+  },
+  {
+    "id": 10,
+    "slug": "weight-transfer",
+    "en": "Weight transfer",
+    "zh": "重心转移",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "加速、刹车、急停或转向时模拟物理重心前倾/后仰/侧倾，消除角色或载具像纸片飘的塑料感。",
+    "promptExample": "给赛车和角色急停加入 weight transfer 物理反馈，刹车时车头下沉、过弯时车身侧倾。",
+    "mentions": 2,
+    "authors": [
+      "@poteto",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "惯性表现",
+      "角色重量",
+      "起步刹车"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "momentum",
+      "labels": [
+        "前倾蓄力",
+        "高速奔跑",
+        "急停回压"
+      ],
+      "metric": "重心偏移 18°",
+      "beforeLabel": "匀速滑行无质量感",
+      "afterLabel": "启停可见倾角与回弹"
+    }
+  },
+  {
+    "id": 11,
+    "slug": "drift-forgiveness",
+    "en": "Drift forgiveness",
+    "zh": "漂移容错",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "街机赛车过弯漂移时在底层平滑修正车身角度与抓地力，防打滑失控，兼顾帅气与易上手。",
+    "promptExample": "调整赛车物理并加入 drift forgiveness，过弯角度略大时自动辅助回正而不是直接撞墙。",
+    "mentions": 2,
+    "authors": [
+      "@poteto",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "赛车手感",
+      "漂移容错",
+      "入弯修正"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "correction",
+      "labels": [
+        "偏早入弯",
+        "轨迹容错带",
+        "自动顺轨"
+      ],
+      "metric": "弯道容错 ±12°",
+      "beforeLabel": "稍偏即撞墙失速",
+      "afterLabel": "吸附最优出弯切线"
+    }
+  },
+  {
+    "id": 12,
+    "slug": "active-ragdolls",
+    "en": "Active ragdolls",
+    "zh": "主动布娃娃物理",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "角色受击或跌倒时，物理引擎模拟的同时骨骼仍会主动发力撑地或保持平衡，比纯软塌塌倒地真实得多。",
+    "promptExample": "受击倒地效果改用 active ragdolls，角色被撞飞后会尝试伸手撑地并顺势翻滚起身。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "布娃娃",
+      "物理融合",
+      "受力反应"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "trajectory",
+      "labels": [
+        "骨骼动画",
+        "外力冲击",
+        "物理接管",
+        "起身恢复"
+      ],
+      "metric": "动画/物理混合",
+      "beforeLabel": "僵硬播放受击动画",
+      "afterLabel": "关节随受力真实反馈"
+    }
+  },
+  {
+    "id": 13,
+    "slug": "systemic-interactions",
+    "en": "Systemic interactions",
+    "zh": "系统性交互 / 涌现规则",
+    "domain": "game-feel",
+    "kind": "pattern",
+    "summary": "不靠脚本写死剧情，而是给物体赋予火、水、电、风等底层属性，让规则自由组合涌现玩法。",
+    "promptExample": "用 systemic interactions 设计场景道具：火可点燃木箱、水可导电并灭火，让规则自然组合。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "涌现玩法",
+      "元素交互",
+      "开放世界"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "cycle",
+      "nodes": [
+        "火焰",
+        "草地引燃",
+        "上升气流",
+        "滑翔升空"
+      ],
+      "metric": "规则组合 > 10 种",
+      "highlightIndex": 2
+    }
+  },
+  {
+    "id": 14,
+    "slug": "silhouette-readability",
+    "en": "Silhouette readability",
+    "zh": "剪影辨识度",
+    "domain": "game-feel",
+    "kind": "visual-style",
+    "summary": "即使把角色涂成纯黑只看轮廓，玩家依然能一眼分辨敌我、职业与武器类型。",
+    "promptExample": "优化角色与敌人造型以提高 silhouette readability，混战中仅靠轮廓就能区分近战与远程怪。",
+    "mentions": 2,
+    "authors": [
+      "@poteto",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "剪影识别",
+      "角色设计",
+      "可读性"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "silhouette",
+      "labels": [
+        "纯黑轮廓",
+        "武器特征",
+        "敌我区分"
+      ],
+      "metric": "150ms 内识别",
+      "focusNote": "去掉贴图仍可一眼辨认角色职业与动作"
+    }
+  },
+  {
+    "id": 15,
+    "slug": "the-40-second-rule",
+    "en": "The 40 second rule",
+    "zh": "开放世界 40 秒规则",
+    "domain": "game-feel",
+    "kind": "principle",
+    "summary": "玩家朝任意方向探索时，每隔约 40 秒视野中就应出现新的兴趣点、事件或地标，避免跑图枯燥。",
+    "promptExample": "按 the 40 second rule 排布地图兴趣点密度，确保玩家跑图不到 40 秒就能看到新目标。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "开放世界",
+      "探索节奏",
+      "兴趣点"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "cycle",
+      "nodes": [
+        "起点出发",
+        "20s 视线吸引",
+        "40s 到达事件",
+        "发现新目标"
+      ],
+      "metric": "≤ 40s 一次惊喜",
+      "highlightIndex": 2
+    }
+  },
+  {
+    "id": 16,
+    "slug": "visual-weenies",
+    "en": "Visual weenies",
+    "zh": "视觉引导物 / 地标磁铁",
+    "domain": "game-feel",
+    "kind": "principle",
+    "summary": "在远处放置醒目地标（高塔、发光巨树、废墟），不画任务箭头也能自然吸引玩家前往探索。",
+    "promptExample": "在主线终点放置一座发光高塔作为 visual weenie，不用小地图箭头也能自然引导玩家方向。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "地标引导",
+      "关卡构图",
+      "视觉磁铁"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "landmark",
+      "labels": [
+        "玩家位置",
+        "中景路标",
+        "高塔地标"
+      ],
+      "metric": "免箭头自然导流",
+      "focusNote": "用高大发光地标在视线尽头吸引玩家自发前往"
+    }
+  },
+  {
+    "id": 17,
+    "slug": "sightlines",
+    "en": "Sightlines",
+    "zh": "视线规划",
+    "domain": "game-feel",
+    "kind": "principle",
+    "summary": "通过建筑与地形刻意控制视野走廊，既防止狙击点通杀全图，又能制造转角遇奇观的构图震撼。",
+    "promptExample": "重新规划关卡 sightlines，避免出生点被远距离直接架枪，并在转角处留出地标全景视野。",
+    "mentions": 2,
+    "authors": [
+      "@poteto",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "视线构图",
+      "关卡引导",
+      "景深层次"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "sightline",
+      "labels": [
+        "前景门框",
+        "光带指引",
+        "关键入口"
+      ],
+      "metric": "3 秒锁定目标",
+      "focusNote": "借助道路、光柱与开口结构把视线自然汇向出口"
+    }
+  },
+  {
+    "id": 18,
+    "slug": "diegetic-ui",
+    "en": "Diegetic UI",
+    "zh": "叙事内 UI",
+    "domain": "game-feel",
+    "kind": "visual-style",
+    "summary": "把血条、弹药、地图等状态融进世界内的真实物体（如背甲光条、枪身屏幕），告别遮挡画面的悬浮贴片。",
+    "promptExample": "撤掉屏幕四角的 HUD 面板，改用 diegetic UI：把余弹数显示在枪身侧面，血量用背甲光条表示。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "叙事内UI",
+      "沉浸感",
+      "空间界面"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "diegetic",
+      "labels": [
+        "背包灯条",
+        "武器弹显",
+        "角色表盘"
+      ],
+      "metric": "零悬浮 HUD 遮挡",
+      "focusNote": "把血量、弹药、任务线直接融入角色装备与世界材质"
+    }
+  },
+  {
+    "id": 19,
+    "slug": "invisible-tutorial",
+    "en": "Invisible tutorial",
+    "zh": "隐形教程",
+    "domain": "game-feel",
+    "kind": "principle",
+    "summary": "不弹烦人的新手引导弹窗，通过安全可控的关卡地形布局让玩家在尝试中自然学会核心操作。",
+    "promptExample": "删掉开场文字教学弹窗，设计一段 invisible tutorial 关卡，让玩家跳过小沟自然掌握冲刺跳。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "隐形教程",
+      "关卡设计",
+      "做中学"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "tutorial",
+      "labels": [
+        "安全首遇",
+        "无字暗示",
+        "实战巩固"
+      ],
+      "metric": "0 弹窗教学",
+      "focusNote": "先让玩家在安全沟壑试跳一次，再逐渐抬高挑战"
+    }
+  },
+  {
+    "id": 20,
+    "slug": "loot-gradient",
+    "en": "Loot gradient",
+    "zh": "战利品梯度",
+    "domain": "game-feel",
+    "kind": "pattern",
+    "summary": "掉落物按稀有度分级（白/绿/蓝/紫/橙）并搭配递进光效与音效，持续给玩家变强的阶梯感。",
+    "promptExample": "为掉落装备设计清晰的 loot gradient，不同稀有度配差异化光柱、音效与属性词条数量。",
+    "mentions": 2,
+    "authors": [
+      "@poteto",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "战利品",
+      "稀有度阶梯",
+      "成长反馈"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "reward-curve",
+      "nodes": [
+        "普通",
+        "精良",
+        "稀有",
+        "史诗",
+        "传说"
+      ],
+      "metric": "5 阶色标与光柱",
+      "highlightIndex": 4
+    }
+  },
+  {
+    "id": 21,
+    "slug": "variable-ratio-rewards",
+    "en": "Variable ratio rewards",
+    "zh": "变比率奖励",
+    "domain": "game-feel",
+    "kind": "principle",
+    "summary": "以不可预测的随机概率发放高价值奖励，比固定次数必得更能维持长期探索与刷图动力。",
+    "promptExample": "宝箱掉落采用 variable ratio rewards 机制，搭配稀缺惊喜掉落提升重复游玩吸引力。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "变比率奖励",
+      "心理学",
+      "期待感"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "reward-curve",
+      "nodes": [
+        "第1次",
+        "第3次",
+        "第4次惊喜",
+        "第7次",
+        "第9次爆发"
+      ],
+      "metric": "随机峰值强化期待",
+      "highlightIndex": 2
+    }
+  },
+  {
+    "id": 22,
+    "slug": "pity-timer",
+    "en": "Pity timer",
+    "zh": "保底计时器",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "记录玩家连续未获得高稀有度奖励的次数，达到阈值时强制出货，防止极端非酋体验导致弃坑。",
+    "promptExample": "给抽卡和 Boss 掉落加上 pity timer 保底机制，连续 30 次未出稀有物品后概率递升直至必出。",
+    "mentions": 2,
+    "authors": [
+      "@poteto",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "保底机制",
+      "概率曲线",
+      "防非酋"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "pity",
+      "nodes": [
+        "基础概率",
+        "连续未中累加",
+        "软保底抬升",
+        "硬保底必出"
+      ],
+      "metric": "90 抽硬保底",
+      "highlightIndex": 3
+    }
+  },
+  {
+    "id": 23,
+    "slug": "economy-sink",
+    "en": "Economy sink",
+    "zh": "经济回收口",
+    "domain": "game-feel",
+    "kind": "pattern",
+    "summary": "设计修理费、洗词条、交易税等货币消耗池吸收多余金币，防止游戏后期货币贬值与通胀崩盘。",
+    "promptExample": "在游戏经济系统里加入装备强化和交易税等 economy sink，平衡后期金币产出与消耗。",
+    "mentions": 2,
+    "authors": [
+      "@poteto",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "经济平衡",
+      "通胀控制",
+      "资源回收"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "sink",
+      "nodes": [
+        "产出金币",
+        "玩家持有",
+        "修理/洗练消耗",
+        "系统回收"
+      ],
+      "metric": "净通胀 ≈ 0%",
+      "highlightIndex": 2
+    }
+  },
+  {
+    "id": 24,
+    "slug": "encumbrance",
+    "en": "Encumbrance",
+    "zh": "负重系统",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "通过背包重量或容量限制，迫使玩家在「贪心多捡」与「轻装保命撤离」之间做策略取舍。",
+    "promptExample": "为搜打撤玩法引入 encumbrance 负重系统，超重后移速递减并增加耐力消耗。",
+    "mentions": 2,
+    "authors": [
+      "@poteto",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "负重管理",
+      "取舍博弈",
+      "移速衰减"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "weight",
+      "nodes": [
+        "轻装疾跑",
+        "标准巡航",
+        "超重减速",
+        "过载停步"
+      ],
+      "metric": "阈值 70% / 100%",
+      "highlightIndex": 2
+    }
+  },
+  {
+    "id": 25,
+    "slug": "rubber-banding",
+    "en": "Rubber banding",
+    "zh": "橡皮筋回拉（难度/网络）",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "在竞速/竞技中动态收窄领先与落后方的差距以保持全程胶着；在网络语境下也指延迟校正导致的瞬移回弹。",
+    "promptExample": "给竞速 AI 加入轻度 rubber banding 保持赛程胶着，同时避免过于明显让玩家觉得作弊。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "动态平衡",
+      "追赶机制",
+      "竞速体验"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "rubber-band",
+      "nodes": [
+        "落后触发加速",
+        "接近均势",
+        "领先温和限速"
+      ],
+      "metric": "维持胶着对抗",
+      "highlightIndex": 1
+    }
+  },
+  {
+    "id": 26,
+    "slug": "oneshot-protection",
+    "en": "Oneshot protection",
+    "zh": "一击保护 / 防暴毙机制",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "玩家处于健康高血量状态吃到秒杀级伤害时，强制保留 1 点血并给短暂无敌帧，避免莫名暴毙。",
+    "promptExample": "加入 oneshot protection：血量高于 80% 时受到致命伤强制留 1 HP 并触发 0.5 秒无敌。",
+    "mentions": 2,
+    "authors": [
+      "@poteto",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "防暴毙",
+      "容错保护",
+      "低血翻盘"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "shield",
+      "nodes": [
+        "高血满额伤害",
+        "致死打击来袭",
+        "锁血 1HP 护盾",
+        "短无敌撤离"
+      ],
+      "metric": "0.8s 锁血保护",
+      "highlightIndex": 2
+    }
+  },
+  {
+    "id": 27,
+    "slug": "ai-director",
+    "en": "AI director",
+    "zh": "AI 导演系统",
+    "domain": "game-feel",
+    "kind": "pattern",
+    "summary": "后台实时监测玩家血量、弹药与紧张度，动态调控刷怪节奏与补给投放，制造张弛有度的心流体验。",
+    "promptExample": "实现一个轻量化 AI director，根据玩家剩余血量与击杀效率动态调节下一波敌人强度与补给。",
+    "mentions": 2,
+    "authors": [
+      "@poteto",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "AI导演",
+      "动态难度",
+      "情绪节奏"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "director",
+      "nodes": [
+        "搜集喘息",
+        "试探升温",
+        "高潮尸潮",
+        "回落休整"
+      ],
+      "metric": "心流波浪调度",
+      "highlightIndex": 2
+    }
+  },
+  {
+    "id": 28,
+    "slug": "screen-shake-trauma",
+    "en": "Screen shake / trauma",
+    "zh": "屏幕震动与创伤值",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "用衰减的「创伤值」驱动相机位移与旋转抖动，比固定抖动更有爆炸与重击的物理质感。",
+    "promptExample": "用 trauma 驱动的 screen shake 替代固定抖动，爆炸越近创伤值越高并按平方平滑衰减。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "屏幕震动",
+      "创伤值",
+      "打击衰减"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "screen-shake",
+      "caption": "点击叠加 trauma，以平方曲线自然衰减"
+    }
+  },
+  {
+    "id": 29,
+    "slug": "camera-lead-look-ahead",
+    "en": "Camera lead / look-ahead",
+    "zh": "相机前瞻",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "镜头根据角色移动方向提前向行进前方偏移，让玩家看清前方地形与敌人，避免跑图撞墙。",
+    "promptExample": "给 2D 横版跟随镜头加上 camera lead，角色朝右加速时镜头平滑向右前方预留 20% 视野。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "相机前瞻",
+      "视野预留",
+      "运动构图"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "camera-lead",
+      "labels": [
+        "角色锚点",
+        "移动方向",
+        "前瞻偏移"
+      ],
+      "metric": "前方多留 25% 视野",
+      "focusNote": "相机按速度向量轻微前移，提前暴露前方陷阱与敌人"
+    }
+  },
+  {
+    "id": 30,
+    "slug": "apex-hang-gravity-modulation",
+    "en": "Apex hang / gravity modulation",
+    "zh": "跳跃顶点滞空与重力调制",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "跳跃接近最高点时短暂降低重力、下落时加大重力，让跳跃曲线更干脆可控而非漂浮。",
+    "promptExample": "优化跳跃手感：加入 apex hang 在最高点略微减缓重力，松开跳跃键或下落时加倍重力。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "滞空手感",
+      "重力曲线",
+      "平台跳跃"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "trajectory",
+      "labels": [
+        "上升加速",
+        "顶点低重力",
+        "急速下落"
+      ],
+      "metric": "顶点重力 ×0.45",
+      "beforeLabel": "对称抛物线显飘忽",
+      "afterLabel": "顶点停顿下落更干脆"
+    }
+  },
+  {
+    "id": 31,
+    "slug": "corner-correction",
+    "en": "Corner correction",
+    "zh": "顶角边缘修正",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "角色向上跳跃时头部仅轻微擦到天花板边角，自动向侧方滑开几像素而不被生硬撞停。",
+    "promptExample": "给平台跳跃角色加上 corner correction，头顶只蹭到障碍物边缘 4 像素时自动滑过不卡头。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "边缘修正",
+      "撞顶滑开",
+      "流畅跳跃"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "correction",
+      "labels": [
+        "顶角擦碰",
+        "自动微移",
+        "顺畅上升"
+      ],
+      "metric": "容错偏移 6–10px",
+      "beforeLabel": "擦到 2px 即撞停坠落",
+      "afterLabel": "自动推开边缘继续起跳"
+    }
+  },
+  {
+    "id": 32,
+    "slug": "animation-cancelling",
+    "en": "Animation cancelling",
+    "zh": "动作取消",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "允许玩家在攻击后摇阶段通过闪避、跳跃或连招打断当前动画，大幅提升动作响应速度。",
+    "promptExample": "在攻击命中后的后摇帧开放 animation cancelling，允许玩家立刻用闪避或跳跃打断收招。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "动作取消",
+      "连招流畅",
+      "后摇打断"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "cancel",
+      "labels": [
+        "前摇",
+        "生效帧",
+        "可取消后摇",
+        "闪避衔接"
+      ],
+      "metric": "省去 180ms 僵直",
+      "beforeLabel": "必须播完收刀动画",
+      "afterLabel": "命中后立即闪避接招"
+    }
+  },
+  {
+    "id": 33,
+    "slug": "squash-and-stretch",
+    "en": "Squash and stretch",
+    "zh": "挤压与拉伸",
+    "domain": "game-feel",
+    "kind": "visual-style",
+    "summary": "起跳拉长、落地压扁的经典动画弹性变形，让角色与按钮瞬间拥有生命力与弹性。",
+    "promptExample": "给角色起跳和落地加上 subtle 的 squash and stretch 缩放弹性，让动作不再僵硬。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "挤压拉伸",
+      "体积守恒",
+      "动画十二原则"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "squash-stretch",
+      "caption": "起跳拉长、落地压扁，面积保持恒定"
+    }
+  },
+  {
+    "id": 34,
+    "slug": "juice",
+    "en": "Juice",
+    "zh": "游戏果汁感 / 丰盈反馈",
+    "domain": "game-feel",
+    "kind": "principle",
+    "summary": "把粒子特效、微震动、弹性形变、音效与光效叠在一起，让每一次微小交互都充满愉悦的物理反馈。",
+    "promptExample": "给得分、消除和按钮点击增加更多 juice：叠加粒子迸发、数字弹跳与音高递增的音效。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "果汁感",
+      "多重反馈",
+      "打磨细节"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "cycle",
+      "nodes": [
+        "粒子迸发",
+        "音效上扬",
+        "微震缩放",
+        "余韵闪光"
+      ],
+      "metric": "反馈叠加不喧宾",
+      "highlightIndex": 0
+    }
+  },
+  {
+    "id": 35,
+    "slug": "core-loop",
+    "en": "Core loop",
+    "zh": "核心玩法循环",
+    "domain": "game-feel",
+    "kind": "pattern",
+    "summary": "玩家每秒/每分钟重复执行的最核心行为闭环（如探索→战斗→掉落→变强），决定游戏是否好玩。",
+    "promptExample": "先聚焦打磨 30 秒内的 core loop，确保移动、攻击、拾取与升级反馈形成完整闭环。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "核心循环",
+      "玩法骨架",
+      "成长动机"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "cycle",
+      "nodes": [
+        "明确目标",
+        "挑战行动",
+        "即时奖励",
+        "升级解锁"
+      ],
+      "metric": "30 秒内闭环体验",
+      "highlightIndex": 1
+    }
+  },
+  {
+    "id": 36,
+    "slug": "client-side-prediction",
+    "en": "Client-side prediction",
+    "zh": "客户端预测",
+    "domain": "game-feel",
+    "kind": "pattern",
+    "summary": "多人联机中客户端不等服务器回包就先本地执行移动与动作，事后再与权威服务器对齐，消除操作延迟。",
+    "promptExample": "联机移动采用 client-side prediction 搭配 server reconciliation，本地操作零延迟且状态一致。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "客户端预测",
+      "联机同步",
+      "零延迟手感"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "prediction",
+      "tracks": [
+        "本地输入",
+        "客户端预测",
+        "服务端权威"
+      ],
+      "marker": "即时位移",
+      "metric": "感知延迟 ≈ 0ms"
+    }
+  },
+  {
+    "id": 37,
+    "slug": "rollback-netcode",
+    "en": "Rollback netcode",
+    "zh": "回滚网络代码",
+    "domain": "game-feel",
+    "kind": "pattern",
+    "summary": "动作/格斗联机技术：本地先按预测输入推进帧，收到远端真实输入有偏差时瞬间回滚并重演至当前帧。",
+    "promptExample": "双人实时对战采用 rollback netcode，在 100ms 延迟下依然保持本地零输入延迟的手感。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "回滚网码",
+      "格斗联机",
+      "快照重演"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "rollback",
+      "tracks": [
+        "本地帧流",
+        "远端迟到输入",
+        "回滚重演"
+      ],
+      "marker": "回退 3 帧",
+      "metric": "无卡顿强同步"
+    }
+  },
+  {
+    "id": 38,
+    "slug": "wavedash",
+    "en": "Wavedash",
+    "zh": "波浪滑步",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "格斗游戏中通过贴地斜向空中闪避转化为高速地面滑行的进阶身法，极大扩展微调站位与拉扯空间。",
+    "promptExample": "在平台格斗移动系统里支持 wavedash 物理惯性，斜向贴地闪避时保留水平滑行速度。",
+    "mentions": 1,
+    "authors": [
+      "@johnbai"
+    ],
+    "sourceUrl": "https://x.com/johnbai/status/2129686570890670538",
+    "tags": [
+      "波浪滑步",
+      "格斗技巧",
+      "物理利用"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "wavedash",
+      "labels": [
+        "短跳起手",
+        "斜下空闪",
+        "贴地滑冲"
+      ],
+      "metric": "高速微移取消",
+      "beforeLabel": "普通步行起停缓慢",
+      "afterLabel": "借地面摩擦转为滑冲"
+    }
+  },
+  {
+    "id": 39,
+    "slug": "whiff-punish",
+    "en": "Whiff punish",
+    "zh": "挥空惩罚",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "利用精准距离控制诱使对手攻击打空，在其收招硬直窗口内迅速反击的格斗博弈机制。",
+    "promptExample": "调整招式收招硬直与受击判定框，让玩家可以通过拉扯身位打出清晰的 whiff punish。",
+    "mentions": 1,
+    "authors": [
+      "@johnbai"
+    ],
+    "sourceUrl": "https://x.com/johnbai/status/2129686570890670538",
+    "tags": [
+      "挥空惩罚",
+      "立回博弈",
+      "风险收益"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "whiff",
+      "labels": [
+        "对手空挥",
+        "后摇破绽窗",
+        "反击命中"
+      ],
+      "metric": "破绽窗口 240ms",
+      "beforeLabel": "乱挥招式无惩罚成本",
+      "afterLabel": "落空暴露可反打硬直"
+    }
+  },
+  {
+    "id": 40,
+    "slug": "counter-strafe",
+    "en": "Counter-strafe",
+    "zh": "急停反拉",
+    "domain": "game-feel",
+    "kind": "mechanism",
+    "summary": "FPS 中在横向移动时轻点反方向键瞬间抵消惯性归零，从而立刻获得最高射击精准度的机制。",
+    "promptExample": "给 FPS 移动手感加入清晰的惯性衰减与 counter-strafe 急停机制，急停瞬间恢复首发精准度。",
+    "mentions": 1,
+    "authors": [
+      "@ctx_free"
+    ],
+    "sourceUrl": "https://x.com/ctx_free/status/2130013021955391985",
+    "tags": [
+      "急停反拉",
+      "FPS 身法",
+      "精准首枪"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "strafe",
+      "labels": [
+        "横移移动",
+        "反向轻点",
+        "归零急停开火"
+      ],
+      "metric": "弹道散布瞬归 0",
+      "beforeLabel": "惯性滑行子弹飞偏",
+      "afterLabel": "反方向刹停即刻精准"
+    }
+  }
+]

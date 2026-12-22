@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var stored = localStorage.getItem('color-scheme');
+        if (stored === 'light' || stored === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = stored;
+        }
+      } catch (e) {}
+    </script>
+    <title>OpenWords — 专业词汇活体图鉴</title>
+    <meta
+      name="description"
+      content="灵感源于 @poteto：收录 184 个跨领域高杠杆专业词汇，分 9 大领域与 5 种类型，每条均配通俗解释、AI 提问示例与可交互动画演示。"
+    />
+    <meta property="og:title" content="OpenWords — Learn new words. You can only ask for what you can imagine." />
+    <meta
+      property="og:description"
+      content="开源专业词汇活体图鉴：184 个术语、9 大领域、22 条社区来源帖，带交互动画演示。"
+    />
+    <meta property="og:type" content="website" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "DefinedTermSet",
+        "name": "OpenWords",
+        "description": "开源跨领域专业词汇活体图鉴，收录 184 个术语、解释、AI 提问示例与交互演示。",
+        "url": "https://jackengineer.github.io/openwords/",
+        "license": "https://opensource.org/licenses/MIT"
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

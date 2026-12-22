@@ -1,0 +1,281 @@
+[
+  {
+    "id": 176,
+    "slug": "stored-value",
+    "en": "Stored value",
+    "zh": "沉淀价值 / 累积价值",
+    "domain": "product-docs",
+    "kind": "principle",
+    "summary": "用户越常使用产品，在其中积累的数据、偏好、笔记或资产越有价值，从而自然提升留存与迁移成本。",
+    "promptExample": "不要空喊「让产品越用越聪明」，请设计具体的 stored value 机制：自动沉淀用户高频词库与历史模板。",
+    "mentions": 1,
+    "authors": [
+      "@peter_trost"
+    ],
+    "sourceUrl": "https://x.com/peter_trost/status/2134713979859562787",
+    "tags": [
+      "沉淀价值",
+      "留存护城河",
+      "长期积累"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "stored-value",
+      "beforeTitle": "用完即走无残留资产",
+      "afterTitle": "越用越顺手的个人词库与记录",
+      "beforeDetail": "迁移成本低，随时流失",
+      "afterDetail": "数据、偏好与贡献随时间增值",
+      "metric": "驱动自然复访"
+    }
+  },
+  {
+    "id": 177,
+    "slug": "cooperative-quest",
+    "en": "Cooperative quest",
+    "zh": "协作共创任务",
+    "domain": "product-docs",
+    "kind": "pattern",
+    "summary": "源自游戏团队副本的产品机制：多人围绕一个共享目标各自贡献一小块拼图，比冷冰冰的共享列表更有社交黏性。",
+    "promptExample": "把共享清单改造成 cooperative quest：展示团队总进度条、每人贡献记录与达成后的共同庆祝反馈。",
+    "mentions": 1,
+    "authors": [
+      "@peter_trost"
+    ],
+    "sourceUrl": "https://x.com/peter_trost/status/2134713979859562787",
+    "tags": [
+      "协作任务",
+      "社区共创",
+      "开源机制"
+    ],
+    "demo": {
+      "engine": "game-loop",
+      "variant": "quest",
+      "nodes": [
+        "发现缺口词",
+        "提交小 PR",
+        "互审合并",
+        "全员共享词库"
+      ],
+      "metric": "共同推进大目标",
+      "highlightIndex": 3
+    }
+  },
+  {
+    "id": 178,
+    "slug": "inverted-pyramid",
+    "en": "Inverted pyramid",
+    "zh": "倒金字塔结构",
+    "domain": "product-docs",
+    "kind": "principle",
+    "summary": "新闻与技术文档黄金写法：第一句直接给最重要结论与核心操作，背景细节和边缘例外按重要性递减放后面。",
+    "promptExample": "按 inverted pyramid 重写这篇产品说明和更新公告：首段直接说结论和收益，技术背景放到后半段。",
+    "mentions": 1,
+    "authors": [
+      "@imaddotmd"
+    ],
+    "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+    "tags": [
+      "倒金字塔",
+      "结论先行",
+      "阅读效率"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "inverted-pyramid",
+      "steps": [
+        "核心结论与做法",
+        "关键依据与示例",
+        "补充背景与细节"
+      ],
+      "metric": "前 2 句给足答案",
+      "shape": "pyramid"
+    }
+  },
+  {
+    "id": 179,
+    "slug": "task-analysis",
+    "en": "Task analysis",
+    "zh": "任务拆解分析",
+    "domain": "product-docs",
+    "kind": "pattern",
+    "summary": "在画界面或写文档前，先逐步拆解真实用户为达成目标需要做的每一步动作、前置条件与可能卡点。",
+    "promptExample": "先对「新用户导入数据」做一次 task analysis，列出完整步骤和潜在卡点，再设计交互流程与文档。",
+    "mentions": 1,
+    "authors": [
+      "@imaddotmd"
+    ],
+    "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+    "tags": [
+      "任务分析",
+      "步骤拆解",
+      "用户视角"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "task-analysis",
+      "steps": [
+        "识别目标",
+        "拆分原子动作",
+        "标出易错点",
+        "设计对应帮助"
+      ],
+      "metric": "按任务而非菜单写",
+      "shape": "matrix"
+    }
+  },
+  {
+    "id": 180,
+    "slug": "carrolls-minimalism",
+    "en": "Carroll's minimalism",
+    "zh": "卡罗尔极简主义（文档设计）",
+    "domain": "product-docs",
+    "kind": "principle",
+    "summary": "技术文档设计原则：让用户立刻动手做真实任务、大幅削减冗余理论铺垫，并专门针对高频报错提供快速排障路径。",
+    "promptExample": "按 Carroll's minimalism 重写快速上手指南：30 秒内让用户跑通第一个真实案例，并紧跟常见报错急救指南。",
+    "mentions": 1,
+    "authors": [
+      "@imaddotmd"
+    ],
+    "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+    "tags": [
+      "极简文档",
+      "即做即学",
+      "卡罗尔法则"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "minimalism",
+      "steps": [
+        "删冗长前言",
+        "直奔真实操作",
+        "附报错恢复指引"
+      ],
+      "metric": "让用户 3 分钟上手",
+      "shape": "pyramid"
+    }
+  },
+  {
+    "id": 181,
+    "slug": "single-sourcing",
+    "en": "Single-sourcing",
+    "zh": "单一数据源复用",
+    "domain": "product-docs",
+    "kind": "pattern",
+    "summary": "将核心定义、参数表或规则只在一处权威位置维护，自动同步到文档、代码注释、提示词与帮助中心，杜绝版本漂移。",
+    "promptExample": "用 single-sourcing 思路管理 API 参数说明：以 OpenAPI Schema 为唯一真源，自动生成文档和校验类型。",
+    "mentions": 1,
+    "authors": [
+      "@imaddotmd"
+    ],
+    "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+    "tags": [
+      "单一数据源",
+      "内容复用",
+      "零分叉"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "single-source",
+      "nodes": [
+        "权威 JSON 源",
+        "网站 UI",
+        "llms.txt",
+        "API 产物"
+      ],
+      "edgeLabel": "自动派生",
+      "metric": "一处改处处准"
+    }
+  },
+  {
+    "id": 182,
+    "slug": "topic-based-authoring",
+    "en": "Topic-based authoring",
+    "zh": "主题模块化写作",
+    "domain": "product-docs",
+    "kind": "pattern",
+    "summary": "将长篇大论拆成独立、自洽、可自由组合的小主题模块（概念/步骤/参考），方便检索、维护与 RAG 精准切片。",
+    "promptExample": "把这份 1 万字手册按 topic-based authoring 拆分为独立的「概念」「操作步骤」「API 参考」短文档。",
+    "mentions": 1,
+    "authors": [
+      "@imaddotmd"
+    ],
+    "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+    "tags": [
+      "主题写作",
+      "模块化文档",
+      "按需检索"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "topic-authoring",
+      "steps": [
+        "概念解释",
+        "操作步骤",
+        "参考字段",
+        "排错指南"
+      ],
+      "metric": "每篇独立自足",
+      "shape": "matrix"
+    }
+  },
+  {
+    "id": 183,
+    "slug": "simplified-technical-english",
+    "en": "Simplified Technical English",
+    "zh": "简化技术英语规范",
+    "domain": "product-docs",
+    "kind": "principle",
+    "summary": "通过一词一义、主动语态和短句规则消除歧义，不仅降低全球用户阅读门槛，也让 AI 理解指令的准确率极高。",
+    "promptExample": "用 Simplified Technical English 原则润色这份操作手册和系统规则：短句、主动语态、同一概念全程只用一个词。",
+    "mentions": 1,
+    "authors": [
+      "@imaddotmd"
+    ],
+    "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+    "tags": [
+      "简化英语",
+      "无歧义表达",
+      "一词一义"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "ste",
+      "steps": [
+        "剔除装饰副词",
+        "主动短句表达",
+        "统一固定术语"
+      ],
+      "metric": "可读性与翻译双升",
+      "shape": "curve"
+    }
+  },
+  {
+    "id": 184,
+    "slug": "onboarding-ftue",
+    "en": "Onboarding / FTUE",
+    "zh": "新手引导与首次使用体验",
+    "domain": "product-docs",
+    "kind": "pattern",
+    "summary": "用户注册进入产品前 3 分钟的完整旅程，目标是以最小阻力带其最快体验到核心价值时刻（Aha Moment）。",
+    "promptExample": "重新设计产品的 onboarding / FTUE：预置一份可交互示例项目，让新用户 60 秒内完成第一次成功产出。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "新手引导",
+      "首次体验",
+      "Aha时刻"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "onboarding",
+      "beforeTitle": "上来弹 8 步说明气泡",
+      "afterTitle": "10 秒内亲手体验核心交互",
+      "beforeDetail": "用户一路猛点跳过依然茫然",
+      "afterDetail": "打开即可筛选试玩并复制提示词",
+      "metric": "直达核心价值"
+    }
+  }
+]

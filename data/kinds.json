@@ -1,0 +1,37 @@
+[
+  {
+    "id": "mechanism",
+    "nameZh": "交互与物理机制",
+    "nameEn": "Mechanism",
+    "descriptionZh": "直接改变输入响应、物理反馈、信号流或运行行为的具体机制。",
+    "descriptionEn": "Concrete mechanisms controlling input, physics, signals, or runtime behavior."
+  },
+  {
+    "id": "pattern",
+    "nameZh": "架构与工程模式",
+    "nameEn": "Pattern",
+    "descriptionZh": "可复用的系统结构、流程编排、内容框架与状态组织方式。",
+    "descriptionEn": "Reusable structural patterns for systems, workflows, content, and state."
+  },
+  {
+    "id": "visual-style",
+    "nameZh": "视觉、光学与剪辑",
+    "nameEn": "Visual & Edit",
+    "descriptionZh": "决定构图、光影、材质、版式肌理或声画转场的表现手法。",
+    "descriptionEn": "Techniques for layout, lighting, shaders, textures, and editorial cuts."
+  },
+  {
+    "id": "principle",
+    "nameZh": "法则、心理与叙事",
+    "nameEn": "Principle",
+    "descriptionZh": "指导取舍决策的设计原则、认知规律与叙事心理学方法。",
+    "descriptionEn": "Laws, cognitive principles, and narrative rules that guide tradeoffs."
+  },
+  {
+    "id": "verification",
+    "nameZh": "测试、评测与护栏",
+    "nameEn": "Verification",
+    "descriptionZh": "用于验证正确性、量化质量与拦截风险的测试与安全手段。",
+    "descriptionEn": "Testing methods, evals, metrics, and guardrails that prove correctness."
+  }
+]

@@ -1,0 +1,507 @@
+[
+  {
+    "id": 138,
+    "slug": "pbr-physically-based-rendering",
+    "en": "PBR (Physically based rendering)",
+    "zh": "基于物理的渲染",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "依据真实光学能量守恒定律计算材质粗糙度、金属度与反光，让物体在任何光照环境下都自然真实不假。",
+    "promptExample": "3D 场景材质全部切换到 PBR（roughness/metalness）工作流，确保不同光照下金属与布料质感真实。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "物理渲染",
+      "金属粗糙度",
+      "能量守恒"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "pbr",
+      "labels": [
+        "粗糙哑光",
+        "光滑金属",
+        "反照率"
+      ],
+      "metric": "不同光下皆真实",
+      "palette": [
+        "#334155",
+        "#38BDF8"
+      ]
+    }
+  },
+  {
+    "id": 139,
+    "slug": "global-illumination-gi",
+    "en": "Global illumination (GI)",
+    "zh": "全局光照",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "不仅计算光源直接照射，还模拟光线在墙面与物体间多次反弹的间接漫反射，消除暗部死黑塑料感。",
+    "promptExample": "开启轻量级 global illumination 间接光反弹，让室内阴影区域带有温暖的环境反射色而不是死黑。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "全局光照",
+      "间接反弹",
+      "色溢氛围"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "gi",
+      "labels": [
+        "直射光",
+        "漫反射弹射",
+        "环境色溢"
+      ],
+      "metric": "暗部有柔和反弹光",
+      "palette": [
+        "#1E293B",
+        "#FB923C"
+      ]
+    }
+  },
+  {
+    "id": 140,
+    "slug": "ambient-occlusion-ssao-gtao",
+    "en": "Ambient occlusion (SSAO / GTAO)",
+    "zh": "环境光遮蔽",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "模拟墙角、缝隙和物体接触处因光线被遮挡形成的柔和暗影，瞬间让 3D 物体「稳稳落在地面上」不再飘浮。",
+    "promptExample": "给场景开启 GTAO ambient occlusion，增强物体接缝与脚底接触阴影，消除模型悬浮塑料感。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "环境光遮蔽",
+      "缝隙暗影",
+      "立体接地"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "ao",
+      "labels": [
+        "墙角夹缝",
+        "接触阴影"
+      ],
+      "metric": "消除物体悬浮感",
+      "palette": [
+        "#111827",
+        "#CBD5E1"
+      ]
+    }
+  },
+  {
+    "id": 141,
+    "slug": "subsurface-scattering-sss",
+    "en": "Subsurface scattering (SSS)",
+    "zh": "次表面散射",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "光线穿透皮肤、玉石、树叶或蜡烛表层并在内部散射透出柔和红光/暖光的效果，是写实人像与自然材质的灵魂。",
+    "promptExample": "给人物皮肤和树叶材质开启 subsurface scattering，逆光时耳朵与叶片边缘呈现通透暖光。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "次表面散射",
+      "半透暖光",
+      "材质质感"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "sss",
+      "labels": [
+        "光线入射",
+        "内部散射",
+        "柔红透出"
+      ],
+      "metric": "皮肤/蜡/玉石透光",
+      "palette": [
+        "#450A0A",
+        "#FB7185"
+      ]
+    }
+  },
+  {
+    "id": 142,
+    "slug": "fresnel-effect",
+    "en": "Fresnel effect",
+    "zh": "菲涅尔效应",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "观察角度越贴近物体边缘（掠射角），表面反光越强烈；水、玻璃、车漆与角色轮廓光都离不开它。",
+    "promptExample": "给水面和角色材质加入细腻的 Fresnel 边缘反光，让主体在暗背景中自然勾勒出立体轮廓。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "菲涅尔效应",
+      "掠射反光",
+      "边缘轮廓"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "fresnel-effect",
+      "caption": "调节观察角度体验边缘反光强度变化"
+    }
+  },
+  {
+    "id": 143,
+    "slug": "tone-mapping-aces-agx",
+    "en": "Tone mapping (ACES / AgX)",
+    "zh": "色调映射",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "将高动态范围（HDR）画面自然压缩到普通屏幕可显示范围，保留高光细节与电影级色彩过渡而不死白过曝。",
+    "promptExample": "后处理管线改用 AgX 或 ACES tone mapping，避免强光区域色彩断层死白，整体画面更有胶片电影感。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "色调映射",
+      "高光滚降",
+      "ACES"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "tonemap",
+      "labels": [
+        "线性过曝",
+        "AgX/ACES 压缩"
+      ],
+      "metric": "高光保留色彩层次",
+      "palette": [
+        "#09090B",
+        "#FDE047"
+      ]
+    }
+  },
+  {
+    "id": 144,
+    "slug": "depth-of-field-bokeh",
+    "en": "Depth of field / bokeh",
+    "zh": "景深与焦外散景",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "模拟真实大光圈镜头让焦点清晰、前景与背景柔和虚化出光斑，迅速突出视觉主体并拉出空间纵深。",
+    "promptExample": "特写镜头开启物理 depth of field，主体保持锐利同时把远景灯光虚化成柔和 bokeh 光斑。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "景深散景",
+      "大光圈",
+      "虚化聚焦"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "bokeh",
+      "labels": [
+        "焦点主体",
+        "焦外光斑"
+      ],
+      "metric": "浅景深突出主体",
+      "palette": [
+        "#0F172A",
+        "#A78BFA"
+      ]
+    }
+  },
+  {
+    "id": 145,
+    "slug": "bloom-halation",
+    "en": "Bloom / halation",
+    "zh": "辉光与胶片晕光",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "强光源边缘自然溢出柔和光晕（Bloom）或胶片特有的暖红微晕（Halation），营造梦幻或复古电影氛围。",
+    "promptExample": "给霓虹灯和强高光区域叠加克制的 bloom 与轻微胶片 halation，提升夜景质感但不要糊成一团。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "辉光晕光",
+      "胶片高光",
+      "氛围营造"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "bloom",
+      "labels": [
+        "超白像素",
+        "柔和泛红晕边"
+      ],
+      "metric": "克制泛光不糊字",
+      "palette": [
+        "#18181B",
+        "#F97316"
+      ]
+    }
+  },
+  {
+    "id": 146,
+    "slug": "colour-grading-lut",
+    "en": "Colour grading / LUT",
+    "zh": "电影调色与查找表",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "通过统一色彩映射表（LUT）调整画面冷暖、对比与暗部色调，瞬间确立赛博、胶片、清冷或温暖的视觉情绪。",
+    "promptExample": "为整套画面应用一套低饱和暖高光+青暗部的 colour grading LUT，让所有场景情绪高度统一。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "电影调色",
+      "LUT查找表",
+      "情绪影调"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "lut",
+      "labels": [
+        "灰片原色",
+        "青橙电影感"
+      ],
+      "metric": "统一全片色温情绪",
+      "palette": [
+        "#0E7490",
+        "#EA580C"
+      ]
+    }
+  },
+  {
+    "id": 147,
+    "slug": "god-rays-light-shafts",
+    "en": "God rays / light shafts",
+    "zh": "耶稣光 / 穿透光柱",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "阳光穿过云层、树冠或窗棂在空气微粒中形成清晰的斜向光柱，极具神圣感与空气透视深度。",
+    "promptExample": "在森林树冠缝隙和教堂高窗处加入柔和 god rays 光柱，强化早晨空气感与空间层次。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "耶稣光",
+      "穿透光柱",
+      "丁达尔"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "godrays",
+      "labels": [
+        "遮挡间隙",
+        "散射光束"
+      ],
+      "metric": "瞬间拉满神圣氛围",
+      "palette": [
+        "#0F172A",
+        "#FCD34D"
+      ]
+    }
+  },
+  {
+    "id": 148,
+    "slug": "aerial-perspective",
+    "en": "Aerial perspective",
+    "zh": "空气透视",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "远处山脉与建筑随距离增加逐渐降低对比度并偏蓝灰，利用大气散射自然拉开宏大场景的空间距离感。",
+    "promptExample": "大场景远景加入细腻的 aerial perspective 大气雾效，让近中远三层山峦层次分明、极具纵深。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "空气透视",
+      "远山淡雾",
+      "纵深层次"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "aerial",
+      "labels": [
+        "高对比前景",
+        "柔雾中景",
+        "低饱和远山"
+      ],
+      "metric": "距离越远越偏蓝灰",
+      "focusNote": "无需复杂多边形即可拉开千里纵深"
+    }
+  },
+  {
+    "id": 149,
+    "slug": "lod-level-of-detail",
+    "en": "LOD (Level of detail)",
+    "zh": "多细节层次",
+    "domain": "graphics-cinema",
+    "kind": "mechanism",
+    "summary": "物体离镜头越远自动切换越低面数的模型与低分辨率贴图，在肉眼无感的前提下成倍提升渲染帧率。",
+    "promptExample": "为所有 3D 植被和建筑生成 3 级 LOD，远距离自动降面数以稳住 60fps 帧率预算。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "多细节层次",
+      "LOD切换",
+      "性能优化"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "lod",
+      "labels": [
+        "近景 4k 面",
+        "中景 1k 面",
+        "远景 200 面"
+      ],
+      "metric": "帧率稳如直线",
+      "focusNote": "依相机距离无感切换模型面数节约 GPU 算力"
+    }
+  },
+  {
+    "id": 150,
+    "slug": "j-cut-l-cut",
+    "en": "J-cut / L-cut",
+    "zh": "J 剪 / L 剪（声画错位剪辑）",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "J-cut 是下个镜头声音先入画再切画面；L-cut 是画面已切走但上个镜头声音延续，让视频转场极其丝滑自然。",
+    "promptExample": "写视频分镜脚本时在场景切换处使用 J-cut 和 L-cut 声画交错衔接，消除生硬的硬切感。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "J剪L剪",
+      "声画错位",
+      "剪辑流畅"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "j-cut-l-cut",
+      "caption": "切换 J-cut 与 L-cut 观察声音先入或延后"
+    }
+  },
+  {
+    "id": 151,
+    "slug": "match-cut",
+    "en": "Match cut",
+    "zh": "匹配剪辑",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "通过相似的形状、构图或动作轨迹将两个完全不同的时空镜头无缝衔接，制造惊艳的视觉叙事呼应。",
+    "promptExample": "在转场脚本里设计一个 match cut：前镜头旋转的咖啡杯无缝衔接到后镜头旋转的数据仪表盘。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "匹配剪辑",
+      "形态衔接",
+      "转场叙事"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "match-cut",
+      "tracks": [
+        "镜头 A 圆形轮廓",
+        "几何对齐点",
+        "镜头 B 圆形月亮"
+      ],
+      "marker": "无缝衔接",
+      "metric": "时空流畅跳跃"
+    }
+  },
+  {
+    "id": 152,
+    "slug": "jump-cut",
+    "en": "Jump cut",
+    "zh": "跳切",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "删去口播或动作中的气口与停顿直接硬切，加快短视频叙事节奏、提升信息密度并留住观众注意力。",
+    "promptExample": "口播视频剪辑规范采用紧凑 jump cut 去掉所有停顿气口，配合关键句 punch-in zoom 推近强调。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "跳切",
+      "去停顿",
+      "节奏提速"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "jump-cut",
+      "tracks": [
+        "原素材长句",
+        "删掉换气停顿",
+        "紧凑高密度输出"
+      ],
+      "marker": "剪除空白",
+      "metric": "完播节奏更紧"
+    }
+  },
+  {
+    "id": 153,
+    "slug": "a-roll-b-roll",
+    "en": "A-roll / B-roll",
+    "zh": "主镜头与空镜/素材画面",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "A-roll 是人物口播主线，B-roll 是穿插覆盖的演示、特写或场景画面，合理交替可极大提升观看留存。",
+    "promptExample": "按每 5-8 秒切换一次的节奏为口播 A-roll 配上对应的产品操作与数据图表 B-roll 清单。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "主镜头",
+      "空镜素材",
+      "视觉留白"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "ab-roll",
+      "tracks": [
+        "A-roll 主讲人",
+        "音频连续底轨",
+        "B-roll 演示空镜"
+      ],
+      "marker": "覆盖画面",
+      "metric": "信息密而不枯燥"
+    }
+  }
+]

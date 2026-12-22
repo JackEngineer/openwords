@@ -1,0 +1,478 @@
+[
+  {
+    "id": 161,
+    "slug": "curiosity-gap",
+    "en": "Curiosity gap",
+    "zh": "好奇心缺口",
+    "domain": "content-growth",
+    "kind": "principle",
+    "summary": "在标题或开头揭示部分反常识结果却故意藏起关键原因，制造「不点进去看就不舒服」的强烈点击欲。",
+    "promptExample": "帮我重写 5 个标题，利用 curiosity gap 点出惊人结果但保留核心悬念，不要变成空洞标题党。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "好奇心缺口",
+      "点击动机",
+      "标题钩子"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "curiosity",
+      "steps": [
+        "已知常识",
+        "缺失关键一环",
+        "触发点击求解"
+      ],
+      "metric": "张力适中不标题党",
+      "shape": "curve"
+    }
+  },
+  {
+    "id": 162,
+    "slug": "cold-open",
+    "en": "Cold open",
+    "zh": "冷开场",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "省去自我介绍和寒暄，第一秒直接抛出最具冲击力的冲突、结果或高能画面，瞬间锁住前 3 秒留存。",
+    "promptExample": "删掉「大家好欢迎来到本期视频」的废话，改成 5 秒内的 cold open，直接展示改词前后的惊人对比。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "冷开场",
+      "前三秒",
+      "直奔冲突"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "cold-open",
+      "tracks": [
+        "跳过客套片头",
+        "第 0 秒抛高潮",
+        "再展开前因"
+      ],
+      "marker": "3s 留住观众",
+      "metric": "流失率明显降低"
+    }
+  },
+  {
+    "id": 163,
+    "slug": "open-loop",
+    "en": "Open loop",
+    "zh": "开放式悬念环",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "在内容前段埋下一个未解答的问题或承诺，拖到中后段才揭晓答案（Payoff），显著拉长完播率与停留时长。",
+    "promptExample": "在文章和脚本开头埋一个 open loop，先预告最致命的常见错误，讲完核心方法后再揭晓并给完整解法。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "悬念环",
+      "完播留存",
+      "回收伏笔"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "open-loop",
+      "steps": [
+        "开头埋疑问",
+        "中段推进线索",
+        "再抛子问题",
+        "结尾完整回收"
+      ],
+      "metric": "驱动看到最后",
+      "shape": "loop"
+    }
+  },
+  {
+    "id": 164,
+    "slug": "but-therefore-storytelling",
+    "en": "But / therefore storytelling",
+    "zh": "「但是/因此」因果叙事法",
+    "domain": "content-growth",
+    "kind": "principle",
+    "summary": "避免流水账式的「然后…然后…」，用「但是（转折冲突）→ 因此（引发行动）」串联每一段，让叙事张力拉满。",
+    "promptExample": "用 but/therefore storytelling 重构这篇案例复盘，把平铺直叙的时间线改成「遇到瓶颈→但是→因此」的紧凑推进。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "因果叙事",
+      "剧本结构",
+      "拒绝流水账"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "but-therefore",
+      "steps": [
+        "设定起点",
+        "但是遇到转折",
+        "因此被迫行动",
+        "引发新结果"
+      ],
+      "metric": "替代“然后…然后…”",
+      "shape": "curve"
+    }
+  },
+  {
+    "id": 165,
+    "slug": "re-hook",
+    "en": "Re-hook",
+    "zh": "中段二次钩子",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "在视频或长文读者注意力容易下滑的中段再次抛出新转折、新利益点或反常识结论，重新拉回注意力。",
+    "promptExample": "在长文第 30% 和第 65% 处各设计一个 re-hook 过渡句，防止读者看完开头后中途流失。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "二次钩子",
+      "防掉线",
+      "节奏重拉"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "re-hook",
+      "steps": [
+        "首段钩子",
+        "注意自然回落",
+        "40% 处抛新转折",
+        "二次拉升完播"
+      ],
+      "metric": "拯救中段流失谷",
+      "shape": "curve"
+    }
+  },
+  {
+    "id": 166,
+    "slug": "content-pillars",
+    "en": "Content pillars",
+    "zh": "内容支柱",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "围绕目标受众确立 3-4 个长期反复深耕的核心主题方向，建立清晰账号定位并持续稳定产出。",
+    "promptExample": "围绕我们的 ICP 目标用户，帮我规划 3 个清晰的 content pillars 及每个支柱下可复用的选题模板。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "内容支柱",
+      "定位清晰",
+      "长期复利"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "pillars",
+      "steps": [
+        "方法拆解",
+        "真实案例",
+        "行业观察",
+        "产品共创"
+      ],
+      "metric": "3–4 根稳定主题柱",
+      "shape": "matrix"
+    }
+  },
+  {
+    "id": 167,
+    "slug": "icp-ideal-customer-profile",
+    "en": "ICP (Ideal customer profile)",
+    "zh": "理想客户画像",
+    "domain": "content-growth",
+    "kind": "principle",
+    "summary": "精准刻画最愿付费、留存最高、痛点最痛的核心目标客户特征，避免内容和产品泛泛而谈谁都打不中。",
+    "promptExample": "先基于我们的 ICP 细化痛点、常用术语和决策阻力，再针对性地写着陆页文案与核心卖点。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "理想客户",
+      "受众聚焦",
+      "精准表达"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "icp",
+      "steps": [
+        "全网泛流量",
+        "行业角色",
+        "核心痛点人群",
+        "高付费意愿 ICP"
+      ],
+      "metric": "宁缺毋滥更易转化",
+      "shape": "funnel"
+    }
+  },
+  {
+    "id": 168,
+    "slug": "tofu-mofu-bofu",
+    "en": "TOFU / MOFU / BOFU",
+    "zh": "漏斗顶/中/底部内容分层",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "按用户认知阶段划分内容：TOFU 破圈拉新、MOFU 深度建信对比、BOFU 临门一脚促成转化。",
+    "promptExample": "按 TOFU / MOFU / BOFU 漏斗三层规划本月内容日历，分别服务于涨粉曝光、方案教育与试用到付费转化。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "内容漏斗",
+      "TOFU",
+      "转化分层"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "funnel",
+      "steps": [
+        "TOFU 广泛触达",
+        "MOFU 信任论证",
+        "BOFU 方案转化"
+      ],
+      "metric": "三层配比协同",
+      "shape": "funnel"
+    }
+  },
+  {
+    "id": 169,
+    "slug": "lead-magnet",
+    "en": "Lead magnet",
+    "zh": "获客诱饵 / 钩子资料",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "提供高价值且立即可用的免费工具、清单或模板，换取潜在客户留资、关注或进入私域转化链路。",
+    "promptExample": "围绕这篇文章设计一个可立刻下载复用的 lead magnet（如速查表或 Prompt 模板），放在文末承接转化。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "获客诱饵",
+      "私域沉淀",
+      "交换价值"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "lead-magnet",
+      "steps": [
+        "高价值工具包",
+        "即时领取体验",
+        "留资进入长期沟通"
+      ],
+      "metric": "用成品换取信任",
+      "shape": "funnel"
+    }
+  },
+  {
+    "id": 170,
+    "slug": "swipe-file",
+    "en": "Swipe file",
+    "zh": "灵感素材库",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "长期收集高转化标题、爆款钩子、优秀落地页与广告结构的私人案例库，创作时直接拆解结构复用。",
+    "promptExample": "把这 10 篇高赞帖子的开头钩子和结构公式提炼成结构化 swipe file，方便后续套用创作。",
+    "mentions": 1,
+    "authors": [
+      "@BentoBoiNFT"
+    ],
+    "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+    "tags": [
+      "灵感素材库",
+      "结构拆解",
+      "持续积累"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "swipe",
+      "steps": [
+        "收集爆款案例",
+        "标注钩子结构",
+        "按场景检索",
+        "迁移改写创作"
+      ],
+      "metric": "从零创作变有谱",
+      "shape": "matrix"
+    }
+  },
+  {
+    "id": 171,
+    "slug": "query-fan-out",
+    "en": "Query fan out",
+    "zh": "查询扇出（AI 搜索机制）",
+    "domain": "content-growth",
+    "kind": "mechanism",
+    "summary": "AI 搜索引擎会把用户的复杂长提问拆分成多个并行子查询去检索再综合回答，内容需覆盖完整子问题簇。",
+    "promptExample": "针对核心业务词做 query fan out 拆解，列出 AI 搜索可能衍生出的 10 个子问题并在页面中逐一清晰作答。",
+    "mentions": 1,
+    "authors": [
+      "@wleatherman9"
+    ],
+    "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+    "tags": [
+      "查询扇出",
+      "AI搜索",
+      "多维召回"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "query-fanout",
+      "nodes": [
+        "用户主问题",
+        "子查询 A",
+        "子查询 B",
+        "子查询 C",
+        "汇总引用"
+      ],
+      "edgeLabel": "并行扇出",
+      "metric": "GEO 覆盖多子意图"
+    }
+  },
+  {
+    "id": 172,
+    "slug": "information-gain",
+    "en": "Information gain",
+    "zh": "信息增量",
+    "domain": "content-growth",
+    "kind": "principle",
+    "summary": "相比全网已有文章，你的内容提供了多少独家实测数据、一手视角或新框架；决定能否被搜索引擎与大模型优先引用。",
+    "promptExample": "审稿并提升这篇文章的 information gain：删掉泛泛而谈的常识，补入具体对比指标、踩坑数据和可复用结论。",
+    "mentions": 1,
+    "authors": [
+      "@wleatherman9"
+    ],
+    "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+    "tags": [
+      "信息增量",
+      "原创实测",
+      "SEO/GEO"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "info-gain",
+      "steps": [
+        "全网同质复述",
+        "补入一手数据",
+        "独有结论与图表"
+      ],
+      "metric": "不可替代才被引用",
+      "shape": "pyramid"
+    }
+  },
+  {
+    "id": 173,
+    "slug": "citation-share",
+    "en": "Citation share",
+    "zh": "AI 引用份额",
+    "domain": "content-growth",
+    "kind": "verification",
+    "summary": "在 ChatGPT、Perplexity、Grok 等 AI 搜索回答行业核心问题时，你的品牌或站点被作为信源引用的占比。",
+    "promptExample": "围绕提升 citation share 优化官网文档：多用清晰定义段、结构化对比表、Schema 标记与可验证一手数据。",
+    "mentions": 1,
+    "authors": [
+      "@wleatherman9"
+    ],
+    "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+    "tags": [
+      "引用份额",
+      "品牌可见度",
+      "GEO指标"
+    ],
+    "demo": {
+      "engine": "context-window",
+      "variant": "citation",
+      "slots": [
+        "模型回答",
+        "竞品 A 引用",
+        "本站引用 ✓",
+        "竞品 B 引用"
+      ],
+      "highlightSlot": 2,
+      "metric": "AI 搜索占比指标"
+    }
+  },
+  {
+    "id": 174,
+    "slug": "llms-txt",
+    "en": "llms.txt",
+    "zh": "大模型站点索引规范",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "放在网站根目录的精简 Markdown 导航文件，专门告诉大模型与爬虫本站最核心的文档结构和权威页面。",
+    "promptExample": "帮我为官网文档生成一份规范的 /llms.txt 文件，按主题列出核心页面摘要与规范链接方便 AI 检索。",
+    "mentions": 1,
+    "authors": [
+      "@wleatherman9"
+    ],
+    "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+    "tags": [
+      "llms.txt",
+      "AI索引",
+      "开放站点"
+    ],
+    "demo": {
+      "engine": "context-window",
+      "variant": "llms-txt",
+      "slots": [
+        "站点概述",
+        "核心章节",
+        "JSON 数据入口",
+        "许可说明"
+      ],
+      "highlightSlot": 2,
+      "metric": "本项目已自动生成"
+    }
+  },
+  {
+    "id": 175,
+    "slug": "schema-markup",
+    "en": "Schema markup",
+    "zh": "结构化语义标记",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "在网页中嵌入 JSON-LD 结构化元数据（FAQ、产品、作者、评测），让传统搜索与 AI 爬虫零歧义理解实体关系。",
+    "promptExample": "为产品页和文章页生成规范的 JSON-LD schema markup，包含 Product、FAQPage 和 Author 实体信息。",
+    "mentions": 1,
+    "authors": [
+      "@wleatherman9"
+    ],
+    "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+    "tags": [
+      "结构化标记",
+      "JSON-LD",
+      "语义可读"
+    ],
+    "demo": {
+      "engine": "context-window",
+      "variant": "schema-markup",
+      "slots": [
+        "HTML 展示",
+        "DefinedTermSet",
+        "搜索引擎",
+        "AI 摘要理解"
+      ],
+      "highlightSlot": 1,
+      "metric": "机器无歧义解析"
+    }
+  }
+]

@@ -1,0 +1,549 @@
+[
+  {
+    "id": 62,
+    "slug": "nine-patch",
+    "en": "Nine-patch",
+    "zh": "九宫格缩放",
+    "domain": "visual-design",
+    "kind": "mechanism",
+    "summary": "将图片切分为 9 宫格，拉伸自适应尺寸时四角保持原样不变形，仅拉伸四边与中心，适合聊天气泡和游戏 UI 框。",
+    "promptExample": "用 nine-patch（CSS border-image）方式切分这个复古像素按钮背景，保证任意宽度下圆角和边框不拉伸变形。",
+    "mentions": 2,
+    "authors": [
+      "@superlinear_fm",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+    "tags": [
+      "九宫格",
+      "保角缩放",
+      "UI切图"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "nine-patch",
+      "caption": "拖动尺寸对比保角九宫格与普通拉伸"
+    }
+  },
+  {
+    "id": 63,
+    "slug": "rice-the-design",
+    "en": "Rice the design",
+    "zh": "极客精装 / 视觉打磨",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "源自 Linux 桌面美化圈，指把终端、仪表盘或工具界面打磨出极致的色彩、字体、间距与质感，彻底告别毛坯感。",
+    "promptExample": "帮我 rice the design：优化配色对比、等宽字体排版、微边框与状态栏细节，让这个 CLI/仪表盘显得极度精致。",
+    "mentions": 2,
+    "authors": [
+      "@superlinear_fm",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+    "tags": [
+      "视觉打磨",
+      "微细节",
+      "极客美学"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "polish",
+      "labels": [
+        "基准原型",
+        "字距微调",
+        "光影细线"
+      ],
+      "metric": "1px 细线质感",
+      "palette": [
+        "#18181B",
+        "#E11D48"
+      ]
+    }
+  },
+  {
+    "id": 64,
+    "slug": "masked-text-reveal",
+    "en": "Masked text reveal",
+    "zh": "遮罩文字显现",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "通过 overflow:hidden 裁切容器让文字从底线平滑上浮显露，是高级官网首屏最常用的丝滑入场动效。",
+    "promptExample": "首屏主标题用 masked text reveal 动效入场，每行文字从裁切线下方配合缓动曲线依次滑出。",
+    "mentions": 1,
+    "authors": [
+      "@joyalexo"
+    ],
+    "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+    "tags": [
+      "遮罩显现",
+      "标题动效",
+      "入场节奏"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "mask-reveal",
+      "labels": [
+        "裁切线",
+        "逐行升起"
+      ],
+      "metric": "transform + clip",
+      "palette": [
+        "#111827",
+        "#2563EB"
+      ]
+    }
+  },
+  {
+    "id": 65,
+    "slug": "staggered-entrance",
+    "en": "Staggered entrance",
+    "zh": "交错入场动效",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "让列表项或卡片按 40-80ms 极短间隔依次显现，而不是整块同时蹦出，瞬间提升界面节奏感与高级感。",
+    "promptExample": "功能卡片网格加上 staggered entrance，每个卡片间隔 60ms 依次淡入上移 12px。",
+    "mentions": 1,
+    "authors": [
+      "@joyalexo"
+    ],
+    "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+    "tags": [
+      "交错入场",
+      "列表动效",
+      "节奏感"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "stagger",
+      "labels": [
+        "卡片 1",
+        "卡片 2",
+        "卡片 3",
+        "卡片 4"
+      ],
+      "metric": "间隔 45ms",
+      "palette": [
+        "#0F172A",
+        "#0EA5E9"
+      ]
+    }
+  },
+  {
+    "id": 66,
+    "slug": "glassmorphism",
+    "en": "Glassmorphism",
+    "zh": "毛玻璃拟态",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "半透明背景叠加 backdrop-filter 模糊、极细高光描边与柔和阴影，营造通透悬浮的层次质感。",
+    "promptExample": "顶部悬浮导航栏采用克制的 glassmorphism 风格：半透明背景、12px 背景模糊和 1px 半透明高光边框。",
+    "mentions": 1,
+    "authors": [
+      "@joyalexo"
+    ],
+    "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+    "tags": [
+      "毛玻璃",
+      "背景模糊",
+      "半透描边"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "glassmorphism",
+      "caption": "调节模糊半径对比前景可读性"
+    }
+  },
+  {
+    "id": 67,
+    "slug": "chromatic-aberration",
+    "en": "Chromatic aberration",
+    "zh": "色差 / 色散效果",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "在文字或图像边缘制造细微的红蓝通道偏移分离，带来复古镜头、赛博朋克或强烈冲击感。",
+    "promptExample": "在悬停或故障转场瞬间给大标题叠加轻微 chromatic aberration 红蓝边缘色散效果。",
+    "mentions": 2,
+    "authors": [
+      "@joyalexo",
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+    "tags": [
+      "色差效果",
+      "RGB偏移",
+      "光学质感"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "chromatic",
+      "labels": [
+        "R 通道偏移",
+        "G 基准",
+        "B 通道偏移"
+      ],
+      "metric": "边缘 2px 微色散",
+      "palette": [
+        "#EF4444",
+        "#06B6D4"
+      ]
+    }
+  },
+  {
+    "id": 68,
+    "slug": "anisotropic-blur",
+    "en": "Anisotropic blur",
+    "zh": "各向异性模糊",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "不向四周均匀模糊，而是沿单一轴向（如水平或垂直）定向拉伸模糊，常用于速度感、转场与光晕质感。",
+    "promptExample": "横向轮播切换瞬间加入轻微水平方向 anisotropic blur，营造顺滑的高速动势。",
+    "mentions": 1,
+    "authors": [
+      "@joyalexo"
+    ],
+    "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+    "tags": [
+      "各向异性模糊",
+      "方向拖影",
+      "速度感"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "anisotropic",
+      "labels": [
+        "横向拉丝",
+        "纵向清晰"
+      ],
+      "metric": "方向模糊核",
+      "palette": [
+        "#1E293B",
+        "#8B5CF6"
+      ]
+    }
+  },
+  {
+    "id": 69,
+    "slug": "text-displacement",
+    "en": "Text displacement",
+    "zh": "文字置换扭曲",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "借助 SVG 滤镜或 Shader 让文字随光标或波动产生弯曲、涟漪或液态扭曲变形。",
+    "promptExample": "给 Hero 区域的艺术字加上随鼠标距离衰减的 text displacement 涟漪扭曲交互。",
+    "mentions": 1,
+    "authors": [
+      "@joyalexo"
+    ],
+    "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+    "tags": [
+      "文字扭曲",
+      "置换滤镜",
+      "实验排版"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "displace",
+      "labels": [
+        "噪声场",
+        "位移文字"
+      ],
+      "metric": "SVG 置换波纹",
+      "palette": [
+        "#18181B",
+        "#F59E0B"
+      ]
+    }
+  },
+  {
+    "id": 70,
+    "slug": "volumetric-lighting",
+    "en": "Volumetric lighting",
+    "zh": "体积光 / 丁达尔光束",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "在画面中渲染柔和穿透空气的光束与光晕衰减，赋予 UI 背景或 3D 场景强烈的电影纵深感。",
+    "promptExample": "在深色首屏背景顶部加入柔和的 volumetric lighting 顶部光束，增强层次感但保持正文高可读性。",
+    "mentions": 2,
+    "authors": [
+      "@joyalexo",
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+    "tags": [
+      "体积光",
+      "丁达尔光",
+      "空间层次"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "volumetric",
+      "labels": [
+        "主光源",
+        "尘埃散射",
+        "暗角反差"
+      ],
+      "metric": "光束景深感",
+      "palette": [
+        "#0B0F1A",
+        "#FBBF24"
+      ]
+    }
+  },
+  {
+    "id": 71,
+    "slug": "editorial-design",
+    "en": "Editorial design",
+    "zh": "杂志编辑部排版风格",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "借鉴高端纸媒杂志的强留白、大衬线标题、多栏网格与图文反差，彻底摆脱千篇一律的 SaaS 模板味。",
+    "promptExample": "首页改用 editorial design 风格：大胆的衬线大标题、不对称两栏网格、克制配色与充裕呼吸留白。",
+    "mentions": 1,
+    "authors": [
+      "@_saranshbarua"
+    ],
+    "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+    "tags": [
+      "编辑部排版",
+      "杂志网格",
+      "衬线对比"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "editorial",
+      "labels": [
+        "超大标题",
+        "双栏正文",
+        "导语细线"
+      ],
+      "metric": "纸面阅读韵律",
+      "palette": [
+        "#1C1917",
+        "#B45309"
+      ]
+    }
+  },
+  {
+    "id": 72,
+    "slug": "swiss-grid",
+    "en": "Swiss grid",
+    "zh": "瑞士国际主义网格",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "以严格数学比例网格、无衬线字体、左对齐和清晰结构线著称的经典现代主义平面排版体系。",
+    "promptExample": "用 Swiss grid 规范重构整个页面布局：严格 12 列网格、1px 细结构分隔线、强对比无衬线字阶。",
+    "mentions": 1,
+    "authors": [
+      "@_saranshbarua"
+    ],
+    "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+    "tags": [
+      "瑞士网格",
+      "栅格系统",
+      "左对齐"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "swiss-grid",
+      "caption": "切换 12 列栅格与基线辅助观察对齐"
+    }
+  },
+  {
+    "id": 73,
+    "slug": "bauhaus",
+    "en": "Bauhaus",
+    "zh": "包豪斯几何风格",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "强调形式追随功能，运用圆/方/三角基础几何形与红黄蓝黑原色块构建极简而有力的视觉辨识度。",
+    "promptExample": "图标和插画区块采用 Bauhaus 视觉语言：纯几何色块、清晰功能分区与克制的红蓝黄点缀色。",
+    "mentions": 1,
+    "authors": [
+      "@_saranshbarua"
+    ],
+    "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+    "tags": [
+      "包豪斯",
+      "几何三原色",
+      "功能主义"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "bauhaus",
+      "labels": [
+        "圆形",
+        "三角",
+        "方框"
+      ],
+      "metric": "红黄蓝极简秩序",
+      "palette": [
+        "#DC2626",
+        "#2563EB"
+      ]
+    }
+  },
+  {
+    "id": 74,
+    "slug": "risograph",
+    "en": "Risograph",
+    "zh": "孔版印刷质感",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "模拟油墨套印微偏移、颗粒网点与高饱和叠印色彩的复古独立出版物视觉风格。",
+    "promptExample": "专题海报和插画背景做成 risograph 质感：双色专色叠印、细微纸张噪点和轻微套印错位。",
+    "mentions": 1,
+    "authors": [
+      "@_saranshbarua"
+    ],
+    "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+    "tags": [
+      "孔版印刷",
+      "叠印错位",
+      "颗粒纹理"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "risograph",
+      "labels": [
+        "荧光红层",
+        "群青叠印"
+      ],
+      "metric": "正片叠底错位 3px",
+      "palette": [
+        "#EC4899",
+        "#1D4ED8"
+      ]
+    }
+  },
+  {
+    "id": 75,
+    "slug": "duotone",
+    "en": "Duotone",
+    "zh": "双色调处理",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "将图片明暗映射到两种精选对比色上，既统一杂乱配图的视觉风格，又极具品牌识别度。",
+    "promptExample": "所有文章封面图统一应用深靛蓝+暖米白的 duotone 双色调滤镜，让页面视觉高度一致。",
+    "mentions": 1,
+    "authors": [
+      "@_saranshbarua"
+    ],
+    "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+    "tags": [
+      "双色调",
+      "高反差",
+      "品牌影调"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "duotone",
+      "labels": [
+        "暗部映射",
+        "高光映射"
+      ],
+      "metric": "双色梯度统一视觉",
+      "palette": [
+        "#1E1B4B",
+        "#2DD4BF"
+      ]
+    }
+  },
+  {
+    "id": 76,
+    "slug": "stippled-etching",
+    "en": "Stippled etching",
+    "zh": "点刻蚀版画风格",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "通过疏密不同的微小圆点或短线勾勒明暗阴影，呈现复古博物志或手工版画般的精致纹理。",
+    "promptExample": "为空状态和章节头图生成 stippled etching 点刻版画风格的黑白单色线稿插画。",
+    "mentions": 1,
+    "authors": [
+      "@_saranshbarua"
+    ],
+    "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+    "tags": [
+      "点刻版画",
+      "排线密度",
+      "复古插画"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "etching",
+      "labels": [
+        "高光疏点",
+        "暗部密点"
+      ],
+      "metric": "网点密度控明暗",
+      "palette": [
+        "#1C1917",
+        "#78716C"
+      ]
+    }
+  },
+  {
+    "id": 77,
+    "slug": "isometric",
+    "en": "Isometric",
+    "zh": "等距视角 / 2.5D 轴测",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "无近大远小透视变形的 30 度斜向立体投影，非常适合展示架构图、产品流程与微缩场景。",
+    "promptExample": "用 isometric 等距视角画一张系统架构示意图，清晰展示前端、网关、队列与数据库的数据流。",
+    "mentions": 1,
+    "authors": [
+      "@_saranshbarua"
+    ],
+    "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+    "tags": [
+      "等距视角",
+      "2.5D轴测",
+      "立体图标"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "isometric",
+      "labels": [
+        "30° 左轴",
+        "30° 右轴",
+        "无透视畸变"
+      ],
+      "metric": "30° 等角投影",
+      "palette": [
+        "#0F172A",
+        "#10B981"
+      ]
+    }
+  },
+  {
+    "id": 78,
+    "slug": "async-react",
+    "en": "Async React",
+    "zh": "异步 React 并发交互模式",
+    "domain": "visual-design",
+    "kind": "pattern",
+    "summary": "利用 React 并发特性（Transitions、Suspense、useOptimistic）把异步加载与界面响应无缝解耦，防卡顿闪烁。",
+    "promptExample": "用 Async React 模式（startTransition + Suspense + useOptimistic）重构筛选列表，切换条件不白屏闪烁。",
+    "mentions": 1,
+    "authors": [
+      "@takuya_stmn"
+    ],
+    "sourceUrl": "https://x.com/takuya_stmn/status/2132429116746191009",
+    "tags": [
+      "异步并发",
+      "React过渡",
+      "防阻塞"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "async-ui",
+      "tracks": [
+        "用户输入高优",
+        "过渡渲染中",
+        "旧内容保持可点"
+      ],
+      "marker": "不阻塞输入",
+      "metric": "INP 保持低延迟"
+    }
+  }
+]

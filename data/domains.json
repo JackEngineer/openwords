@@ -1,0 +1,83 @@
+[
+  {
+    "id": "game-feel",
+    "nameZh": "游戏开发与手感",
+    "nameEn": "Game Feel & Mechanics",
+    "accent": "#C84B31",
+    "descriptionZh": "消除游戏与强交互产品「能跑但不好玩、手感发粘」的通病。",
+    "descriptionEn": "Eliminate sluggish controls and flat feedback in interactive experiences.",
+    "expectedCount": 40
+  },
+  {
+    "id": "software-engineering",
+    "nameZh": "软件工程与分布式系统",
+    "nameEn": "Software & Distributed Systems",
+    "accent": "#2B4C7E",
+    "descriptionZh": "消除并发死锁、假测试与脆弱架构，把约束左移到编译与测试期。",
+    "descriptionEn": "Prevent race conditions, vacuous tests, and brittle architecture by shifting checks left.",
+    "expectedCount": 35
+  },
+  {
+    "id": "ai-agent",
+    "nameZh": "AI 与 Agent 工程",
+    "nameEn": "AI & Agent Engineering",
+    "accent": "#0E7490",
+    "descriptionZh": "提升上下文工程、检索、评测、护栏与多 Agent 编排的工业级可靠性。",
+    "descriptionEn": "Improve reliability across context engineering, RAG, evals, guardrails, and orchestration.",
+    "expectedCount": 24
+  },
+  {
+    "id": "ui-ux",
+    "nameZh": "UI/UX 与交互",
+    "nameEn": "UI/UX & Interaction",
+    "accent": "#2D6A4F",
+    "descriptionZh": "降低感知延迟与认知负荷，补齐状态容错、无障碍与顺滑微交互。",
+    "descriptionEn": "Reduce perceived latency and cognitive load with resilient, accessible interactions.",
+    "expectedCount": 21
+  },
+  {
+    "id": "visual-design",
+    "nameZh": "前端与视觉设计",
+    "nameEn": "Frontend & Visual Design",
+    "accent": "#9A3412",
+    "descriptionZh": "告别模板味，精准召唤版式网格、材质肌理与克制动效。",
+    "descriptionEn": "Replace generic templates with grid typography, texture, and purposeful motion.",
+    "expectedCount": 17
+  },
+  {
+    "id": "graphics-cinema",
+    "nameZh": "图形渲染与影视摄影",
+    "nameEn": "Graphics & Cinematography",
+    "accent": "#6D28D9",
+    "descriptionZh": "用光学物理与电影剪辑语言精准控制 3D 渲染、景深与视频节奏。",
+    "descriptionEn": "Direct 3D lighting, lens optics, and editing rhythm with precise film terminology.",
+    "expectedCount": 16
+  },
+  {
+    "id": "content-growth",
+    "nameZh": "内容创作与增长营销",
+    "nameEn": "Content & Growth",
+    "accent": "#B45309",
+    "descriptionZh": "精准控制脚本钩子、留存叙事、转化漏斗与 AI 搜索引用。",
+    "descriptionEn": "Shape hooks, narrative retention, conversion funnels, and AI search citations.",
+    "expectedCount": 15
+  },
+  {
+    "id": "product-docs",
+    "nameZh": "产品设计与文档规范",
+    "nameEn": "Product & Documentation",
+    "accent": "#3F6212",
+    "descriptionZh": "提升产品沉淀价值、新手引导效率与模块化技术文档可读性。",
+    "descriptionEn": "Build lasting product value, faster onboarding, and modular documentation.",
+    "expectedCount": 9
+  },
+  {
+    "id": "audio-design",
+    "nameZh": "音频与声音设计",
+    "nameEn": "Audio & Sound Design",
+    "accent": "#0F766E",
+    "descriptionZh": "通过空间音频、遮挡、闪避与动态配乐补齐听觉沉浸感。",
+    "descriptionEn": "Add spatial depth, occlusion, ducking, and adaptive music for audio clarity.",
+    "expectedCount": 7
+  }
+]

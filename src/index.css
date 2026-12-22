@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent-brand) 22%, transparent);
+    color: var(--ink-primary);
+  }
+
+  /* 清晰可见的键盘焦点环 */
+  :focus-visible {
+    outline: 2px solid var(--accent-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* 原生 <dialog> 滚动隔离与顶层平滑进出（遵循 Modern Web Guidance） */
+dialog:modal {
+  overscroll-behavior: contain;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-dialog);
+  padding: 0;
+  margin: auto;
+  max-height: min(92dvh, 920px);
+  width: min(94vw, 960px);
+  overflow: auto;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: light-dark(rgba(22, 22, 24, 0.36), rgba(0, 0, 0, 0.62));
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog:modal {
+    transition:
+      opacity 180ms ease-out,
+      transform 180ms ease-out,
+      display 180ms allow-discrete,
+      overlay 180ms allow-discrete;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    dialog:modal[open] {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+  }
+
+  dialog::backdrop {
+    transition:
+      opacity 180ms ease-out,
+      display 180ms allow-discrete,
+      overlay 180ms allow-discrete;
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+/* 卡片演示舞台网格点阵背景（极克制） */
+.stage-grid {
+  background-color: var(--bg-stage);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--ink-muted) 22%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+}
+
+/* 隐蔽但可访问的视觉辅助文本 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* 领域主题切换图标：不依赖 JS 保持与 system 同步 */
+.theme-icon-dark,
+.theme-icon-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="dark"])) .theme-icon-dark {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-light {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-dark {
+  display: inline-flex;
+}
+
+/* 关键帧动画定义（全部严格 < 3 次/秒，尊重 reduced-motion） */
+@keyframes ow-float-x {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(18px); }
+}
+
+@keyframes ow-pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.75; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+@keyframes ow-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes ow-dash-flow {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes ow-mask-up {
+  0%, 15% { transform: translateY(105%); opacity: 0; }
+  35%, 80% { transform: translateY(0%); opacity: 1; }
+  95%, 100% { transform: translateY(-105%); opacity: 0; }
+}
+
+@keyframes ow-stagger-in {
+  0%, 12% { transform: translateY(10px); opacity: 0.2; }
+  30%, 82% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(10px); opacity: 0.2; }
+}
+
+@keyframes ow-bounce-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.ow-anim-dash {
+  stroke-dasharray: 6 6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ow-play .ow-anim-dash {
+    animation: ow-dash-flow 1.4s linear infinite;
+  }
+  .ow-play .ow-anim-pulse {
+    animation: ow-pulse-ring 2.2s ease-out infinite;
+  }
+  .ow-play .ow-anim-float {
+    animation: ow-float-x 3s ease-in-out infinite;
+  }
+  .ow-play .ow-anim-mask {
+    animation: ow-mask-up 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .ow-play .ow-anim-stagger {
+    animation: ow-stagger-in 2.8s ease-in-out infinite;
+  }
+  .ow-play .ow-anim-bar {
+    transform-origin: bottom;
+    animation: ow-bounce-bar 1.8s ease-in-out infinite;
+  }
+  .ow-play .ow-anim-shimmer {
+    animation: ow-shimmer 1.8s ease-in-out infinite;
+  }
+}
+
+/* 细滚动条 */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 编辑部展示标题字体 */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+.font-code {
+  font-family: var(--font-mono);
+}

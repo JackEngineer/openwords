@@ -1,0 +1,45 @@
+/* 瑞士编辑部活体图鉴：基于 light-dark() 的纸白 / 炭黑双主题色彩令牌 */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* 表面与墨色 */
+  --bg-canvas: light-dark(#f7f6f2, #101114);
+  --bg-surface: light-dark(#ffffff, #181a1f);
+  --bg-subtle: light-dark(#efede7, #1f2229);
+  --bg-stage: light-dark(#f2f0ea, #14161b);
+  --bg-elevated: light-dark(#ffffff, #1e2128);
+
+  --ink-primary: light-dark(#161618, #efefea);
+  --ink-secondary: light-dark(#52525b, #a1a4b0);
+  --ink-muted: light-dark(#71717a, #7d818e);
+
+  --border-subtle: light-dark(#e4e2da, #282b33);
+  --border-strong: light-dark(#c9c5b8, #3d424e);
+
+  /* 强调与语义色 */
+  --accent-ink: light-dark(#161618, #efefea);
+  --accent-brand: light-dark(#c84b31, #e06a4f);
+  --accent-ok: light-dark(#2d6a4f, #52b788);
+  --accent-warn: light-dark(#b45309, #f59e0b);
+  --accent-danger: light-dark(#b91c1c, #f87171);
+
+  /* 阴影（极克制，仅用于弹出层） */
+  --shadow-dialog: light-dark(
+    0 24px 64px rgba(22, 22, 24, 0.16),
+    0 24px 64px rgba(0, 0, 0, 0.62)
+  );
+
+  /* 字体 */
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", "Songti SC", "STSong", Georgia, serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+}

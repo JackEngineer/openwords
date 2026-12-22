@@ -1,0 +1,1097 @@
+[
+  {
+    "id": 79,
+    "slug": "liveness",
+    "en": "Liveness",
+    "zh": "活性",
+    "domain": "software-engineering",
+    "kind": "principle",
+    "summary": "并发与分布式系统核心属性：保证「好事情最终一定会发生」，请求终会被处理而不会永远饥饿卡死。",
+    "promptExample": "审查这个并发队列的 liveness 属性，确保高负载下低优先级任务不会永远饥饿无法被调度。",
+    "mentions": 4,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@dotey",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+    "tags": [
+      "活性",
+      "并发保证",
+      "终将完成"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "liveness",
+      "nodes": [
+        "任务入队",
+        "调度执行",
+        "状态推进",
+        "最终完成"
+      ],
+      "edgeLabel": "持续进展",
+      "metric": "无饥饿无停摆"
+    }
+  },
+  {
+    "id": 80,
+    "slug": "deadlock-freedom",
+    "en": "Deadlock freedom",
+    "zh": "无死锁",
+    "domain": "software-engineering",
+    "kind": "principle",
+    "summary": "杜绝「A 等 B 释放锁、B 又等 A 释放锁」的循环僵局，多 Agent 协作与数据库事务设计必备。",
+    "promptExample": "检查多表事务和 Worker 锁获取顺序，通过固定加锁顺序或超时机制保证 deadlock freedom。",
+    "mentions": 4,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@dotey",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+    "tags": [
+      "无死锁",
+      "锁顺序",
+      "并发安全"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "deadlock-freedom",
+      "caption": "对比交叉抢锁死锁与全局固定加锁序"
+    }
+  },
+  {
+    "id": 81,
+    "slug": "linearizability",
+    "en": "Linearizability",
+    "zh": "线性一致性 / 强一致",
+    "domain": "software-engineering",
+    "kind": "principle",
+    "summary": "并发操作在全局时间轴上看起来像依次原子执行，一旦写入完成所有后续读取必能看到最新值，专治扣库存和账本漏洞。",
+    "promptExample": "余额扣减和库存锁定必须满足 linearizability，不能用最终一致缓存读取来做并发扣款判断。",
+    "mentions": 4,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@dotey",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+    "tags": [
+      "线性一致",
+      "强一致读",
+      "分布式"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "linearizability",
+      "caption": "操作必须在调用与返回间的唯一线性点生效"
+    }
+  },
+  {
+    "id": 82,
+    "slug": "vacuously-true",
+    "en": "Vacuously true",
+    "zh": "空真（测试陷阱）",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "逻辑与测试常见坑：对空集合断言「所有元素都满足条件」永远返回 True，导致测试全绿却啥也没测到。",
+    "promptExample": "自查刚写的所有单测，清理所有可能因空数组或未触发分支而通过的 vacuously true 假测试。",
+    "mentions": 4,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@dotey",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+    "tags": [
+      "空真陷阱",
+      "假绿测试",
+      "断言有效性"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "vacuous",
+      "stages": [
+        "空输入 []",
+        "循环 0 次",
+        "断言未执行",
+        "虚假 PASS"
+      ],
+      "goodLabel": "先断言 length > 0",
+      "badLabel": "空数组循环静默通过",
+      "metric": "防假绿门禁"
+    }
+  },
+  {
+    "id": 83,
+    "slug": "shift-left",
+    "en": "Shift left",
+    "zh": "左移验证",
+    "domain": "software-engineering",
+    "kind": "principle",
+    "summary": "把原本在上线后或人工审查才发现的错误，前移到类型系统、Lint、本地单测与开发早期自动拦截。",
+    "promptExample": "以后别让我手动发现这类 bug，请 shift left：把这条约束写成类型校验或 CI 自动化检查。",
+    "mentions": 1,
+    "authors": [
+      "@poteto"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2134680206749352047",
+    "tags": [
+      "左移验证",
+      "类型约束",
+      "早发现"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "shift-left",
+      "stages": [
+        "类型期",
+        "静态检查",
+        "单测期",
+        "线上事故"
+      ],
+      "goodLabel": "编译期直接拦截",
+      "badLabel": "上线后人工救火",
+      "metric": "修复成本降 10x"
+    }
+  },
+  {
+    "id": 84,
+    "slug": "blue-green-deployment",
+    "en": "Blue-green deployment",
+    "zh": "蓝绿部署",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "同时维护两套完全一致的生产环境，新版本在绿环境验证无误后一键切换流量，实现零停机发布与秒级回滚。",
+    "promptExample": "为这个服务设计 blue-green deployment 发布方案，包含健康检查、流量切换与一键回滚脚本。",
+    "mentions": 2,
+    "authors": [
+      "@superlinear_fm",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+    "tags": [
+      "蓝绿部署",
+      "零停机",
+      "秒级切流"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "blue-green-deployment",
+      "caption": "一键切换流量入口并支持瞬间回滚"
+    }
+  },
+  {
+    "id": 85,
+    "slug": "feature-flags",
+    "en": "Feature flags",
+    "zh": "功能开关",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "代码先合并上线，通过配置开关动态控制对哪些用户开放，支持灰度发布、A/B 实验与故障秒级止血。",
+    "promptExample": "新支付流程先包在 feature flags 后面上线，支持按用户比例灰度放量与异常时一键关闭。",
+    "mentions": 4,
+    "authors": [
+      "@superlinear_fm",
+      "@swyx",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+    "tags": [
+      "功能开关",
+      "灰度放量",
+      "发布解耦"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "flags",
+      "inputLabel": "全部请求",
+      "gateLabel": "Feature Flag",
+      "safeLabel": "灰度 10% 新版",
+      "blockedLabel": "90% 维持稳定版"
+    }
+  },
+  {
+    "id": 86,
+    "slug": "preemptive-pluralization",
+    "en": "Preemptive pluralization",
+    "zh": "预防性复数化",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "建模时提前把看似「一对一」的关系设计为「一对多」（如多地址、多角色、多工作区），避免日后扩展推倒重写。",
+    "promptExample": "建表时应用 preemptive pluralization：别把用户邮箱和组织写死成单字段，直接建关联子表支持一对多。",
+    "mentions": 3,
+    "authors": [
+      "@superlinear_fm",
+      "@swyx",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+    "tags": [
+      "预防复数化",
+      "扩展性",
+      "数据模型"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "plural",
+      "inputLabel": "单值假设 user_id",
+      "gateLabel": "改为集合 models[]",
+      "safeLabel": "平滑支持多实例",
+      "blockedLabel": "重构炸穿全表"
+    }
+  },
+  {
+    "id": 87,
+    "slug": "bit-for-bit-identical",
+    "en": "Bit-for-bit identical",
+    "zh": "逐比特一致",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "重构或跨语言移植底层核心模块时，要求新旧实现输出在字节层面完全一致，不接受「差不多」。",
+    "promptExample": "把这段解析器从 Python 移植到 Rust，用真实样本集验证两者输出达到 bit-for-bit identical。",
+    "mentions": 2,
+    "authors": [
+      "@superlinear_fm",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+    "tags": [
+      "逐比特一致",
+      "确定性",
+      "零漂移"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "bit-identical",
+      "stages": [
+        "输出 A",
+        "SHA 校验",
+        "输出 B"
+      ],
+      "goodLabel": "哈希完全相等",
+      "badLabel": "哪怕 1 bit 漂移即失败",
+      "metric": "100% 确定性复现"
+    }
+  },
+  {
+    "id": 88,
+    "slug": "test-oracle",
+    "en": "Test oracle",
+    "zh": "测试预言机 / 真值基准",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "用一个已知绝对正确但较慢的简单实现作为标准答案，批量随机输入对照验证新的高性能实现。",
+    "promptExample": "先写一个暴力但绝对正确的朴素算法作为 test oracle，再用 1 万组随机输入对拍验证优化版实现。",
+    "mentions": 3,
+    "authors": [
+      "@superlinear_fm",
+      "@yunhaojiao",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+    "tags": [
+      "测试预言机",
+      "真值基准",
+      "独立判定"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "oracle",
+      "stages": [
+        "被测实现",
+        "独立真值源",
+        "比对裁决"
+      ],
+      "goodLabel": "结果与真值一致",
+      "badLabel": "用被测代码自己验自己",
+      "metric": "拒绝循环自证"
+    }
+  },
+  {
+    "id": 89,
+    "slug": "hill-climbing",
+    "en": "Hill climbing",
+    "zh": "爬山法迭代优化",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "让 Agent 基于明确指标循环做小改动并跑基准测试：指标变好就保留、变差就回退，持续逼近性能最优解。",
+    "promptExample": "用 hill climbing 方式优化查询延迟：每次只改一处并跑 benchmark，p99 下降才提交否则立刻回滚。",
+    "mentions": 2,
+    "authors": [
+      "@superlinear_fm",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+    "tags": [
+      "爬山法",
+      "指标驱动",
+      "迭代收敛"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "hill-climb",
+      "stages": [
+        "基准分",
+        "单项改动",
+        "评测提升",
+        "保留提交"
+      ],
+      "goodLabel": "分数上升保留",
+      "badLabel": "回退未提升的改动",
+      "metric": "单调逼近局部最优"
+    }
+  },
+  {
+    "id": 90,
+    "slug": "golden-testing",
+    "en": "Golden testing",
+    "zh": "黄金快照测试",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "将人工审核确认完美的产出保存为黄金样本，每次代码改动自动比对输出差异，专治隐蔽回归 bug。",
+    "promptExample": "为 PDF 渲染和报表导出补齐 golden testing，把当前正确输出存为基准快照用于回归比对。",
+    "mentions": 3,
+    "authors": [
+      "@superlinear_fm",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+    "tags": [
+      "黄金快照",
+      "回归锁",
+      "输出对比"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "golden",
+      "stages": [
+        "人工审定基准",
+        "新输出快照",
+        "逐行 Diff"
+      ],
+      "goodLabel": "无意外偏差通过",
+      "badLabel": "字段错位立即标红",
+      "metric": "锁住历史正确性"
+    }
+  },
+  {
+    "id": 91,
+    "slug": "tautological-tests",
+    "en": "Tautological tests",
+    "zh": "同义反复废话测试",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "AI 最爱写的无效测试——比如把 mock 设为返回 42 然后断言它等于 42，毫无真实业务验证价值。",
+    "promptExample": "删掉所有只测 mock 返回值的 tautological tests，改为针对真实边界条件和状态变更写行为断言。",
+    "mentions": 2,
+    "authors": [
+      "@superlinear_fm",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+    "tags": [
+      "废话测试",
+      "反模式",
+      "无效断言"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "tautological",
+      "stages": [
+        "构造 Mock",
+        "断言 Mock 值",
+        "真实逻辑未测"
+      ],
+      "goodLabel": "测可观察输出",
+      "badLabel": "断言 x === x 永真",
+      "metric": "删除零信息测试"
+    }
+  },
+  {
+    "id": 92,
+    "slug": "make-impossible-states-unrepresentable",
+    "en": "Make impossible states unrepresentable",
+    "zh": "让不可能的状态无法被表示",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "利用判别联合类型或状态机建模，让「同时加载中且报错且有数据」这类非法状态在编译期就根本写不出来。",
+    "promptExample": "重构请求状态类型，遵循 make impossible states unrepresentable，用 discriminated union 替代一堆布尔标志。",
+    "mentions": 2,
+    "authors": [
+      "@superlinear_fm",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+    "tags": [
+      "类型建模",
+      "判别联合",
+      "杜绝非法态"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "impossible-state",
+      "inputLabel": "松散布尔组合",
+      "gateLabel": "判别联合状态",
+      "safeLabel": "只允许 4 种合法态",
+      "blockedLabel": "屏蔽“加载中+已成功”"
+    }
+  },
+  {
+    "id": 93,
+    "slug": "parse-dont-validate",
+    "en": "Parse, don't validate",
+    "zh": "解析而非校验",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "在系统边界直接将原始不可信数据解析为强类型可信对象，避免在业务代码各处反复写防御性 if 判空。",
+    "promptExample": "入口层采用 parse, don't validate：用 Zod/TypeScript 把请求体解析为领域类型，内部函数不再重复判空。",
+    "mentions": 2,
+    "authors": [
+      "@superlinear_fm",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+    "tags": [
+      "解析而非校验",
+      "边界收敛",
+      "强类型"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "parse-boundary",
+      "inputLabel": "外部 unknown 数据",
+      "gateLabel": "边界 Zod Parse",
+      "safeLabel": "内部直信强类型",
+      "blockedLabel": "非法结构即刻拒收"
+    }
+  },
+  {
+    "id": 94,
+    "slug": "audit-log",
+    "en": "Audit log",
+    "zh": "审计日志",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "不可篡改地记录「谁在何时对什么资源做了何种变更」，用于安全追责、合规审计与线上故障溯源。",
+    "promptExample": "为所有权限变更和资金操作补上不可变 audit log，记录操作人、前后快照、时间戳与请求 ID。",
+    "mentions": 2,
+    "authors": [
+      "@swyx",
+      "@techwith_ram"
+    ],
+    "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+    "tags": [
+      "审计日志",
+      "不可篡改",
+      "合规追溯"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "audit",
+      "inputLabel": "写操作事件",
+      "gateLabel": "只追加日志流",
+      "safeLabel": "留存操作者与时间戳",
+      "blockedLabel": "禁止覆盖删除历史"
+    }
+  },
+  {
+    "id": 95,
+    "slug": "local-first",
+    "en": "Local-first",
+    "zh": "本地优先架构",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "数据首选读写本地存储以获得零延迟与离线可用体验，后台再自动与云端增量同步与冲突合并。",
+    "promptExample": "笔记编辑器采用 local-first 架构：编辑实时写入 IndexedDB，断网可正常使用并在重连后同步。",
+    "mentions": 1,
+    "authors": [
+      "@swyx"
+    ],
+    "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+    "tags": [
+      "本地优先",
+      "CRDT同步",
+      "瞬时响应"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "local-first",
+      "nodes": [
+        "本地存储",
+        "瞬时读写",
+        "后台同步",
+        "云端备份"
+      ],
+      "edgeLabel": "离线可用",
+      "metric": "本地响应 < 5ms"
+    }
+  },
+  {
+    "id": 96,
+    "slug": "event-sourced",
+    "en": "Event-sourced",
+    "zh": "事件溯源",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "不直接覆盖当前状态，而是将每一次状态变化存为不可变事件流，随时可重放历史、审计或重建视图。",
+    "promptExample": "订单状态流转改用 event-sourced 模式存储每条变更事件，支持任意时间点状态回放与对账。",
+    "mentions": 1,
+    "authors": [
+      "@swyx"
+    ],
+    "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+    "tags": [
+      "事件溯源",
+      "状态重放",
+      "历史回溯"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "event-source",
+      "nodes": [
+        "事件 1 创建",
+        "事件 2 充值",
+        "事件 3 扣费",
+        "投影当前态"
+      ],
+      "edgeLabel": "重放聚合",
+      "metric": "任意时间点可还原"
+    }
+  },
+  {
+    "id": 97,
+    "slug": "authn-vs-authz",
+    "en": "AuthN vs AuthZ",
+    "zh": "认证与授权分离",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "明确区分「你是谁（Authentication 认证）」和「你能访问哪条数据（Authorization 授权）」，防越权漏洞。",
+    "promptExample": "审查所有 API 端点，严格区分 AuthN vs AuthZ：不仅检查已登录，还要在查询层校验行级资源归属权。",
+    "mentions": 1,
+    "authors": [
+      "@swyx"
+    ],
+    "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+    "tags": [
+      "认证授权",
+      "安全边界",
+      "职责分离"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "auth",
+      "inputLabel": "用户请求",
+      "gateLabel": "AuthN → AuthZ",
+      "safeLabel": "身份与权限双校验",
+      "blockedLabel": "未授权访问 403"
+    }
+  },
+  {
+    "id": 98,
+    "slug": "explicit-state-machine",
+    "en": "Explicit state machine",
+    "zh": "显式状态机",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "用明确的状态枚举与合法转移表定义复杂流程，杜绝靠散落布尔变量拼出来的隐蔽非法流转。",
+    "promptExample": "把支付与退款流程重构成 explicit state machine，明确列出每个状态下允许的事件与合法目标态。",
+    "mentions": 2,
+    "authors": [
+      "@swyx",
+      "@AdiPolak"
+    ],
+    "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+    "tags": [
+      "显式状态机",
+      "迁移表",
+      "告别布尔堆"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "state-machine",
+      "inputLabel": "事件触发",
+      "gateLabel": "状态转移表",
+      "safeLabel": "仅允许合法跳转",
+      "blockedLabel": "忽略非法状态跳转"
+    }
+  },
+  {
+    "id": 99,
+    "slug": "control-plane-vs-data-plane",
+    "en": "Control plane vs data plane",
+    "zh": "控制面与数据面分离",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "将低频配置、策略管理（控制面）与高频实时请求转发（数据面）隔离，防止管理端故障拖垮核心业务。",
+    "promptExample": "按 control plane vs data plane 拆分架构：配置更新异步下发缓存，数据面热路径零依赖管理库。",
+    "mentions": 1,
+    "authors": [
+      "@swyx"
+    ],
+    "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+    "tags": [
+      "控制面",
+      "数据面",
+      "架构解耦"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "control-data",
+      "nodes": [
+        "控制面配置",
+        "策略下发",
+        "数据面高速转发"
+      ],
+      "edgeLabel": "读写解耦",
+      "metric": "控制故障不中断转发"
+    }
+  },
+  {
+    "id": 100,
+    "slug": "i-o-bound-vs-compute-bound",
+    "en": "I/O bound vs compute bound",
+    "zh": "I/O 密集型与计算密集型",
+    "domain": "software-engineering",
+    "kind": "principle",
+    "summary": "精准识别瓶颈在网络/磁盘等待还是 CPU 运算，从而选对异步并发、缓存还是多线程/算法优化手段。",
+    "promptExample": "先分析这个接口是 I/O bound 还是 compute bound，再决定做并发批处理还是优化解析算法。",
+    "mentions": 1,
+    "authors": [
+      "@swyx"
+    ],
+    "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+    "tags": [
+      "I/O密集",
+      "计算密集",
+      "瓶颈定位"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "io-compute",
+      "nodes": [
+        "I/O 异步并发池",
+        "任务分流",
+        "CPU 多核计算池"
+      ],
+      "edgeLabel": "按瓶颈调度",
+      "metric": "避免互相阻塞"
+    }
+  },
+  {
+    "id": 101,
+    "slug": "chaos-engineering",
+    "en": "Chaos engineering",
+    "zh": "混沌工程",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "在受控环境下主动注入延迟、断网、节点宕机等故障，提前暴露系统脆弱点并验证容错恢复能力。",
+    "promptExample": "写一组 chaos engineering 测试，在依赖接口随机超时和返回 503 时验证熔断与重试是否正常工作。",
+    "mentions": 1,
+    "authors": [
+      "@swyx"
+    ],
+    "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+    "tags": [
+      "混沌工程",
+      "故障注入",
+      "韧性验证"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "chaos",
+      "nodes": [
+        "正常链路",
+        "注入断网/延迟",
+        "自动熔断降级",
+        "自愈恢复"
+      ],
+      "edgeLabel": "受控演练",
+      "metric": "上线前验清韧性"
+    }
+  },
+  {
+    "id": 102,
+    "slug": "observability",
+    "en": "Observability",
+    "zh": "可观测性",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "通过结构化日志（Logs）、指标（Metrics）与链路追踪（Traces）三位一体，在未知故障发生时能快速定位根因。",
+    "promptExample": "给核心流水线补齐 observability：注入全链路 trace_id、结构化 JSON 日志和关键阶段耗时直方图。",
+    "mentions": 2,
+    "authors": [
+      "@swyx",
+      "@AdiPolak"
+    ],
+    "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+    "tags": [
+      "可观测性",
+      "三大支柱",
+      "排障定位"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "observability",
+      "nodes": [
+        "Logs 日志",
+        "Metrics 指标",
+        "Traces 链路",
+        "根因定位"
+      ],
+      "edgeLabel": "关联检索",
+      "metric": "未知故障快速定位"
+    }
+  },
+  {
+    "id": 103,
+    "slug": "idempotency",
+    "en": "Idempotency",
+    "zh": "幂等性",
+    "domain": "software-engineering",
+    "kind": "principle",
+    "summary": "同一请求因网络超时被重复执行一次或多次，系统最终状态完全一致，绝不重复扣款或重复创建记录。",
+    "promptExample": "给扣款和 Webhook 消费接口加上 idempotency key 校验，确保网络重试时不会重复入账。",
+    "mentions": 3,
+    "authors": [
+      "@AdiPolak",
+      "@ziwenxu_",
+      "@techwith_ram"
+    ],
+    "sourceUrl": "https://x.com/AdiPolak/status/2128709701986910415",
+    "tags": [
+      "幂等性",
+      "安全重试",
+      "分布式"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "idempotency",
+      "nodes": [
+        "重复请求 ×3",
+        "幂等键去重",
+        "仅执行 1 次"
+      ],
+      "edgeLabel": "结果恒一致",
+      "metric": "重试绝不重复扣款"
+    }
+  },
+  {
+    "id": 104,
+    "slug": "workflow-orchestration",
+    "en": "Workflow orchestration",
+    "zh": "工作流编排",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "以可持久化、可重试、可恢复的方式协调多步异步长任务（如 Temporal/Durable Execution），防止中途崩盘状态错乱。",
+    "promptExample": "把这个多步审批和外部回调流程改成 workflow orchestration，某步失败后支持断点续跑而不是从头来过。",
+    "mentions": 2,
+    "authors": [
+      "@swyx",
+      "@AdiPolak"
+    ],
+    "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+    "tags": [
+      "工作流编排",
+      "步骤补偿",
+      "长流程"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "workflow",
+      "tracks": [
+        "下单锁库",
+        "支付扣款",
+        "失败触发补偿"
+      ],
+      "marker": "状态持久化",
+      "metric": "断点可续传"
+    }
+  },
+  {
+    "id": 105,
+    "slug": "pii-secret-redaction",
+    "en": "PII / secret redaction",
+    "zh": "敏感信息与密钥脱敏",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "在日志、报错上报与模型上下文进入前自动识别并遮蔽手机号、身份证、Token 等敏感数据，严防泄露。",
+    "promptExample": "在日志中间件和上报管道加上 PII/secret redaction，自动将邮箱、手机号和 API Key 替换为掩码。",
+    "mentions": 2,
+    "authors": [
+      "@swyx",
+      "@techwith_ram"
+    ],
+    "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+    "tags": [
+      "敏感脱敏",
+      "隐私保护",
+      "日志安全"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "redaction",
+      "inputLabel": "原始手机号/Key",
+      "gateLabel": "脱敏过滤器",
+      "safeLabel": "输出 sk-*** / 138****",
+      "blockedLabel": "阻止明文落盘外泄"
+    }
+  },
+  {
+    "id": 106,
+    "slug": "schema-versioning",
+    "en": "Schema versioning",
+    "zh": "数据结构版本演进",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "为数据库表、API 响应或消息协议显式标注版本号并保持前后兼容，支持平滑滚动升级不破坏旧客户端。",
+    "promptExample": "事件消息和持久化 JSON 加上 schema versioning 字段，并提供从 v1 到 v2 的无损兼容迁移函数。",
+    "mentions": 1,
+    "authors": [
+      "@swyx"
+    ],
+    "sourceUrl": "https://x.com/swyx/status/2128495811449491895",
+    "tags": [
+      "版本演进",
+      "向后兼容",
+      "迁移"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "schema-version",
+      "inputLabel": "v1 旧格式载荷",
+      "gateLabel": "版本迁移器",
+      "safeLabel": "平滑升至 v2 结构",
+      "blockedLabel": "拒绝未知破损版本"
+    }
+  },
+  {
+    "id": 107,
+    "slug": "property-based-testing",
+    "en": "Property-based testing",
+    "zh": "基于属性的测试",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "不手写死几个用例，而是声明系统必须恒成立的数学/业务不变量，由框架自动生成成百上千组边界输入暴力验证。",
+    "promptExample": "给序列化和金额分摊函数加上 property-based testing，随机生成 1000 组输入验证总额守恒与编解码可逆。",
+    "mentions": 2,
+    "authors": [
+      "@yunhaojiao",
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/yunhaojiao/status/2128540832974410088",
+    "tags": [
+      "属性测试",
+      "随机生成",
+      "不变量"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "property",
+      "stages": [
+        "随机生成 200 例",
+        "检验不变量",
+        "自动缩减反例"
+      ],
+      "goodLabel": "全部满足往返性质",
+      "badLabel": "定位最小失败样本",
+      "metric": "覆盖人工盲区"
+    }
+  },
+  {
+    "id": 108,
+    "slug": "mutation-testing",
+    "en": "Mutation testing",
+    "zh": "变异测试",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "自动对源码注入微小破坏（如把 > 改成 >=），检验测试套件能否抓出这些变异，用来衡量测试本身到底靠不靠谱。",
+    "promptExample": "对核心计费模块跑一次 mutation testing，找出那些被改坏逻辑却依然全绿的薄弱测试盲区。",
+    "mentions": 1,
+    "authors": [
+      "@yunhaojiao"
+    ],
+    "sourceUrl": "https://x.com/yunhaojiao/status/2128540832974410088",
+    "tags": [
+      "变异测试",
+      "测试质量",
+      "杀伤率"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "mutation",
+      "stages": [
+        "注入 Bug 变异体",
+        "运行测试集",
+        "统计击杀率"
+      ],
+      "goodLabel": "变异体被红灯拦截",
+      "badLabel": "变异体幸存暴露漏测",
+      "metric": "Mutation Score"
+    }
+  },
+  {
+    "id": 109,
+    "slug": "characterization-test",
+    "en": "Characterization test",
+    "zh": "特征化测试",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "重构祖传黑盒代码前，先通过测试把现有真实输入输出行为完整锁定，确保重构过程中不意外改变既有行为。",
+    "promptExample": "重构这段旧结算逻辑前，先补一组 characterization test 把当前所有边界输出锁死，再动手拆解。",
+    "mentions": 1,
+    "authors": [
+      "@yunhaojiao"
+    ],
+    "sourceUrl": "https://x.com/yunhaojiao/status/2128540832974410088",
+    "tags": [
+      "特征化测试",
+      "遗留代码",
+      "行为基线"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "characterization",
+      "stages": [
+        "锁定旧黑盒输出",
+        "重构内部代码",
+        "比对行为不变"
+      ],
+      "goodLabel": "外显行为完全一致",
+      "badLabel": "重构暗改原有行为",
+      "metric": "安全重构安全网"
+    }
+  },
+  {
+    "id": 110,
+    "slug": "metamorphic-testing",
+    "en": "Metamorphic testing",
+    "zh": "蜕变测试",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "当单次输出没有绝对标准答案时，通过验证输入变换与输出变化之间的必然关系来测正确性（如搜索加过滤结果数必不增）。",
+    "promptExample": "用 metamorphic testing 验证推荐排序和搜索接口：增加严格过滤条件后返回集合必须是原结果的子集。",
+    "mentions": 1,
+    "authors": [
+      "@yunhaojiao"
+    ],
+    "sourceUrl": "https://x.com/yunhaojiao/status/2128540832974410088",
+    "tags": [
+      "蜕变测试",
+      "无预言机",
+      "关系验证"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "metamorphic",
+      "stages": [
+        "原输入 x",
+        "等价变换 T(x)",
+        "检查关系 f(T(x))"
+      ],
+      "goodLabel": "翻倍后结果同步翻倍",
+      "badLabel": "违反单调/对称律",
+      "metric": "无标准答案仍可测"
+    }
+  },
+  {
+    "id": 111,
+    "slug": "hermetic-tests",
+    "en": "Hermetic tests",
+    "zh": "完全隔离测试",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "测试不依赖外部网络、真实系统时钟、全局环境变量或上一条测试的残留状态，在任何机器上跑都 100% 稳定可复现。",
+    "promptExample": "把这套偶发失败的集成测试改造成 hermetic tests：隔离时钟、随机种子和临时库，断网也能稳定通过。",
+    "mentions": 1,
+    "authors": [
+      "@yunhaojiao"
+    ],
+    "sourceUrl": "https://x.com/yunhaojiao/status/2128540832974410088",
+    "tags": [
+      "隔离测试",
+      "零外部依赖",
+      "可复现"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "hermetic",
+      "stages": [
+        "断网沙箱",
+        "内存替身",
+        "固定时钟"
+      ],
+      "goodLabel": "任意机器同结果",
+      "badLabel": "依赖外网随机挂红",
+      "metric": "Flake Rate ≈ 0%"
+    }
+  },
+  {
+    "id": 112,
+    "slug": "warm-rollback",
+    "en": "Warm rollback",
+    "zh": "热回滚",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "发布异常回退到旧版本时保留已预热缓存与连接池状态，避免冷启动瞬间击穿底层数据库。",
+    "promptExample": "设计发布回滚方案时考虑 warm rollback，确保切回旧版本时不会因为缓存全失效引发雪崩。",
+    "mentions": 1,
+    "authors": [
+      "@klntsky"
+    ],
+    "sourceUrl": "https://x.com/klntsky/status/2128744658377343271",
+    "tags": [
+      "热回滚",
+      "内存预留",
+      "秒级恢复"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "warm-rollback",
+      "nodes": [
+        "新版在线",
+        "旧版热备待命",
+        "异常秒切"
+      ],
+      "edgeLabel": "无需冷启",
+      "metric": "MTTR < 2s"
+    }
+  },
+  {
+    "id": 113,
+    "slug": "shadow-quorum",
+    "en": "Shadow quorum",
+    "zh": "影子法定人数 / 影子仲裁",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "在共识或存储集群变更前引入影子副本异步验证一致性与延迟，不阻塞主路径即可提前发现脑裂或性能隐患。",
+    "promptExample": "主从切换或集群扩容前先挂起 shadow quorum 观察复制延迟与一致性，确认无异常再切流量。",
+    "mentions": 1,
+    "authors": [
+      "@klntsky"
+    ],
+    "sourceUrl": "https://x.com/klntsky/status/2128744658377343271",
+    "tags": [
+      "影子仲裁",
+      "双跑比对",
+      "低风险切换"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "shadow-quorum",
+      "nodes": [
+        "主节点返回",
+        "影子副本并跑",
+        "异步差异裁决"
+      ],
+      "edgeLabel": "零影响验证",
+      "metric": "用户仅感知主结果"
+    }
+  }
+]

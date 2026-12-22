@@ -1,0 +1,214 @@
+[
+  {
+    "id": 154,
+    "slug": "sound-occlusion",
+    "en": "Sound occlusion",
+    "zh": "声音遮挡",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "当声源与听者之间隔着墙壁或障碍物时，自动应用低通滤波让声音变闷衰减，实现真实的听声辨位沉浸感。",
+    "promptExample": "给空间音效加上 sound occlusion：敌人隔墙开火或走动时自动做低通滤波，穿过门洞时再恢复清脆。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "声音遮挡",
+      "墙体衰减",
+      "低通滤波"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "sound-occlusion",
+      "caption": "开关隔墙观察声波衰减，可选静音试听"
+    }
+  },
+  {
+    "id": 155,
+    "slug": "audio-prioritization",
+    "en": "Audio prioritization",
+    "zh": "音频优先级 / 声道限流",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "同屏爆发几十个音效时优先保留关键提示音（大招预警、近处脚步、人声），自动裁剪次要杂音防止爆音糊成一团。",
+    "promptExample": "实现 audio prioritization 混音策略：高优先级保住警报和近身交互音，超过 16 路并发时自动淡出远处环境音。",
+    "mentions": 3,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "音频优先级",
+      "声道限流",
+      "防爆音"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "prioritize",
+      "channels": [
+        "关键警报 P0",
+        "角色语音 P1",
+        "近处爆炸 P2",
+        "远处雨声 P3"
+      ],
+      "metric": "最多保留 16 声道",
+      "note": "混战时自动裁掉低优杂音，保住关键信息清晰度"
+    }
+  },
+  {
+    "id": 156,
+    "slug": "audio-ducking",
+    "en": "Audio ducking",
+    "zh": "音频闪避",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "当人声旁白、语音对话或重要系统提示出现时，自动平滑压低背景音乐音量，播完后再自然恢复。",
+    "promptExample": "为语音播报和视频配音加上 audio ducking：人声触发时背景音乐自动在 200ms 内压低 12dB，结束平滑回升。",
+    "mentions": 2,
+    "authors": [
+      "@poteto",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+    "tags": [
+      "音频闪避",
+      "旁白压低",
+      "混音清晰"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "audio-ducking",
+      "caption": "人声触发时自动把背景音乐压低 10dB"
+    }
+  },
+  {
+    "id": 157,
+    "slug": "spatial-audio-hrtf",
+    "en": "Spatial audio / HRTF",
+    "zh": "空间音频与头部相关传输函数",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "利用双耳时间差、强度差与耳廓频响特征，在普通耳机里也能精准还原声音来自前后左右上下的三维方位感。",
+    "promptExample": "为 3D 交互场景接入 HRTF spatial audio，让提示音和环境声随视角转动呈现精准的三维方位变化。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "空间音频",
+      "HRTF定位",
+      "双耳时间差"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "hrtf",
+      "channels": [
+        "左耳先达",
+        "右耳微延",
+        "耳廓滤波"
+      ],
+      "metric": "听声辨位 360°",
+      "note": "模拟声音绕过头部的微秒级时间差与频响变化"
+    }
+  },
+  {
+    "id": 158,
+    "slug": "reverb-zones",
+    "en": "Reverb zones",
+    "zh": "混响分区",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "根据所处空间材质与大小动态切换混响特性（如空旷教堂长回声、狭小木屋短干声），瞬间拉满空间真实感。",
+    "promptExample": "为不同房间配置差异化 reverb zones，角色从户外走进隧道或大厅时脚步声混响平滑过渡。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "混响分区",
+      "室内外切换",
+      "空间质感"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "reverb",
+      "channels": [
+        "开阔草地 0.2s",
+        "木屋客厅 0.7s",
+        "石质教堂 2.8s"
+      ],
+      "metric": "混响尾音平滑过渡",
+      "note": "角色穿过门廊时声音自然染上对应空间反射"
+    }
+  },
+  {
+    "id": 159,
+    "slug": "randomized-variation-pitch-volume",
+    "en": "Randomized variation (pitch/volume)",
+    "zh": "音高与音量微随机化",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "同一音效（脚步、点击、射击）每次播放时对音高和音量做 ±5% 微小随机抖动，彻底消除机械重复感。",
+    "promptExample": "给 UI 点击和脚步音效加入 randomized variation，每次触发在 ±5% 音高范围内微随机，避免听觉疲劳。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "音高随机",
+      "防机械感",
+      "自然拟真"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "variation",
+      "channels": [
+        "基准音高",
+        "+4% 微偏",
+        "-3% 微偏",
+        "音量 ±10%"
+      ],
+      "metric": "告别机关枪重复",
+      "note": "脚步、点击、射击每次播放施加人耳舒适的微扰动"
+    }
+  },
+  {
+    "id": 160,
+    "slug": "adaptive-dynamic-music",
+    "en": "Adaptive / dynamic music",
+    "zh": "自适应动态配乐",
+    "domain": "audio-design",
+    "kind": "pattern",
+    "summary": "背景音乐按不同乐器分轨实时混合，随场景紧张度、战斗状态或进度无缝加减轨，而非生硬切歌。",
+    "promptExample": "设计 adaptive music 分轨逻辑：探索时只播环境铺底轨，进入倒计时或战斗时在节拍点无缝叠入鼓点与弦乐。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "自适应配乐",
+      "分轨渐变",
+      "情绪联动"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "adaptive",
+      "channels": [
+        "探索钢琴轨",
+        "紧张打击轨",
+        "战斗铜管轨"
+      ],
+      "metric": "按态势无痕叠轨",
+      "note": "危险迫近时平滑推入鼓点，无需生硬重开歌曲"
+    }
+  }
+]

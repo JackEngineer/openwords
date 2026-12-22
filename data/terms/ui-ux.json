@@ -1,0 +1,608 @@
+[
+  {
+    "id": 41,
+    "slug": "perceived-latency",
+    "en": "Perceived latency",
+    "zh": "感知延迟",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "用户主观感受到的等待时间，往往比真实接口耗时更关键；可通过骨架屏、预加载与微反馈大幅降低体感卡顿。",
+    "promptExample": "后端已达瓶颈，请从 perceived latency 角度优化：加入骨架屏、悬停预加载和即时点击微动效。",
+    "mentions": 5,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@techwith_ram",
+      "@dotey",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+    "tags": [
+      "感知延迟",
+      "响应速度",
+      "心理预期"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "latency",
+      "beforeTitle": "干等 800ms 空白",
+      "afterTitle": "100ms 内即时反馈",
+      "beforeDetail": "用户怀疑没点中，反复连击",
+      "afterDetail": "先呈现进度与骨架，感觉快 2 倍",
+      "metric": "100ms 瞬时阈值"
+    }
+  },
+  {
+    "id": 42,
+    "slug": "optimistic-ui",
+    "en": "Optimistic UI",
+    "zh": "乐观 UI / 乐观更新",
+    "domain": "ui-ux",
+    "kind": "pattern",
+    "summary": "用户点击点赞、发送或切换开关时立刻在界面显示成功，不等接口返回；若后端真失败再静默回滚并提示。",
+    "promptExample": "点赞、收藏和评论提交全部改为 optimistic UI，点击瞬间更新界面，接口失败时自动回滚并 Toast 提示。",
+    "mentions": 7,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@techwith_ram",
+      "@takuya_stmn",
+      "@peter_trost",
+      "@dotey",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+    "tags": [
+      "乐观更新",
+      "点赞反馈",
+      "失败回滚"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "optimistic-ui",
+      "caption": "先改 UI 状态，失败时自动回滚并提示"
+    }
+  },
+  {
+    "id": 43,
+    "slug": "graceful-degradation",
+    "en": "Graceful degradation",
+    "zh": "优雅降级",
+    "domain": "ui-ux",
+    "kind": "pattern",
+    "summary": "当断网、设备性能弱、权限受限或第三方接口超时时，不白屏崩溃，而是平滑退回到精简可用的基础体验。",
+    "promptExample": "给这个组件做好 graceful degradation：WebGL 不可用或接口超时时自动降级为静态卡片和缓存数据。",
+    "mentions": 5,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@techwith_ram",
+      "@dotey",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+    "tags": [
+      "优雅降级",
+      "容错体验",
+      "离线可用"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "degradation",
+      "beforeTitle": "接口报错直接白屏",
+      "afterTitle": "降级为只读缓存与重试",
+      "beforeDetail": "单点故障导致整页不可用",
+      "afterDetail": "核心阅读保留，局部温和提示",
+      "metric": "核心链路可用率高"
+    }
+  },
+  {
+    "id": 44,
+    "slug": "progressive-disclosure",
+    "en": "Progressive disclosure",
+    "zh": "渐进式披露",
+    "domain": "ui-ux",
+    "kind": "pattern",
+    "summary": "首屏只展示最常用核心功能，将低频或复杂高级选项折叠按需展开，避免信息过载吓跑新手。",
+    "promptExample": "按 progressive disclosure 重构设置页：主面板只保留 3 个核心开关，高级参数收进可展开抽屉。",
+    "mentions": 6,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@imaddotmd",
+      "@techwith_ram",
+      "@dotey",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+    "tags": [
+      "渐进式披露",
+      "降噪",
+      "信息分层"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "progressive-disclosure",
+      "caption": "高频选项置顶，进阶配置按需展开"
+    }
+  },
+  {
+    "id": 45,
+    "slug": "information-scent",
+    "en": "Information scent",
+    "zh": "信息气味",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "按钮文案、图标、面包屑和微预览给用户的线索清晰度，让用户不用点进去就能准确预判里面的内容。",
+    "promptExample": "优化导航栏和卡片的 information scent，用具体动词文案加状态数量徽标，让用户一眼知道点进去能做什么。",
+    "mentions": 5,
+    "authors": [
+      "@poteto",
+      "@ziwenxu_",
+      "@imaddotmd",
+      "@dotey",
+      "@Hamburgerai"
+    ],
+    "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+    "tags": [
+      "信息气味",
+      "导航线索",
+      "可点击感"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "scent",
+      "beforeTitle": "抽象标题“更多资源”",
+      "afterTitle": "具体预期“导出 JSON 词库”",
+      "beforeDetail": "用户需猜测点击后会看到什么",
+      "afterDetail": "标题、图标与数字提前预告内容",
+      "metric": "减少无效往返跳转"
+    }
+  },
+  {
+    "id": 46,
+    "slug": "empty-state",
+    "en": "Empty state",
+    "zh": "空状态设计",
+    "domain": "ui-ux",
+    "kind": "pattern",
+    "summary": "列表尚无数据、搜索无结果或首次进入时的占位界面，应给出友好引导与首要行动按钮，而非一片空白。",
+    "promptExample": "给所有列表和搜索页补齐 empty state：无数据时展示简洁插画、一句说明和「新建第一条」主按钮。",
+    "mentions": 2,
+    "authors": [
+      "@MeowVibecoding0",
+      "@takuya_stmn"
+    ],
+    "sourceUrl": "https://x.com/MeowVibecoding0/status/2128540572688544005",
+    "tags": [
+      "空状态",
+      "引导行动",
+      "零数据"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "empty",
+      "beforeTitle": "冷冰冰一行“暂无数据”",
+      "afterTitle": "说明原因 + 一键清空/新建",
+      "beforeDetail": "新用户不知道下一步该做什么",
+      "afterDetail": "明确提供恢复路径与快捷入口",
+      "metric": "空态转化率提升"
+    }
+  },
+  {
+    "id": 47,
+    "slug": "skeleton-screen",
+    "en": "Skeleton screen",
+    "zh": "骨架屏",
+    "domain": "ui-ux",
+    "kind": "visual-style",
+    "summary": "数据加载时先展示与最终布局一致的灰色脉冲占位轮廓，比孤零零的转圈 loading 更显流畅且防布局抖动。",
+    "promptExample": "把全屏 loading 转圈替换成匹配卡片布局的 skeleton screen，降低等待焦虑并防止 CLS 抖动。",
+    "mentions": 2,
+    "authors": [
+      "@MeowVibecoding0",
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/MeowVibecoding0/status/2128540572688544005",
+    "tags": [
+      "骨架屏",
+      "加载体验",
+      "防布局跳动"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "skeleton-screen",
+      "caption": "先渲染结构轮廓，减少等待焦虑与 CLS"
+    }
+  },
+  {
+    "id": 48,
+    "slug": "inline-validation",
+    "en": "Inline validation",
+    "zh": "行内实时校验",
+    "domain": "ui-ux",
+    "kind": "mechanism",
+    "summary": "用户填写表单失焦或输入时就在字段旁即时提示格式对错，避免全部填完点提交才弹出一堆报错。",
+    "promptExample": "表单改用 inline validation，在字段失焦后立即于输入框下方给出具体修正建议，不要等提交才报错。",
+    "mentions": 1,
+    "authors": [
+      "@MeowVibecoding0"
+    ],
+    "sourceUrl": "https://x.com/MeowVibecoding0/status/2128540572688544005",
+    "tags": [
+      "行内校验",
+      "表单体验",
+      "失焦提示"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "validation",
+      "beforeTitle": "提交整表后顶部报错",
+      "afterTitle": "失焦时字段旁实时提示",
+      "beforeDetail": "用户需来回翻找哪一行填错了",
+      "afterDetail": "错误紧挨输入框并给出修改建议",
+      "metric": "减少 60% 重提次数"
+    }
+  },
+  {
+    "id": 49,
+    "slug": "confirmation-dialog",
+    "en": "Confirmation dialog",
+    "zh": "二次确认弹窗",
+    "domain": "ui-ux",
+    "kind": "pattern",
+    "summary": "在删除、解绑、清空等高危不可逆操作前弹出明确说明后果的确认框，防止误触酿成事故。",
+    "promptExample": "删除和重置操作加上 confirmation dialog，明确写出受影响的条目数量并把危险按钮标红。",
+    "mentions": 1,
+    "authors": [
+      "@MeowVibecoding0"
+    ],
+    "sourceUrl": "https://x.com/MeowVibecoding0/status/2128540572688544005",
+    "tags": [
+      "二次确认",
+      "防误删",
+      "高危拦截"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "confirm",
+      "beforeTitle": "误点删除立即不可逆",
+      "afterTitle": "默认聚焦取消 + 明确后果",
+      "beforeDetail": "破坏性动作无缓冲极易误伤",
+      "afterDetail": "清楚写出影响对象，安全按钮置默认",
+      "metric": "杜绝误操作损失"
+    }
+  },
+  {
+    "id": 50,
+    "slug": "safe-triangle",
+    "en": "Safe triangle",
+    "zh": "安全三角菜单容错",
+    "domain": "ui-ux",
+    "kind": "mechanism",
+    "summary": "鼠标从父菜单斜向滑向子菜单时，在两者之间构建一个不可见的三角容错区，避免途径其他选项时子菜单意外关闭。",
+    "promptExample": "给多级悬停下拉菜单实现 safe triangle 容错判断，鼠标斜向移入子菜单时不要误触关闭。",
+    "mentions": 1,
+    "authors": [
+      "@takuya_stmn"
+    ],
+    "sourceUrl": "https://x.com/takuya_stmn/status/2132429116746191009",
+    "tags": [
+      "安全三角",
+      "子菜单容错",
+      "悬停轨迹"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "safe-triangle",
+      "caption": "移向子菜单的斜向三角区内保持菜单展开"
+    }
+  },
+  {
+    "id": 51,
+    "slug": "feedforward",
+    "en": "Feedforward",
+    "zh": "前馈提示",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "在用户执行操作「之前」就预览结果或提示会发生什么（区别于操作后的 Feedback 反馈），消除操作不确定性。",
+    "promptExample": "拖拽排序和危险按钮加上 feedforward 预览：松手前先高亮落点占位并提示将影响的范围。",
+    "mentions": 1,
+    "authors": [
+      "@peter_trost"
+    ],
+    "sourceUrl": "https://x.com/peter_trost/status/2134713979859562787",
+    "tags": [
+      "前馈提示",
+      "结果预期",
+      "可预测性"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "feedforward",
+      "beforeTitle": "按钮只写“执行”",
+      "afterTitle": "预告“将生成 184 条词条 JSON”",
+      "beforeDetail": "用户点击前不清楚代价与结果",
+      "afterDetail": "操作前清楚呈现范围、耗时与影响",
+      "metric": "决策信心显著提升"
+    }
+  },
+  {
+    "id": 52,
+    "slug": "positive-friction",
+    "en": "Positive friction",
+    "zh": "正向摩擦",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "在删除、转账、群发等高风险节点刻意引入短暂停顿或输入确认，打断肌肉记忆误操作，提升安全感与信任度。",
+    "promptExample": "给删除工作区操作加入 positive friction，要求输入项目名称并延迟 2 秒启用确认按钮。",
+    "mentions": 1,
+    "authors": [
+      "@peter_trost"
+    ],
+    "sourceUrl": "https://x.com/peter_trost/status/2134713979859562787",
+    "tags": [
+      "正向摩擦",
+      "深思熟虑",
+      "防冲动"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "friction",
+      "beforeTitle": "一键误发无法撤回",
+      "afterTitle": "关键操作加轻度输入校验",
+      "beforeDetail": "过度顺滑反而放大不可逆失误",
+      "afterDetail": "只在真正重要节点增加合理确认",
+      "metric": "误操作大幅下降"
+    }
+  },
+  {
+    "id": 53,
+    "slug": "cognitive-load",
+    "en": "Cognitive load",
+    "zh": "认知负荷",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "用户在理解界面与做决策时消耗的心智带宽；减少无关装饰、合并选项、提供合理默认值可显著降低认知负荷。",
+    "promptExample": "审计这个表单的 cognitive load：删掉重复说明、提供智能默认值，把 12 个字段分组压缩为 3 步。",
+    "mentions": 1,
+    "authors": [
+      "@imaddotmd"
+    ],
+    "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+    "tags": [
+      "认知负荷",
+      "信息密度",
+      "留白降噪"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "cognitive",
+      "beforeTitle": "14 个按钮和弹窗同屏竞争",
+      "afterTitle": "单一视觉主路径与清晰分组",
+      "beforeDetail": "工作记忆超载导致决策瘫痪",
+      "afterDetail": "删去冗余标签，靠留白和层级引导",
+      "metric": "阅读阻力显著降低"
+    }
+  },
+  {
+    "id": 54,
+    "slug": "visual-hierarchy",
+    "en": "Visual hierarchy",
+    "zh": "视觉层级",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "通过字号、字重、对比度、间距与色彩主次，让用户视线自然按「主标题→核心数据→次要操作」顺序流动。",
+    "promptExample": "重构仪表盘的 visual hierarchy：突出 1 个核心 KPI 大数字，弱化辅助标签与边框线条。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "视觉层级",
+      "字号对比",
+      "扫描路径"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "hierarchy",
+      "beforeTitle": "标题正文标签字号全一样",
+      "afterTitle": "主标题、释义、元数据三阶分明",
+      "beforeDetail": "扫一眼找不到核心重点",
+      "afterDetail": "F 型扫读 1 秒锁定核心术语",
+      "metric": "3 阶字重与明度"
+    }
+  },
+  {
+    "id": 55,
+    "slug": "fittss-law",
+    "en": "Fitts's law",
+    "zh": "菲茨定律",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "目标越大、离光标/拇指越近，点击越快越准；高频主操作应放在易触达边缘且具备足够热区尺寸。",
+    "promptExample": "按 Fitts's law 优化移动端操作区：将核心提交按钮放在底部拇指热区且高度不低于 48px。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "菲茨定律",
+      "点击目标",
+      "距离与尺寸"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "fitts-law",
+      "caption": "目标越大、距离越近，点击耗时越短"
+    }
+  },
+  {
+    "id": 56,
+    "slug": "hicks-law",
+    "en": "Hick's law",
+    "zh": "希克定律",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "选项越多，用户做决定的时间越长；应通过分组、推荐默认项和精简菜单来降低选择瘫痪。",
+    "promptExample": "按 Hick's law 精简顶部导航，把 11 个平铺入口归类成 4 个主导航项并标注推荐选项。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "希克定律",
+      "选项数量",
+      "决策时间"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "hicks-law",
+      "caption": "选项越多决策越慢，分组可加速定位"
+    }
+  },
+  {
+    "id": 57,
+    "slug": "recognition-over-recall",
+    "en": "Recognition over recall",
+    "zh": "识别优于回忆",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "让界面直接呈现选项、历史记录和快捷键提示，而不是强迫用户凭记忆回想命令或上一步数据。",
+    "promptExample": "遵循 recognition over recall：在搜索框下展示最近搜索和常用筛选标签，不要让用户盲敲语法。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "识别优于回忆",
+      "易用性",
+      "可见提示"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "recognition",
+      "beforeTitle": "需背诵命令参数语法",
+      "afterTitle": "列出可选标签与快捷键提示",
+      "beforeDetail": "依赖记忆增加上手门槛",
+      "afterDetail": "界面直接展示选项与最近记录",
+      "metric": "降低学习曲线"
+    }
+  },
+  {
+    "id": 58,
+    "slug": "affordance-and-signifiers",
+    "en": "Affordance & Signifiers",
+    "zh": "可供性与能指线索",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "元素外观应直观暗示它能怎么被操作（可点击、可拖拽、可缩放），无需文字解释就能一眼看懂。",
+    "promptExample": "增强卡片拖拽手柄和可编辑字段的 affordance 与 signifiers，加上微弱阴影、抓手图标和悬停态。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "可供性",
+      "能指线索",
+      "直觉操作"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "affordance",
+      "beforeTitle": "扁平文字像静态段落",
+      "afterTitle": "描边、光标与悬停位移暗示可点",
+      "beforeDetail": "用户发现不了交互入口",
+      "afterDetail": "无需说明文字就知道哪里能拖拽点击",
+      "metric": "首见即会操作"
+    }
+  },
+  {
+    "id": 59,
+    "slug": "debounce-throttle",
+    "en": "Debounce / throttle",
+    "zh": "防抖与节流",
+    "domain": "ui-ux",
+    "kind": "mechanism",
+    "summary": "对搜索输入做防抖（停敲后再请求）、对滚动/缩放做节流（固定间隔触发），防止高频事件卡死界面或打爆接口。",
+    "promptExample": "搜索框输入加 300ms debounce，滚动监听加 100ms throttle，避免频繁触发无意义的 API 请求。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "防抖节流",
+      "频率控制",
+      "性能优化"
+    ],
+    "demo": {
+      "engine": "custom",
+      "labId": "debounce-throttle",
+      "caption": "实时对比原始脉冲、防抖与节流输出"
+    }
+  },
+  {
+    "id": 60,
+    "slug": "progressive-enhancement",
+    "en": "Progressive enhancement",
+    "zh": "渐进增强",
+    "domain": "ui-ux",
+    "kind": "pattern",
+    "summary": "先确保核心内容与基础功能在任何浏览器/网络下都能正常工作，再为现代设备叠加动效与高级交互。",
+    "promptExample": "采用 progressive enhancement 实现评论表单：先保证原生语义提交可用，再增强无刷新与富文本。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "渐进增强",
+      "基础可用",
+      "能力探测"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "enhancement",
+      "beforeTitle": "缺新 API 直接页面崩溃",
+      "afterTitle": "语义 HTML 打底，新能力逐层增强",
+      "beforeDetail": "老浏览器无法浏览核心内容",
+      "afterDetail": "全环境可读可用，现代浏览器更顺滑",
+      "metric": "零单点兼容故障"
+    }
+  },
+  {
+    "id": 61,
+    "slug": "accessibility-a11y",
+    "en": "Accessibility (a11y)",
+    "zh": "无障碍可访问性",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "确保键盘导航、焦点状态、屏幕阅读器语义、色盲友好对比度与减少动态偏好都能良好支持。",
+    "promptExample": "全面补齐 accessibility：加上完整键盘焦点环、ARIA 标签、WCAG AA 对比度与 prefers-reduced-motion 支持。",
+    "mentions": 1,
+    "authors": [
+      "@ziwenxu_"
+    ],
+    "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+    "tags": [
+      "无障碍",
+      "键盘导航",
+      "对比度"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "a11y",
+      "beforeTitle": "div 模拟按钮且无焦点环",
+      "afterTitle": "原生语义元素、Esc 关闭、对比达标",
+      "beforeDetail": "键盘与读屏用户完全无法操作",
+      "afterDetail": "全链路键盘可达、文字对比度 ≥ 4.5:1",
+      "metric": "WCAG AA 达标"
+    }
+  }
+]

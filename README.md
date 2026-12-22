@@ -4,15 +4,15 @@
 
 在线访问：[https://jackengineer.github.io/openwords/](https://jackengineer.github.io/openwords/)
 
-开源专业词汇活体图鉴。灵感源于 X 用户 [@poteto](https://x.com/poteto/status/2128224903812006072) 的高互动原帖与社区共创接力，当前已汇总 **184** 个跨领域专业术语、**9** 大领域、**5** 种概念类型与 **22** 条来源帖。
+开源专业词汇活体图鉴，当前已汇总 **184** 个跨领域专业术语、**9** 大领域与 **5** 种概念类型，欢迎收录来自文档、论文、书籍、博客或社区讨论的新词。
 
 每个词条均包含：
 - 中英文对照术语与双维度分类（领域 + 概念类型）
 - 简明通俗解释与可直接复制使用的 AI 提问示例
 - 动态演示或专属交互实验室（26 个高频词定制实验室 + 12 类领域参数化动画引擎）
-- 原帖来源追溯与作者筛选反查
+- 可选参考链接
 
-OpenWords is an open-source, interactive visual lexicon inspired by @poteto’s thread. Every entry pairs a plain explanation, a copy-ready AI prompt example, and a live animation demo.
+OpenWords is an open-source, interactive visual lexicon across nine disciplines. Every entry pairs a plain explanation, a copy-ready AI prompt example, and a live animation demo.
 
 ## 本地运行
 
@@ -41,7 +41,6 @@ openwords/
 ├── data/
 │   ├── domains.json          # 9 大领域元数据
 │   ├── kinds.json            # 5 种概念类型元数据
-│   ├── sources.json          # 22 条社区来源帖
 │   └── terms/*.json          # 按领域拆分的 184 条词条数据
 ├── public/
 │   ├── terms.json            # 自动生成的完整开放 JSON 词库
@@ -70,7 +69,7 @@ openwords/
 
 ## 致谢
 
-感谢 [@poteto](https://x.com/poteto/status/2128224903812006072) 发起的讨论，以及 `@ziwenxu_`、`@swyx`、`@dotey`、`@BentoBoiNFT`、`@johnbai`、`@superlinear_fm`、`@Hamburgerai`、`@AdiPolak`、`@techwith_ram` 等全部 22 条来源帖作者的分享。
+感谢 [@poteto](https://x.com/poteto/status/2128224903812006072) 发起的最初启发，以及所有参与词条与演示共创的社区贡献者。
 
 ## 许可
 

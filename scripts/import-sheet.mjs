@@ -184,9 +184,8 @@ function main() {
   const sections = parseSections(rawText);
 
   const termRows = sections['术语总表'];
-  const sourceRows = sections['来源帖汇总'];
-  if (!Array.isArray(termRows) || !Array.isArray(sourceRows)) {
-    throw new Error('导表缺少「术语总表」或「来源帖汇总」工作表');
+  if (!Array.isArray(termRows)) {
+    throw new Error('导表缺少「术语总表」工作表');
   }
 
   fs.mkdirSync(TERMS_DIR, { recursive: true });
@@ -203,28 +202,7 @@ function main() {
     'utf8',
   );
 
-  // 2. 导出 sources.json
-  const sources = sourceRows.slice(1).map((r) => {
-    const [id, author, topic, termCount, publishedAt, likes, views, summary, url] = r;
-    return {
-      id: parseIntLoose(id),
-      author: String(author).trim(),
-      topic: String(topic).trim(),
-      termCount: parseIntLoose(termCount),
-      publishedAt: String(publishedAt).trim(),
-      likes: parseIntLoose(likes),
-      views: parseIntLoose(views),
-      summary: String(summary).trim(),
-      url: extractUrl(url),
-    };
-  });
-  fs.writeFileSync(
-    path.join(DATA_DIR, 'sources.json'),
-    JSON.stringify(sources, null, 2) + '\n',
-    'utf8',
-  );
-
-  // 3. 解析并按领域分组导出 184 条术语
+  // 2. 解析并按领域分组导出 184 条术语
   const buckets = new Map(DOMAIN_META.map((d) => [d.id, []]));
   const seenSlugs = new Set();
 
@@ -283,7 +261,7 @@ function main() {
     console.log(`已写入 data/terms/${meta.id}.json (${list.length} 条)`);
   }
 
-  console.log(`导入完成：${total} 条术语、${DOMAIN_META.length} 个领域、${KIND_META.length} 种类型、${sources.length} 条来源帖。`);
+  console.log(`导入完成：${total} 条术语、${DOMAIN_META.length} 个领域、${KIND_META.length} 种类型。`);
 }
 
 main();

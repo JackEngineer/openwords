@@ -367,21 +367,6 @@ export const KindSchema = z.object({
 
 export type Kind = z.infer<typeof KindSchema>;
 
-/** 来源帖模型 */
-export const SourcePostSchema = z.object({
-  id: z.number().int().positive(),
-  author: z.string().startsWith('@'),
-  topic: z.string().min(1),
-  termCount: z.number().int().nonnegative(),
-  publishedAt: z.string().min(1),
-  likes: z.number().int().nonnegative(),
-  views: z.number().int().nonnegative(),
-  summary: z.string().min(1),
-  url: z.string().url(),
-});
-
-export type SourcePost = z.infer<typeof SourcePostSchema>;
-
 /** 单个专业术语模型 */
 export const TermSchema = z.object({
   id: z.number().int().positive(),
@@ -392,9 +377,9 @@ export const TermSchema = z.object({
   kind: KindIdSchema,
   summary: z.string().min(1),
   promptExample: z.string().min(1),
-  mentions: z.number().int().positive(),
-  authors: z.array(z.string().startsWith('@')).min(1),
-  sourceUrl: z.string().url(),
+  mentions: z.number().int().positive().optional(),
+  authors: z.array(z.string().min(1)).optional(),
+  sourceUrl: z.string().url().optional(),
   tags: z.array(z.string().min(1)).min(1).max(6),
   demo: DemoSpecSchema,
 });

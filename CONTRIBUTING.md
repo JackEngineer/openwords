@@ -27,11 +27,14 @@
 - `kind`：`mechanism` / `pattern` / `visual-style` / `principle` / `verification`
 - `summary`：一句话说清机制或作用，避免空话
 - `promptExample`：用户可直接复制发给 AI 的具体句式
-- `mentions`：社区提及次数（正整数）
-- `authors`：`@handle` 格式数组
-- `sourceUrl`：干净的 HTTPS 原帖链接（不要放 Markdown 链接语法）
 - `tags`：1 到 6 个中文短标签
 - `demo`：符合 `DemoSpecSchema` 的动画参数，或注册在 `CUSTOM_LABS` 中的定制实验室
+
+以下字段为可选：
+
+- `sourceUrl`：干净的 HTTPS 参考链接（支持文档、论文、书籍、博客或讨论帖，不限来源，不要放 Markdown 链接语法）
+- `authors`：贡献者或提及者标识数组
+- `mentions`：参考提及次数（正整数）
 
 ## 二、选择动画引擎
 

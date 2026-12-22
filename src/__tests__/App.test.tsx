@@ -31,20 +31,17 @@ describe('OpenWords 主界面行为验证', () => {
     expect(screen.getByRole('button', { name: '关闭详情' })).toBeInTheDocument();
   });
 
-  it('支持切换到来源帖视图并按作者反查词条', () => {
+  it('页脚保留唯一一处轻量致谢且不展示来源帖导航', () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: '来源帖' }));
-    expect(screen.getByText('社区来源帖汇总')).toBeInTheDocument();
-
-    const viewButtons = screen.getAllByRole('button', { name: '看词条' });
-    fireEvent.click(viewButtons[0]!);
-    expect(screen.getByText('@poteto')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '来源帖' })).not.toBeInTheDocument();
+    expect(screen.getAllByText(/@poteto/)).toHaveLength(1);
   });
 
-  it('支持打开贡献词条弹窗并实时预览 JSON', () => {
+  it('支持打开贡献词条弹窗并在未填参考链接时通过结构校验', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '贡献词条' }));
     expect(screen.getByText('✓ 结构校验通过')).toBeInTheDocument();
     expect(screen.getByText('动画实时预览')).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/文档、论文、博客或讨论链接/)).toHaveValue('');
   });
 });

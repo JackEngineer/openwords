@@ -111,8 +111,7 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
   const [kind, setKind] = useState<KindId>('pattern');
   const [summary, setSummary] = useState('每次跨边界调用都必须显式校验身份、权限与载荷结构，不默认信任内网来源。');
   const [promptExample, setPromptExample] = useState('请按零信任边界原则重审所有内部 RPC 接口的鉴权与入参解析。');
-  const [author, setAuthor] = useState('@your_handle');
-  const [sourceUrl, setSourceUrl] = useState('https://x.com/poteto/status/2128224903812006072');
+  const [sourceUrl, setSourceUrl] = useState('');
   const [engine, setEngine] = useState<EngineOption>('state-guard');
   const [copied, setCopied] = useState(false);
 
@@ -141,8 +140,9 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
     [en],
   );
 
-  const candidate = useMemo(
-    () => ({
+  const candidate = useMemo(() => {
+    const trimmedUrl = sourceUrl.trim();
+    return {
       id: TERMS.length + 1,
       slug,
       en: en.trim(),
@@ -151,14 +151,11 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
       kind,
       summary: summary.trim(),
       promptExample: promptExample.trim(),
-      mentions: 1,
-      authors: [author.trim().startsWith('@') ? author.trim() : `@${author.trim()}`],
-      sourceUrl: sourceUrl.trim(),
+      ...(trimmedUrl ? { sourceUrl: trimmedUrl } : {}),
       tags: [zh.trim() || '新词条'],
       demo: buildPreviewDemo(engine, zh || en),
-    }),
-    [slug, en, zh, domain, kind, summary, promptExample, author, sourceUrl, engine],
-  );
+    };
+  }, [slug, en, zh, domain, kind, summary, promptExample, sourceUrl, engine]);
 
   const parsed = useMemo(() => TermSchema.safeParse(candidate), [candidate]);
   const jsonText = useMemo(() => JSON.stringify(candidate, null, 2), [candidate]);
@@ -273,35 +270,26 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
               />
             </label>
 
-            <div className="grid grid-cols-2 gap-3">
-              <label className="space-y-1">
-                <span className="font-medium text-[var(--ink-secondary)]">作者句柄</span>
-                <input
-                  value={author}
-                  onChange={(e) => setAuthor(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--ink-primary)]"
-                />
-              </label>
-              <label className="space-y-1">
-                <span className="font-medium text-[var(--ink-secondary)]">动画引擎</span>
-                <select
-                  value={engine}
-                  onChange={(e) => setEngine(e.target.value as EngineOption)}
-                  className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 text-xs text-[var(--ink-primary)]"
-                >
-                  {ENGINE_OPTIONS.map((opt) => (
-                    <option key={opt.id} value={opt.id}>{opt.label}</option>
-                  ))}
-                </select>
-              </label>
-            </div>
+            <label className="block space-y-1">
+              <span className="font-medium text-[var(--ink-secondary)]">动画引擎</span>
+              <select
+                value={engine}
+                onChange={(e) => setEngine(e.target.value as EngineOption)}
+                className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 text-xs text-[var(--ink-primary)]"
+              >
+                {ENGINE_OPTIONS.map((opt) => (
+                  <option key={opt.id} value={opt.id}>{opt.label}</option>
+                ))}
+              </select>
+            </label>
 
             <label className="block space-y-1">
-              <span className="font-medium text-[var(--ink-secondary)]">来源链接</span>
+              <span className="font-medium text-[var(--ink-secondary)]">参考链接（可选）</span>
               <input
                 value={sourceUrl}
                 onChange={(e) => setSourceUrl(e.target.value)}
-                className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--ink-primary)]"
+                placeholder="https://...（文档、论文、博客或讨论链接）"
+                className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
               />
             </label>
           </div>

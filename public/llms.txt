@@ -1,10 +1,10 @@
 # OpenWords
 
-> 开源专业词汇活体图鉴：整理自 @poteto 与社区 22 条高互动帖子，覆盖 9 大领域、5 种概念类型与 184 个高杠杆专业术语，每条均配通俗解释、AI 提问示例与动画演示。
+> 开源专业词汇活体图鉴：覆盖 9 大领域、5 种概念类型与 184 个跨领域专业术语，每条均配通俗解释、AI 提问示例与动画演示。
 
 ## 开放数据
 
-- [完整术语词库 JSON](./terms.json): 包含全部 184 条术语、9 大领域、5 种概念类型与 22 条来源帖。
+- [完整术语词库 JSON](./terms.json): 包含全部 184 条术语、9 大领域与 5 种概念类型。
 - [GitHub 仓库](https://github.com/JackEngineer/openwords): MIT 协议开源，欢迎提交 PR 增补新词与交互演示。
 
 ## 领域总览
@@ -238,27 +238,6 @@
 - **Randomized variation (pitch/volume)**（音高与音量微随机化）: 同一音效（脚步、点击、射击）每次播放时对音高和音量做 ±5% 微小随机抖动，彻底消除机械重复感。 示例：「给 UI 点击和脚步音效加入 randomized variation，每次触发在 ±5% 音高范围内微随机，避免听觉疲劳。」
 - **Adaptive / dynamic music**（自适应动态配乐）: 背景音乐按不同乐器分轨实时混合，随场景紧张度、战斗状态或进度无缝加减轨，而非生硬切歌。 示例：「设计 adaptive music 分轨逻辑：探索时只播环境铺底轨，进入倒计时或战斗时在节拍点无缝叠入鼓点与弦乐。」
 
-## 来源帖致谢
+## 致谢
 
-- @poteto — 跨领域起源原帖（游戏/UI/分布式） (12 词): https://x.com/poteto/status/2128224903812006072
-- @poteto — 游戏手感与 Agent 蜂群开发 (28 词): https://x.com/poteto/status/2131783153215766591
-- @poteto — AI 编程工程原则 (1 词): https://x.com/poteto/status/2134680206749352047
-- @ziwenxu_ — 游戏开发全栈（手感/UX/联机/渲染/摄影/音频） (68 词): https://x.com/ziwenxu_/status/2129076297951322265
-- @swyx — 后端架构与系统工程 (14 词): https://x.com/swyx/status/2128495811449491895
-- @dotey — 中文逐词拆解（原帖 12 词） (12 词): https://x.com/dotey/status/2128597439124746602
-- @BentoBoiNFT — 内容创作、视频剪辑与增长漏斗 (14 词): https://x.com/BentoBoiNFT/status/2133191665066390010
-- @johnbai — 格斗游戏高阶机制 (2 词): https://x.com/johnbai/status/2129686570890670538
-- @superlinear_fm — Coding Agent 工程与设计词汇 (13 词): https://x.com/superlinear_fm/status/2130722441203012027
-- @Hamburgerai — 中文 X Article（51 个专家咒语汇总） (51 词): https://x.com/Hamburgerai/status/2132668595100627443
-- @AdiPolak — Agentic Systems 智能体架构 (18 词): https://x.com/AdiPolak/status/2128709701986910415
-- @techwith_ram — AI 产品开发全栈词库 (29 词): https://x.com/techwith_ram/status/2129475692664672516
-- @yunhaojiao — 软件测试与质量工程 (7 词): https://x.com/yunhaojiao/status/2128540832974410088
-- @takuya_stmn — 前端与 UX 交互词汇（日语区） (4 词): https://x.com/takuya_stmn/status/2132429116746191009
-- @joyalexo — 前端 UI 视觉与动效词库系列 (7 词): https://x.com/joyalexo/status/2128578142784684135
-- @_saranshbarua — 平面版式与视觉艺术风格 (7 词): https://x.com/_saranshbarua/status/2128377772963930548
-- @MeowVibecoding0 — Web UI 常见交互状态 (4 词): https://x.com/MeowVibecoding0/status/2128540572688544005
-- @imaddotmd — UX 信息架构与技术写作 (9 词): https://x.com/imaddotmd/status/2128545278063976655
-- @klntsky — 进阶分布式系统与数据库设计 (2 词): https://x.com/klntsky/status/2128744658377343271
-- @wleatherman9 — AI 搜索与 GEO 优化 (5 词): https://x.com/wleatherman9/status/2128838340908581002
-- @ctx_free — FPS 射击战术与身法机制 (1 词): https://x.com/ctx_free/status/2130013021955391985
-- @peter_trost — 产品设计「Learn new words」连载 (5 词): https://x.com/peter_trost/status/2134713979859562787
+感谢 @poteto 发起的最初启发，以及所有参与词条与演示共创的社区贡献者。

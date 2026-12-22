@@ -1,6 +1,5 @@
 import domainsJson from '../../data/domains.json';
 import kindsJson from '../../data/kinds.json';
-import sourcesJson from '../../data/sources.json';
 import gameFeelTerms from '../../data/terms/game-feel.json';
 import softwareTerms from '../../data/terms/software-engineering.json';
 import aiAgentTerms from '../../data/terms/ai-agent.json';
@@ -13,13 +12,11 @@ import audioDesignTerms from '../../data/terms/audio-design.json';
 import {
   DomainSchema,
   KindSchema,
-  SourcePostSchema,
   TermSchema,
   type Domain,
   type DomainId,
   type Kind,
   type KindId,
-  type SourcePost,
   type Term,
 } from '@/schema/term';
 
@@ -28,9 +25,6 @@ export const DOMAINS: readonly Domain[] = domainsJson.map((item) => DomainSchema
 
 /** 经边界解析后的只读概念类型列表 */
 export const KINDS: readonly Kind[] = kindsJson.map((item) => KindSchema.parse(item));
-
-/** 经边界解析后的只读来源帖列表 */
-export const SOURCES: readonly SourcePost[] = sourcesJson.map((item) => SourcePostSchema.parse(item));
 
 const rawTerms = [
   ...gameFeelTerms,
@@ -58,7 +52,7 @@ export function getDomainCount(domainId: DomainId): number {
   return TERMS.filter((t) => t.domain === domainId).length;
 }
 
-/** 获取某个术语的关联推荐（优先同领域且共享标签或作者） */
+/** 获取某个术语的关联推荐（优先同领域且共享标签） */
 export function getRelatedTerms(term: Term, limit = 4): Term[] {
   const tagSet = new Set(term.tags);
   return TERMS.filter((candidate) => candidate.id !== term.id)
@@ -72,7 +66,7 @@ export function getRelatedTerms(term: Term, limit = 4): Term[] {
       if (candidate.demo.engine === 'custom') score += 1;
       return { candidate, score };
     })
-    .sort((a, b) => b.score - a.score || b.candidate.mentions - a.candidate.mentions)
+    .sort((a, b) => b.score - a.score || (b.candidate.mentions ?? 0) - (a.candidate.mentions ?? 0) || a.candidate.id - b.candidate.id)
     .slice(0, limit)
     .map((entry) => entry.candidate);
 }

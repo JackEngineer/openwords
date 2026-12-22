@@ -4,14 +4,14 @@
 
 ## 项目概览
 
-OpenWords 是基于 Vite 6 + React 19 + TypeScript (`strict: true`) + Tailwind CSS v4 + Zod 构建的静态开源词库网站。当前收录 184 个术语、9 大领域、5 种概念类型、22 条来源帖，全部词条均有动画演示。
+OpenWords 是基于 Vite 6 + React 19 + TypeScript (`strict: true`) + Tailwind CSS v4 + Zod 构建的静态开源词库网站。当前收录 184 个术语、9 大领域、5 种概念类型，全部词条均有动画演示。
 
 ## 按任务查阅
 
 | 任务 | 入口文件 |
 | --- | --- |
 | 修改术语数据结构或动画参数 Schema | `src/schema/term.ts` |
-| 增删改术语数据 | `data/terms/*.json`、`data/domains.json`、`data/sources.json` |
+| 增删改术语数据 | `data/terms/*.json`、`data/domains.json` |
 | 重新从表格导数或调整词条剧本 | `scripts/import-sheet.mjs`、`scripts/term-blueprints.mjs` |
 | 校验数据与生成开放产物 | `scripts/validate-data.mjs`、`scripts/generate-llms.mjs` |
 | 调整筛选、排序或 URL 状态同步 | `src/lib/filterTerms.ts` |

@@ -3,10 +3,11 @@ import { TERMS } from '@/data/catalog';
 import { countByDomain, countByKind, filterTerms, INITIAL_FILTER } from '../filterTerms';
 
 describe('filterTerms 纯函数行为验证', () => {
-  it('默认状态下返回全部 184 条术语并按提及次数降序排列', () => {
+  it('默认状态下返回全部 184 条术语并按编号升序排列', () => {
     const result = filterTerms(TERMS, INITIAL_FILTER);
     expect(result).toHaveLength(184);
-    expect(result[0]!.mentions).toBeGreaterThanOrEqual(result[1]!.mentions);
+    expect(result[0]?.id).toBe(1);
+    expect(result[183]?.id).toBe(184);
   });
 
   it('按领域筛选返回准确数量', () => {
@@ -25,14 +26,6 @@ describe('filterTerms 纯函数行为验证', () => {
     });
     expect(hits.length).toBe(1);
     expect(hits[0]?.en).toBe('Coyote time');
-  });
-
-  it('支持按作者筛选', () => {
-    const swyx = filterTerms(TERMS, { ...INITIAL_FILTER, author: '@swyx' });
-    expect(swyx.length).toBeGreaterThan(5);
-    for (const t of swyx) {
-      expect(t.authors).toContain('@swyx');
-    }
   });
 
   it('支持按字母与编号排序', () => {

@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { LayoutGrid, List, Search, X } from 'lucide-react';
+import { LayoutGrid, List, Search } from 'lucide-react';
 import { DOMAINS, KINDS } from '@/data/catalog';
 import type { FilterState, SortMode, ViewMode } from '@/lib/filterTerms';
 import type { DomainId, KindId } from '@/schema/term';
@@ -29,7 +29,7 @@ export function FilterBar({
   locale,
   searchInputRef,
 }: FilterBarProps) {
-  const hasFilter = Boolean(filter.domain || filter.kind || filter.author || filter.query.trim());
+  const hasFilter = Boolean(filter.domain || filter.kind || filter.query.trim());
 
   return (
     <div className="sticky top-14 z-20 border-y border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-canvas)_94%,transparent)] backdrop-blur-md">
@@ -63,8 +63,7 @@ export function FilterBar({
               onChange={(e) => onChange({ ...filter, sort: e.target.value as SortMode })}
               className="h-9 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-2.5 pr-7 text-xs font-medium text-[var(--ink-secondary)] cursor-pointer"
             >
-              <option value="mentions">{locale === 'zh' ? '按热度' : 'Mentions'}</option>
-              <option value="id">{locale === 'zh' ? '按编号' : 'Index'}</option>
+              <option value="id">{locale === 'zh' ? '默认排序' : 'Index'}</option>
               <option value="alpha">{locale === 'zh' ? '按 A–Z' : 'A–Z'}</option>
             </select>
 
@@ -163,17 +162,6 @@ export function FilterBar({
                 </button>
               );
             })}
-
-            {filter.author && (
-              <button
-                type="button"
-                onClick={() => onChange({ ...filter, author: null })}
-                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[var(--accent-brand)] px-2 py-0.5 text-[11.5px] font-medium text-[var(--accent-brand)] cursor-pointer"
-              >
-                <span>{filter.author}</span>
-                <X className="h-3 w-3" aria-hidden="true" />
-              </button>
-            )}
           </div>
 
           <div className="flex items-center gap-3 text-xs text-[var(--ink-muted)]">

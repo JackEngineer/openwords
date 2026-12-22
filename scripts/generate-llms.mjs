@@ -14,7 +14,6 @@ function main() {
 
   const domains = readJson(path.join(DATA_DIR, 'domains.json'));
   const kinds = readJson(path.join(DATA_DIR, 'kinds.json'));
-  const sources = readJson(path.join(DATA_DIR, 'sources.json'));
 
   const terms = [];
   for (const d of domains) {
@@ -27,18 +26,16 @@ function main() {
   const payload = {
     name: 'OpenWords',
     tagline: 'Learn new words. You can only ask for what you can imagine.',
-    inspiration: 'https://x.com/poteto/status/2128224903812006072',
+    acknowledgement: 'Inspired by @poteto (https://x.com/poteto/status/2128224903812006072)',
     repository: 'https://github.com/JackEngineer/openwords',
     license: 'MIT',
     counts: {
       terms: terms.length,
       domains: domains.length,
       kinds: kinds.length,
-      sources: sources.length,
     },
     domains,
     kinds,
-    sources,
     terms,
   };
   fs.writeFileSync(
@@ -52,11 +49,11 @@ function main() {
   const lines = [
     '# OpenWords',
     '',
-    '> 开源专业词汇活体图鉴：整理自 @poteto 与社区 22 条高互动帖子，覆盖 9 大领域、5 种概念类型与 184 个高杠杆专业术语，每条均配通俗解释、AI 提问示例与动画演示。',
+    '> 开源专业词汇活体图鉴：覆盖 9 大领域、5 种概念类型与 184 个跨领域专业术语，每条均配通俗解释、AI 提问示例与动画演示。',
     '',
     '## 开放数据',
     '',
-    '- [完整术语词库 JSON](./terms.json): 包含全部 184 条术语、9 大领域、5 种概念类型与 22 条来源帖。',
+    '- [完整术语词库 JSON](./terms.json): 包含全部 184 条术语、9 大领域与 5 种概念类型。',
     '- [GitHub 仓库](https://github.com/JackEngineer/openwords): MIT 协议开源，欢迎提交 PR 增补新词与交互演示。',
     '',
     '## 领域总览',
@@ -75,11 +72,9 @@ function main() {
     lines.push('');
   }
 
-  lines.push('## 来源帖致谢');
+  lines.push('## 致谢');
   lines.push('');
-  for (const s of sources) {
-    lines.push(`- ${s.author} — ${s.topic} (${s.termCount} 词): ${s.url}`);
-  }
+  lines.push('感谢 @poteto 发起的最初启发，以及所有参与词条与演示共创的社区贡献者。');
   lines.push('');
 
   fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), lines.join('\n'), 'utf8');

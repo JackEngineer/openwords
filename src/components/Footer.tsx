@@ -13,16 +13,37 @@ export function Footer({ locale }: FooterProps) {
             OpenWords · MIT License
           </p>
           <p className="text-[var(--ink-muted)]">
-            {locale === 'zh'
-              ? '源自 @poteto 与社区共创讨论，欢迎通过 Pull Request 增补新词与动画演示。'
-              : 'Inspired by @poteto and community contributors. PRs for new terms and demos are welcome.'}
+            {locale === 'zh' ? (
+              <>
+                开源共创，欢迎通过 Pull Request 增补新词与动画演示。灵感致谢{' '}
+                <a
+                  href={ORIGIN_POST_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-[var(--ink-primary)]"
+                >
+                  @poteto
+                </a>
+                。
+              </>
+            ) : (
+              <>
+                Open-source lexicon. PRs for new terms and demos are welcome. Thanks to{' '}
+                <a
+                  href={ORIGIN_POST_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2 hover:text-[var(--ink-primary)]"
+                >
+                  @poteto
+                </a>{' '}
+                for the initial spark.
+              </>
+            )}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-5 font-medium">
-          <a href={ORIGIN_POST_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink-primary)]">
-            @poteto 原帖
-          </a>
           <a href="./terms.json" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink-primary)]">
             terms.json
           </a>

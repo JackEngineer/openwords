@@ -18,7 +18,6 @@ interface TermDialogProps {
   locale: 'zh' | 'en';
   onClose: () => void;
   onSelectTerm: (term: Term) => void;
-  onFilterAuthor: (author: string) => void;
   onPrev: () => void;
   onNext: () => void;
 }
@@ -28,7 +27,6 @@ export function TermDialog({
   locale,
   onClose,
   onSelectTerm,
-  onFilterAuthor,
   onPrev,
   onNext,
 }: TermDialogProps) {
@@ -207,43 +205,28 @@ export function TermDialog({
               </div>
             </div>
 
-            {/* 来源与作者 */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-4 text-xs">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[var(--ink-muted)]">
-                  {locale === 'zh' ? '社区提及' : 'Mentioned by'} ({term.mentions}×):
-                </span>
-                {term.authors.map((author) => (
-                  <button
-                    key={author}
-                    type="button"
-                    onClick={() => onFilterAuthor(author)}
-                    className="rounded-full border border-[var(--border-subtle)] px-2.5 py-0.5 font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer"
-                  >
-                    {author}
-                  </button>
-                ))}
-              </div>
-              <div className="flex items-center gap-4">
+            {/* 参考与编辑 */}
+            <div className="flex flex-wrap items-center justify-end gap-4 border-t border-[var(--border-subtle)] pt-4 text-xs">
+              {term.sourceUrl && (
                 <a
                   href={term.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent-brand)]"
                 >
-                  <span>{locale === 'zh' ? '查看原帖' : 'Source post'}</span>
+                  <span>{locale === 'zh' ? '参考链接' : 'Reference'}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
-                <a
-                  href={`${REPO_URL}/edit/main/data/terms/${term.domain}.json`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent-brand)]"
-                >
-                  <span>{locale === 'zh' ? '改进词条' : 'Edit on GitHub'}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
+              )}
+              <a
+                href={`${REPO_URL}/edit/main/data/terms/${term.domain}.json`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-medium text-[var(--ink-secondary)] hover:text-[var(--accent-brand)]"
+              >
+                <span>{locale === 'zh' ? '改进词条' : 'Edit on GitHub'}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </div>
 
             {/* 相关术语 */}

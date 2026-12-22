@@ -1,12 +1,9 @@
 import { Github, Moon, Plus, Search, Sun } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import { REPO_URL } from '@/data/catalog';
-import type { ActiveTab } from '@/lib/filterTerms';
 import { toggleColorScheme } from '@/lib/theme';
 
 interface HeaderProps {
-  tab: ActiveTab;
-  onTabChange: (tab: ActiveTab) => void;
   locale: 'zh' | 'en';
   onLocaleToggle: () => void;
   onOpenContribute: () => void;
@@ -14,8 +11,6 @@ interface HeaderProps {
 }
 
 export function Header({
-  tab,
-  onTabChange,
   locale,
   onLocaleToggle,
   onOpenContribute,
@@ -27,7 +22,7 @@ export function Header({
         <div className="flex items-center gap-2 sm:gap-5 min-w-0">
           <button
             type="button"
-            onClick={() => onTabChange('lexicon')}
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="flex items-center gap-2 shrink-0 cursor-pointer"
           >
             <BrandMark className="h-7 w-7 shrink-0" />
@@ -35,31 +30,6 @@ export function Header({
               OpenWords
             </span>
           </button>
-
-          <nav aria-label={locale === 'zh' ? '主导航' : 'Primary navigation'} className="flex items-center gap-0.5 sm:gap-1">
-            <button
-              type="button"
-              onClick={() => onTabChange('lexicon')}
-              className={`rounded-md px-2 py-1.5 text-xs sm:px-2.5 sm:text-sm font-medium transition-colors cursor-pointer shrink-0 ${
-                tab === 'lexicon'
-                  ? 'bg-[var(--bg-subtle)] text-[var(--ink-primary)]'
-                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-              }`}
-            >
-              {locale === 'zh' ? '词库' : 'Lexicon'}
-            </button>
-            <button
-              type="button"
-              onClick={() => onTabChange('sources')}
-              className={`rounded-md px-2 py-1.5 text-xs sm:px-2.5 sm:text-sm font-medium transition-colors cursor-pointer shrink-0 ${
-                tab === 'sources'
-                  ? 'bg-[var(--bg-subtle)] text-[var(--ink-primary)]'
-                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
-              }`}
-            >
-              {locale === 'zh' ? '来源帖' : 'Sources'}
-            </button>
-          </nav>
         </div>
 
         <div className="flex items-center gap-1 sm:gap-2 shrink-0">

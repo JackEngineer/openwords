@@ -47,7 +47,7 @@ export function TermCard({ term, locale, onOpen }: TermCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <div className="mb-2 flex items-center justify-between gap-2 text-[11px]">
+        <div className="mb-2 flex items-center gap-2 text-[11px]">
           <span className="inline-flex items-center gap-1.5 min-w-0 text-[var(--ink-secondary)]">
             <span
               className="h-1.5 w-1.5 shrink-0 rounded-full"
@@ -55,9 +55,6 @@ export function TermCard({ term, locale, onOpen }: TermCardProps) {
               aria-hidden="true"
             />
             <span className="truncate">{locale === 'zh' ? domain?.nameZh : domain?.nameEn}</span>
-          </span>
-          <span className="shrink-0 font-code text-[10.5px] text-[var(--ink-muted)]">
-            {term.mentions}×
           </span>
         </div>
 
@@ -114,7 +111,7 @@ export function TermTableRow({ term, locale, onOpen }: TermCardProps) {
     <button
       type="button"
       onClick={() => onOpen(term)}
-      className="grid w-full grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_auto] sm:grid-cols-[44px_minmax(0,1.4fr)_minmax(0,1.1fr)_minmax(0,2fr)_72px] items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3 text-left transition-colors hover:bg-[var(--bg-surface)] cursor-pointer"
+      className="grid w-full grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] sm:grid-cols-[44px_minmax(0,1.4fr)_minmax(0,1.1fr)_minmax(0,2fr)_110px] items-center gap-3 border-b border-[var(--border-subtle)] px-4 py-3 text-left transition-colors hover:bg-[var(--bg-surface)] cursor-pointer"
     >
       <span className="hidden sm:inline font-code text-xs text-[var(--ink-muted)]">
         {String(term.id).padStart(3, '0')}
@@ -132,9 +129,8 @@ export function TermTableRow({ term, locale, onOpen }: TermCardProps) {
       <div className="hidden sm:block truncate text-xs text-[var(--ink-secondary)]">
         {term.summary}
       </div>
-      <div className="flex items-center justify-end gap-2 font-code text-xs text-[var(--ink-muted)]">
-        <span className="hidden sm:inline text-[10px]">{locale === 'zh' ? kind?.nameZh : kind?.nameEn}</span>
-        <span>{term.mentions}×</span>
+      <div className="hidden sm:flex items-center justify-end font-code text-[10.5px] text-[var(--ink-muted)]">
+        <span className="truncate">{locale === 'zh' ? kind?.nameZh : kind?.nameEn}</span>
       </div>
     </button>
   );

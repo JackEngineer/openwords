@@ -3,7 +3,6 @@ import path from 'node:path';
 import {
   DomainSchema,
   KindSchema,
-  SourcePostSchema,
   TermSchema,
 } from '../src/schema/term.ts';
 
@@ -23,19 +22,12 @@ function assertNoMarkdownLink(str, context) {
 function main() {
   const domainsRaw = readJson(path.join(DATA_DIR, 'domains.json'));
   const kindsRaw = readJson(path.join(DATA_DIR, 'kinds.json'));
-  const sourcesRaw = readJson(path.join(DATA_DIR, 'sources.json'));
 
   const domains = domainsRaw.map((d) => DomainSchema.parse(d));
   const kinds = kindsRaw.map((k) => KindSchema.parse(k));
-  const sources = sourcesRaw.map((s) => SourcePostSchema.parse(s));
 
   if (domains.length !== 9) throw new Error(`领域数量应为 9，实际 ${domains.length}`);
   if (kinds.length !== 5) throw new Error(`类型数量应为 5，实际 ${kinds.length}`);
-  if (sources.length !== 22) throw new Error(`来源帖数量应为 22，实际 ${sources.length}`);
-
-  for (const s of sources) {
-    assertNoMarkdownLink(s.url, `sources[${s.id}].url`);
-  }
 
   const allTerms = [];
   const countsByDomain = new Map();
@@ -64,7 +56,9 @@ function main() {
       if (seenSlugs.has(term.slug)) {
         throw new Error(`重复术语 slug: ${term.slug}`);
       }
-      assertNoMarkdownLink(term.sourceUrl, `terms[${term.slug}].sourceUrl`);
+      if (term.sourceUrl) {
+        assertNoMarkdownLink(term.sourceUrl, `terms[${term.slug}].sourceUrl`);
+      }
       seenIds.add(term.id);
       seenSlugs.add(term.slug);
       allTerms.push(term);
@@ -89,7 +83,7 @@ function main() {
 
   const customCount = allTerms.filter((t) => t.demo.engine === 'custom').length;
   console.log(
-    `校验通过：${allTerms.length} 条术语（其中专属互动实验室 ${customCount} 条）、${domains.length} 个领域、${kinds.length} 种类型、${sources.length} 条来源帖。`,
+    `校验通过：${allTerms.length} 条术语（其中专属互动实验室 ${customCount} 条）、${domains.length} 个领域、${kinds.length} 种类型。`,
   );
 }
 

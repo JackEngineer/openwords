@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "OpenWords — 开源专业词汇活体图鉴：分领域、配解释与可交互动画演示，灵感源于 @poteto。",
+  "description": "OpenWords — 开源专业词汇活体图鉴：分领域、配解释与可交互动画演示。",
   "license": "MIT",
   "repository": {
     "type": "git",

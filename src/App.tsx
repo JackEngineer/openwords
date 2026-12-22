@@ -100,7 +100,7 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <Hero locale={locale} />
+        <Hero locale={locale} onOpenTerm={handleOpenTerm} onFocusSearch={focusSearch} />
         <FilterBar
           filter={filter}
           onChange={setFilter}

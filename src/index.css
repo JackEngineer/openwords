@@ -216,3 +216,121 @@ dialog::backdrop {
 .font-code {
   font-family: var(--font-mono);
 }
+
+/* 首屏艺术海报背景：瑞士工程坐标网格（四周径向消隐） */
+.hero-architectural-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--ink-muted) 11%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--ink-muted) 11%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 78% at 62% 46%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 78% at 62% 46%, #000 18%, transparent 78%);
+}
+
+/* 首屏领域光晕：跟随当前标本色温平滑渐变 */
+.hero-aura {
+  background:
+    radial-gradient(
+      520px 380px at 78% 42%,
+      color-mix(in srgb, var(--hero-accent, var(--accent-brand)) 18%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      420px 320px at 16% 24%,
+      color-mix(in srgb, var(--hero-accent, var(--accent-brand)) 8%, transparent),
+      transparent 70%
+    );
+  transition: opacity 400ms ease;
+}
+
+/* 首屏指针微光层：仅在支持 hover 且允许动效时渐显 */
+.hero-spotlight {
+  opacity: 0;
+  background: radial-gradient(
+    460px circle at var(--hero-mx, 65%) var(--hero-my, 45%),
+    color-mix(in srgb, var(--hero-accent, var(--accent-brand)) 12%, transparent),
+    transparent 65%
+  );
+  transition: opacity 280ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-surface:hover .hero-spotlight {
+    opacity: 1;
+  }
+}
+
+/* 主标题关键词手绘下划线 */
+.hero-accent-underline {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  color: var(--hero-accent, var(--accent-brand));
+  transition: color 360ms ease;
+}
+
+.hero-accent-underline::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 0.04em;
+  height: 0.085em;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--hero-accent, var(--accent-brand)) 42%, transparent);
+  transition: background-color 360ms ease;
+}
+
+/* 活体标本台双层微阴影 */
+.hero-specimen-frame {
+  box-shadow:
+    0 20px 48px -28px color-mix(in srgb, var(--hero-accent, var(--ink-primary)) 32%, transparent),
+    0 2px 10px -2px light-dark(rgba(22, 22, 24, 0.06), rgba(0, 0, 0, 0.42));
+  transition:
+    border-color 320ms ease,
+    box-shadow 420ms ease;
+}
+
+/* 首屏标本切换入场与自动轮换进度（严格合成层 + reduced-motion 安全） */
+@keyframes ow-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ow-hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-bar {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-specimen-enter {
+    animation: ow-hero-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-progress-bar.is-running {
+    animation: ow-hero-progress 6s linear forwards;
+  }
+}

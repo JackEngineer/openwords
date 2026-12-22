@@ -44,4 +44,17 @@ describe('OpenWords 主界面行为验证', () => {
     expect(screen.getByText('动画实时预览')).toBeInTheDocument();
     expect(screen.getByPlaceholderText(/文档、论文、博客或讨论链接/)).toHaveValue('');
   });
+
+  it('首屏活体标本台支持切换标本、暂停轮换并打开完整实验室', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: '暂停自动切换' }));
+    expect(screen.getByRole('button', { name: '继续自动切换' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '下一个标本' }));
+    const stage = screen.getByLabelText('精选词条活体标本台');
+    expect(stage).toHaveTextContent('毛玻璃拟态');
+
+    fireEvent.click(screen.getByRole('button', { name: '打开完整实验室' }));
+    expect(screen.getByText('直接这样问 AI')).toBeInTheDocument();
+  });
 });

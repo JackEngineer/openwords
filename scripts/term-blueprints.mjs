@@ -1,6 +1,6 @@
 /**
- * 全部 184 个专业术语的概念类型（kind）、标签（tags）与动画演示剧本（demo）。
- * 按术语编号 1..184 精确索引，确保零遗漏、零通用占位。
+ * 全部 299 个专业术语的概念类型（kind）、标签（tags）与动画演示剧本（demo）。
+ * 按术语编号 1..299 精确索引，确保零遗漏、零通用占位。
  */
 
 const CUSTOM = (labId, caption) => ({ engine: 'custom', labId, caption });
@@ -680,5 +680,483 @@ export const TERM_BLUEPRINTS = {
   184: {
     kind: 'pattern', tags: ['新手引导', '首次体验', 'Aha时刻'],
     demo: { engine: 'ui-compare', variant: 'onboarding', beforeTitle: '上来弹 8 步说明气泡', afterTitle: '10 秒内亲手体验核心交互', beforeDetail: '用户一路猛点跳过依然茫然', afterDetail: '打开即可筛选试玩并复制提示词', metric: '直达核心价值' },
+  },
+
+  // === 185–198：字体排版与平面设计 (14) ===
+  185: {
+    kind: 'visual-style', tags: ['字偶距', '标题工艺', '微调间距'],
+    demo: { engine: 'visual-shader', variant: 'kerning', labels: ['AV 光学配平', '消除空隙'], metric: 'Logo 与大标题精修', palette: ['#BE185D', '#9D174D'] },
+  },
+  186: {
+    kind: 'visual-style', tags: ['字距', '眉标排版', '视觉密度'],
+    demo: { engine: 'visual-shader', variant: 'tracking', labels: ['大写放宽', '标题收紧'], metric: '+0.08em / -0.025em', palette: ['#BE185D', '#DB2777'] },
+  },
+  187: {
+    kind: 'visual-style', tags: ['行距', '行高', '易读性'],
+    demo: { engine: 'visual-shader', variant: 'leading', labels: ['正文 1.65', '标题 1.1'], metric: '基线呼吸节奏', palette: ['#BE185D', '#9D174D'] },
+  },
+  188: {
+    kind: 'pattern', tags: ['字阶', '比例尺', '字体层级'],
+    demo: { engine: 'visual-shader', variant: 'type-scale', labels: ['1.25 大三度', '统一阶梯'], metric: '告别随意 px 字号', palette: ['#BE185D', '#F43F5E'] },
+  },
+  189: {
+    kind: 'principle', tags: ['行宽', '阅读舒适', '65ch'],
+    demo: { engine: 'visual-shader', variant: 'measure', labels: ['45-75 字符', '防视线迷失'], metric: 'max-w-[65ch]', palette: ['#BE185D', '#9D174D'] },
+  },
+  190: {
+    kind: 'mechanism', tags: ['等宽数字', '防抖动', '数据表格'],
+    demo: { engine: 'visual-shader', variant: 'tabular-nums', labels: ['比例数字会抖', 'tabular-nums 稳'], metric: '数字列零横向跳动', palette: ['#BE185D', '#059669'] },
+  },
+  191: {
+    kind: 'visual-style', tags: ['光学字号', '可变字体', '细节清晰'],
+    demo: { engine: 'visual-shader', variant: 'optical-sizing', labels: ['font-optical-sizing: auto', '小字更稳'], metric: '按字号自适应笔画', palette: ['#BE185D', '#9D174D'] },
+  },
+  192: {
+    kind: 'mechanism', tags: ['可变字体', '连续字重', '性能'],
+    demo: { engine: 'visual-shader', variant: 'variable-fonts', labels: ['wght 200-900', '单文件复用'], metric: '连续轴调节字重', palette: ['#BE185D', '#DB2777'] },
+  },
+  193: {
+    kind: 'visual-style', tags: ['平衡换行', '防孤字', 'CSS 排版'],
+    demo: { engine: 'visual-shader', variant: 'text-wrap-balance', labels: ['balance', 'pretty'], metric: '消除单字落单末行', palette: ['#BE185D', '#059669'] },
+  },
+  194: {
+    kind: 'principle', tags: ['寡行孤行', '分页排版', '长文精修'],
+    demo: { engine: 'visual-shader', variant: 'widows-orphans', labels: ['分页防断裂', 'widows: 3'], metric: 'PDF 与长文规范', palette: ['#BE185D', '#9D174D'] },
+  },
+  195: {
+    kind: 'visual-style', tags: ['OKLCH', '色彩空间', '亮度一致'],
+    demo: { engine: 'visual-shader', variant: 'oklch-color', labels: ['感知均匀', '明度锁定'], metric: '切色相不失对比度', palette: ['#BE185D', '#0284C7'] },
+  },
+  196: {
+    kind: 'principle', tags: ['配色法则', '视觉克制', '色彩比例'],
+    demo: { engine: 'visual-shader', variant: 'color-rule-603010', labels: ['主背景 60%', '点缀 10%'], metric: '黄金占比控噪', palette: ['#334155', '#BE185D'] },
+  },
+  197: {
+    kind: 'visual-style', tags: ['微染灰', '中性色', '高级质感'],
+    demo: { engine: 'visual-shader', variant: 'tinted-neutrals', labels: ['纯灰生硬', '混入色相'], metric: '温润统一灰阶', palette: ['#475569', '#BE185D'] },
+  },
+  198: {
+    kind: 'pattern', tags: ['垂直韵律', '8pt 网格', '间距系统'],
+    demo: { engine: 'visual-shader', variant: 'vertical-rhythm', labels: ['基准步长', '秩序感'], metric: '对齐 8pt 垂直基线', palette: ['#334155', '#BE185D'] },
+  },
+
+  // === 199–220：UI/UX 与交互新增 (22) ===
+  199: {
+    kind: 'visual-style', tags: ['同心圆角', '嵌套容器', '几何细节'],
+    demo: { engine: 'ui-compare', variant: 'concentric-radius', beforeTitle: '内外同半径产生月牙畸变', afterTitle: 'R_out = R_in + padding', beforeDetail: '边角缝隙厚薄不均显廉价', afterDetail: '内外圆弧平行贴合如硬件精工', metric: '嵌套圆角对齐公式' },
+  },
+  200: {
+    kind: 'visual-style', tags: ['光学对齐', '图标居中', '视觉重心'],
+    demo: { engine: 'ui-compare', variant: 'optical-alignment', beforeTitle: '播放三角严格几何居中', afterTitle: '向右微调 1.5–2px 视觉平衡', beforeDetail: '重心偏左肉眼总觉歪斜', afterDetail: '圆环与三角达到光学稳态', metric: '肉眼重心优先' },
+  },
+  201: {
+    kind: 'mechanism', tags: ['可中断动画', '弹簧响应', '跟手交互'],
+    demo: { engine: 'ui-compare', variant: 'interruptible-anim', beforeTitle: '动画锁死播完才响应反向', afterTitle: '中途反手点击立即平滑折返', beforeDetail: '用户连点抽屉时出现阻塞卡顿', afterDetail: '继承当前速度无缝切换目标态', metric: '零输入阻塞感' },
+  },
+  202: {
+    kind: 'pattern', tags: ['撤销优先', '减少打断', 'Toast'],
+    demo: { engine: 'ui-compare', variant: 'undo-over-confirm', beforeTitle: '每次归档都弹确认对话框', afterTitle: '立即执行并提示 5 秒撤销', beforeDetail: '高频操作被打断且易顺手乱点', afterDetail: '可逆操作丝滑连贯且安全可控', metric: '少一次弹窗摩擦' },
+  },
+  203: {
+    kind: 'principle', tags: ['触控热区', '44px', '易点性'],
+    demo: { engine: 'ui-compare', variant: 'touch-targets', beforeTitle: '仅 16px 图标可点击区域', afterTitle: '透明热区扩至 44×44px', beforeDetail: '移动端或快速点击频繁点空', afterDetail: '视觉保持精致同时大幅降低误触', metric: 'WCAG / iOS 标准' },
+  },
+  204: {
+    kind: 'mechanism', tags: ['延迟加载', '防闪烁', '300ms'],
+    demo: { engine: 'ui-compare', variant: 'delay-spinner', beforeTitle: '180ms 快请求也闪一下转圈', afterTitle: '超过 300ms 才淡入加载态', beforeDetail: '短暂闪烁制造廉价卡顿错觉', afterDetail: '快速响应直出结果清爽利落', metric: '消除加载闪屏' },
+  },
+  205: {
+    kind: 'principle', tags: ['表单校验', '即时肯定', '容错体验'],
+    demo: { engine: 'ui-compare', variant: 'reward-early', beforeTitle: '刚打首字母就立刻爆红报错', afterTitle: '失焦再报错、改对瞬间变绿', beforeDetail: '打断输入心流让人烦躁紧张', afterDetail: '宽容引导并及时给出正向反馈', metric: '降低填写焦虑' },
+  },
+  206: {
+    kind: 'pattern', tags: ['防呆设计', '约束预防', '表单安全'],
+    demo: { engine: 'ui-compare', variant: 'poka-yoke', beforeTitle: '允许填过去日期再弹窗报错', afterTitle: '结构上禁用非法选项与输入', beforeDetail: '靠事后报错补救低级失误', afterDetail: '让错误路径根本无法被选中', metric: '源头消灭低级错' },
+  },
+  207: {
+    kind: 'principle', tags: ['多尔蒂阈值', '400ms', '心流响应'],
+    demo: { engine: 'ui-compare', variant: 'doherty-threshold', beforeTitle: '操作等待 1.4s 毫无反馈', afterTitle: '400ms 内响应或立刻预演进度', beforeDetail: '注意力被打断脱离工作心流', afterDetail: '人机节奏紧密联动效率倍增', metric: '< 400ms 心流红线' },
+  },
+  208: {
+    kind: 'principle', tags: ['雅各布定律', '行业惯例', '低学习成本'],
+    demo: { engine: 'ui-compare', variant: 'jakobs-law', beforeTitle: '自创反直觉快捷键与导航', afterTitle: '复用 ⌘K / Esc / 回首页惯例', beforeDetail: '新用户每一步都要重新记忆', afterDetail: '无缝迁移既有肌肉记忆零上手阻力', metric: '顺应心智模型' },
+  },
+  209: {
+    kind: 'principle', tags: ['米勒定律', '组块化', '工作记忆'],
+    demo: { engine: 'ui-compare', variant: 'millers-law', beforeTitle: '20 项配置平铺成一长列', afterTitle: '拆成 4 个清晰语义分组', beforeDetail: '扫描费劲容易漏看关键选项', afterDetail: '每组 3–5 项瞬间建立全局认知', metric: '5–9 信息组块' },
+  },
+  210: {
+    kind: 'principle', tags: ['泰斯勒定律', '复杂度守恒', '默认自动化'],
+    demo: { engine: 'ui-compare', variant: 'teslers-law', beforeTitle: '要用户手填 8 个底层技术参数', afterTitle: '后端自动识别编码与字段映射', beforeDetail: '把系统复杂度转嫁给最终用户', afterDetail: '由工程团队一次性消化固有复杂', metric: '复杂度下沉后端' },
+  },
+  211: {
+    kind: 'principle', tags: ['孤立效应', '视觉焦点', '定价推荐'],
+    demo: { engine: 'ui-compare', variant: 'von-restorff', beforeTitle: '三档套餐样式权重完全相同', afterTitle: '仅主推 Pro 档加高亮锚点', beforeDetail: '决策平均分配容易犹豫拖延', afterDetail: '唯一异类自然吸引第一眼注视', metric: '突出主推行动项' },
+  },
+  212: {
+    kind: 'principle', tags: ['美即好用', '视觉信任', '细节工艺'],
+    demo: { engine: 'ui-compare', variant: 'aesthetic-usability', beforeTitle: '对齐松散与对比度混乱', afterTitle: '间距、圆角与字阶高度克制', beforeDetail: '用户本能怀疑软件可靠性', afterDetail: '精致秩序先建立专业信任感', metric: '视觉提升宽容度' },
+  },
+  213: {
+    kind: 'principle', tags: ['蔡格尼克效应', '未完成驱动', '进度条'],
+    demo: { engine: 'ui-compare', variant: 'zeigarnik-effect', beforeTitle: '空白 0% 引导清单无起点', afterTitle: '预完成第 1 步显示 25% 进度', beforeDetail: '缺乏启动势能容易直接放弃', afterDetail: '未完成状态持续吸引用户补完', metric: '提升引导激活率' },
+  },
+  214: {
+    kind: 'principle', tags: ['序列位置', '首因近因', '导航排序'],
+    demo: { engine: 'ui-compare', variant: 'serial-position', beforeTitle: '核心入口埋在列表正中间', afterTitle: '关键功能与 CTA 稳居首尾两端', beforeDetail: '中间项记忆率低最易被跳过', afterDetail: '借首因与近因效应强化召回', metric: '两端记忆最强' },
+  },
+  215: {
+    kind: 'principle', tags: ['峰终定律', '完成反馈', '记忆塑造'],
+    demo: { engine: 'ui-compare', variant: 'peak-end-rule', beforeTitle: '任务结束冷冰冰直接消失', afterTitle: '收尾给出高光反馈与下一步', beforeDetail: '平淡或糟糕收尾拉低全盘评价', afterDetail: '用峰值与终点锚定愉悦回忆', metric: '雕琢高光与收尾' },
+  },
+  216: {
+    kind: 'principle', tags: ['目标趋近', '完成率', '里程碑'],
+    demo: { engine: 'ui-compare', variant: 'goal-gradient', beforeTitle: '不知道向导还剩几步结束', afterTitle: '直观展示进度与“只差一步”', beforeDetail: '中途缺乏期待易产生流失', afterDetail: '越临近终点用户推进越快', metric: '可视化剩余距离' },
+  },
+  217: {
+    kind: 'pattern', tags: ['命令面板', '⌘K', '键盘效率'],
+    demo: { engine: 'ui-compare', variant: 'command-palette', beforeTitle: '点开 4 层嵌套菜单找功能', afterTitle: '⌘K 模糊搜索直达任意操作', beforeDetail: '高频切换依赖鼠标效率低下', afterDetail: '专家用户双手不离键盘秒切', metric: '压缩操作路径' },
+  },
+  218: {
+    kind: 'mechanism', tags: ['悬停意图', '防误触', '下拉菜单'],
+    demo: { engine: 'ui-compare', variant: 'hover-intent', beforeTitle: '鼠标刚扫过就乱弹浮层遮挡', afterTitle: '停顿超 120ms 确认意图才展开', beforeDetail: '斜向移鼠屏幕闪烁极易误点', afterDetail: '过滤偶然经过保持界面安静', metric: '消除菜单闪烁' },
+  },
+  219: {
+    kind: 'mechanism', tags: ['直接操纵', '画布拖拽', '所见即所得'],
+    demo: { engine: 'ui-compare', variant: 'direct-manipulation', beforeTitle: '打开弹窗手改开始与结束数字', afterTitle: '在时间轴上直接拖拽改时长', beforeDetail: '对象与控制面板割裂不直观', afterDetail: '指哪动哪实时预览空间结果', metric: '操作对象一体化' },
+  },
+  220: {
+    kind: 'verification', tags: ['眯眼测试', '视觉层级', '快速走查'],
+    demo: { engine: 'ui-compare', variant: 'squint-test', beforeTitle: '模糊后全页灰成一片分不清主次', afterTitle: '眯眼仍能一眼锁定标题与主按钮', beforeDetail: '元素权重平均缺乏视觉焦点', afterDetail: '层级对比清晰过关方可上线', metric: '3 秒视觉层级检验' },
+  },
+
+  // === 221–234：前端与视觉设计新增 (14) ===
+  221: {
+    kind: 'visual-style', tags: ['便当盒网格', '模块化卡片', '不对称布局'],
+    demo: { engine: 'visual-shader', variant: 'bento-grid', labels: ['2×2 主卡', '1×1 辅卡'], metric: '高密度优雅特性区', palette: ['#9A3412', '#EA580C'] },
+  },
+  222: {
+    kind: 'mechanism', tags: ['弹簧物理', '刚度阻尼', '中断回弹'],
+    demo: { engine: 'motion-physics', variant: 'spring-physics', labels: ['起点', '过冲', '阻尼', '稳态'], metric: '弹簧物理动效曲线', beforeLabel: '生硬固定时长曲线', afterLabel: '带阻尼与速度继承自然回稳' },
+  },
+  223: {
+    kind: 'visual-style', tags: ['动态排版', '标题主角', '视觉张力'],
+    demo: { engine: 'visual-shader', variant: 'kinetic-type', labels: ['缩放 · 位移', '节奏编排'], metric: '文字即视觉主角', palette: ['#9A3412', '#F97316'] },
+  },
+  224: {
+    kind: 'visual-style', tags: ['超椭圆', '曲率连续', '苹果圆角'],
+    demo: { engine: 'visual-shader', variant: 'squircles', labels: ['普通圆弧', '平滑 G2'], metric: '温润硬件级圆角', palette: ['#9A3412', '#C2410C'] },
+  },
+  225: {
+    kind: 'pattern', tags: ['容器查询', '@container', '组件自适应'],
+    demo: { engine: 'visual-shader', variant: 'container-queries', labels: ['侧栏竖排', '主栏横排'], metric: '按父容器宽度响应', palette: ['#9A3412', '#0E7490'] },
+  },
+  226: {
+    kind: 'visual-style', tags: ['流体字号', 'clamp()', '平滑缩放'],
+    demo: { engine: 'visual-shader', variant: 'fluid-type', labels: ['零断点跳跃', 'clamp 线性'], metric: '移动至 4K 丝滑过渡', palette: ['#9A3412', '#D97706'] },
+  },
+  227: {
+    kind: 'verification', tags: ['布局偏移', 'CLS', '性能指标'],
+    demo: { engine: 'ui-compare', variant: 'layout-shift', beforeTitle: '图片晚加载导致正文突然下跳', afterTitle: '预留 aspect-ratio 零抖动占位', beforeDetail: '读者正要点击按钮时突然点歪', afterDetail: '布局一次定型守住 Core Web Vitals', metric: 'CLS ≈ 0 稳态体验' },
+  },
+  228: {
+    kind: 'visual-style', tags: ['渐变暗幕', '对比度', '保护遮罩'],
+    demo: { engine: 'visual-shader', variant: 'scrims', labels: ['底部渐变', 'WCAG AA'], metric: '花底图白字依然清晰', palette: ['#1E293B', '#EA580C'] },
+  },
+  229: {
+    kind: 'visual-style', tags: ['共享元素', 'View Transitions', '空间连续'],
+    demo: { engine: 'timeline-tracks', variant: 'shared-element', tracks: ['封面图映射', '标题位置', '新页内容'], marker: '无缝飞跃过渡', metric: '消除页面硬切割裂' },
+  },
+  230: {
+    kind: 'mechanism', tags: ['滚动联动', 'scroll-timeline', '叙事动效'],
+    demo: { engine: 'timeline-tracks', variant: 'scroll-linked', tracks: ['滚动进度', '图层展开', '文字显现'], marker: '绑定滚动条位置', metric: '可控沉浸滚动叙事' },
+  },
+  231: {
+    kind: 'pattern', tags: ['SWR 缓存', '秒开体验', '后台同步'],
+    demo: { engine: 'network-flow', variant: 'swr', nodes: ['UI 视图', '本地旧缓存', '源站接口'], edgeLabel: '先显再更新', metric: '二次进入零白屏' },
+  },
+  232: {
+    kind: 'pattern', tags: ['意图预加载', '悬停预拉', '零延迟'],
+    demo: { engine: 'network-flow', variant: 'prefetch-intent', nodes: ['悬停触发', '提前拉取', '秒开切换'], edgeLabel: '点击前预热', metric: '悬停 80ms 预加载' },
+  },
+  233: {
+    kind: 'pattern', tags: ['设计令牌', 'CSS 变量', '主题统一'],
+    demo: { engine: 'visual-shader', variant: 'design-tokens', labels: ['背景', '描边', '主按钮'], metric: '语义 Token 驱动全站', palette: ['#9A3412', '#2563EB'] },
+  },
+  234: {
+    kind: 'visual-style', tags: ['多层阴影', '内高光', '立体层次'],
+    demo: { engine: 'visual-shader', variant: 'layered-shadows', labels: ['柔光阴影', '1px 顶边'], metric: '告别脏黑厚重投影', palette: ['#334155', '#9A3412'] },
+  },
+
+  // === 235–254：软件工程与分布式系统新增 (20) ===
+  235: {
+    kind: 'mechanism', tags: ['背压', '流控', '防雪崩'],
+    demo: { engine: 'network-flow', variant: 'backpressure', nodes: ['生产者', '缓冲队列', '慢消费者'], edgeLabel: '反向减速信号', metric: '防止队列爆内存' },
+  },
+  236: {
+    kind: 'pattern', tags: ['熔断器', '降级', '半开探测'],
+    demo: { engine: 'network-flow', variant: 'circuit-breaker', nodes: ['调用方', '熔断闸门', '下游服务'], edgeLabel: '快速失败降级', metric: '隔断级联雪崩' },
+  },
+  237: {
+    kind: 'pattern', tags: ['舱壁隔离', '资源池', '故障边界'],
+    demo: { engine: 'network-flow', variant: 'bulkhead', nodes: ['核心交易', '报表导出', '异步通知'], edgeLabel: '独立线程池', metric: '非核心不拖累主线' },
+  },
+  238: {
+    kind: 'pattern', tags: ['发件箱模式', '双写一致', '事务消息'],
+    demo: { engine: 'network-flow', variant: 'outbox', nodes: ['业务表', 'Outbox 表', '异步投递', '消息队列'], edgeLabel: '同事务落库', metric: '杜绝消息丢失' },
+  },
+  239: {
+    kind: 'pattern', tags: ['Saga 事务', '补偿回滚', '微服务'],
+    demo: { engine: 'network-flow', variant: 'saga', nodes: ['扣库存', '支付', '发积分'], edgeLabel: '逆序补偿回滚', metric: '无锁最终一致性' },
+  },
+  240: {
+    kind: 'pattern', tags: ['死信队列', 'DLQ', '异常隔离'],
+    demo: { engine: 'network-flow', variant: 'dlq', nodes: ['主队列', '重试 5 次', '隔离 DLQ'], edgeLabel: '毒丸消息旁路', metric: '不阻塞正常消费' },
+  },
+  241: {
+    kind: 'mechanism', tags: ['乐观锁', '版本号', '高并发'],
+    demo: { engine: 'state-guard', variant: 'occ', inputLabel: '并发更新请求', gateLabel: 'WHERE version=?', safeLabel: '版本匹配提交', blockedLabel: '冲突拒绝重试' },
+  },
+  242: {
+    kind: 'mechanism', tags: ['悲观锁', '排他锁', '资金扣款'],
+    demo: { engine: 'state-guard', variant: 'pessimistic-lock', inputLabel: '高频资金扣减', gateLabel: 'FOR UPDATE 独占', safeLabel: '串行提交释放', blockedLabel: '排队等待解锁' },
+  },
+  243: {
+    kind: 'pattern', tags: ['一致性哈希', '虚拟节点', '缓存分片'],
+    demo: { engine: 'network-flow', variant: 'consistent-hashing', nodes: ['Node A', 'Node B', 'Node C'], edgeLabel: '哈希环映射', metric: '扩缩容最小迁移' },
+  },
+  244: {
+    kind: 'pattern', tags: ['CRDT', '无冲突合并', '离线协同'],
+    demo: { engine: 'network-flow', variant: 'crdts', nodes: ['端 A 编辑', '任意乱序同步', '端 B 编辑'], edgeLabel: '数学自动收敛', metric: '离线编辑零冲突' },
+  },
+  245: {
+    kind: 'mechanism', tags: ['分布式锁', '租约', 'Fencing Token'],
+    demo: { engine: 'state-guard', variant: 'distributed-lock', inputLabel: '多副本调度', gateLabel: 'Lease + Token', safeLabel: '持新令牌执行', blockedLabel: '拦截过期脑裂写' },
+  },
+  246: {
+    kind: 'principle', tags: ['投递语义', '至少一次', '幂等消费'],
+    demo: { engine: 'network-flow', variant: 'delivery-semantics', nodes: ['上游重发', '幂等去重键', '等效精准一次'], edgeLabel: '重复消息拦截', metric: '端到端不重复扣' },
+  },
+  247: {
+    kind: 'pattern', tags: ['分区', '分片', '数据库扩展'],
+    demo: { engine: 'network-flow', variant: 'sharding-partitioning', nodes: ['单库分区', '跨机分片', '路由层'], edgeLabel: '按需水平拆分', metric: '单库归档 vs 扩写' },
+  },
+  248: {
+    kind: 'verification', tags: ['P99 尾延迟', '性能优化', '扇出放大'],
+    demo: { engine: 'test-probe', variant: 'p99-tail', stages: ['均值假象', '捕获长尾', '压低尖刺'], goodLabel: 'P99 稳定可控', badLabel: '1% 慢请求拖垮体验', metric: '紧盯长尾分位' },
+  },
+  249: {
+    kind: 'mechanism', tags: ['冷启动', 'Serverless', '预热实例'],
+    demo: { engine: 'test-probe', variant: 'cold-start', stages: ['拉起运行时', '建连预热', '热实例直达'], goodLabel: '核心接口保热', badLabel: '首请求突增尖刺', metric: '削减初始化耗时' },
+  },
+  250: {
+    kind: 'verification', tags: ['高基数指标', 'Prometheus', '可观测性'],
+    demo: { engine: 'test-probe', variant: 'high-cardinality', stages: ['标签审计', '剥离 user_id', '转日志/Trace'], goodLabel: '低基数聚合稳定', badLabel: '时序库内存爆炸', metric: '指标与日志分流' },
+  },
+  251: {
+    kind: 'pattern', tags: ['金丝雀发布', '灰度放量', '爆炸半径'],
+    demo: { engine: 'network-flow', variant: 'canary-deploy', nodes: ['流量网关', 'v1 稳定组', 'v2 灰度 5%'], edgeLabel: '小步切流观测', metric: '异常秒级止损' },
+  },
+  252: {
+    kind: 'pattern', tags: ['CQRS', '读写分离', '异步投影'],
+    demo: { engine: 'network-flow', variant: 'cqrs', nodes: ['写命令', '主库强一致', '读模型视图'], edgeLabel: '异步投影查询', metric: '报表不拖慢交易' },
+  },
+  253: {
+    kind: 'mechanism', tags: ['令牌桶', '漏桶', 'API 限流'],
+    demo: { engine: 'network-flow', variant: 'rate-limit-bucket', nodes: ['突发流量', '桶算法限流', '平滑下游'], edgeLabel: '速率整形保护', metric: '稳住服务水位' },
+  },
+  254: {
+    kind: 'verification', tags: ['写偏斜', '快照隔离', '并发陷阱'],
+    demo: { engine: 'state-guard', variant: 'write-skew', inputLabel: '同快照改不同行', gateLabel: 'Serializable 校验', safeLabel: '守住全局约束', blockedLabel: '阻止双双请假异常' },
+  },
+
+  // === 255–264：安全与隐私工程 (10) ===
+  255: {
+    kind: 'principle', tags: ['零信任', '持续验证', '微隔离'],
+    demo: { engine: 'state-guard', variant: 'zero-trust', inputLabel: '内网/外网请求', gateLabel: '身份+设备+ACL', safeLabel: '每次校验放行', blockedLabel: '拦截伪造内网源' },
+  },
+  256: {
+    kind: 'pattern', tags: ['纵深防御', '多层安全', '冗余防线'],
+    demo: { engine: 'state-guard', variant: 'defense-in-depth', inputLabel: '上传与攻击流量', gateLabel: '网关/应用/存储多层', safeLabel: '逐层审查通过', blockedLabel: '纵深任一层截断' },
+  },
+  257: {
+    kind: 'verification', tags: ['威胁建模', 'STRIDE', '安全左移'],
+    demo: { engine: 'state-guard', variant: 'threat-modeling', inputLabel: '新功能架构图', gateLabel: 'STRIDE 面推演', safeLabel: '设计期封堵风险', blockedLabel: '暴露未防攻击面' },
+  },
+  258: {
+    kind: 'principle', tags: ['最小权限', 'Token 收敛', '安全底线'],
+    demo: { engine: 'state-guard', variant: 'least-privilege', inputLabel: '服务账号与 Agent', gateLabel: '按任务最小授权', safeLabel: '仅限只读必要表', blockedLabel: '禁止 Admin/* 通配' },
+  },
+  259: {
+    kind: 'pattern', tags: ['RBAC', '角色权限', '访问控制'],
+    demo: { engine: 'state-guard', variant: 'rbac', inputLabel: '多租户用户请求', gateLabel: '用户→角色→权限', safeLabel: '矩阵校验放行', blockedLabel: '拒绝对越权操作' },
+  },
+  260: {
+    kind: 'verification', tags: ['XSS 防护', '输出转义', 'CSP'],
+    demo: { engine: 'state-guard', variant: 'xss-guard', inputLabel: '富文本用户输入', gateLabel: '白名单清洗+CSP', safeLabel: '安全文本转义输出', blockedLabel: '拦截恶意脚本执行' },
+  },
+  261: {
+    kind: 'verification', tags: ['CSRF 防护', 'SameSite', 'Token'],
+    demo: { engine: 'state-guard', variant: 'csrf-guard', inputLabel: '跨站写操作请求', gateLabel: 'SameSite+CSRF 票据', safeLabel: '同源合法提交', blockedLabel: '拦截伪造 Cookie 请求' },
+  },
+  262: {
+    kind: 'verification', tags: ['SSRF 防护', 'DNS 校验', '元数据隔离'],
+    demo: { engine: 'state-guard', variant: 'ssrf-guard', inputLabel: '外部回调 URL', gateLabel: 'IP 段黑名单解析', safeLabel: '放行公网合法地址', blockedLabel: '封锁 169.254 内网' },
+  },
+  263: {
+    kind: 'verification', tags: ['SQL 注入', '参数化查询', 'OWASP'],
+    demo: { engine: 'state-guard', variant: 'sql-injection-guard', inputLabel: '查询筛选参数', gateLabel: '预编译参数绑定', safeLabel: '字面值安全查询', blockedLabel: '阻断语句拼接注入' },
+  },
+  264: {
+    kind: 'pattern', tags: ['密钥管理', '轮换', '防泄露扫描'],
+    demo: { engine: 'state-guard', variant: 'secrets-management', inputLabel: 'API Key / 密码', gateLabel: 'Vault 注入+CI 扫描', safeLabel: '环境变量安全轮换', blockedLabel: '阻止硬编码提交仓库' },
+  },
+
+  // === 265–281：图形渲染与影视摄影新增 (17) ===
+  265: {
+    kind: 'visual-style', tags: ['明暗对照', '高反差', '戏剧光影'],
+    demo: { engine: 'visual-shader', variant: 'chiaroscuro', labels: ['强反差', '黑色电影'], metric: '12:1 戏剧明暗比', palette: ['#0B090E', '#F59E0B'] },
+  },
+  266: {
+    kind: 'visual-style', tags: ['伦勃朗布光', '三角亮斑', '人像立体'],
+    demo: { engine: 'visual-shader', variant: 'rembrandt-lighting', labels: ['45° 主光', '暗侧三角'], metric: '雕塑感人像经典光', palette: ['#121016', '#FBBF24'] },
+  },
+  267: {
+    kind: 'visual-style', tags: ['轮廓光', '边缘勾边', '主体剥离'],
+    demo: { engine: 'visual-shader', variant: 'rim-lighting', labels: ['斜后窄光', '剥离暗底'], metric: '发丝与倒角勾边', palette: ['#0E1117', '#60A5FA'] },
+  },
+  268: {
+    kind: 'visual-style', tags: ['有理布光', '实景光源', '真实感'],
+    demo: { engine: 'visual-shader', variant: 'practical-lighting', labels: ['台灯暖源', '窗外冷霓虹'], metric: '消除悬浮棚拍假亮', palette: ['#2563EB', '#F59E0B'] },
+  },
+  269: {
+    kind: 'visual-style', tags: ['黄金时刻', '蓝调时刻', '冷暖撞色'],
+    demo: { engine: 'visual-shader', variant: 'golden-blue-hour', labels: ['低角暖金', '暮色靛蓝'], metric: '日落前后魔法光线', palette: ['#1E3A8A', '#F59E0B'] },
+  },
+  270: {
+    kind: 'visual-style', tags: ['滑动变焦', '希区柯克', '眩晕镜头'],
+    demo: { engine: 'visual-shader', variant: 'dolly-zoom', labels: ['主体大小不变', '背景急拉伸'], metric: '推轨+反向变焦', palette: ['#6D28D9', '#EC4899'] },
+  },
+  271: {
+    kind: 'visual-style', tags: ['移焦', '焦点切换', '视线引导'],
+    demo: { engine: 'visual-shader', variant: 'rack-focus', labels: ['前景锐利', '背景接管'], metric: '单镜头内转移重心', palette: ['#6D28D9', '#0EA5E9'] },
+  },
+  272: {
+    kind: 'visual-style', tags: ['分焦镜', '双焦清晰', '惊悚构图'],
+    demo: { engine: 'visual-shader', variant: 'split-diopter', labels: ['极近特写', '极远人物'], metric: '半片近摄双锐平面', palette: ['#6D28D9', '#F97316'] },
+  },
+  273: {
+    kind: 'visual-style', tags: ['荷兰角', '倾斜构图', '不安张力'],
+    demo: { engine: 'visual-shader', variant: 'dutch-angle', labels: ['倾斜地平线', '15° 失衡'], metric: '传递危机与紧迫感', palette: ['#6D28D9', '#E11D48'] },
+  },
+  274: {
+    kind: 'visual-style', tags: ['甩镜', '急推变焦', '动态模糊'],
+    demo: { engine: 'visual-shader', variant: 'whip-pan', labels: ['高速横摇', '反转急推'], metric: '加速剪辑转场节奏', palette: ['#6D28D9', '#14B8A6'] },
+  },
+  275: {
+    kind: 'visual-style', tags: ['变形宽银幕', '水平眩光', '椭圆散景'],
+    demo: { engine: 'visual-shader', variant: 'anamorphic-lens', labels: ['2.39:1 画幅', '蓝色拉丝'], metric: '电影级宽银幕光学', palette: ['#090D16', '#38BDF8'] },
+  },
+  276: {
+    kind: 'visual-style', tags: ['移轴摄影', '微缩沙盘', '极窄焦面'],
+    demo: { engine: 'visual-shader', variant: 'tilt-shift', labels: ['上下虚化', '窄带锐利'], metric: '真实街景玩具化', palette: ['#6D28D9', '#F59E0B'] },
+  },
+  277: {
+    kind: 'visual-style', tags: ['视觉引导线', '透视汇聚', '空间纵深'],
+    demo: { engine: 'spatial-stage', variant: 'leading-lines', labels: ['走廊边缘', '地面光带', '视觉焦点'], metric: '透视线牵引目光', focusNote: '利用透视线条把观众视线直引至画面核心主体。' },
+  },
+  278: {
+    kind: 'visual-style', tags: ['三分法', '井字构图', '呼吸平衡'],
+    demo: { engine: 'spatial-stage', variant: 'rule-of-thirds', labels: ['左三分线', '交叉焦点', '留白区'], metric: '黄金交点非居中', focusNote: '主体落于井字交点而非死板正中，留出叙事呼吸感。' },
+  },
+  279: {
+    kind: 'visual-style', tags: ['框中框', '自然画框', '景深层次'],
+    demo: { engine: 'spatial-stage', variant: 'frame-in-frame', labels: ['前景门窗', '画内框', '主体聚焦'], metric: '双层画框纵深感', focusNote: '借门窗或前景剪影再套画框，增强窥视与空间层次。' },
+  },
+  280: {
+    kind: 'visual-style', tags: ['变速曲线', '快慢切', '卡点节奏'],
+    demo: { engine: 'timeline-tracks', variant: 'speed-ramp', tracks: ['极速推进 4x', '高光慢放 0.3x', '收尾恢复 1x'], marker: '速度平滑衔接', metric: '高燃节奏杀手锏' },
+  },
+  281: {
+    kind: 'visual-style', tags: ['负空间', '刻意留白', '高级呼吸感'],
+    demo: { engine: 'spatial-stage', variant: 'negative-space', labels: ['紧凑主体', '40% 留白', '文案落点'], metric: '少即是多视觉聚焦', focusNote: '大面积克制空白突出核心主体，并为标题提供天然落脚点。' },
+  },
+
+  // === 282–286：内容创作与增长营销新增 (5) ===
+  282: {
+    kind: 'principle', tags: ['稀缺性', '限时限量', '决策紧迫'],
+    demo: { engine: 'narrative-funnel', variant: 'scarcity', steps: ['真实供给上限', '剩余席位提示', '理性促成决策'], metric: '真实稀缺提升紧迫感', shape: 'funnel' },
+  },
+  283: {
+    kind: 'principle', tags: ['互惠原则', '免费价值', '信任转化'],
+    demo: { engine: 'narrative-funnel', variant: 'reciprocity', steps: ['先送干货工具', '建立专业信任', '自然回馈转化'], metric: '先予后取降阻力', shape: 'loop' },
+  },
+  284: {
+    kind: 'principle', tags: ['诱饵效应', '定价锚点', '套餐设计'],
+    demo: { engine: 'narrative-funnel', variant: 'decoy-effect', steps: ['基础版', '略逊诱饵档', '主推 Pro'], metric: '对比突出主推性价比', shape: 'matrix' },
+  },
+  285: {
+    kind: 'principle', tags: ['锚定效应', '价格基准', '心理参照'],
+    demo: { engine: 'narrative-funnel', variant: 'anchoring-bias', steps: ['高价基准锚', '标准订阅价', '感知超值'], metric: '首见数字定心理价', shape: 'curve' },
+  },
+  286: {
+    kind: 'principle', tags: ['损失厌恶', '痛点量化', '转化文案'],
+    demo: { engine: 'narrative-funnel', variant: 'loss-aversion', steps: ['失去痛感 2×', '获得快感 1×', '行动规避流失'], metric: '量化不行动代价', shape: 'curve' },
+  },
+
+  // === 287–297：产品设计与文档规范新增 (11) ===
+  287: {
+    kind: 'pattern', tags: ['JTBD', '待办任务', '用户场景'],
+    demo: { engine: 'narrative-funnel', variant: 'jtbd', steps: ['触发情境', '核心待办任务', '理想结果'], metric: '聚焦任务而非堆功能', shape: 'loop' },
+  },
+  288: {
+    kind: 'pattern', tags: ['卡诺模型', '需求分类', '优先级'],
+    demo: { engine: 'narrative-funnel', variant: 'kano-model', steps: ['基本型底线', '期望型加分', '兴奋型惊喜'], metric: '科学排定需求路线', shape: 'curve' },
+  },
+  289: {
+    kind: 'principle', tags: ['成功之坑', '最佳实践', 'API 设计'],
+    demo: { engine: 'ui-compare', variant: 'pit-of-success', beforeTitle: '默认参数易漏超时与重试', afterTitle: '顺手默认即安全最佳实践', beforeDetail: '新手照搬示例立刻踩进生产坑', afterDetail: '想写错反而需要刻意绕道覆盖', metric: '默认引导正确路径' },
+  },
+  290: {
+    kind: 'pattern', tags: ['逃生舱口', '高阶直通', '可扩展'],
+    demo: { engine: 'ui-compare', variant: 'escape-hatch', beforeTitle: '封死在可视化面板无法定制', afterTitle: '极简界面旁保留原始代码入口', beforeDetail: '高级需求卡在能力边界干瞪眼', afterDetail: '新手易上手且高手不封顶', metric: '兼顾极简与自由' },
+  },
+  291: {
+    kind: 'principle', tags: ['低门槛高上限', '工具设计', '成长曲线'],
+    demo: { engine: 'narrative-funnel', variant: 'low-floor-high-ceiling', steps: ['3 分钟出作品', '渐进解锁参数', '专业级复杂成品'], metric: '小白与大师通吃', shape: 'pyramid' },
+  },
+  292: {
+    kind: 'verification', tags: ['微小割手感', '体验毛刺', '打磨清单'],
+    demo: { engine: 'ui-compare', variant: 'paper-cuts', beforeTitle: '12 处零碎弹窗遮挡与丢失焦点', afterTitle: '逐条清扫毛刺手感顺滑统一', beforeDetail: '单个无害但天天遇到极其磨人', afterDetail: '清光小瑕疵最能赢得真实口碑', metric: '零碎痛点专项清零' },
+  },
+  293: {
+    kind: 'verification', tags: ['摩擦日志', '走查体检', '新手视角'],
+    demo: { engine: 'test-probe', variant: 'friction-log', stages: ['零基础启动', '记录犹豫卡点', '定位并修平'], goodLabel: '真实还原每处卡顿', badLabel: '靠团队熟手脑补顺畅', metric: '最高效体验体检' },
+  },
+  294: {
+    kind: 'principle', tags: ['首次价值', 'Aha 时刻', '留存激活'],
+    demo: { engine: 'narrative-funnel', variant: 'time-to-value', steps: ['去掉冗长问卷', '内置示例数据', '30 秒跑出高光'], metric: '极限压缩价值到达', shape: 'curve' },
+  },
+  295: {
+    kind: 'principle', tags: ['微文案', '动词前置', '按钮清晰'],
+    demo: { engine: 'ui-compare', variant: 'microcopy-verbs', beforeTitle: '含糊按钮“确定 / 好的”', afterTitle: '动词+宾语“导出 PDF”', beforeDetail: '用户不确定点完会发生什么', afterDetail: '一眼明确动作对象与预期结果', metric: '动词前置零歧义' },
+  },
+  296: {
+    kind: 'principle', tags: ['默认配置', '开箱即用', '减负设计'],
+    demo: { engine: 'ui-compare', variant: 'sensible-defaults', beforeTitle: '先弹 24 个开关让用户手调', afterTitle: '预配最安全常用默认直接可用', beforeDetail: '90% 用户根本不会去研究参数', afterDetail: '零配置跑出高质量首版结果', metric: '开箱即享最佳默认' },
+  },
+  297: {
+    kind: 'verification', tags: ['内部自用', '吃狗粮', '实战打磨'],
+    demo: { engine: 'test-probe', variant: 'dogfooding', stages: ['高频真实场景', '亲身痛感毛刺', '当日迭代修复'], goodLabel: '上线前暴露真别扭', badLabel: '只跑 Demo 演示路径', metric: '实战驱动体验打磨' },
+  },
+
+  // === 298–299：音频与声音设计新增 (2) ===
+  298: {
+    kind: 'mechanism', tags: ['拟音艺术', '动作音效', '临场感'],
+    demo: { engine: 'audio-wave', variant: 'foley', channels: ['脚步碎石', '衣料摩擦', '机械回弹'], metric: '消除无声塑料感', note: '为细微物理动作录制精准同步音效，拉满画面触感与临场真实度' },
+  },
+  299: {
+    kind: 'mechanism', tags: ['叙事内声源', '空间衰减', '沉浸声景'],
+    demo: { engine: 'audio-wave', variant: 'diegetic-audio', channels: ['黑胶唱片机', '靠近变清晰', '远离自然衰减'], metric: '声源来自画面内部', note: '声音附着于场景内的真实发声体，随镜头距离实时变化音量与质感' },
   },
 };

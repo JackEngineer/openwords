@@ -354,5 +354,302 @@
       "marker": "Non-blocking",
       "metric": "Low INP latency"
     }
+  },
+  "bento-grid": {
+    "summary": "An asymmetric grid of rounded modular cards inspired by bento boxes and product keynotes, great for high-density feature showcases.",
+    "promptExample": "Redesign the features section as a bento grid with one 2×2 hero card and balanced 1×1 and 2×1 supporting tiles.",
+    "tags": [
+      "Bento grid",
+      "Modular cards",
+      "Asymmetry"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "bento-grid",
+      "labels": [
+        "2×2 hero card",
+        "1×1 support"
+      ],
+      "metric": "Dense yet calm showcase",
+      "palette": [
+        "#9A3412",
+        "#EA580C"
+      ]
+    }
+  },
+  "spring-physics": {
+    "summary": "Driving motion with stiffness, damping, and mass rather than fixed easing durations for tactile, naturally interruptible feel.",
+    "promptExample": "Replace fixed duration ease-in-out transitions on dialogs and cards with damped spring physics without excessive bounce.",
+    "tags": [
+      "Spring physics",
+      "Damping",
+      "Interruptible"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "spring-physics",
+      "labels": [
+        "Start",
+        "Overshoot",
+        "Damp",
+        "Rest"
+      ],
+      "metric": "Spring motion curve",
+      "beforeLabel": "Rigid fixed-duration ease",
+      "afterLabel": "Damped velocity-aware settle"
+    }
+  },
+  "kinetic-typography": {
+    "summary": "Treating typography itself as the animated hero through scale, masking, weight shifts, and rhythmic pacing.",
+    "promptExample": "Use kinetic typography on the launch hero to sequence core value statements along the scroll rhythm.",
+    "tags": [
+      "Kinetic type",
+      "Hero motion",
+      "Tension"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "kinetic-type",
+      "labels": [
+        "Scale · Shift",
+        "Rhythmic pacing"
+      ],
+      "metric": "Type as visual hero",
+      "palette": [
+        "#9A3412",
+        "#F97316"
+      ]
+    }
+  },
+  "squircles-corner-smoothing": {
+    "summary": "Curvature-continuous Apple-style rounded corners (G2 smoothing) that blend into straight edges far more smoothly than circular arcs.",
+    "promptExample": "Style app icons and flagship cards with squircles (corner smoothing) instead of plain geometric border-radius.",
+    "tags": [
+      "Squircles",
+      "G2 continuity",
+      "Corner craft"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "squircles",
+      "labels": [
+        "Plain arc",
+        "Smooth G2"
+      ],
+      "metric": "Hardware-grade corners",
+      "palette": [
+        "#9A3412",
+        "#C2410C"
+      ]
+    }
+  },
+  "container-queries": {
+    "summary": "Adapting component layout to its parent container width (@container) instead of viewport width so widgets fit sidebars and main columns alike.",
+    "promptExample": "Convert this card to CSS container queries so it stacks in narrow sidebars and switches to row layout in wide panes.",
+    "tags": [
+      "Container query",
+      "@container",
+      "Adaptive UI"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "container-queries",
+      "labels": [
+        "Sidebar stack",
+        "Main row"
+      ],
+      "metric": "Responds to parent width",
+      "palette": [
+        "#9A3412",
+        "#0E7490"
+      ]
+    }
+  },
+  "fluid-typography-and-spacing": {
+    "summary": "Using CSS clamp() to scale type and spacing continuously across viewport sizes without jarring breakpoint jumps.",
+    "promptExample": "Switch display headings and section padding to CSS clamp() for smooth fluid typography & spacing from mobile to 4K.",
+    "tags": [
+      "Fluid type",
+      "clamp()",
+      "Smooth scale"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "fluid-type",
+      "labels": [
+        "No jump cuts",
+        "clamp() ramp"
+      ],
+      "metric": "Mobile to 4K glide",
+      "palette": [
+        "#9A3412",
+        "#D97706"
+      ]
+    }
+  },
+  "layout-shift-cls": {
+    "summary": "Unexpectedly shifting page content caused by late-loading images or fonts; cured by reserving aspect-ratio boxes and fallback metrics.",
+    "promptExample": "Eliminate homepage CLS by declaring aspect-ratio on images, reserving async slot heights, and tuning font fallbacks.",
+    "tags": [
+      "Layout shift",
+      "CLS",
+      "Web Vitals"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "layout-shift",
+      "beforeTitle": "Late image pushes content downward",
+      "afterTitle": "Reserves aspect-ratio slot upfront",
+      "beforeDetail": "Clicks miss when buttons jump mid-tap",
+      "afterDetail": "Steady layout preserves Web Vitals",
+      "metric": "CLS ≈ 0 stability"
+    }
+  },
+  "scrims-overlays": {
+    "summary": "A soft translucent dark gradient layer tucked behind white overlay text on photos to preserve atmosphere and legible contrast.",
+    "promptExample": "Add a subtle bottom 60% gradient scrim beneath hero copy so white titles pass WCAG AA over any photograph.",
+    "tags": [
+      "Scrim",
+      "Overlay",
+      "Contrast"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "scrims",
+      "labels": [
+        "Soft gradient",
+        "WCAG AA"
+      ],
+      "metric": "Crisp type over busy photos",
+      "palette": [
+        "#1E293B",
+        "#EA580C"
+      ]
+    }
+  },
+  "shared-element-transitions": {
+    "summary": "Morphing shared cover images and titles smoothly from list cards into detail pages (View Transitions API) to preserve spatial continuity.",
+    "promptExample": "Use View Transitions API or layoutId for shared element transitions between the gallery grid and detail view.",
+    "tags": [
+      "Shared element",
+      "View Transitions",
+      "Continuity"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "shared-element",
+      "tracks": [
+        "Cover morph",
+        "Title glide",
+        "Detail reveal"
+      ],
+      "marker": "Seamless handoff",
+      "metric": "No jarring hard cut"
+    }
+  },
+  "scroll-linked-animation": {
+    "summary": "Binding animation progress directly to scroll position (rather than fire-once triggers) for crisp, reversible storytelling.",
+    "promptExample": "Build a scroll-linked animation with CSS scroll-timeline so product layers expand smoothly as the user scrolls.",
+    "tags": [
+      "Scroll-linked",
+      "scroll-timeline",
+      "Story motion"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "scroll-linked",
+      "tracks": [
+        "Scroll ratio",
+        "Layer spread",
+        "Copy reveal"
+      ],
+      "marker": "Scrubbed by scroll",
+      "metric": "Direct user pacing"
+    }
+  },
+  "stale-while-revalidate-swr": {
+    "summary": "Rendering cached stale data instantly on visit to eliminate blank loading screens while fetching fresh updates silently in the background.",
+    "promptExample": "Adopt stale-while-revalidate caching on list endpoints so repeat visits render instantly and sync silently.",
+    "tags": [
+      "SWR cache",
+      "Instant load",
+      "Bg sync"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "swr",
+      "nodes": [
+        "UI view",
+        "Local cache",
+        "Origin API"
+      ],
+      "edgeLabel": "Show then sync",
+      "metric": "Zero repeat blanking"
+    }
+  },
+  "prefetch-on-intent": {
+    "summary": "Preloading the next page's data or bundle during the 100–300ms hover or touch-start window before click completion for instant transitions.",
+    "promptExample": "Add prefetch on intent for primary cards: begin loading detail payloads after 80ms of hover for instant navigation.",
+    "tags": [
+      "Prefetch",
+      "Hover warm",
+      "Zero wait"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "prefetch-intent",
+      "nodes": [
+        "Hover cue",
+        "Preload fetch",
+        "Instant swap"
+      ],
+      "edgeLabel": "Pre-click warm",
+      "metric": "80ms hover prefetch"
+    }
+  },
+  "design-tokens": {
+    "summary": "Extracting colors, radii, shadows, spacing, and type scales into semantic CSS variables so themes and dark mode update cleanly from one place.",
+    "promptExample": "Define semantic design tokens as CSS variables first and forbid stray hardcoded hex colors or magic pixels in components.",
+    "tags": [
+      "Design tokens",
+      "CSS vars",
+      "Theming"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "design-tokens",
+      "labels": [
+        "Surface",
+        "Border",
+        "Primary"
+      ],
+      "metric": "Token-driven themes",
+      "palette": [
+        "#9A3412",
+        "#2563EB"
+      ]
+    }
+  },
+  "layered-shadows-and-inset-highlights": {
+    "summary": "Combining 2–3 soft diffuse shadow layers with a crisp 1px top inset highlight for believable tactile depth without muddy black blobs.",
+    "promptExample": "Upgrade flat cards with layered shadows and a subtle 1px top inset highlight for crisp depth in dark mode.",
+    "tags": [
+      "Layered shadow",
+      "Inset edge",
+      "Depth"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "layered-shadows",
+      "labels": [
+        "Soft ambient",
+        "1px top edge"
+      ],
+      "metric": "Clean physical depth",
+      "palette": [
+        "#334155",
+        "#9A3412"
+      ]
+    }
   }
 }

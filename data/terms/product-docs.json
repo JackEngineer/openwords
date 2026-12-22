@@ -277,5 +277,340 @@
       "afterDetail": "打开即可筛选试玩并复制提示词",
       "metric": "直达核心价值"
     }
+  },
+  {
+    "id": 287,
+    "slug": "jobs-to-be-done-jtbd",
+    "en": "Jobs-to-be-done (JTBD)",
+    "zh": "待办任务框架",
+    "domain": "product-docs",
+    "kind": "pattern",
+    "summary": "用户买的不是功能本身，而是「雇佣」产品帮自己完成某项具体人生/工作任务；聚焦任务场景可避免陷入功能堆砌。",
+    "promptExample": "别按功能列表写 PRD，先用 Jobs-to-be-done 框架写出用户在什么触发情境下、想完成什么核心任务、最终要什么结果。",
+    "mentions": 1,
+    "authors": [
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+    "tags": [
+      "JTBD",
+      "待办任务",
+      "用户场景"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "jtbd",
+      "steps": [
+        "触发情境",
+        "核心待办任务",
+        "理想结果"
+      ],
+      "metric": "聚焦任务而非堆功能",
+      "shape": "loop"
+    }
+  },
+  {
+    "id": 288,
+    "slug": "kano-model",
+    "en": "Kano model",
+    "zh": "卡诺模型（基本/期望/兴奋型需求）",
+    "domain": "product-docs",
+    "kind": "pattern",
+    "summary": "将需求分为「没有就骂的基本型、越多越好的期望型、出乎意料的兴奋型（Delighter）」，帮助团队科学排优先级。",
+    "promptExample": "用 Kano model 给这份 20 条需求清单分类：先 100% 补齐基本型底线，再挑 1-2 个低成本高惊喜的 delighter 做口碑爆点。",
+    "mentions": 1,
+    "authors": [
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+    "tags": [
+      "卡诺模型",
+      "需求分类",
+      "优先级"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "kano-model",
+      "steps": [
+        "基本型底线",
+        "期望型加分",
+        "兴奋型惊喜"
+      ],
+      "metric": "科学排定需求路线",
+      "shape": "curve"
+    }
+  },
+  {
+    "id": 289,
+    "slug": "pit-of-success",
+    "en": "Pit of success",
+    "zh": "成功之坑设计",
+    "domain": "product-docs",
+    "kind": "principle",
+    "summary": "好的框架或产品设计应让用户「顺手默认走的路就是最佳实践」，想要用错反而需要刻意绕道费劲。",
+    "promptExample": "按 pit of success 原则设计这套 SDK API：默认参数自带安全重试、超时与幂等保护，新手闭眼调用也不会踩坑。",
+    "mentions": 1,
+    "authors": [
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+    "tags": [
+      "成功之坑",
+      "最佳实践",
+      "API 设计"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "pit-of-success",
+      "beforeTitle": "默认参数易漏超时与重试",
+      "afterTitle": "顺手默认即安全最佳实践",
+      "beforeDetail": "新手照搬示例立刻踩进生产坑",
+      "afterDetail": "想写错反而需要刻意绕道覆盖",
+      "metric": "默认引导正确路径"
+    }
+  },
+  {
+    "id": 290,
+    "slug": "escape-hatch",
+    "en": "Escape hatch",
+    "zh": "逃生舱口 / 高阶直通车",
+    "domain": "product-docs",
+    "kind": "pattern",
+    "summary": "在保持默认界面极简好用的同时，为专业用户留出直达底层代码、原始 JSON 或自定义配置的高级入口，避免卡死上限。",
+    "promptExample": "给可视化工作流编辑器留一个 escape hatch：新手拖拉拽就能用，高手点击可一键切到原始 YAML/代码精细微调。",
+    "mentions": 1,
+    "authors": [
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+    "tags": [
+      "逃生舱口",
+      "高阶直通",
+      "可扩展"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "escape-hatch",
+      "beforeTitle": "封死在可视化面板无法定制",
+      "afterTitle": "极简界面旁保留原始代码入口",
+      "beforeDetail": "高级需求卡在能力边界干瞪眼",
+      "afterDetail": "新手易上手且高手不封顶",
+      "metric": "兼顾极简与自由"
+    }
+  },
+  {
+    "id": 291,
+    "slug": "low-floor-high-ceiling",
+    "en": "Low floor, high ceiling",
+    "zh": "低门槛、高上限",
+    "domain": "product-docs",
+    "kind": "principle",
+    "summary": "顶级创作工具与产品的黄金特质：小白 3 分钟就能做出像样作品（低门槛），大师用它也能雕琢出专业级复杂成品（高上限）。",
+    "promptExample": "按 low floor, high ceiling 评估产品设计：首屏一键模板 1 分钟出图，展开高级面板又能精细控制每个参数。",
+    "mentions": 1,
+    "authors": [
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+    "tags": [
+      "低门槛高上限",
+      "工具设计",
+      "成长曲线"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "low-floor-high-ceiling",
+      "steps": [
+        "3 分钟出作品",
+        "渐进解锁参数",
+        "专业级复杂成品"
+      ],
+      "metric": "小白与大师通吃",
+      "shape": "pyramid"
+    }
+  },
+  {
+    "id": 292,
+    "slug": "paper-cuts",
+    "en": "Paper cuts",
+    "zh": "微小割手感 / 体验毛刺",
+    "domain": "product-docs",
+    "kind": "verification",
+    "summary": "单个看微不足道但天天遇到极其烦人的小瑕疵（如弹窗挡住输入框、复制不给提示、刷新丢滚动位置），清光它们最能赢口碑。",
+    "promptExample": "组织一次 paper cuts 专项大扫除：排查焦点丢失、重复弹窗、长文本截断与缺少成功提示等高频小毛刺。",
+    "mentions": 1,
+    "authors": [
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+    "tags": [
+      "微小割手感",
+      "体验毛刺",
+      "打磨清单"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "paper-cuts",
+      "beforeTitle": "12 处零碎弹窗遮挡与丢失焦点",
+      "afterTitle": "逐条清扫毛刺手感顺滑统一",
+      "beforeDetail": "单个无害但天天遇到极其磨人",
+      "afterDetail": "清光小瑕疵最能赢得真实口碑",
+      "metric": "零碎痛点专项清零"
+    }
+  },
+  {
+    "id": 293,
+    "slug": "friction-log",
+    "en": "Friction log",
+    "zh": "摩擦日志",
+    "domain": "product-docs",
+    "kind": "verification",
+    "summary": "像全新小白一样从零跑完核心流程，逐条忠实记录每一个犹豫、卡顿、看不懂文案或意外报错的瞬间，是最高效的体验体检法。",
+    "promptExample": "请以首次使用的真实用户视角模拟走查全流程并输出一份 friction log，标出每处让人停顿疑惑的细节与修改建议。",
+    "mentions": 1,
+    "authors": [
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+    "tags": [
+      "摩擦日志",
+      "走查体检",
+      "新手视角"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "friction-log",
+      "stages": [
+        "零基础启动",
+        "记录犹豫卡点",
+        "定位并修平"
+      ],
+      "goodLabel": "真实还原每处卡顿",
+      "badLabel": "靠团队熟手脑补顺畅",
+      "metric": "最高效体验体检"
+    }
+  },
+  {
+    "id": 294,
+    "slug": "time-to-value-aha-moment",
+    "en": "Time to value (Aha moment)",
+    "zh": "首次价值到达时间",
+    "domain": "product-docs",
+    "kind": "principle",
+    "summary": "新用户从注册到第一次亲身感受到产品核心神奇价值（Aha Moment）所花的时间，越短留存转化越高。",
+    "promptExample": "砍掉注册后的 5 步调查问卷，全力压缩 time to value，让用户进入 30 秒内就用示例数据跑出第一个惊艳结果。",
+    "mentions": 1,
+    "authors": [
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+    "tags": [
+      "首次价值",
+      "Aha 时刻",
+      "留存激活"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "time-to-value",
+      "steps": [
+        "去掉冗长问卷",
+        "内置示例数据",
+        "30 秒跑出高光"
+      ],
+      "metric": "极限压缩价值到达",
+      "shape": "curve"
+    }
+  },
+  {
+    "id": 295,
+    "slug": "microcopy-and-verb-first-labels",
+    "en": "Microcopy & verb-first labels",
+    "zh": "微文案与动词前置标签",
+    "domain": "product-docs",
+    "kind": "principle",
+    "summary": "按钮、空状态、报错与提示里的只言片语决定清晰度；按钮文案用「动词+宾语」（如「导出 PDF」）永远比含糊的「确定/好的」强十倍。",
+    "promptExample": "全站审计 microcopy：把所有模糊的「确定/提交/取消」改成明确的 verb-first labels（如「保存草稿」「放弃更改」）。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "微文案",
+      "动词前置",
+      "按钮清晰"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "microcopy-verbs",
+      "beforeTitle": "含糊按钮“确定 / 好的”",
+      "afterTitle": "动词+宾语“导出 PDF”",
+      "beforeDetail": "用户不确定点完会发生什么",
+      "afterDetail": "一眼明确动作对象与预期结果",
+      "metric": "动词前置零歧义"
+    }
+  },
+  {
+    "id": 296,
+    "slug": "sensible-defaults",
+    "en": "Sensible defaults",
+    "zh": "体贴的默认配置",
+    "domain": "product-docs",
+    "kind": "principle",
+    "summary": "90% 的用户不会去改默认设置；把最安全、最常用、最省心的选项预先配好，让用户开箱即用无需研究参数表。",
+    "promptExample": "给这套配置页设定 sensible defaults：自动识别用户时区、语言与常用视图，不填任何高级选项也能直接跑出高质量结果。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "默认配置",
+      "开箱即用",
+      "减负设计"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "sensible-defaults",
+      "beforeTitle": "先弹 24 个开关让用户手调",
+      "afterTitle": "预配最安全常用默认直接可用",
+      "beforeDetail": "90% 用户根本不会去研究参数",
+      "afterDetail": "零配置跑出高质量首版结果",
+      "metric": "开箱即享最佳默认"
+    }
+  },
+  {
+    "id": 297,
+    "slug": "dogfooding",
+    "en": "Dogfooding",
+    "zh": "内部自用打磨（吃自己的狗粮）",
+    "domain": "product-docs",
+    "kind": "verification",
+    "summary": "团队在日常真实工作里高频重度使用自己做的产品，第一时间亲身痛感所有性能卡顿与体验毛刺并快速修复。",
+    "promptExample": "上线前先按 dogfooding 流程用真实高强度业务场景跑满三天，把自用过程中暴露的所有别扭交互一次性修平。",
+    "mentions": 1,
+    "authors": [
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+    "tags": [
+      "内部自用",
+      "吃狗粮",
+      "实战打磨"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "dogfooding",
+      "stages": [
+        "高频真实场景",
+        "亲身痛感毛刺",
+        "当日迭代修复"
+      ],
+      "goodLabel": "上线前暴露真别扭",
+      "badLabel": "只跑 Demo 演示路径",
+      "metric": "实战驱动体验打磨"
+    }
   }
 ]

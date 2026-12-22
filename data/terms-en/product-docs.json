@@ -178,5 +178,217 @@
       "afterDetail": "Filter, play, and copy prompts right away",
       "metric": "Straight to core value"
     }
+  },
+  "jobs-to-be-done-jtbd": {
+    "summary": "Customers do not buy features—they hire a product to finish a concrete job in a specific situation. Anchor specs on outcomes.",
+    "promptExample": "Skip feature checklists in the PRD and draft a Jobs-to-be-done view covering trigger, core job, and desired outcome.",
+    "tags": [
+      "JTBD",
+      "User job",
+      "Context"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "jtbd",
+      "steps": [
+        "Trigger moment",
+        "Job to be done",
+        "Target outcome"
+      ],
+      "metric": "Outcomes over feature bloat",
+      "shape": "loop"
+    }
+  },
+  "kano-model": {
+    "summary": "Sorting requirements into Must-haves (expected baseline), Performance (more is better), and Delighters (unexpected wins) to prioritize.",
+    "promptExample": "Classify these 20 backlog items with the Kano model: cover all Must-haves first, then pick two low-cost Delighters.",
+    "tags": [
+      "Kano model",
+      "Backlog",
+      "Priority"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "kano-model",
+      "steps": [
+        "Must-have base",
+        "Linear gains",
+        "Delighters"
+      ],
+      "metric": "Balanced roadmap order",
+      "shape": "curve"
+    }
+  },
+  "pit-of-success": {
+    "summary": "Designing APIs and defaults so the easiest effortless path leads straight into best practices—misuse takes deliberate effort.",
+    "promptExample": "Shape this SDK around a pit of success: ship safe retries, timeouts, and idempotency enabled by default.",
+    "tags": [
+      "Pit of success",
+      "Safe default",
+      "API design"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "pit-of-success",
+      "beforeTitle": "Defaults omit timeouts and retries",
+      "afterTitle": "Default path is best practice",
+      "beforeDetail": "Copy-paste snippets fail in prod",
+      "afterDetail": "Misuse requires explicit override",
+      "metric": "Default guides right way"
+    }
+  },
+  "escape-hatch": {
+    "summary": "Keeping the default UI effortless while leaving an advanced doorway straight to raw JSON, YAML, or code so experts never hit a wall.",
+    "promptExample": "Give the visual flow builder an escape hatch so experts can drop directly into raw YAML for fine-grained edits.",
+    "tags": [
+      "Escape hatch",
+      "Power users",
+      "Flexibility"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "escape-hatch",
+      "beforeTitle": "Locked inside rigid visual panel",
+      "afterTitle": "Clean UI + raw code doorway",
+      "beforeDetail": "Power workflows hit a hard ceiling",
+      "afterDetail": "Easy start without capping pros",
+      "metric": "Simple yet open"
+    }
+  },
+  "low-floor-high-ceiling": {
+    "summary": "Signature trait of great tools: beginners ship a solid result in 3 minutes (low floor) while experts craft complex mastery (high ceiling).",
+    "promptExample": "Evaluate the editor for low floor, high ceiling: one-click templates upfront, fine-grained controls when expanded.",
+    "tags": [
+      "Low floor",
+      "High ceiling",
+      "Tool design"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "low-floor-high-ceiling",
+      "steps": [
+        "3-min first win",
+        "Progressive depth",
+        "Pro mastery"
+      ],
+      "metric": "Welcomes pros & novices",
+      "shape": "pyramid"
+    }
+  },
+  "paper-cuts": {
+    "summary": "Tiny recurring annoyances (covered inputs, missing copy toast, lost scroll) that seem minor individually but ruin daily craft.",
+    "promptExample": "Run a paper cuts sprint to eliminate lost focus, missing confirmations, awkward truncations, and flaky modals.",
+    "tags": [
+      "Paper cuts",
+      "Daily friction",
+      "Polish"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "paper-cuts",
+      "beforeTitle": "12 tiny focus & popup bugs",
+      "afterTitle": "Zero nagging daily rough edges",
+      "beforeDetail": "Harmless alone, grating every day",
+      "afterDetail": "Fixing small cuts earns real love",
+      "metric": "Polish sprint sweep"
+    }
+  },
+  "friction-log": {
+    "summary": "Walking through a core flow like a brand-new user and logging every hesitation, confusing label, or stall to spot real friction fast.",
+    "promptExample": "Run the onboarding flow as a first-time user and write a friction log flagging every pause or unclear label.",
+    "tags": [
+      "Friction log",
+      "UX audit",
+      "Fresh eyes"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "friction-log",
+      "stages": [
+        "Start fresh",
+        "Log pauses",
+        "Fix blockers"
+      ],
+      "goodLabel": "Catches real stumbles",
+      "badLabel": "Blind insider guesses",
+      "metric": "Fastest UX checkup"
+    }
+  },
+  "time-to-value-aha-moment": {
+    "summary": "Elapsed time from signup until a new user experiences the product's core Aha moment—shorter paths drive stronger retention.",
+    "promptExample": "Cut the 5-step survey to shrink time to value so users hit a real interactive result in under 30 seconds.",
+    "tags": [
+      "Time to value",
+      "Aha moment",
+      "Activation"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "time-to-value",
+      "steps": [
+        "Drop long forms",
+        "Preload sample",
+        "Aha in 30s"
+      ],
+      "metric": "Compress path to Aha",
+      "shape": "curve"
+    }
+  },
+  "microcopy-and-verb-first-labels": {
+    "summary": "Short button, empty-state, and error copy drives clarity—verb-first labels (Export PDF) always beat vague OK or Confirm.",
+    "promptExample": "Audit microcopy across dialogs and replace vague OK/Submit buttons with verb-first labels like Save draft or Discard.",
+    "tags": [
+      "Microcopy",
+      "Verb-first",
+      "Clear CTA"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "microcopy-verbs",
+      "beforeTitle": "Vague button \"OK / Confirm\"",
+      "afterTitle": "Verb + noun \"Export PDF\"",
+      "beforeDetail": "Unclear what clicking will trigger",
+      "afterDetail": "Exact action and outcome stated",
+      "metric": "Verb-first clarity"
+    }
+  },
+  "sensible-defaults": {
+    "summary": "Since 90% of users leave settings untouched, pre-configure the safest, most helpful defaults so everything works well out of the box.",
+    "promptExample": "Set sensible defaults for timezone, locale, and layout so zero configuration still produces great results.",
+    "tags": [
+      "Defaults",
+      "Out of box",
+      "Less setup"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "sensible-defaults",
+      "beforeTitle": "24 switches before first run",
+      "afterTitle": "Safe presets ready immediately",
+      "beforeDetail": "Most users never study config flags",
+      "afterDetail": "Strong output with zero tuning",
+      "metric": "Ready out of box"
+    }
+  },
+  "dogfooding": {
+    "summary": "Using your own product intensely in real daily work so the team personally feels every lag, paper cut, and awkward flow first.",
+    "promptExample": "Dogfood the release on live internal workflows for three days before launch and fix every rough edge exposed.",
+    "tags": [
+      "Dogfooding",
+      "Real usage",
+      "QA loop"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "dogfooding",
+      "stages": [
+        "Daily real use",
+        "Feel rough edge",
+        "Fix same day"
+      ],
+      "goodLabel": "Exposes true friction",
+      "badLabel": "Happy-path demo only",
+      "metric": "Battle-tested craft"
+    }
   }
 }

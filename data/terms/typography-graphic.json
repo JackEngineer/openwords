@@ -1,0 +1,470 @@
+[
+  {
+    "id": 185,
+    "slug": "kerning",
+    "en": "Kerning",
+    "zh": "字偶距调整",
+    "domain": "typography-graphic",
+    "kind": "visual-style",
+    "summary": "针对特定相邻字母组合（如 AV、To）单独微调间距，消除视觉疏密不均，大标题与 Logo 必备工艺。",
+    "promptExample": "Hero 超大标题和 Logo 启用光学 kerning 并微调紧字距，消除大字号下字母间距松散的廉价感。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@sharmavaishal10"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "字偶距",
+      "标题工艺",
+      "微调间距"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "kerning",
+      "labels": [
+        "AV 光学配平",
+        "消除空隙"
+      ],
+      "metric": "Logo 与大标题精修",
+      "palette": [
+        "#BE185D",
+        "#9D174D"
+      ]
+    }
+  },
+  {
+    "id": 186,
+    "slug": "tracking-letter-spacing",
+    "en": "Tracking / letter-spacing",
+    "zh": "字距 / 字符间距",
+    "domain": "typography-graphic",
+    "kind": "visual-style",
+    "summary": "对整段或整行文字均匀增减字符间距：大写眉标需放宽字距显精致，大号展示标题宜略微收紧显紧凑。",
+    "promptExample": "全大写小号分类标签增加 +0.08em 的 tracking，主标题使用 -0.025em 紧字距提升现代感。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@sharmavaishal10"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "字距",
+      "眉标排版",
+      "视觉密度"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "tracking",
+      "labels": [
+        "大写放宽",
+        "标题收紧"
+      ],
+      "metric": "+0.08em / -0.025em",
+      "palette": [
+        "#BE185D",
+        "#DB2777"
+      ]
+    }
+  },
+  {
+    "id": 187,
+    "slug": "leading-line-height",
+    "en": "Leading / line-height",
+    "zh": "行距 / 行高",
+    "domain": "typography-graphic",
+    "kind": "visual-style",
+    "summary": "相邻两行文字基线之间的垂直距离：正文行高通常 1.5-1.7 保证易读，大标题行高收紧至 1.05-1.2 显凝聚力。",
+    "promptExample": "规范全站 leading：正文行高 1.65 保证长文呼吸感，大号 H1 标题行高收紧至 1.1。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@sharmavaishal10"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "行距",
+      "行高",
+      "易读性"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "leading",
+      "labels": [
+        "正文 1.65",
+        "标题 1.1"
+      ],
+      "metric": "基线呼吸节奏",
+      "palette": [
+        "#BE185D",
+        "#9D174D"
+      ]
+    }
+  },
+  {
+    "id": 188,
+    "slug": "type-scale",
+    "en": "Type scale",
+    "zh": "字阶 / 字体比例尺",
+    "domain": "typography-graphic",
+    "kind": "pattern",
+    "summary": "按固定数学比率（如 1.25 大三度或 1.333 完四度）定义从注释到主标题的字号阶梯，让层级和谐统一。",
+    "promptExample": "按 1.25 modular type scale 重构整站字号体系，彻底清理散落各处的随意 px 字号。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "字阶",
+      "比例尺",
+      "字体层级"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "type-scale",
+      "labels": [
+        "1.25 大三度",
+        "统一阶梯"
+      ],
+      "metric": "告别随意 px 字号",
+      "palette": [
+        "#BE185D",
+        "#F43F5E"
+      ]
+    }
+  },
+  {
+    "id": 189,
+    "slug": "measure-line-length",
+    "en": "Measure / line length",
+    "zh": "行宽 / 单行字符数",
+    "domain": "typography-graphic",
+    "kind": "principle",
+    "summary": "一段正文每行的最佳阅读宽度（英文约 45-75 字符，中文约 28-40 字），过宽会导致换行迷失视线。",
+    "promptExample": "限制文章正文容器的 measure 为 max-w-[65ch]，确保大屏下阅读视线轻松不疲劳。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "行宽",
+      "阅读舒适",
+      "65ch"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "measure",
+      "labels": [
+        "45-75 字符",
+        "防视线迷失"
+      ],
+      "metric": "max-w-[65ch]",
+      "palette": [
+        "#BE185D",
+        "#9D174D"
+      ]
+    }
+  },
+  {
+    "id": 190,
+    "slug": "tabular-numerals-tabular-nums",
+    "en": "Tabular numerals (tabular-nums)",
+    "zh": "等宽数字",
+    "domain": "typography-graphic",
+    "kind": "mechanism",
+    "summary": "让 0-9 每个数字占据完全相同宽度，倒计时、股价、表格金额动态跳动时数字不再左右抖动错位。",
+    "promptExample": "所有价格、KPI 计数器和倒计时组件加上 CSS font-variant-numeric: tabular-nums，防止数值刷新时跳动。",
+    "mentions": 4,
+    "authors": [
+      "@chris_bgp",
+      "@chenchengpro",
+      "@EXM7777",
+      "@ZhengHaoQVQ"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "等宽数字",
+      "防抖动",
+      "数据表格"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "tabular-nums",
+      "labels": [
+        "比例数字会抖",
+        "tabular-nums 稳"
+      ],
+      "metric": "数字列零横向跳动",
+      "palette": [
+        "#BE185D",
+        "#059669"
+      ]
+    }
+  },
+  {
+    "id": 191,
+    "slug": "optical-sizing",
+    "en": "Optical sizing",
+    "zh": "光学字号适配",
+    "domain": "typography-graphic",
+    "kind": "visual-style",
+    "summary": "可变字体根据显示字号自动调整笔画粗细与字怀开口：小字号更宽厚易读，大标题更锐利优雅。",
+    "promptExample": "引入支持 optical sizing 的可变字体并开启 font-optical-sizing: auto，兼顾小字清晰度与大标题精致度。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "光学字号",
+      "可变字体",
+      "细节清晰"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "optical-sizing",
+      "labels": [
+        "font-optical-sizing: auto",
+        "小字更稳"
+      ],
+      "metric": "按字号自适应笔画",
+      "palette": [
+        "#BE185D",
+        "#9D174D"
+      ]
+    }
+  },
+  {
+    "id": 192,
+    "slug": "variable-fonts",
+    "en": "Variable fonts",
+    "zh": "可变字体",
+    "domain": "typography-graphic",
+    "kind": "mechanism",
+    "summary": "单个字体文件内连续无级调节字重、字宽与倾斜度，减少网络请求同时支持极细腻的排版层级与交互动效。",
+    "promptExample": "用单一 variable font 替换多份静态字重文件，并在悬停导航时用微弱字重过渡替代生硬加粗。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "可变字体",
+      "连续字重",
+      "性能"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "variable-fonts",
+      "labels": [
+        "wght 200-900",
+        "单文件复用"
+      ],
+      "metric": "连续轴调节字重",
+      "palette": [
+        "#BE185D",
+        "#DB2777"
+      ]
+    }
+  },
+  {
+    "id": 193,
+    "slug": "text-wrap-balance-pretty",
+    "en": "Text wrap balance / pretty",
+    "zh": "标题平衡换行与防孤字",
+    "domain": "typography-graphic",
+    "kind": "visual-style",
+    "summary": "CSS 现代排版属性：balance 让多行标题各行长度尽量匀称，pretty 避免段落最后一行只落单一个孤零零的词。",
+    "promptExample": "所有标题加上 text-wrap: balance，正文段落加上 text-wrap: pretty，消灭难看的最后一行孤字。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "平衡换行",
+      "防孤字",
+      "CSS 排版"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "text-wrap-balance",
+      "labels": [
+        "balance",
+        "pretty"
+      ],
+      "metric": "消除单字落单末行",
+      "palette": [
+        "#BE185D",
+        "#059669"
+      ]
+    }
+  },
+  {
+    "id": 194,
+    "slug": "widows-and-orphans",
+    "en": "Widows and orphans",
+    "zh": "寡行与孤行",
+    "domain": "typography-graphic",
+    "kind": "principle",
+    "summary": "段落首行孤零零留在页底（孤行）或末行单独落在下一页顶（寡行），是长文与 PDF 排版最常见的瑕疵。",
+    "promptExample": "在长文打印和 PDF 导出样式中设置 widows: 3; orphans: 3，避免分页处出现难看的单行文字。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "寡行孤行",
+      "分页排版",
+      "长文精修"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "widows-orphans",
+      "labels": [
+        "分页防断裂",
+        "widows: 3"
+      ],
+      "metric": "PDF 与长文规范",
+      "palette": [
+        "#BE185D",
+        "#9D174D"
+      ]
+    }
+  },
+  {
+    "id": 195,
+    "slug": "oklch-perceptual-color",
+    "en": "OKLCH perceptual color",
+    "zh": "OKLCH 感知均匀色彩空间",
+    "domain": "typography-graphic",
+    "kind": "visual-style",
+    "summary": "按人眼真实亮度感知设计的现代色彩空间，切换色相时明度与对比度保持严格一致，告别 HSL 黄亮蓝暗的坑。",
+    "promptExample": "用 OKLCH 色彩空间生成整套品牌色板和语义 Token，确保不同色相的标签和按钮在暗色模式下亮度一致。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "OKLCH",
+      "色彩空间",
+      "亮度一致"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "oklch-color",
+      "labels": [
+        "感知均匀",
+        "明度锁定"
+      ],
+      "metric": "切色相不失对比度",
+      "palette": [
+        "#BE185D",
+        "#0284C7"
+      ]
+    }
+  },
+  {
+    "id": 196,
+    "slug": "60-30-10-color-rule",
+    "en": "60-30-10 color rule",
+    "zh": "60-30-10 配色黄金法则",
+    "domain": "typography-graphic",
+    "kind": "principle",
+    "summary": "60% 主背景中性色、30% 辅助表面/文字色、10% 高饱和点缀色用于主操作，让界面克制、聚焦且不杂乱。",
+    "promptExample": "按 60-30-10 color rule 重构页面配色：60% 暖白底色、30% 深灰层级、仅 10% 品牌主色留给核心 CTA。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "配色法则",
+      "视觉克制",
+      "色彩比例"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "color-rule-603010",
+      "labels": [
+        "主背景 60%",
+        "点缀 10%"
+      ],
+      "metric": "黄金占比控噪",
+      "palette": [
+        "#334155",
+        "#BE185D"
+      ]
+    }
+  },
+  {
+    "id": 197,
+    "slug": "tinted-neutrals",
+    "en": "Tinted neutrals",
+    "zh": "微染色中性灰",
+    "domain": "typography-graphic",
+    "kind": "visual-style",
+    "summary": "不在界面中使用冰冷死板的纯灰（#888），而是在灰阶中混入极微量品牌色相（暖灰或冷靛灰），瞬间显高级。",
+    "promptExample": "把纯黑纯灰全部替换成带微量冷蓝倾向的 tinted neutrals 中性色阶，让页面质感更柔和统一。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "微染灰",
+      "中性色",
+      "高级质感"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "tinted-neutrals",
+      "labels": [
+        "纯灰生硬",
+        "混入色相"
+      ],
+      "metric": "温润统一灰阶",
+      "palette": [
+        "#475569",
+        "#BE185D"
+      ]
+    }
+  },
+  {
+    "id": 198,
+    "slug": "vertical-rhythm",
+    "en": "Vertical rhythm",
+    "zh": "垂直韵律",
+    "domain": "typography-graphic",
+    "kind": "pattern",
+    "summary": "所有段落间距、标题上下留白与组件高度都对齐同一基准网格步长（如 8pt），让整页排版具备音乐般的秩序感。",
+    "promptExample": "按 8pt 基准网格统一全页 vertical rhythm，规范标题与正文、卡片与模块间的垂直间距比例。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "垂直韵律",
+      "8pt 网格",
+      "间距系统"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "vertical-rhythm",
+      "labels": [
+        "基准步长",
+        "秩序感"
+      ],
+      "metric": "对齐 8pt 垂直基线",
+      "palette": [
+        "#334155",
+        "#BE185D"
+      ]
+    }
+  }
+]

@@ -49,11 +49,11 @@ function main() {
   const lines = [
     '# OpenWords',
     '',
-    '> 开源专业词汇活体图鉴：覆盖 9 大领域、5 种概念类型与 184 个跨领域专业术语，每条均配通俗解释、AI 提问示例与动画演示。',
+    `> 开源专业词汇活体图鉴：覆盖 ${domains.length} 大领域、${kinds.length} 种概念类型与 ${terms.length} 个跨领域专业术语，每条均配通俗解释、AI 提问示例与动画演示。`,
     '',
     '## 开放数据',
     '',
-    '- [完整术语词库 JSON](./terms.json): 包含全部 184 条术语、9 大领域与 5 种概念类型。',
+    `- [完整术语词库 JSON](./terms.json): 包含全部 ${terms.length} 条术语、${domains.length} 大领域与 ${kinds.length} 种概念类型。`,
     '- [GitHub 仓库](https://github.com/JackEngineer/openwords): MIT 协议开源，欢迎提交 PR 增补新词与交互演示。',
     '',
     '## 领域总览',

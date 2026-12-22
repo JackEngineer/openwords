@@ -3,6 +3,9 @@ import type { DemoSpec } from '@/schema/term';
 import type { DemoRenderProps } from '../DemoStage';
 import { DemoControlBar, DemoSwitch } from '../primitives';
 import { pingPong, useDemoProgress, useDemoStep } from '../useDemoClock';
+import { DistributedSystemsTopology } from './DistributedSystemsDemos';
+import { SecurityGuardVisual } from './SecurityAndGrowthDemos';
+import { TimelineExtendedTrackBar } from './VisualCinemaExtendedDemos';
 
 export { VisualShaderEngine } from './VisualShaderEngine';
 
@@ -27,6 +30,11 @@ export function TimelineTracksEngine({
 
   const renderTrackBar = (i: number) => {
     switch (spec.variant) {
+      case 'shared-element':
+      case 'scroll-linked':
+      case 'speed-ramp':
+        return <TimelineExtendedTrackBar spec={spec} accent={accent} i={i} playing={playing} cycle={cycle} />;
+
       case 'jump-cut':
         if (i === 0) {
           return (
@@ -199,6 +207,31 @@ export function NetworkFlowEngine({
 
   const renderTopology = () => {
     switch (spec.variant) {
+      case 'swr':
+      case 'prefetch-intent':
+      case 'backpressure':
+      case 'circuit-breaker':
+      case 'bulkhead':
+      case 'outbox':
+      case 'saga':
+      case 'dlq':
+      case 'consistent-hashing':
+      case 'crdts':
+      case 'delivery-semantics':
+      case 'sharding-partitioning':
+      case 'canary-deploy':
+      case 'cqrs':
+      case 'rate-limit-bucket':
+        return (
+          <DistributedSystemsTopology
+            spec={spec}
+            accent={accent}
+            playing={playing}
+            cycle={cycle}
+            isDetail={isDetail}
+          />
+        );
+
       case 'query-fanout':
       case 'single-source':
       case 'routing':
@@ -423,6 +456,30 @@ export function StateGuardEngine({
 
   const renderSpecialVisual = () => {
     switch (spec.variant) {
+      case 'occ':
+      case 'pessimistic-lock':
+      case 'distributed-lock':
+      case 'write-skew':
+      case 'zero-trust':
+      case 'defense-in-depth':
+      case 'threat-modeling':
+      case 'least-privilege':
+      case 'rbac':
+      case 'xss-guard':
+      case 'csrf-guard':
+      case 'ssrf-guard':
+      case 'sql-injection-guard':
+      case 'secrets-management':
+        return (
+          <SecurityGuardVisual
+            spec={spec}
+            accent={accent}
+            current={current}
+            playing={playing}
+            cycle={cycle}
+          />
+        );
+
       case 'trifecta':
         return (
           <svg viewBox="0 0 240 68" className="w-full h-[64px]" aria-hidden="true">

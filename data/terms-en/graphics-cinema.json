@@ -327,5 +327,369 @@
       "marker": "Overlay shot",
       "metric": "Dense yet engaging"
     }
+  },
+  "chiaroscuro": {
+    "summary": "High-contrast theatrical lighting from Renaissance painting and film noir pitting deep shadow against sharp warm highlights.",
+    "promptExample": "Light the portrait with chiaroscuro: half the face bathed in warm key light while the other melts into deep shadow.",
+    "tags": [
+      "Chiaroscuro",
+      "High contrast",
+      "Noir light"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "chiaroscuro",
+      "labels": [
+        "High contrast",
+        "Noir mood"
+      ],
+      "metric": "12:1 dramatic ratio",
+      "palette": [
+        "#0B090E",
+        "#F59E0B"
+      ]
+    }
+  },
+  "rembrandt-lighting": {
+    "summary": "Classic 45° key light sculpting a signature inverted triangle of brightness beneath the eye on the shadowed cheek.",
+    "promptExample": "Use Rembrandt lighting on the 3D portrait to cast a soft triangle highlight on the shadow cheek for sculptural depth.",
+    "tags": [
+      "Rembrandt",
+      "Triangle light",
+      "Portrait"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "rembrandt-lighting",
+      "labels": [
+        "45° key",
+        "Cheek triangle"
+      ],
+      "metric": "Classic portrait key",
+      "palette": [
+        "#121016",
+        "#FBBF24"
+      ]
+    }
+  },
+  "rim-lighting": {
+    "summary": "A narrow rear-side light tracing hair, shoulders, or product bevels to cleanly separate the subject from dark backgrounds.",
+    "promptExample": "Add cool subtle rim lighting to the dark studio render to trace metallic edges and lift the product off the backdrop.",
+    "tags": [
+      "Rim light",
+      "Edge halo",
+      "Separation"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "rim-lighting",
+      "labels": [
+        "Back narrow key",
+        "Lifts off dark"
+      ],
+      "metric": "Crisp edge separation",
+      "palette": [
+        "#0E1117",
+        "#60A5FA"
+      ]
+    }
+  },
+  "motivated-practical-lighting": {
+    "summary": "Ensuring every light in the frame traces back to a plausible on-screen source (lamp, neon sign, window) instead of floating studio fill.",
+    "promptExample": "Light the night room with motivated practical lighting using only a warm desk lamp and cool window neon.",
+    "tags": [
+      "Practical light",
+      "Motivated",
+      "Realism"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "practical-lighting",
+      "labels": [
+        "Warm desk lamp",
+        "Cool neon"
+      ],
+      "metric": "Zero fake studio fill",
+      "palette": [
+        "#2563EB",
+        "#F59E0B"
+      ]
+    }
+  },
+  "golden-hour-blue-hour": {
+    "summary": "Low warm amber sun just after sunrise/before sunset (golden hour) and indigo dusk contrasting warm practicals (blue hour).",
+    "promptExample": "Shoot exteriors during golden hour low amber sidelight or blue hour indigo dusk with warm glowing interiors.",
+    "tags": [
+      "Golden hour",
+      "Blue hour",
+      "Warm/cool"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "golden-blue-hour",
+      "labels": [
+        "Warm low sun",
+        "Indigo dusk"
+      ],
+      "metric": "Natural magic light",
+      "palette": [
+        "#1E3A8A",
+        "#F59E0B"
+      ]
+    }
+  },
+  "dolly-zoom-vertigo-shot": {
+    "summary": "Tracking forward or back while zooming the opposite way so the subject holds size while the background warps dramatically.",
+    "promptExample": "Trigger a slow dolly zoom (Vertigo shot) as the protagonist realizes the truth: subject fixed, hallway stretches back.",
+    "tags": [
+      "Dolly zoom",
+      "Vertigo shot",
+      "Perspective"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "dolly-zoom",
+      "labels": [
+        "Subject fixed",
+        "BG stretches"
+      ],
+      "metric": "Dolly + reverse zoom",
+      "palette": [
+        "#6D28D9",
+        "#EC4899"
+      ]
+    }
+  },
+  "rack-focus": {
+    "summary": "Pulling focus smoothly from a foreground object to a background subject within one unbroken shot to redirect attention without cutting.",
+    "promptExample": "Use a rack focus from the glowing phone screen in front to the character's reaction behind without cutting the shot.",
+    "tags": [
+      "Rack focus",
+      "Focus pull",
+      "Attention"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "rack-focus",
+      "labels": [
+        "FG sharp",
+        "BG takes over"
+      ],
+      "metric": "Single-take attention shift",
+      "palette": [
+        "#6D28D9",
+        "#0EA5E9"
+      ]
+    }
+  },
+  "split-diopter": {
+    "summary": "A half-lens close-up filter keeping both an extreme foreground detail and a distant subject razor-sharp in the same frame.",
+    "promptExample": "Compose the standoff with a split diopter so the foreground prop on the left and distant doorway stay tack-sharp.",
+    "tags": [
+      "Split diopter",
+      "Dual focus",
+      "Thriller"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "split-diopter",
+      "labels": [
+        "Extreme close",
+        "Far subject"
+      ],
+      "metric": "Two sharp focal planes",
+      "palette": [
+        "#6D28D9",
+        "#F97316"
+      ]
+    }
+  },
+  "dutch-angle": {
+    "summary": "Tilting the camera horizon intentionally along the roll axis to communicate unease, chaos, urgency, or dynamic imbalance.",
+    "promptExample": "Use a subtle 15° Dutch angle during the chase sequence to signal tension and disorientation.",
+    "tags": [
+      "Dutch angle",
+      "Tilted frame",
+      "Tension"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "dutch-angle",
+      "labels": [
+        "Tilted horizon",
+        "15° roll"
+      ],
+      "metric": "Signals unease & pace",
+      "palette": [
+        "#6D28D9",
+        "#E11D48"
+      ]
+    }
+  },
+  "whip-pan-crash-zoom": {
+    "summary": "A high-speed blurred camera pan bridging scenes (whip pan) or sudden snap zoom into a surprised face (crash zoom).",
+    "promptExample": "Bridge the two locations with a fast whip pan and punch into the punchline with a crisp crash zoom.",
+    "tags": [
+      "Whip pan",
+      "Crash zoom",
+      "Motion blur"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "whip-pan",
+      "labels": [
+        "Fast pan blur",
+        "Snap punch-in"
+      ],
+      "metric": "High-energy cut pace",
+      "palette": [
+        "#6D28D9",
+        "#14B8A6"
+      ]
+    }
+  },
+  "anamorphic-lens": {
+    "summary": "Ultra-wide 2.39:1 aspect ratio, subtle horizontal blue streaks, and oval bokeh delivering signature widescreen cinema character.",
+    "promptExample": "Grade the product film with anamorphic lens aesthetics: 2.39:1 scope, restrained blue flare streaks, and oval bokeh.",
+    "tags": [
+      "Anamorphic",
+      "Blue flare",
+      "Oval bokeh"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "anamorphic-lens",
+      "labels": [
+        "2.39:1 scope",
+        "Blue streak"
+      ],
+      "metric": "Widescreen film optics",
+      "palette": [
+        "#090D16",
+        "#38BDF8"
+      ]
+    }
+  },
+  "tilt-shift": {
+    "summary": "A razor-thin tilted focal plane that makes full-scale cityscapes and vehicles read like crafted miniature dioramas.",
+    "promptExample": "Apply tilt-shift shallow depth of field to the overhead traffic shot so real streets look like a miniature model.",
+    "tags": [
+      "Tilt-shift",
+      "Miniature",
+      "Narrow plane"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "tilt-shift",
+      "labels": [
+        "Blurred edges",
+        "Sharp band"
+      ],
+      "metric": "Scale-model illusion",
+      "palette": [
+        "#6D28D9",
+        "#F59E0B"
+      ]
+    }
+  },
+  "leading-lines": {
+    "summary": "Using hallways, roads, rails, or light bands to pull the viewer's eye straight from frame edges toward the focal subject.",
+    "promptExample": "Use corridor perspective and floor light strips as leading lines converging onto the subject at the focal point.",
+    "tags": [
+      "Leading lines",
+      "Perspective",
+      "Depth"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "leading-lines",
+      "labels": [
+        "Hallway edges",
+        "Light strip",
+        "Focal point"
+      ],
+      "metric": "Guides eye to subject",
+      "focusNote": "Perspective lines pull viewer gaze straight onto the focal subject."
+    }
+  },
+  "rule-of-thirds": {
+    "summary": "Dividing the frame into a 3×3 grid and anchoring subjects along thirds or intersections rather than stiff dead-center.",
+    "promptExample": "Place the portrait subject on the right third line with calm soft-focus copy space across the left two-thirds.",
+    "tags": [
+      "Rule of thirds",
+      "3x3 grid",
+      "Balance"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "rule-of-thirds",
+      "labels": [
+        "Left third",
+        "Grid anchor",
+        "Copy space"
+      ],
+      "metric": "Off-center harmony",
+      "focusNote": "Resting subjects on intersections creates breathing room and flow."
+    }
+  },
+  "frame-within-a-frame": {
+    "summary": "Nesting natural borders—doorways, windows, arches, or silhouettes—inside the shot for layered depth and voyeuristic focus.",
+    "promptExample": "Shoot the subject through a blurred wooden cafe window using frame within a frame composition for added depth.",
+    "tags": [
+      "Frame in frame",
+      "Natural frame",
+      "Depth"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "frame-in-frame",
+      "labels": [
+        "Outer window",
+        "Inner border",
+        "Hero focus"
+      ],
+      "metric": "Layered portal depth",
+      "focusNote": "Foreground apertures frame the subject with tactile spatial depth."
+    }
+  },
+  "speed-ramp": {
+    "summary": "Smoothly ramping clip speed between rapid fast-forward and dramatic slow-motion inside one continuous take.",
+    "promptExample": "Add a smooth speed ramp into the product demo reveal, sweeping fast then dropping to 0.3x slow motion on the key interaction.",
+    "tags": [
+      "Speed ramp",
+      "Slow-mo",
+      "Rhythm"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "speed-ramp",
+      "tracks": [
+        "Fast push 4x",
+        "Hero slow 0.3x",
+        "Resume 1x"
+      ],
+      "marker": "Smooth ramp curve",
+      "metric": "High-impact pacing"
+    }
+  },
+  "negative-space": {
+    "summary": "Keeping clean empty space around the subject so visuals breathe with luxury calm while giving headlines an effortless home.",
+    "promptExample": "Reserve at least 40% clean negative space on the right half of the hero visual so product and title both breathe.",
+    "tags": [
+      "Negative space",
+      "Breathing room",
+      "Restraint"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "negative-space",
+      "labels": [
+        "Compact hero",
+        "40% void",
+        "Copy zone"
+      ],
+      "metric": "Less-is-more focus",
+      "focusNote": "Generous empty margin elevates the subject and anchors headlines."
+    }
   }
 }

@@ -3,6 +3,8 @@ import type { DemoSpec } from '@/schema/term';
 import type { DemoRenderProps } from '../DemoStage';
 import { DemoControlBar, DemoSwitch } from '../primitives';
 import { easeInOutCubic, pingPong, useDemoProgress, useDemoStep } from '../useDemoClock';
+import { UiUxExtendedMicroUi } from './UiUxExtendedDemos';
+import { SpatialCompositionScene, SpringPhysicsScene } from './VisualCinemaExtendedDemos';
 
 type MotionPhysicsSpec = Extract<DemoSpec, { engine: 'motion-physics' }>;
 type GameLoopSpec = Extract<DemoSpec, { engine: 'game-loop' }>;
@@ -33,6 +35,9 @@ export function MotionPhysicsEngine({
 
   const renderPhysicsScene = () => {
     switch (spec.variant) {
+      case 'spring-physics':
+        return <SpringPhysicsScene accent={accent} active={active} playing={playing} cycle={cycle} />;
+
       case 'hit-confirm': {
         const hitPhase = (progress * 1.4) % 1;
         const hitBurst = hitPhase > 0.22 && hitPhase < 0.85;
@@ -749,6 +754,21 @@ export function SpatialStageEngine({
   const pulse = pingPong(progress);
   const isDetail = mode === 'detail';
 
+  switch (spec.variant) {
+    case 'leading-lines':
+    case 'rule-of-thirds':
+    case 'frame-in-frame':
+    case 'negative-space':
+      return (
+        <div className={`flex w-full flex-col ${isDetail ? 'max-w-2xl gap-3' : 'h-full justify-center px-3 py-2'}`}>
+          <SpatialCompositionScene spec={spec} accent={accent} playing={playing} cycle={cycle} isDetail={isDetail} />
+          {isDetail && <p className="text-center text-xs text-[var(--ink-secondary)]">{spec.focusNote}</p>}
+        </div>
+      );
+    default:
+      break;
+  }
+
   const renderSpatialScene = () => {
     switch (spec.variant) {
       case 'aerial':
@@ -945,6 +965,45 @@ export function UiCompareEngine({
 
   const renderMicroUi = () => {
     switch (spec.variant) {
+      case 'concentric-radius':
+      case 'optical-alignment':
+      case 'interruptible-anim':
+      case 'undo-over-confirm':
+      case 'touch-targets':
+      case 'delay-spinner':
+      case 'reward-early':
+      case 'poka-yoke':
+      case 'doherty-threshold':
+      case 'jakobs-law':
+      case 'millers-law':
+      case 'teslers-law':
+      case 'von-restorff':
+      case 'aesthetic-usability':
+      case 'zeigarnik-effect':
+      case 'serial-position':
+      case 'peak-end-rule':
+      case 'goal-gradient':
+      case 'command-palette':
+      case 'hover-intent':
+      case 'direct-manipulation':
+      case 'squint-test':
+      case 'layout-shift':
+      case 'pit-of-success':
+      case 'escape-hatch':
+      case 'paper-cuts':
+      case 'microcopy-verbs':
+      case 'sensible-defaults':
+        return (
+          <UiUxExtendedMicroUi
+            spec={spec}
+            accent={accent}
+            isAfter={isAfter}
+            playing={playing}
+            cycle={cycle}
+            locale={locale}
+          />
+        );
+
       case 'latency':
         return isAfter ? (
           <div className="flex items-center gap-2">
@@ -976,7 +1035,7 @@ export function UiCompareEngine({
       case 'scent':
         return isAfter ? (
           <div className="inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[10px] font-medium" style={{ borderColor: accent, color: accent }}>
-            <span>↓ JSON · 184</span>
+            <span>↓ JSON · 299</span>
           </div>
         ) : (
           <div className="inline-flex items-center rounded-md border border-[var(--border-subtle)] px-2 py-0.5 text-[10px] text-[var(--ink-muted)]">

@@ -4,7 +4,7 @@
 
 ## 一、新增或修改词条
 
-词条按领域拆分为 9 个文件，位于 `data/terms/`：
+词条按领域拆分为 11 个文件，位于 `data/terms/`：
 
 - `game-feel.json`（游戏开发与手感）
 - `software-engineering.json`（软件工程与分布式系统）
@@ -15,6 +15,8 @@
 - `content-growth.json`（内容创作与增长营销）
 - `product-docs.json`（产品设计与文档规范）
 - `audio-design.json`（音频与声音设计）
+- `typography-graphic.json`（字体排版与平面设计）
+- `security-privacy.json`（安全与隐私工程）
 
 ### 字段要求
 
@@ -23,7 +25,7 @@
 - `id`：全局唯一且连续的正整数编号
 - `slug`：小写字母、数字和连字符组成的唯一标识
 - `en` / `zh`：英文原词与简洁中文译名
-- `domain`：对应文件名所属的 9 大领域之一
+- `domain`：对应文件名所属的 11 大领域之一
 - `kind`：`mechanism` / `pattern` / `visual-style` / `principle` / `verification`
 - `summary`：一句话说清机制或作用，避免空话
 - `promptExample`：用户可直接复制发给 AI 的具体句式
@@ -69,4 +71,4 @@ pnpm test
 pnpm build
 ```
 
-若新增词条导致总数变化，请同步更新 `data/domains.json` 中的 `expectedCount` 以及 `scripts/validate-data.mjs` 中的总数检查。
+若新增词条导致总数变化，请同步更新 `data/domains.json` 中的 `expectedCount`（新增领域时同时更新 `src/schema/term.ts`、`src/data/catalog.ts` 与 `scripts/validate-data.mjs` 中的领域数量检查）。

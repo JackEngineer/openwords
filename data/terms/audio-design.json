@@ -210,5 +210,67 @@
       "metric": "按态势无痕叠轨",
       "note": "危险迫近时平滑推入鼓点，无需生硬重开歌曲"
     }
+  },
+  {
+    "id": 298,
+    "slug": "foley",
+    "en": "Foley",
+    "zh": "拟音艺术",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "为画面里的脚步、衣料摩擦、杯盘碰撞、开关按键等细微物理动作专门录制的同步环境音效，是消除视频「无声塑料感」的关键。",
+    "promptExample": "在 AI 视频和交互原型提示词中补上具体的 Foley 拟音描述（如雨滴敲窗、鞋底踩碎石、机械键盘清脆回弹），瞬间拉满真实临场感。",
+    "mentions": 1,
+    "authors": [
+      "@dilli_builds"
+    ],
+    "sourceUrl": "https://x.com/dilli_builds/status/2133431243358511378",
+    "tags": [
+      "拟音艺术",
+      "动作音效",
+      "临场感"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "foley",
+      "channels": [
+        "脚步碎石",
+        "衣料摩擦",
+        "机械回弹"
+      ],
+      "metric": "消除无声塑料感",
+      "note": "为细微物理动作录制精准同步音效，拉满画面触感与临场真实度"
+    }
+  },
+  {
+    "id": 299,
+    "slug": "diegetic-music-sound",
+    "en": "Diegetic music / sound",
+    "zh": "叙事内音乐与声源",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "声音来自画面世界内部真实存在的发声体（如房间里的黑胶唱片机、街角乐手、角色耳机漏音），而非画面外凭空响起的配乐。",
+    "promptExample": "场景配乐改用 diegetic music：从街角老式收音机传出略带底噪的爵士乐，镜头靠近时声音变清晰、远离时自然衰减。",
+    "mentions": 1,
+    "authors": [
+      "@dilli_builds"
+    ],
+    "sourceUrl": "https://x.com/dilli_builds/status/2133431243358511378",
+    "tags": [
+      "叙事内声源",
+      "空间衰减",
+      "沉浸声景"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "diegetic-audio",
+      "channels": [
+        "黑胶唱片机",
+        "靠近变清晰",
+        "远离自然衰减"
+      ],
+      "metric": "声源来自画面内部",
+      "note": "声音附着于场景内的真实发声体，随镜头距离实时变化音量与质感"
+    }
   }
 ]

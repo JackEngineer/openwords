@@ -4,7 +4,7 @@
 
 ## 项目概览
 
-OpenWords 是基于 Vite 6 + React 19 + TypeScript (`strict: true`) + Tailwind CSS v4 + Zod 构建的静态开源词库网站。当前收录 184 个术语、9 大领域、5 种概念类型，全部词条均有动画演示。
+OpenWords 是基于 Vite 6 + React 19 + TypeScript (`strict: true`) + Tailwind CSS v4 + Zod 构建的静态开源词库网站。当前收录 299 个术语、11 大领域、5 种概念类型，全部词条均有动画演示。
 
 ## 按任务查阅
 

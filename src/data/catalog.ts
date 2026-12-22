@@ -9,6 +9,8 @@ import graphicsCinemaTerms from '../../data/terms/graphics-cinema.json';
 import contentGrowthTerms from '../../data/terms/content-growth.json';
 import productDocsTerms from '../../data/terms/product-docs.json';
 import audioDesignTerms from '../../data/terms/audio-design.json';
+import typographyGraphicTerms from '../../data/terms/typography-graphic.json';
+import securityPrivacyTerms from '../../data/terms/security-privacy.json';
 import gameFeelTermsEn from '../../data/terms-en/game-feel.json';
 import softwareTermsEn from '../../data/terms-en/software-engineering.json';
 import aiAgentTermsEn from '../../data/terms-en/ai-agent.json';
@@ -18,6 +20,8 @@ import graphicsCinemaTermsEn from '../../data/terms-en/graphics-cinema.json';
 import contentGrowthTermsEn from '../../data/terms-en/content-growth.json';
 import productDocsTermsEn from '../../data/terms-en/product-docs.json';
 import audioDesignTermsEn from '../../data/terms-en/audio-design.json';
+import typographyGraphicTermsEn from '../../data/terms-en/typography-graphic.json';
+import securityPrivacyTermsEn from '../../data/terms-en/security-privacy.json';
 import {
   DomainSchema,
   KindSchema,
@@ -47,9 +51,11 @@ const rawTerms = [
   ...contentGrowthTerms,
   ...productDocsTerms,
   ...audioDesignTerms,
+  ...typographyGraphicTerms,
+  ...securityPrivacyTerms,
 ];
 
-/** 经边界解析后的全部 184 条专业术语（按 id 升序，中文原文） */
+/** 经边界解析后的全部专业术语（按 id 升序，中文原文） */
 export const TERMS: readonly Term[] = rawTerms
   .map((item) => TermSchema.parse(item))
   .sort((a, b) => a.id - b.id);
@@ -64,6 +70,8 @@ const rawTermsEn: Record<string, unknown> = {
   ...contentGrowthTermsEn,
   ...productDocsTermsEn,
   ...audioDesignTermsEn,
+  ...typographyGraphicTermsEn,
+  ...securityPrivacyTermsEn,
 };
 
 /** 按 slug 索引的英文词条翻译包 */
@@ -85,7 +93,7 @@ export function resolveTerm(term: Term, locale: 'zh' | 'en'): Term {
   };
 }
 
-/** 经边界合并后的全部 184 条英文专业术语（按 id 升序） */
+/** 经边界合并后的全部英文专业术语（按 id 升序） */
 export const TERMS_EN: readonly Term[] = TERMS.map((term) => resolveTerm(term, 'en'));
 
 /** 按语言获取全部词条列表 */

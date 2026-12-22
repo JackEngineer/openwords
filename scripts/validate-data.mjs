@@ -47,7 +47,7 @@ function main() {
   const domains = domainsRaw.map((d) => DomainSchema.parse(d));
   const kinds = kindsRaw.map((k) => KindSchema.parse(k));
 
-  if (domains.length !== 9) throw new Error(`领域数量应为 9，实际 ${domains.length}`);
+  if (domains.length !== 11) throw new Error(`领域数量应为 11，实际 ${domains.length}`);
   if (kinds.length !== 5) throw new Error(`类型数量应为 5，实际 ${kinds.length}`);
 
   const allTerms = [];
@@ -133,11 +133,12 @@ function main() {
     }
   }
 
-  if (allTerms.length !== 184) {
-    throw new Error(`总词数应为 184，实际 ${allTerms.length}`);
+  const expectedTotal = domains.reduce((acc, d) => acc + d.expectedCount, 0);
+  if (allTerms.length !== expectedTotal) {
+    throw new Error(`总词数应为 ${expectedTotal}，实际 ${allTerms.length}`);
   }
 
-  for (let i = 1; i <= 184; i++) {
+  for (let i = 1; i <= expectedTotal; i++) {
     if (!seenIds.has(i)) {
       throw new Error(`术语编号不连续，缺失 id=${i}`);
     }

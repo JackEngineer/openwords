@@ -4,7 +4,7 @@
 
 在线访问：[https://jackengineer.github.io/openwords/](https://jackengineer.github.io/openwords/)
 
-开源专业词汇活体图鉴，当前已汇总 **184** 个跨领域专业术语、**9** 大领域与 **5** 种概念类型，欢迎收录来自文档、论文、书籍、博客或社区讨论的新词。
+开源专业词汇活体图鉴，当前已汇总 **299** 个跨领域专业术语、**11** 大领域与 **5** 种概念类型，欢迎收录来自文档、论文、书籍、博客或社区讨论的新词。
 
 每个词条均包含：
 - 中英文对照术语与双维度分类（领域 + 概念类型）
@@ -31,7 +31,7 @@ pnpm dev
 | `pnpm validate` | 用 Zod 严格校验 `data/` 下全部词条与元数据 |
 | `pnpm generate:llms` | 重新生成 `public/terms.json` 与 `public/llms.txt` |
 | `pnpm typecheck` | 运行 TypeScript 严格类型检查 |
-| `pnpm test` | 运行 Vitest 全量单测（含 184 词双模式渲染校验） |
+| `pnpm test` | 运行 Vitest 全量单测（含 299 词双模式渲染校验） |
 | `pnpm build` | 构建生产静态产物至 `dist/` |
 
 ## 目录结构
@@ -39,15 +39,15 @@ pnpm dev
 ```text
 openwords/
 ├── data/
-│   ├── domains.json          # 9 大领域元数据
+│   ├── domains.json          # 11 大领域元数据
 │   ├── kinds.json            # 5 种概念类型元数据
-│   └── terms/*.json          # 按领域拆分的 184 条词条数据
+│   └── terms/*.json          # 按领域拆分的 299 条词条数据
 ├── public/
 │   ├── terms.json            # 自动生成的完整开放 JSON 词库
 │   └── llms.txt              # 自动生成的 AI 友好站点索引
 ├── scripts/
 │   ├── import-sheet.mjs      # 原始导表确定性导入脚本
-│   ├── term-blueprints.mjs   # 184 词类型与动画剧本映射
+│   ├── term-blueprints.mjs   # 299 词类型与动画剧本映射
 │   ├── validate-data.mjs     # Zod 强校验门禁
 │   └── generate-llms.mjs     # 生成开放 JSON 与 llms.txt
 └── src/

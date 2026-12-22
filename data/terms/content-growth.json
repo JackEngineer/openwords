@@ -474,5 +474,160 @@
       "highlightSlot": 1,
       "metric": "机器无歧义解析"
     }
+  },
+  {
+    "id": 282,
+    "slug": "scarcity",
+    "en": "Scarcity",
+    "zh": "稀缺性原则",
+    "domain": "content-growth",
+    "kind": "principle",
+    "summary": "人们对限时、限量或稀缺席位的东西主观价值评估更高；需建立在真实供给限制上以激发决策紧迫感。",
+    "promptExample": "在早鸟活动页合理运用真实 scarcity：明确展示剩余内测名额与截止倒计时，而非虚假循环倒计时。",
+    "mentions": 1,
+    "authors": [
+      "@pxrkvr_"
+    ],
+    "sourceUrl": "https://x.com/pxrkvr_/status/1897755198442946867",
+    "tags": [
+      "稀缺性",
+      "限时限量",
+      "决策紧迫"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "scarcity",
+      "steps": [
+        "真实供给上限",
+        "剩余席位提示",
+        "理性促成决策"
+      ],
+      "metric": "真实稀缺提升紧迫感",
+      "shape": "funnel"
+    }
+  },
+  {
+    "id": 283,
+    "slug": "reciprocity",
+    "en": "Reciprocity",
+    "zh": "互惠原则",
+    "domain": "content-growth",
+    "kind": "principle",
+    "summary": "先毫无保留地提供高价值免费工具、深度干货或可复用模板，用户会在心理上自然产生信任与回馈意愿，大幅降低转化阻力。",
+    "promptExample": "按 reciprocity 思路重构获客漏斗：先免费开放无需注册的核心诊断工具，再在结果页自然承接深度付费方案。",
+    "mentions": 1,
+    "authors": [
+      "@pxrkvr_"
+    ],
+    "sourceUrl": "https://x.com/pxrkvr_/status/1897755198442946867",
+    "tags": [
+      "互惠原则",
+      "免费价值",
+      "信任转化"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "reciprocity",
+      "steps": [
+        "先送干货工具",
+        "建立专业信任",
+        "自然回馈转化"
+      ],
+      "metric": "先予后取降阻力",
+      "shape": "loop"
+    }
+  },
+  {
+    "id": 284,
+    "slug": "decoy-effect",
+    "en": "Decoy effect",
+    "zh": "诱饵效应",
+    "domain": "content-growth",
+    "kind": "principle",
+    "summary": "在两个定价方案旁加入一个性价比明显略逊的第三选项（诱饵），瞬间让目标主推套餐显得超值并显著拉高其选择占比。",
+    "promptExample": "优化三档 SaaS 定价表结构，通过合理的 decoy effect 让 Pro 档在功能密度与单价上成为最显然的高性价比之选。",
+    "mentions": 1,
+    "authors": [
+      "@pxrkvr_"
+    ],
+    "sourceUrl": "https://x.com/pxrkvr_/status/1897755198442946867",
+    "tags": [
+      "诱饵效应",
+      "定价锚点",
+      "套餐设计"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "decoy-effect",
+      "steps": [
+        "基础版",
+        "略逊诱饵档",
+        "主推 Pro"
+      ],
+      "metric": "对比突出主推性价比",
+      "shape": "matrix"
+    }
+  },
+  {
+    "id": 285,
+    "slug": "anchoring-bias",
+    "en": "Anchoring bias",
+    "zh": "锚定效应",
+    "domain": "content-growth",
+    "kind": "principle",
+    "summary": "人们做价值判断时高度依赖最先看到的第一个参考数字（锚）；先展示高价值基准或年省金额能让后续定价显得极其划算。",
+    "promptExample": "在报价页应用 anchoring bias：先量化对比传统人工外包成本或旗舰定制档，再呈现标准 SaaS 订阅价。",
+    "mentions": 1,
+    "authors": [
+      "@pxrkvr_"
+    ],
+    "sourceUrl": "https://x.com/pxrkvr_/status/1897755198442946867",
+    "tags": [
+      "锚定效应",
+      "价格基准",
+      "心理参照"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "anchoring-bias",
+      "steps": [
+        "高价基准锚",
+        "标准订阅价",
+        "感知超值"
+      ],
+      "metric": "首见数字定心理价",
+      "shape": "curve"
+    }
+  },
+  {
+    "id": 286,
+    "slug": "loss-aversion",
+    "en": "Loss aversion",
+    "zh": "损失厌恶",
+    "domain": "content-growth",
+    "kind": "principle",
+    "summary": "人类对「失去已有东西」的痛苦感约为「获得同等东西」快乐感的两倍；强调「不行动会错失/浪费什么」往往比空谈收益更有力。",
+    "promptExample": "改写这组落地页痛点文案，运用 loss aversion 具体量化用户每周因低效流程白白浪费的小时数与流失客户。",
+    "mentions": 1,
+    "authors": [
+      "@pxrkvr_"
+    ],
+    "sourceUrl": "https://x.com/pxrkvr_/status/1897755198442946867",
+    "tags": [
+      "损失厌恶",
+      "痛点量化",
+      "转化文案"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "loss-aversion",
+      "steps": [
+        "失去痛感 2×",
+        "获得快感 1×",
+        "行动规避流失"
+      ],
+      "metric": "量化不行动代价",
+      "shape": "curve"
+    }
   }
 ]

@@ -673,5 +673,397 @@
       "edgeLabel": "Zero-impact check",
       "metric": "Users see primary"
     }
+  },
+  "backpressure": {
+    "summary": "Signaling upstream producers to slow down or shed load when downstream consumers lag behind, preventing unbounded queues and OOM crashes.",
+    "promptExample": "Add backpressure to the stream worker pipeline: pause pulling and return 429 once backlog exceeds threshold.",
+    "tags": [
+      "Backpressure",
+      "Flow control",
+      "Stability"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "backpressure",
+      "nodes": [
+        "Producer",
+        "Queue buffer",
+        "Slow consumer"
+      ],
+      "edgeLabel": "Throttle upstream",
+      "metric": "Stops OOM queues"
+    }
+  },
+  "circuit-breaker": {
+    "summary": "Tripping open after repeated downstream failures to fail fast with a fallback, then probing recovery in half-open state to halt cascades.",
+    "promptExample": "Wrap external payment calls in a circuit breaker that trips at >50% failure over 30s and serves a graceful fallback.",
+    "tags": [
+      "Circuit breaker",
+      "Fallback",
+      "Half-open"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "circuit-breaker",
+      "nodes": [
+        "Caller",
+        "Breaker gate",
+        "Downstream"
+      ],
+      "edgeLabel": "Fail fast fallback",
+      "metric": "Stops cascading outages"
+    }
+  },
+  "bulkhead-pattern": {
+    "summary": "Isolating thread pools, connections, and quotas per domain—like watertight ship hulls—so one failing subsystem cannot sink core paths.",
+    "promptExample": "Apply the bulkhead pattern to separate report-export DB pools from checkout traffic so slow queries never block orders.",
+    "tags": [
+      "Bulkhead",
+      "Pool isolation",
+      "Blast radius"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "bulkhead",
+      "nodes": [
+        "Core orders",
+        "Report export",
+        "Async notify"
+      ],
+      "edgeLabel": "Isolated pools",
+      "metric": "Contains local failure"
+    }
+  },
+  "outbox-pattern": {
+    "summary": "Committing business state and outgoing event records inside one local DB transaction, then relaying reliably to a broker asynchronously.",
+    "promptExample": "Adopt the transactional outbox pattern for order Kafka events so DB writes and emitted messages never diverge.",
+    "tags": [
+      "Outbox pattern",
+      "Atomic write",
+      "Events"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "outbox",
+      "nodes": [
+        "Domain table",
+        "Outbox table",
+        "Async relay",
+        "Message broker"
+      ],
+      "edgeLabel": "Same DB tx",
+      "metric": "Zero lost events"
+    }
+  },
+  "saga-pattern": {
+    "summary": "Splitting long cross-service transactions into local steps paired with compensating rollback actions triggered in reverse on failure.",
+    "promptExample": "Coordinate inventory, payment, and loyalty steps as a Saga with reverse compensations instead of holding distributed locks.",
+    "tags": [
+      "Saga pattern",
+      "Compensation",
+      "Microservices"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "saga",
+      "nodes": [
+        "Reserve stock",
+        "Charge card",
+        "Grant points"
+      ],
+      "edgeLabel": "Reverse rollback",
+      "metric": "Lock-free consistency"
+    }
+  },
+  "dead-letter-queue-dlq": {
+    "summary": "Routing poison-pill messages that fail repeated retries into an isolated inspection queue so healthy traffic keeps flowing uninterrupted.",
+    "promptExample": "Attach a dead-letter queue to async jobs: move payloads failing 5 exponential retries into DLQ and fire an alert.",
+    "tags": [
+      "DLQ",
+      "Dead letter",
+      "Isolation"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "dlq",
+      "nodes": [
+        "Main queue",
+        "5x retries",
+        "Isolated DLQ"
+      ],
+      "edgeLabel": "Side-track poison",
+      "metric": "Healthy lane unblocked"
+    }
+  },
+  "optimistic-concurrency-control": {
+    "summary": "Reading without locks and guarding updates with a version/ETag check—retrying on conflict—for high throughput under low contention.",
+    "promptExample": "Guard inventory updates with optimistic concurrency control (WHERE id=? AND version=?) instead of long table locks.",
+    "tags": [
+      "OCC",
+      "Version check",
+      "Throughput"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "occ",
+      "inputLabel": "Concurrent update",
+      "gateLabel": "WHERE version=?",
+      "safeLabel": "Version match",
+      "blockedLabel": "Conflict retry"
+    }
+  },
+  "pessimistic-locking": {
+    "summary": "Acquiring an exclusive row lock (SELECT ... FOR UPDATE) at read time until commit—ideal for hot ledger balances with heavy contention.",
+    "promptExample": "Use pessimistic locking with deterministic account ID ordering on balance debits to avoid overdrafts and deadlocks.",
+    "tags": [
+      "Pessimistic lock",
+      "Exclusive row",
+      "Ledger"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "pessimistic-lock",
+      "inputLabel": "Hot balance debit",
+      "gateLabel": "FOR UPDATE lock",
+      "safeLabel": "Serial commit",
+      "blockedLabel": "Queued wait"
+    }
+  },
+  "consistent-hashing": {
+    "summary": "Hash-ring sharding with virtual nodes so adding or losing a cache node remaps only a tiny fraction of keys instead of triggering a stampede.",
+    "promptExample": "Route cache shards via consistent hashing with virtual nodes so scaling events avoid massive cache misses.",
+    "tags": [
+      "Consistent hash",
+      "Virtual nodes",
+      "Sharding"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "consistent-hashing",
+      "nodes": [
+        "Node A",
+        "Node B",
+        "Node C"
+      ],
+      "edgeLabel": "Hash ring map",
+      "metric": "Minimal key rebalance"
+    }
+  },
+  "crdts-conflict-free-replicated-data-types": {
+    "summary": "Data structures that accept concurrent offline edits in any order and mathematically converge to one conflict-free state on sync.",
+    "promptExample": "Use CRDTs (such as Yjs or Automerge) for real-time collaborative editing so offline peers merge cleanly on reconnect.",
+    "tags": [
+      "CRDTs",
+      "Auto merge",
+      "Local-first"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "crdts",
+      "nodes": [
+        "Peer A edit",
+        "Unordered sync",
+        "Peer B edit"
+      ],
+      "edgeLabel": "Provable converge",
+      "metric": "Conflict-free offline sync"
+    }
+  },
+  "distributed-lock": {
+    "summary": "Coordinating mutual exclusion across instances using expiring leases and monotonic fencing tokens to block stale split-brain writes.",
+    "promptExample": "Protect distributed cron jobs with a lease-based distributed lock and fencing tokens to block duplicate execution after GC pauses.",
+    "tags": [
+      "Distributed lock",
+      "Lease",
+      "Fencing token"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "distributed-lock",
+      "inputLabel": "Multi-node cron",
+      "gateLabel": "Lease + Token",
+      "safeLabel": "Fresh token runs",
+      "blockedLabel": "Stale write blocked"
+    }
+  },
+  "exactly-once-vs-at-least-once-delivery": {
+    "summary": "Networks rarely guarantee pure transport exactly-once delivery, so combine at-least-once delivery with idempotent consumers instead.",
+    "promptExample": "Pair at-least-once delivery with consumer idempotency keys rather than trusting broker flags alone to prevent double billing.",
+    "tags": [
+      "Delivery semantics",
+      "At-least-once",
+      "Idempotency"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "delivery-semantics",
+      "nodes": [
+        "Upstream retry",
+        "Dedup key",
+        "Effective once"
+      ],
+      "edgeLabel": "Drop duplicates",
+      "metric": "Zero double effects"
+    }
+  },
+  "sharding-vs-partitioning": {
+    "summary": "Partitioning splits tables inside one DB for faster retention and queries; sharding spreads data horizontally across machines for write scale.",
+    "promptExample": "Partition audit logs monthly inside one DB first, only moving to cross-node sharding once single-node writes saturate.",
+    "tags": [
+      "Partitioning",
+      "Sharding",
+      "DB scale"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "sharding-partitioning",
+      "nodes": [
+        "1-DB partition",
+        "N-node shard",
+        "Router layer"
+      ],
+      "edgeLabel": "Scale as needed",
+      "metric": "Archive vs write scale"
+    }
+  },
+  "p99-tail-latency": {
+    "summary": "Fast averages hide severe fan-out delays; tracking the 99th percentile catches the 1% slow calls that stall almost every user request.",
+    "promptExample": "Optimize P99 tail latency instead of averages by profiling GC pauses, slow queries, and cold starts.",
+    "tags": [
+      "P99 latency",
+      "Tail spikes",
+      "Observability"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "p99-tail",
+      "stages": [
+        "Ignore averages",
+        "Capture tail",
+        "Shave spikes"
+      ],
+      "goodLabel": "Stable P99 bound",
+      "badLabel": "1% stalls everyone",
+      "metric": "Watch tail quantiles"
+    }
+  },
+  "cold-start": {
+    "summary": "Extra latency paid when scale-to-zero serverless containers boot runtimes and open connections on the first request, causing P99 spikes.",
+    "promptExample": "Trim edge function cold start by shrinking bundles, lazy-loading heavy SDKs, and keeping minimal warm instances.",
+    "tags": [
+      "Cold start",
+      "Serverless",
+      "Warm pool"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "cold-start",
+      "stages": [
+        "Boot runtime",
+        "Warm pool",
+        "Direct hit"
+      ],
+      "goodLabel": "Critical paths warm",
+      "badLabel": "First-hit spike",
+      "metric": "Cuts init latency"
+    }
+  },
+  "high-cardinality-metrics": {
+    "summary": "Putting unbounded values like user_id or order_id into metric labels blows up TSDB memory—route high-cardinality fields to logs or traces.",
+    "promptExample": "Audit Prometheus labels to drop high cardinality fields like user_id and dynamic URLs, moving them to structured logs.",
+    "tags": [
+      "High cardinality",
+      "Prometheus",
+      "Telemetry"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "high-cardinality",
+      "stages": [
+        "Audit labels",
+        "Drop user_id",
+        "Use logs/trace"
+      ],
+      "goodLabel": "Bounded time series",
+      "badLabel": "TSDB memory blowup",
+      "metric": "Split metrics & logs"
+    }
+  },
+  "canary-deployment": {
+    "summary": "Routing 1–5% of live traffic to a new release while watching error rates and latency before ramping up to 100%, limiting blast radius.",
+    "promptExample": "Ship production changes via canary deployment: shift 5% traffic for 15 minutes with automatic rollback on error spikes.",
+    "tags": [
+      "Canary deploy",
+      "Progressive",
+      "Blast radius"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "canary-deploy",
+      "nodes": [
+        "Traffic gateway",
+        "v1 stable",
+        "v2 canary 5%"
+      ],
+      "edgeLabel": "Gradual ramp",
+      "metric": "Fast safe rollback"
+    }
+  },
+  "cqrs-command-query-responsibility-segregation": {
+    "summary": "Separating transactional write models from denormalized read query projections so heavy reporting never drags down core writes.",
+    "promptExample": "Apply CQRS to heavy admin reports: keep writes normalized and project asynchronously into a fast read store.",
+    "tags": [
+      "CQRS",
+      "Read/Write split",
+      "Projection"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "cqrs",
+      "nodes": [
+        "Write command",
+        "Primary store",
+        "Read projection"
+      ],
+      "edgeLabel": "Async projection",
+      "metric": "Reports never block TX"
+    }
+  },
+  "token-bucket-leaky-bucket": {
+    "summary": "Token buckets permit controlled bursts for API gateways; leaky buckets emit traffic at a steady paced rate to shield fragile downstreams.",
+    "promptExample": "Rate-limit public APIs with a token bucket for healthy bursts and smooth outbound webhooks with a leaky bucket.",
+    "tags": [
+      "Token bucket",
+      "Leaky bucket",
+      "Rate limit"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "rate-limit-bucket",
+      "nodes": [
+        "Burst traffic",
+        "Bucket limiter",
+        "Steady target"
+      ],
+      "edgeLabel": "Rate shaping",
+      "metric": "Keeps load smooth"
+    }
+  },
+  "write-skew": {
+    "summary": "Two snapshot-isolation transactions reading the same baseline and updating distinct rows that jointly break a cross-row invariant.",
+    "promptExample": "Check shift-scheduling and quota endpoints for write skew, upgrading to Serializable isolation or explicit locks when needed.",
+    "tags": [
+      "Write skew",
+      "Snapshot race",
+      "Concurrency"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "write-skew",
+      "inputLabel": "Disjoint row writes",
+      "gateLabel": "Serializable check",
+      "safeLabel": "Invariant holds",
+      "blockedLabel": "Prevents double off"
+    }
   }
 }

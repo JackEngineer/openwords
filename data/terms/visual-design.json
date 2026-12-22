@@ -545,5 +545,459 @@
       "marker": "不阻塞输入",
       "metric": "INP 保持低延迟"
     }
+  },
+  {
+    "id": 221,
+    "slug": "bento-grid",
+    "en": "Bento grid",
+    "zh": "便当盒网格布局",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "源自日式便当盒与苹果发布会的模块化不对称圆角卡片网格，极适合在首屏高密度又优雅地展示多维产品特性。",
+    "promptExample": "用 bento grid 布局重构功能特性区：主特性占 2×2 大卡、次特性占 1×1 与 2×1 小卡，保持统一圆角与呼吸间距。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "便当盒网格",
+      "模块化卡片",
+      "不对称布局"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "bento-grid",
+      "labels": [
+        "2×2 主卡",
+        "1×1 辅卡"
+      ],
+      "metric": "高密度优雅特性区",
+      "palette": [
+        "#9A3412",
+        "#EA580C"
+      ]
+    }
+  },
+  {
+    "id": 222,
+    "slug": "spring-physics",
+    "en": "Spring physics",
+    "zh": "弹簧物理动效",
+    "domain": "visual-design",
+    "kind": "mechanism",
+    "summary": "用刚度（stiffness）、阻尼（damping）和质量驱动动画，而非固定时长贝塞尔曲线，手感更自然且天然支持中断回弹。",
+    "promptExample": "把所有弹窗和卡片交互从固定 duration ease-in-out 改成 spring physics（适度阻尼无多余回弹），让交互更有物理手感。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@zer0point_eth"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "弹簧物理",
+      "刚度阻尼",
+      "中断回弹"
+    ],
+    "demo": {
+      "engine": "motion-physics",
+      "variant": "spring-physics",
+      "labels": [
+        "起点",
+        "过冲",
+        "阻尼",
+        "稳态"
+      ],
+      "metric": "弹簧物理动效曲线",
+      "beforeLabel": "生硬固定时长曲线",
+      "afterLabel": "带阻尼与速度继承自然回稳"
+    }
+  },
+  {
+    "id": 223,
+    "slug": "kinetic-typography",
+    "en": "Kinetic typography",
+    "zh": "动态排版动画",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "将文字本身作为视觉主角，通过缩放、位移、遮罩、字重变化与节奏编排制造强烈的现代电影级张力。",
+    "promptExample": "产品发布页首屏采用 kinetic typography 动态排版，随滚动或节拍依次呈现核心主张关键词。",
+    "mentions": 1,
+    "authors": [
+      "@zer0point_eth"
+    ],
+    "sourceUrl": "https://x.com/zer0point_eth/status/2108538211761033553",
+    "tags": [
+      "动态排版",
+      "标题主角",
+      "视觉张力"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "kinetic-type",
+      "labels": [
+        "缩放 · 位移",
+        "节奏编排"
+      ],
+      "metric": "文字即视觉主角",
+      "palette": [
+        "#9A3412",
+        "#F97316"
+      ]
+    }
+  },
+  {
+    "id": 224,
+    "slug": "squircles-corner-smoothing",
+    "en": "Squircles / corner smoothing",
+    "zh": "超椭圆平滑圆角",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "曲率连续平滑过渡的苹果风圆角（非普通几何圆弧硬接直线），视觉上更圆润温润、极具精致硬件质感。",
+    "promptExample": "App 图标和核心大卡片采用 squircles 平滑圆角（或 SVG clip-path 模拟 iOS corner smoothing），告别生硬圆角。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "超椭圆",
+      "曲率连续",
+      "苹果圆角"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "squircles",
+      "labels": [
+        "普通圆弧",
+        "平滑 G2"
+      ],
+      "metric": "温润硬件级圆角",
+      "palette": [
+        "#9A3412",
+        "#C2410C"
+      ]
+    }
+  },
+  {
+    "id": 225,
+    "slug": "container-queries",
+    "en": "Container queries",
+    "zh": "CSS 容器查询",
+    "domain": "visual-design",
+    "kind": "pattern",
+    "summary": "让组件依据「自身父容器宽度」而非整个浏览器视口宽度自适应排版，真正实现组件放进侧边栏或主栏都完美适配。",
+    "promptExample": "这个卡片组件改用 CSS container queries（@container）做响应式切换，放进窄侧栏自动竖排、放主栏自动横排。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "容器查询",
+      "@container",
+      "组件自适应"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "container-queries",
+      "labels": [
+        "侧栏竖排",
+        "主栏横排"
+      ],
+      "metric": "按父容器宽度响应",
+      "palette": [
+        "#9A3412",
+        "#0E7490"
+      ]
+    }
+  },
+  {
+    "id": 226,
+    "slug": "fluid-typography-and-spacing",
+    "en": "Fluid typography & spacing",
+    "zh": "流体响应式字号与间距",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "利用 CSS clamp() 让字号与留白随屏幕宽度平滑线性缩放，告别断点切换时的突兀跳跃并大幅减少媒体查询代码。",
+    "promptExample": "主标题和区块间距改用 CSS clamp() 实现 fluid typography & spacing，在移动端到 4K 屏之间平滑过渡。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "流体字号",
+      "clamp()",
+      "平滑缩放"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "fluid-type",
+      "labels": [
+        "零断点跳跃",
+        "clamp 线性"
+      ],
+      "metric": "移动至 4K 丝滑过渡",
+      "palette": [
+        "#9A3412",
+        "#D97706"
+      ]
+    }
+  },
+  {
+    "id": 227,
+    "slug": "layout-shift-cls",
+    "en": "Layout shift (CLS)",
+    "zh": "累计布局偏移",
+    "domain": "visual-design",
+    "kind": "verification",
+    "summary": "图片、字体或异步卡片晚加载导致页面内容突然下跳的糟糕体验；提前预留宽高比与骨架占位即可根治。",
+    "promptExample": "排查并消除首页的 layout shift（CLS）：为所有图片声明 aspect-ratio、固定异步区块高度并设置字体 fallback。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "布局偏移",
+      "CLS",
+      "性能指标"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "layout-shift",
+      "beforeTitle": "图片晚加载导致正文突然下跳",
+      "afterTitle": "预留 aspect-ratio 零抖动占位",
+      "beforeDetail": "读者正要点击按钮时突然点歪",
+      "afterDetail": "布局一次定型守住 Core Web Vitals",
+      "metric": "CLS ≈ 0 稳态体验"
+    }
+  },
+  {
+    "id": 228,
+    "slug": "scrims-overlays",
+    "en": "Scrims / overlays",
+    "zh": "渐变暗幕 / 保护遮罩",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "在背景图与前景白色文字之间垫一层极其柔和的半透明深色渐变遮罩，既保留图片通透感又保证文字 100% 清晰可读。",
+    "promptExample": "封面图文字下方加一层底部 60% 透明渐变 scrims 遮罩，确保无论图片多亮多花，白色标题都符合 WCAG AA 对比度。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "渐变暗幕",
+      "对比度",
+      "保护遮罩"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "scrims",
+      "labels": [
+        "底部渐变",
+        "WCAG AA"
+      ],
+      "metric": "花底图白字依然清晰",
+      "palette": [
+        "#1E293B",
+        "#EA580C"
+      ]
+    }
+  },
+  {
+    "id": 229,
+    "slug": "shared-element-transitions",
+    "en": "Shared element transitions",
+    "zh": "共享元素过渡动画",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "列表卡片点击进入详情页时，封面图和标题平滑放大飞跃到新位置（如 View Transitions API），维持空间连续性。",
+    "promptExample": "用 View Transitions API 或 Framer Motion layoutId 实现列表到详情的 shared element transitions，消除硬切割裂感。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "共享元素",
+      "View Transitions",
+      "空间连续"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "shared-element",
+      "tracks": [
+        "封面图映射",
+        "标题位置",
+        "新页内容"
+      ],
+      "marker": "无缝飞跃过渡",
+      "metric": "消除页面硬切割裂"
+    }
+  },
+  {
+    "id": 230,
+    "slug": "scroll-linked-animation",
+    "en": "Scroll-linked animation",
+    "zh": "滚动联动动效",
+    "domain": "visual-design",
+    "kind": "mechanism",
+    "summary": "动画进度与页面滚动条位置实时绑定（非滚动触发后自动播放），带来丝滑可控的叙事沉浸体验。",
+    "promptExample": "用 CSS scroll-timeline 或 Motion useScroll 实现产品展示区的 scroll-linked animation，随滚动平滑展开层级。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "滚动联动",
+      "scroll-timeline",
+      "叙事动效"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "scroll-linked",
+      "tracks": [
+        "滚动进度",
+        "图层展开",
+        "文字显现"
+      ],
+      "marker": "绑定滚动条位置",
+      "metric": "可控沉浸滚动叙事"
+    }
+  },
+  {
+    "id": 231,
+    "slug": "stale-while-revalidate-swr",
+    "en": "Stale-while-revalidate (SWR)",
+    "zh": "陈旧数据先显后台静默刷新",
+    "domain": "visual-design",
+    "kind": "pattern",
+    "summary": "进入页面先毫秒级渲染本地缓存旧数据消除白屏等待，同时后台静默拉取最新数据并无感更新视图。",
+    "promptExample": "列表和详情接口接入 stale-while-revalidate 缓存策略，二次进入页面零白屏秒开并后台静默同步最新数据。",
+    "mentions": 1,
+    "authors": [
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+    "tags": [
+      "SWR 缓存",
+      "秒开体验",
+      "后台同步"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "swr",
+      "nodes": [
+        "UI 视图",
+        "本地旧缓存",
+        "源站接口"
+      ],
+      "edgeLabel": "先显再更新",
+      "metric": "二次进入零白屏"
+    }
+  },
+  {
+    "id": 232,
+    "slug": "prefetch-on-intent",
+    "en": "Prefetch on intent",
+    "zh": "意图预加载",
+    "domain": "visual-design",
+    "kind": "pattern",
+    "summary": "当用户鼠标悬停链接或手指触碰瞬间（点击前 100-300ms）就提前预拉下一页数据与代码，点下去瞬间秒开。",
+    "promptExample": "给核心导航和列表项加上 prefetch on intent：鼠标悬停超过 80ms 时预拉详情数据，实现点击零延迟切换。",
+    "mentions": 1,
+    "authors": [
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+    "tags": [
+      "意图预加载",
+      "悬停预拉",
+      "零延迟"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "prefetch-intent",
+      "nodes": [
+        "悬停触发",
+        "提前拉取",
+        "秒开切换"
+      ],
+      "edgeLabel": "点击前预热",
+      "metric": "悬停 80ms 预加载"
+    }
+  },
+  {
+    "id": 233,
+    "slug": "design-tokens",
+    "en": "Design tokens",
+    "zh": "设计令牌",
+    "domain": "visual-design",
+    "kind": "pattern",
+    "summary": "将颜色、圆角、阴影、间距、字阶抽离为具语义的变量体系（如 --surface-elevated），实现全站风格与暗黑模式一键统一。",
+    "promptExample": "先建立一套完整的语义化 design tokens（CSS 变量），禁止在组件代码里写死散落的十六进制色值和魔法像素。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "设计令牌",
+      "CSS 变量",
+      "主题统一"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "design-tokens",
+      "labels": [
+        "背景",
+        "描边",
+        "主按钮"
+      ],
+      "metric": "语义 Token 驱动全站",
+      "palette": [
+        "#9A3412",
+        "#2563EB"
+      ]
+    }
+  },
+  {
+    "id": 234,
+    "slug": "layered-shadows-and-inset-highlights",
+    "en": "Layered shadows & inset highlights",
+    "zh": "多层柔和阴影与内高光描边",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "用 2-3 层不同扩散半径的极淡阴影叠加 1px 顶部内高光边框，营造真实物理光照的通透立体层次，拒绝脏黑重阴影。",
+    "promptExample": "卡片和弹窗改用 layered shadows 叠加 1px 顶部微弱 inset highlight，让深色模式下的界面层次清透立体。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "多层阴影",
+      "内高光",
+      "立体层次"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "layered-shadows",
+      "labels": [
+        "柔光阴影",
+        "1px 顶边"
+      ],
+      "metric": "告别脏黑厚重投影",
+      "palette": [
+        "#334155",
+        "#9A3412"
+      ]
+    }
   }
 ]

@@ -2,10 +2,12 @@ import { useId } from 'react';
 import type { DemoSpec } from '@/schema/term';
 import type { DemoRenderProps } from '../DemoStage';
 import { pingPong, useDemoProgress, useDemoStep } from '../useDemoClock';
+import { TypographyColorCanvas } from './TypographyAndColorDemos';
+import { VisualCinemaExtendedCanvas } from './VisualCinemaExtendedDemos';
 
 export type VisualShaderSpec = Extract<DemoSpec, { engine: 'visual-shader' }>;
 
-/** 5. 视觉风格与光学着色器引擎：22 种独立光学、材质与版式动态画布 */
+/** 5. 视觉风格与光学着色器引擎：56 种独立光学、材质、排版、色彩与摄影动态画布 */
 export function VisualShaderEngine({
   spec,
   mode,
@@ -495,6 +497,44 @@ export function VisualShaderEngine({
           </svg>
         );
       }
+
+      case 'kerning':
+      case 'tracking':
+      case 'leading':
+      case 'type-scale':
+      case 'measure':
+      case 'tabular-nums':
+      case 'optical-sizing':
+      case 'variable-fonts':
+      case 'text-wrap-balance':
+      case 'widows-orphans':
+      case 'oklch-color':
+      case 'color-rule-603010':
+      case 'tinted-neutrals':
+      case 'vertical-rhythm':
+        return <TypographyColorCanvas spec={spec} playing={playing} cycle={cycle} isDetail={isDetail} />;
+
+      case 'bento-grid':
+      case 'kinetic-type':
+      case 'squircles':
+      case 'container-queries':
+      case 'fluid-type':
+      case 'scrims':
+      case 'design-tokens':
+      case 'layered-shadows':
+      case 'chiaroscuro':
+      case 'rembrandt-lighting':
+      case 'rim-lighting':
+      case 'practical-lighting':
+      case 'golden-blue-hour':
+      case 'dolly-zoom':
+      case 'rack-focus':
+      case 'split-diopter':
+      case 'dutch-angle':
+      case 'whip-pan':
+      case 'anamorphic-lens':
+      case 'tilt-shift':
+        return <VisualCinemaExtendedCanvas spec={spec} playing={playing} cycle={cycle} isDetail={isDetail} />;
 
       case 'lut':
       default: {

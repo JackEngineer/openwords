@@ -11,8 +11,8 @@ afterEach(() => {
 const CJK_RE = /[\u4e00-\u9fa5]/;
 
 describe('术语动画演示全量覆盖验证', () => {
-  it('全部 184 个术语在 card 与 detail 模式下都能无错渲染', () => {
-    expect(TERMS.length).toBe(184);
+  it('全部 299 个术语在 card 与 detail 模式下都能无错渲染', () => {
+    expect(TERMS.length).toBe(299);
     for (const term of TERMS) {
       const accent = DOMAIN_MAP.get(term.domain)?.accent ?? '#161618';
       const card = render(<TermDemo term={term} accent={accent} mode="card" locale="zh" />);
@@ -25,8 +25,8 @@ describe('术语动画演示全量覆盖验证', () => {
     }
   });
 
-  it('英文模式下全部 184 个术语的 card 与 detail 渲染零汉字', () => {
-    expect(TERMS_EN.length).toBe(184);
+  it('英文模式下全部 299 个术语的 card 与 detail 渲染零汉字', () => {
+    expect(TERMS_EN.length).toBe(299);
     for (const term of TERMS_EN) {
       const accent = DOMAIN_MAP.get(term.domain)?.accent ?? '#161618';
       const card = render(<TermDemo term={term} accent={accent} mode="card" locale="en" />);
@@ -39,7 +39,7 @@ describe('术语动画演示全量覆盖验证', () => {
     }
   });
 
-  it('全部 184 个术语各自拥有唯一专属的动画机制标识（零跨词义混用）', () => {
+  it('全部 299 个术语各自拥有唯一专属的动画机制标识（零跨词义混用）', () => {
     const seen = new Map<string, string>();
     for (const term of TERMS) {
       const key =
@@ -49,7 +49,7 @@ describe('术语动画演示全量覆盖验证', () => {
       expect(seen.has(key), `${term.slug} 与 ${seen.get(key)} 复用了 ${key}`).toBe(false);
       seen.set(key, term.slug);
     }
-    expect(seen.size).toBe(184);
+    expect(seen.size).toBe(299);
   });
 
   it('同页重复挂载光学滤镜词条时生成的 SVG defs ID 唯一无冲突', () => {
@@ -126,7 +126,7 @@ describe('术语动画演示全量覆盖验证', () => {
     const cardView = render(<TermDemo term={glass} accent="#9A3412" mode="card" locale="zh" />);
     const stageEl = cardView.container.firstElementChild!;
 
-    // 真实浏览器下初始未收到 IO 进入视口回调时默认不挂载 ow-play（避免 184 卡首帧风暴）
+    // 真实浏览器下初始未收到 IO 进入视口回调时默认不挂载 ow-play（避免首屏卡片帧风暴）
     expect(stageEl.className).not.toContain('ow-play');
 
     // 进入视口后自动激活播放

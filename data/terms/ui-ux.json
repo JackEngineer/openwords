@@ -604,5 +604,663 @@
       "afterDetail": "全链路键盘可达、文字对比度 ≥ 4.5:1",
       "metric": "WCAG AA 达标"
     }
+  },
+  {
+    "id": 199,
+    "slug": "concentric-radius",
+    "en": "Concentric radius",
+    "zh": "同心圆角",
+    "domain": "ui-ux",
+    "kind": "visual-style",
+    "summary": "嵌套圆角容器的外圆角应等于「内圆角 + 内边距」（R_out = R_in + padding），避免嵌套边缘出现不协调的月牙畸变。",
+    "promptExample": "按 concentric radius 修正所有嵌套卡片和按钮的圆角：外层 20px、内边距 8px 时内层元素圆角设为 12px。",
+    "mentions": 4,
+    "authors": [
+      "@chris_bgp",
+      "@chenchengpro",
+      "@EXM7777",
+      "@ZhengHaoQVQ"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "同心圆角",
+      "嵌套容器",
+      "几何细节"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "concentric-radius",
+      "beforeTitle": "内外同半径产生月牙畸变",
+      "afterTitle": "R_out = R_in + padding",
+      "beforeDetail": "边角缝隙厚薄不均显廉价",
+      "afterDetail": "内外圆弧平行贴合如硬件精工",
+      "metric": "嵌套圆角对齐公式"
+    }
+  },
+  {
+    "id": 200,
+    "slug": "optical-alignment",
+    "en": "Optical alignment",
+    "zh": "光学对齐 / 视觉对齐",
+    "domain": "ui-ux",
+    "kind": "visual-style",
+    "summary": "几何居中往往看起来偏歪（如播放三角形图标、圆形与方形混排），需要人为微调 1-2px 实现肉眼真正的视觉平衡。",
+    "promptExample": "对播放按钮三角形图标和卡片左侧文字做 optical alignment 微调，向右偏移 2px 让视觉重心真正居中。",
+    "mentions": 4,
+    "authors": [
+      "@chris_bgp",
+      "@chenchengpro",
+      "@EXM7777",
+      "@ZhengHaoQVQ"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "光学对齐",
+      "图标居中",
+      "视觉重心"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "optical-alignment",
+      "beforeTitle": "播放三角严格几何居中",
+      "afterTitle": "向右微调 1.5–2px 视觉平衡",
+      "beforeDetail": "重心偏左肉眼总觉歪斜",
+      "afterDetail": "圆环与三角达到光学稳态",
+      "metric": "肉眼重心优先"
+    }
+  },
+  {
+    "id": 201,
+    "slug": "interruptible-animation",
+    "en": "Interruptible animation",
+    "zh": "可中断动画",
+    "domain": "ui-ux",
+    "kind": "mechanism",
+    "summary": "弹窗、抽屉或菜单在动画播到一半时用户立刻反手点击关闭，动画能从当前位置平滑折返而非锁死等待播完。",
+    "promptExample": "所有抽屉和下拉菜单改成基于弹簧物理的 interruptible animation，中途快速开关时无缝平滑折返不卡顿。",
+    "mentions": 3,
+    "authors": [
+      "@chris_bgp",
+      "@chenchengpro",
+      "@ZhengHaoQVQ"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "可中断动画",
+      "弹簧响应",
+      "跟手交互"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "interruptible-anim",
+      "beforeTitle": "动画锁死播完才响应反向",
+      "afterTitle": "中途反手点击立即平滑折返",
+      "beforeDetail": "用户连点抽屉时出现阻塞卡顿",
+      "afterDetail": "继承当前速度无缝切换目标态",
+      "metric": "零输入阻塞感"
+    }
+  },
+  {
+    "id": 202,
+    "slug": "undo-over-confirm",
+    "en": "Undo over confirm",
+    "zh": "撤销优于确认",
+    "domain": "ui-ux",
+    "kind": "pattern",
+    "summary": "对可恢复的归档、移除或批量修改操作，直接执行并弹出带「撤销」按钮的 Toast，比频繁弹确认框更丝滑高效。",
+    "promptExample": "归档和删除列表项改用 undo over confirm 模式：点击立刻移除并底部弹出 5 秒可点击撤销的 Snackbar。",
+    "mentions": 3,
+    "authors": [
+      "@chris_bgp",
+      "@chenchengpro",
+      "@ZhengHaoQVQ"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "撤销优先",
+      "减少打断",
+      "Toast"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "undo-over-confirm",
+      "beforeTitle": "每次归档都弹确认对话框",
+      "afterTitle": "立即执行并提示 5 秒撤销",
+      "beforeDetail": "高频操作被打断且易顺手乱点",
+      "afterDetail": "可逆操作丝滑连贯且安全可控",
+      "metric": "少一次弹窗摩擦"
+    }
+  },
+  {
+    "id": 203,
+    "slug": "touch-targets-44-44px",
+    "en": "Touch targets (44×44px)",
+    "zh": "触控热区扩展",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "即使视觉图标只有 16-20px，底层可点击热区也必须扩至至少 44×44px，避免手指或鼠标频繁点空。",
+    "promptExample": "所有小尺寸图标按钮通过透明伪元素将可点击热区扩展至 44×44px touch targets，不改变视觉大小但大幅提升易点性。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@ZhengHaoQVQ"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "触控热区",
+      "44px",
+      "易点性"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "touch-targets",
+      "beforeTitle": "仅 16px 图标可点击区域",
+      "afterTitle": "透明热区扩至 44×44px",
+      "beforeDetail": "移动端或快速点击频繁点空",
+      "afterDetail": "视觉保持精致同时大幅降低误触",
+      "metric": "WCAG / iOS 标准"
+    }
+  },
+  {
+    "id": 204,
+    "slug": "300ms-delay-spinner",
+    "en": "300ms delay spinner",
+    "zh": "防闪烁延迟加载",
+    "domain": "ui-ux",
+    "kind": "mechanism",
+    "summary": "请求在 300ms 内即可返回时根本不显示 Loading 图标，避免屏幕一闪而过的廉价闪烁感。",
+    "promptExample": "给加载指示器加上 300ms delay spinner 策略：接口 300ms 内返回直接展示结果，超过 300ms 才平滑淡入骨架屏。",
+    "mentions": 1,
+    "authors": [
+      "@ZhengHaoQVQ"
+    ],
+    "sourceUrl": "https://x.com/ZhengHaoQVQ/status/2130700047662841940",
+    "tags": [
+      "延迟加载",
+      "防闪烁",
+      "300ms"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "delay-spinner",
+      "beforeTitle": "180ms 快请求也闪一下转圈",
+      "afterTitle": "超过 300ms 才淡入加载态",
+      "beforeDetail": "短暂闪烁制造廉价卡顿错觉",
+      "afterDetail": "快速响应直出结果清爽利落",
+      "metric": "消除加载闪屏"
+    }
+  },
+  {
+    "id": 205,
+    "slug": "reward-early-punish-late",
+    "en": "Reward early, punish late",
+    "zh": "早奖励晚惩罚（表单校验）",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "用户首次输入时不要刚打第一个字就爆红报错（失焦后再提示），但一旦用户开始修正错误，改对瞬间立刻变绿肯定。",
+    "promptExample": "表单校验遵循 reward early, punish late：首次填写失焦后才提示错误，修改过程中一旦格式合法立刻消除红框变绿。",
+    "mentions": 1,
+    "authors": [
+      "@ZhengHaoQVQ"
+    ],
+    "sourceUrl": "https://x.com/ZhengHaoQVQ/status/2130700047662841940",
+    "tags": [
+      "表单校验",
+      "即时肯定",
+      "容错体验"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "reward-early",
+      "beforeTitle": "刚打首字母就立刻爆红报错",
+      "afterTitle": "失焦再报错、改对瞬间变绿",
+      "beforeDetail": "打断输入心流让人烦躁紧张",
+      "afterDetail": "宽容引导并及时给出正向反馈",
+      "metric": "降低填写焦虑"
+    }
+  },
+  {
+    "id": 206,
+    "slug": "poka-yoke",
+    "en": "Poka-yoke",
+    "zh": "防呆设计 / 错漏预防",
+    "domain": "ui-ux",
+    "kind": "pattern",
+    "summary": "源自精益制造，通过界面约束（如日期选择器禁选过去日期、格式化掩码）让用户从物理上就无法犯低级错误。",
+    "promptExample": "给转账和配置表单引入 poka-yoke 防呆机制：自动禁用非法组合选项、限制数值范围并自动格式化输入。",
+    "mentions": 1,
+    "authors": [
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+    "tags": [
+      "防呆设计",
+      "约束预防",
+      "表单安全"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "poka-yoke",
+      "beforeTitle": "允许填过去日期再弹窗报错",
+      "afterTitle": "结构上禁用非法选项与输入",
+      "beforeDetail": "靠事后报错补救低级失误",
+      "afterDetail": "让错误路径根本无法被选中",
+      "metric": "源头消灭低级错"
+    }
+  },
+  {
+    "id": 207,
+    "slug": "doherty-threshold",
+    "en": "Doherty threshold",
+    "zh": "多尔蒂阈值（400ms 响应线）",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "系统响应时间控制在 400ms 以内时，用户注意力不会被打断且能进入流畅心流；超过此阈值必须给明确进度反馈。",
+    "promptExample": "以 Doherty threshold（400ms）为体验红线优化核心交互，超 400ms 的操作必须配合乐观更新或进度预览。",
+    "mentions": 3,
+    "authors": [
+      "@chris_bgp",
+      "@chenchengpro",
+      "@quotesdaily100"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "多尔蒂阈值",
+      "400ms",
+      "心流响应"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "doherty-threshold",
+      "beforeTitle": "操作等待 1.4s 毫无反馈",
+      "afterTitle": "400ms 内响应或立刻预演进度",
+      "beforeDetail": "注意力被打断脱离工作心流",
+      "afterDetail": "人机节奏紧密联动效率倍增",
+      "metric": "< 400ms 心流红线"
+    }
+  },
+  {
+    "id": 208,
+    "slug": "jakobs-law",
+    "en": "Jakob's law",
+    "zh": "雅各布定律",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "用户绝大部分时间花在其他成熟产品上，因此他们期待你的导航、快捷键与图标行为符合行业惯例而非标新立异。",
+    "promptExample": "遵循 Jakob's law 设计导航与快捷键：搜索用 Cmd+K、关闭用 Esc、Logo 点击回首页，不发明反直觉手势。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "雅各布定律",
+      "行业惯例",
+      "低学习成本"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "jakobs-law",
+      "beforeTitle": "自创反直觉快捷键与导航",
+      "afterTitle": "复用 ⌘K / Esc / 回首页惯例",
+      "beforeDetail": "新用户每一步都要重新记忆",
+      "afterDetail": "无缝迁移既有肌肉记忆零上手阻力",
+      "metric": "顺应心智模型"
+    }
+  },
+  {
+    "id": 209,
+    "slug": "millers-law",
+    "en": "Miller's law",
+    "zh": "米勒定律（7±2 组块）",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "人类工作记忆一次只能轻松容纳约 5-9 个信息组块；长列表、长表单和复杂菜单必须分组块（Chunking）呈现。",
+    "promptExample": "按 Miller's law 重组这个 20 项配置面板：拆分为 4 个清晰语义分组，每组不超过 5 个选项。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@quotesdaily100"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "米勒定律",
+      "组块化",
+      "工作记忆"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "millers-law",
+      "beforeTitle": "20 项配置平铺成一长列",
+      "afterTitle": "拆成 4 个清晰语义分组",
+      "beforeDetail": "扫描费劲容易漏看关键选项",
+      "afterDetail": "每组 3–5 项瞬间建立全局认知",
+      "metric": "5–9 信息组块"
+    }
+  },
+  {
+    "id": 210,
+    "slug": "teslers-law",
+    "en": "Tesler's law",
+    "zh": "泰斯勒定律 / 复杂度守恒",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "任何系统都存在无法消除的固有复杂度，要么由工程师在底层替用户消化，要么转嫁给用户手动操作。",
+    "promptExample": "用 Tesler's law 审视导入流程：把编码识别、字段映射和容错清洗留在后端自动完成，而不是让用户手填 8 个参数。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "泰斯勒定律",
+      "复杂度守恒",
+      "默认自动化"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "teslers-law",
+      "beforeTitle": "要用户手填 8 个底层技术参数",
+      "afterTitle": "后端自动识别编码与字段映射",
+      "beforeDetail": "把系统复杂度转嫁给最终用户",
+      "afterDetail": "由工程团队一次性消化固有复杂",
+      "metric": "复杂度下沉后端"
+    }
+  },
+  {
+    "id": 211,
+    "slug": "von-restorff-effect",
+    "en": "Von Restorff effect",
+    "zh": "冯·雷斯托夫效应 / 孤立效应",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "在一组相似元素中，视觉上唯一与众不同的那一项最容易被注意和记住，常用于定价页推荐套餐与主按钮。",
+    "promptExample": "在三档定价卡片中应用 Von Restorff effect：仅给推荐 Pro 档加高亮边框与醒目主按钮，其余两档保持素雅。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@quotesdaily100"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "孤立效应",
+      "视觉焦点",
+      "定价推荐"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "von-restorff",
+      "beforeTitle": "三档套餐样式权重完全相同",
+      "afterTitle": "仅主推 Pro 档加高亮锚点",
+      "beforeDetail": "决策平均分配容易犹豫拖延",
+      "afterDetail": "唯一异类自然吸引第一眼注视",
+      "metric": "突出主推行动项"
+    }
+  },
+  {
+    "id": 212,
+    "slug": "aesthetic-usability-effect",
+    "en": "Aesthetic-usability effect",
+    "zh": "美即好用效应",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "用户会本能地认为视觉精致美观的界面更好用、更可靠，并对微小瑕疵表现出更高的容忍度。",
+    "promptExample": "重视 aesthetic-usability effect：统一间距、对比度与圆角细节，让工具页第一时间建立专业信任感。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@quotesdaily100"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "美即好用",
+      "视觉信任",
+      "细节工艺"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "aesthetic-usability",
+      "beforeTitle": "对齐松散与对比度混乱",
+      "afterTitle": "间距、圆角与字阶高度克制",
+      "beforeDetail": "用户本能怀疑软件可靠性",
+      "afterDetail": "精致秩序先建立专业信任感",
+      "metric": "视觉提升宽容度"
+    }
+  },
+  {
+    "id": 213,
+    "slug": "zeigarnik-effect",
+    "en": "Zeigarnik effect",
+    "zh": "蔡格尼克效应（未完成情结）",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "人们对「进行到一半尚未完成」的任务记忆更深、更有驱动力去补完，非常适合用进度条和引导清单提升激活率。",
+    "promptExample": "在新手引导中加入基于 Zeigarnik effect 的完成度进度条，默认预填已完成第 1 步（25%），激励用户补完剩余步骤。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@quotesdaily100"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "蔡格尼克效应",
+      "未完成驱动",
+      "进度条"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "zeigarnik-effect",
+      "beforeTitle": "空白 0% 引导清单无起点",
+      "afterTitle": "预完成第 1 步显示 25% 进度",
+      "beforeDetail": "缺乏启动势能容易直接放弃",
+      "afterDetail": "未完成状态持续吸引用户补完",
+      "metric": "提升引导激活率"
+    }
+  },
+  {
+    "id": 214,
+    "slug": "serial-position-effect",
+    "en": "Serial position effect",
+    "zh": "序列位置效应（首因/近因）",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "用户最容易记住列表最开头和最末尾的项目，中间项最易被忽略；导航栏与功能卖点应把核心项放两端。",
+    "promptExample": "按 serial position effect 排布底部 Tab 栏和卖点列表：最核心的入口放第一位，次核心或行动项放最后一位。",
+    "mentions": 1,
+    "authors": [
+      "@quotesdaily100"
+    ],
+    "sourceUrl": "https://x.com/quotesdaily100/status/2053231122017132597",
+    "tags": [
+      "序列位置",
+      "首因近因",
+      "导航排序"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "serial-position",
+      "beforeTitle": "核心入口埋在列表正中间",
+      "afterTitle": "关键功能与 CTA 稳居首尾两端",
+      "beforeDetail": "中间项记忆率低最易被跳过",
+      "afterDetail": "借首因与近因效应强化召回",
+      "metric": "两端记忆最强"
+    }
+  },
+  {
+    "id": 215,
+    "slug": "peak-end-rule",
+    "en": "Peak-end rule",
+    "zh": "峰终定律",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "用户对一段体验的整体记忆，主要由「情绪最高峰的瞬间」和「结束那一刻」决定，而非全程平均值。",
+    "promptExample": "按 peak-end rule 打磨交付收尾体验：任务完成瞬间给出精致的微庆祝动效与清晰下一步建议，而不是冷冰冰消失。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "峰终定律",
+      "完成反馈",
+      "记忆塑造"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "peak-end-rule",
+      "beforeTitle": "任务结束冷冰冰直接消失",
+      "afterTitle": "收尾给出高光反馈与下一步",
+      "beforeDetail": "平淡或糟糕收尾拉低全盘评价",
+      "afterDetail": "用峰值与终点锚定愉悦回忆",
+      "metric": "雕琢高光与收尾"
+    }
+  },
+  {
+    "id": 216,
+    "slug": "goal-gradient-effect",
+    "en": "Goal gradient effect",
+    "zh": "目标趋近效应",
+    "domain": "ui-ux",
+    "kind": "principle",
+    "summary": "离终点越近，人们完成任务的动力越强；可视化剩余步数与阶段里程碑可显著拉高流程完成率。",
+    "promptExample": "在多步向导顶部展示清晰的步骤进度条，利用 goal gradient effect 让用户感知「只差最后一步」。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "目标趋近",
+      "完成率",
+      "里程碑"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "goal-gradient",
+      "beforeTitle": "不知道向导还剩几步结束",
+      "afterTitle": "直观展示进度与“只差一步”",
+      "beforeDetail": "中途缺乏期待易产生流失",
+      "afterDetail": "越临近终点用户推进越快",
+      "metric": "可视化剩余距离"
+    }
+  },
+  {
+    "id": 217,
+    "slug": "command-palette-cmd-k",
+    "en": "Command palette (Cmd+K)",
+    "zh": "全局命令面板",
+    "domain": "ui-ux",
+    "kind": "pattern",
+    "summary": "键盘党效率神器：一键呼出模糊搜索框，直达所有页面跳转、快捷操作与设置开关，极大压缩操作路径。",
+    "promptExample": "为应用加上键盘优先的 Cmd+K command palette，支持模糊搜索所有页面、最近文档和常用操作命令。",
+    "mentions": 2,
+    "authors": [
+      "@chris_bgp",
+      "@chenchengpro"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "命令面板",
+      "⌘K",
+      "键盘效率"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "command-palette",
+      "beforeTitle": "点开 4 层嵌套菜单找功能",
+      "afterTitle": "⌘K 模糊搜索直达任意操作",
+      "beforeDetail": "高频切换依赖鼠标效率低下",
+      "afterDetail": "专家用户双手不离键盘秒切",
+      "metric": "压缩操作路径"
+    }
+  },
+  {
+    "id": 218,
+    "slug": "hover-intent",
+    "en": "Hover intent",
+    "zh": "悬停意图判断",
+    "domain": "ui-ux",
+    "kind": "mechanism",
+    "summary": "鼠标快速划过元素时不立刻触发弹窗或菜单，仅当光标减速停顿超过极短阈值（如 120ms）才展开，防误触闪烁。",
+    "promptExample": "给顶部导航下拉菜单和信息预览卡片加上 hover intent 延迟判断，鼠标快速扫过时不要乱弹遮挡视线。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "悬停意图",
+      "防误触",
+      "下拉菜单"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "hover-intent",
+      "beforeTitle": "鼠标刚扫过就乱弹浮层遮挡",
+      "afterTitle": "停顿超 120ms 确认意图才展开",
+      "beforeDetail": "斜向移鼠屏幕闪烁极易误点",
+      "afterDetail": "过滤偶然经过保持界面安静",
+      "metric": "消除菜单闪烁"
+    }
+  },
+  {
+    "id": 219,
+    "slug": "direct-manipulation",
+    "en": "Direct manipulation",
+    "zh": "直接操纵",
+    "domain": "ui-ux",
+    "kind": "mechanism",
+    "summary": "让用户直接在画布或数据对象上拖拽、缩放、行内双击编辑并即时看到结果，而不是跳去独立表单填数字。",
+    "promptExample": "日程调整和看板排序采用 direct manipulation：支持直接拖拽改时长和跨列移动，省去打开编辑弹窗。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "直接操纵",
+      "画布拖拽",
+      "所见即所得"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "direct-manipulation",
+      "beforeTitle": "打开弹窗手改开始与结束数字",
+      "afterTitle": "在时间轴上直接拖拽改时长",
+      "beforeDetail": "对象与控制面板割裂不直观",
+      "afterDetail": "指哪动哪实时预览空间结果",
+      "metric": "操作对象一体化"
+    }
+  },
+  {
+    "id": 220,
+    "slug": "squint-test",
+    "en": "Squint test",
+    "zh": "眯眼测试",
+    "domain": "ui-ux",
+    "kind": "verification",
+    "summary": "设计师快速验收法：把页面模糊或眯起眼睛看，若仍能一眼分清主标题、主按钮和信息分组，则视觉层级过关。",
+    "promptExample": "按 squint test 标准审查当前落地页：降低次要元素对比度，确保页面模糊状态下核心 CTA 依然一眼跳出来。",
+    "mentions": 1,
+    "authors": [
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+    "tags": [
+      "眯眼测试",
+      "视觉层级",
+      "快速走查"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "squint-test",
+      "beforeTitle": "模糊后全页灰成一片分不清主次",
+      "afterTitle": "眯眼仍能一眼锁定标题与主按钮",
+      "beforeDetail": "元素权重平均缺乏视觉焦点",
+      "afterDetail": "层级对比清晰过关方可上线",
+      "metric": "3 秒视觉层级检验"
+    }
   }
 ]

@@ -8,8 +8,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe('全量 736 实例 SVG 几何边界、无 NaN 与帧间动画活性深度探针', () => {
-  it('中英文 × 卡片与详情共 736 个实例的 SVG 属性零 NaN/undefined 且文本坐标处于 viewBox 安全区内', () => {
+describe('全量 1196 实例 SVG 几何边界、无 NaN 与帧间动画活性深度探针', () => {
+  it('中英文 × 卡片与详情共 1196 个实例的 SVG 属性零 NaN/undefined 且文本坐标处于 viewBox 安全区内', () => {
     const BadAttrRe = /\b(?:NaN|undefined|null|Infinity)\b/;
     const issues: string[] = [];
 
@@ -75,7 +75,7 @@ describe('全量 736 实例 SVG 几何边界、无 NaN 与帧间动画活性深�
     expect(issues).toEqual([]);
   });
 
-  it('全部 184 个词条在卡片视口播放态下均具备真实的帧间动态更新或活跃 CSS 关键帧', () => {
+  it('全部 299 个词条在卡片视口播放态下均具备真实的帧间动态更新或活跃 CSS 关键帧', () => {
     vi.useFakeTimers();
     let now = 1000;
     vi.spyOn(performance, 'now').mockImplementation(() => now);

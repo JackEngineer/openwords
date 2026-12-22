@@ -6,9 +6,9 @@ describe('OpenWords 主界面行为验证', () => {
   beforeEach(() => {
     window.history.replaceState(null, '', '/');
   });
-  it('初始加载展示全部 184 条术语与领域筛选栏', () => {
+  it('初始加载展示全部 299 条术语与领域筛选栏', () => {
     render(<App />);
-    expect(screen.getByText('184 条结果')).toBeInTheDocument();
+    expect(screen.getByText('299 条结果')).toBeInTheDocument();
     expect(screen.getByText(/Learn new words/)).toBeInTheDocument();
   });
 

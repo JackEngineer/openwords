@@ -15,7 +15,7 @@
     "accent": "#2B4C7E",
     "descriptionZh": "消除并发死锁、假测试与脆弱架构，把约束左移到编译与测试期。",
     "descriptionEn": "Prevent race conditions, vacuous tests, and brittle architecture by shifting checks left.",
-    "expectedCount": 35
+    "expectedCount": 55
   },
   {
     "id": "ai-agent",
@@ -33,7 +33,7 @@
     "accent": "#2D6A4F",
     "descriptionZh": "降低感知延迟与认知负荷，补齐状态容错、无障碍与顺滑微交互。",
     "descriptionEn": "Reduce perceived latency and cognitive load with resilient, accessible interactions.",
-    "expectedCount": 21
+    "expectedCount": 43
   },
   {
     "id": "visual-design",
@@ -42,7 +42,7 @@
     "accent": "#9A3412",
     "descriptionZh": "告别模板味，精准召唤版式网格、材质肌理与克制动效。",
     "descriptionEn": "Replace generic templates with grid typography, texture, and purposeful motion.",
-    "expectedCount": 17
+    "expectedCount": 31
   },
   {
     "id": "graphics-cinema",
@@ -51,7 +51,7 @@
     "accent": "#6D28D9",
     "descriptionZh": "用光学物理与电影剪辑语言精准控制 3D 渲染、景深与视频节奏。",
     "descriptionEn": "Direct 3D lighting, lens optics, and editing rhythm with precise film terminology.",
-    "expectedCount": 16
+    "expectedCount": 33
   },
   {
     "id": "content-growth",
@@ -60,7 +60,7 @@
     "accent": "#B45309",
     "descriptionZh": "精准控制脚本钩子、留存叙事、转化漏斗与 AI 搜索引用。",
     "descriptionEn": "Shape hooks, narrative retention, conversion funnels, and AI search citations.",
-    "expectedCount": 15
+    "expectedCount": 20
   },
   {
     "id": "product-docs",
@@ -69,7 +69,7 @@
     "accent": "#3F6212",
     "descriptionZh": "提升产品沉淀价值、新手引导效率与模块化技术文档可读性。",
     "descriptionEn": "Build lasting product value, faster onboarding, and modular documentation.",
-    "expectedCount": 9
+    "expectedCount": 20
   },
   {
     "id": "audio-design",
@@ -78,6 +78,24 @@
     "accent": "#0F766E",
     "descriptionZh": "通过空间音频、遮挡、闪避与动态配乐补齐听觉沉浸感。",
     "descriptionEn": "Add spatial depth, occlusion, ducking, and adaptive music for audio clarity.",
-    "expectedCount": 7
+    "expectedCount": 9
+  },
+  {
+    "id": "typography-graphic",
+    "nameZh": "字体排版与平面设计",
+    "nameEn": "Typography & Graphic Design",
+    "accent": "#BE185D",
+    "descriptionZh": "掌控字偶距、字阶、等宽数字与 OKLCH 色彩体系，告别粗糙排版。",
+    "descriptionEn": "Master kerning, type scales, tabular numerals, and OKLCH color harmony.",
+    "expectedCount": 14
+  },
+  {
+    "id": "security-privacy",
+    "nameZh": "安全与隐私工程",
+    "nameEn": "Security & Privacy Engineering",
+    "accent": "#991B1B",
+    "descriptionZh": "用零信任、纵深防御、威胁建模与 OWASP 防护体系堵死安全漏洞。",
+    "descriptionEn": "Harden systems with zero trust, defense in depth, threat modeling, and OWASP guards.",
+    "expectedCount": 10
   }
 ]

@@ -1,0 +1,310 @@
+{
+  "kerning": {
+    "summary": "Fine-tuning spacing between specific letter pairs (like AV or To) so display headlines and logos read optically even.",
+    "promptExample": "Enable optical kerning and slightly tighten display headlines and logos to remove awkward loose gaps between letter pairs.",
+    "tags": [
+      "Kerning",
+      "Display craft",
+      "Pair spacing"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "kerning",
+      "labels": [
+        "AV optical fit",
+        "No loose gaps"
+      ],
+      "metric": "Logo & headline tuning",
+      "palette": [
+        "#BE185D",
+        "#9D174D"
+      ]
+    }
+  },
+  "tracking-letter-spacing": {
+    "summary": "Uniformly adjusting character spacing across a run: widen uppercase eyebrow labels for refinement and tighten large display titles.",
+    "promptExample": "Add +0.08em tracking to uppercase category labels and -0.025em to hero headlines for a crisp modern feel.",
+    "tags": [
+      "Tracking",
+      "Eyebrow labels",
+      "Density"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "tracking",
+      "labels": [
+        "Caps wider",
+        "Display tighter"
+      ],
+      "metric": "+0.08em / -0.025em",
+      "palette": [
+        "#BE185D",
+        "#DB2777"
+      ]
+    }
+  },
+  "leading-line-height": {
+    "summary": "Vertical distance between text baselines: keep body copy around 1.5–1.7 for comfort and tighten large headlines to 1.05–1.2.",
+    "promptExample": "Standardize leading across the site: body line-height 1.65 for comfortable reading and H1 display headlines tightened to 1.1.",
+    "tags": [
+      "Leading",
+      "Line height",
+      "Readability"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "leading",
+      "labels": [
+        "Body 1.65",
+        "Title 1.1"
+      ],
+      "metric": "Baseline breathing rhythm",
+      "palette": [
+        "#BE185D",
+        "#9D174D"
+      ]
+    }
+  },
+  "type-scale": {
+    "summary": "Defining font sizes from captions to display titles using a fixed mathematical ratio (like 1.25 Major Third or 1.333 Perfect Fourth).",
+    "promptExample": "Refactor all font sizes onto a 1.25 modular type scale and remove arbitrary hardcoded px values across components.",
+    "tags": [
+      "Type scale",
+      "Ratio steps",
+      "Hierarchy"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "type-scale",
+      "labels": [
+        "1.25 Major Third",
+        "Unified ladder"
+      ],
+      "metric": "No arbitrary px sizes",
+      "palette": [
+        "#BE185D",
+        "#F43F5E"
+      ]
+    }
+  },
+  "measure-line-length": {
+    "summary": "Keeping body copy within an optimal reading width (45–75 characters per line in Latin, 28–40 in CJK) so eyes never lose the next line.",
+    "promptExample": "Constrain article body containers to max-w-[65ch] measure so wide viewports stay effortless to scan.",
+    "tags": [
+      "Measure",
+      "Line length",
+      "65ch"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "measure",
+      "labels": [
+        "45-75 chars",
+        "Easy line return"
+      ],
+      "metric": "max-w-[65ch]",
+      "palette": [
+        "#BE185D",
+        "#9D174D"
+      ]
+    }
+  },
+  "tabular-numerals-tabular-nums": {
+    "summary": "Forcing digits 0–9 to share identical width so timers, prices, and table columns never jitter horizontally when values update.",
+    "promptExample": "Apply font-variant-numeric: tabular-nums to all prices, KPI counters, and countdowns so live updates stay rock steady.",
+    "tags": [
+      "Tabular nums",
+      "No jitter",
+      "Data tables"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "tabular-nums",
+      "labels": [
+        "Proportional jitters",
+        "tabular-nums locks"
+      ],
+      "metric": "Zero horizontal shift",
+      "palette": [
+        "#BE185D",
+        "#059669"
+      ]
+    }
+  },
+  "optical-sizing": {
+    "summary": "Variable font axis that adjusts stroke weight and counters by display size: sturdier at small sizes and sharper at headline scale.",
+    "promptExample": "Load a variable font with an opsz axis and enable font-optical-sizing: auto for crisp small captions and refined display type.",
+    "tags": [
+      "Optical size",
+      "Variable font",
+      "Clarity"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "optical-sizing",
+      "labels": [
+        "font-optical-sizing: auto",
+        "Small text clarity"
+      ],
+      "metric": "Size-adaptive strokes",
+      "palette": [
+        "#BE185D",
+        "#9D174D"
+      ]
+    }
+  },
+  "variable-fonts": {
+    "summary": "A single font file exposing continuous weight, width, and slant axes for fewer requests and fluid typographic hierarchy.",
+    "promptExample": "Replace static weight files with one variable font and animate subtle weight transitions on hover instead of abrupt bolding.",
+    "tags": [
+      "Variable fonts",
+      "Continuous axis",
+      "Performance"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "variable-fonts",
+      "labels": [
+        "wght 200-900",
+        "Single file"
+      ],
+      "metric": "Smooth weight axis",
+      "palette": [
+        "#BE185D",
+        "#DB2777"
+      ]
+    }
+  },
+  "text-wrap-balance-pretty": {
+    "summary": "Modern CSS wrapping modes: balance evens out multi-line headings while pretty prevents lonely single words on paragraph endings.",
+    "promptExample": "Set text-wrap: balance on headings and text-wrap: pretty on body paragraphs to eliminate awkward orphan words.",
+    "tags": [
+      "Balanced wrap",
+      "Orphan fix",
+      "CSS type"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "text-wrap-balance",
+      "labels": [
+        "balance",
+        "pretty"
+      ],
+      "metric": "No lonely last word",
+      "palette": [
+        "#BE185D",
+        "#059669"
+      ]
+    }
+  },
+  "widows-and-orphans": {
+    "summary": "A paragraph's opening line stranded at the bottom of a page (orphan) or its closing line isolated at the top of the next (widow).",
+    "promptExample": "Add widows: 3; orphans: 3 to long-form print and PDF stylesheets so page breaks never strand single lines.",
+    "tags": [
+      "Widows",
+      "Orphans",
+      "Print layout"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "widows-orphans",
+      "labels": [
+        "Clean page breaks",
+        "widows: 3"
+      ],
+      "metric": "PDF & print hygiene",
+      "palette": [
+        "#BE185D",
+        "#9D174D"
+      ]
+    }
+  },
+  "oklch-perceptual-color": {
+    "summary": "A perceptually uniform color space where shifting hue keeps perceived lightness and contrast steady, avoiding HSL yellow/blue traps.",
+    "promptExample": "Generate brand palettes and semantic tokens in OKLCH so tags and buttons maintain uniform brightness across dark mode.",
+    "tags": [
+      "OKLCH",
+      "Color space",
+      "Equal lightness"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "oklch-color",
+      "labels": [
+        "Perceptually even",
+        "Locked lightness"
+      ],
+      "metric": "Steady hue contrast",
+      "palette": [
+        "#BE185D",
+        "#0284C7"
+      ]
+    }
+  },
+  "60-30-10-color-rule": {
+    "summary": "Balancing interfaces with 60% dominant neutral canvas, 30% secondary surfaces/ink, and 10% vivid accent reserved for primary actions.",
+    "promptExample": "Rebalance the page with the 60-30-10 color rule: 60% warm canvas, 30% charcoal hierarchy, and 10% brand accent strictly for CTAs.",
+    "tags": [
+      "Color rule",
+      "Visual restraint",
+      "Proportion"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "color-rule-603010",
+      "labels": [
+        "60% neutral",
+        "10% accent"
+      ],
+      "metric": "Controlled visual noise",
+      "palette": [
+        "#334155",
+        "#BE185D"
+      ]
+    }
+  },
+  "tinted-neutrals": {
+    "summary": "Mixing a subtle touch of brand hue into grayscale neutrals (warm sand or cool slate) so surfaces feel cohesive instead of sterile #888.",
+    "promptExample": "Replace pure flat grays with cool slate tinted neutrals to give the entire interface a softer, more refined cohesion.",
+    "tags": [
+      "Tinted gray",
+      "Neutrals",
+      "Craft"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "tinted-neutrals",
+      "labels": [
+        "Flat gray harsh",
+        "Hue-tinted depth"
+      ],
+      "metric": "Cohesive neutral ramp",
+      "palette": [
+        "#475569",
+        "#BE185D"
+      ]
+    }
+  },
+  "vertical-rhythm": {
+    "summary": "Aligning paragraph gaps, heading margins, and component heights to one shared baseline grid step (such as 8pt) for musical order.",
+    "promptExample": "Snap all vertical rhythm spacing to an 8pt baseline grid across headings, body copy, cards, and page sections.",
+    "tags": [
+      "Vertical rhythm",
+      "8pt grid",
+      "Spacing"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "vertical-rhythm",
+      "labels": [
+        "Baseline step",
+        "Visual order"
+      ],
+      "metric": "Aligned to 8pt grid",
+      "palette": [
+        "#334155",
+        "#BE185D"
+      ]
+    }
+  }
+}

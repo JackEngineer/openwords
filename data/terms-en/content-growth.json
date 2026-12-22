@@ -309,5 +309,105 @@
       "highlightSlot": 1,
       "metric": "Unambiguous parsing"
     }
+  },
+  "scarcity": {
+    "summary": "Real limited supply, cohort caps, or genuine deadlines raise perceived value and sharpen buyer urgency without fake timers.",
+    "promptExample": "Apply honest scarcity on the early-bird page by showing actual remaining beta seats and the real closing date.",
+    "tags": [
+      "Scarcity",
+      "Real limit",
+      "Urgency"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "scarcity",
+      "steps": [
+        "Real supply cap",
+        "Seats left cue",
+        "Prompt action"
+      ],
+      "metric": "Honest scarcity lifts urgency",
+      "shape": "funnel"
+    }
+  },
+  "reciprocity": {
+    "summary": "Delivering genuinely useful free tools, guides, or templates first builds trust and natural goodwill before asking for conversion.",
+    "promptExample": "Structure the funnel around reciprocity: offer a free no-signup diagnostic tool before presenting paid deep-dive plans.",
+    "tags": [
+      "Reciprocity",
+      "Give first",
+      "Trust"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "reciprocity",
+      "steps": [
+        "Free real value",
+        "Earned trust",
+        "Natural return"
+      ],
+      "metric": "Give first lowers friction",
+      "shape": "loop"
+    }
+  },
+  "decoy-effect": {
+    "summary": "Adding a clearly slightly worse third tier alongside two options so the target plan shines as the obvious high-value choice.",
+    "promptExample": "Balance the three SaaS tiers with a thoughtful decoy effect so Pro clearly stands out on value per seat.",
+    "tags": [
+      "Decoy effect",
+      "Pricing tier",
+      "Choice"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "decoy-effect",
+      "steps": [
+        "Basic",
+        "Decoy tier",
+        "Target Pro"
+      ],
+      "metric": "Highlights best value",
+      "shape": "matrix"
+    }
+  },
+  "anchoring-bias": {
+    "summary": "Value judgments hinge heavily on the first number shown—presenting a high legitimate baseline makes standard pricing look modest.",
+    "promptExample": "Use anchoring bias on the pricing page by quantifying manual agency cost before introducing the SaaS subscription.",
+    "tags": [
+      "Anchoring",
+      "Price frame",
+      "Benchmark"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "anchoring-bias",
+      "steps": [
+        "High reference",
+        "Standard price",
+        "Perceived deal"
+      ],
+      "metric": "First number sets frame",
+      "shape": "curve"
+    }
+  },
+  "loss-aversion": {
+    "summary": "Losses hurt roughly twice as much as equivalent gains delight, so quantifying what inaction wastes outperforms vague promises.",
+    "promptExample": "Rewrite landing-page pain copy using loss aversion to quantify hours and leads lost each week without automation.",
+    "tags": [
+      "Loss aversion",
+      "Pain frame",
+      "Copywriting"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "loss-aversion",
+      "steps": [
+        "2× loss pain",
+        "1× gain joy",
+        "Act to stop leak"
+      ],
+      "metric": "Quantify cost of inaction",
+      "shape": "curve"
+    }
   }
 }

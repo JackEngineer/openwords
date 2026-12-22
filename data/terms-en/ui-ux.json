@@ -348,5 +348,401 @@
       "afterDetail": "Full keyboard reach, text contrast >= 4.5:1",
       "metric": "WCAG AA compliant"
     }
+  },
+  "concentric-radius": {
+    "summary": "Matching nested border radii via R_out = R_in + padding so curved corners sit optically parallel without pinched crescent gaps.",
+    "promptExample": "Fix nested cards with concentric radius: when outer radius is 20px and padding is 8px, set the inner element radius to 12px.",
+    "tags": [
+      "Concentric radius",
+      "Nested box",
+      "Geometry"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "concentric-radius",
+      "beforeTitle": "Same radius creates crescent pinch",
+      "afterTitle": "R_out = R_in + padding",
+      "beforeDetail": "Uneven corner gaps feel slapped together",
+      "afterDetail": "Parallel curves echo machined hardware",
+      "metric": "Nested radius formula"
+    }
+  },
+  "optical-alignment": {
+    "summary": "Nudging visually asymmetric shapes (like a play triangle) by 1–2px beyond geometric center so their visual weight feels truly balanced.",
+    "promptExample": "Apply optical alignment to the play icon triangle, shifting it +2px right so its visual center matches the enclosing circle.",
+    "tags": [
+      "Optical align",
+      "Icon center",
+      "Balance"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "optical-alignment",
+      "beforeTitle": "Mathematically centered triangle",
+      "afterTitle": "Nudged +1.5-2px right for balance",
+      "beforeDetail": "Looks subtly off-left to the human eye",
+      "afterDetail": "Circle and triangle share optical weight",
+      "metric": "Perceived center first"
+    }
+  },
+  "interruptible-animation": {
+    "summary": "Allowing drawers, menus, and dialogs to smoothly reverse mid-flight when users interrupt an opening or closing animation.",
+    "promptExample": "Build drawers and dropdowns with spring-driven interruptible animation so rapid toggles reverse seamlessly without locking.",
+    "tags": [
+      "Interruptible",
+      "Spring motion",
+      "Responsive"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "interruptible-anim",
+      "beforeTitle": "Locks until animation completes",
+      "afterTitle": "Reverses smoothly mid-gesture",
+      "beforeDetail": "Rapid toggling feels sluggish and stuck",
+      "afterDetail": "Preserves momentum toward new target",
+      "metric": "Zero input lock"
+    }
+  },
+  "undo-over-confirm": {
+    "summary": "Executing reversible actions like archiving immediately with an Undo toast instead of nagging users with repetitive confirmation dialogs.",
+    "promptExample": "Use undo over confirm for archive actions: remove the row immediately and show a 5-second Snackbar with an Undo button.",
+    "tags": [
+      "Undo pattern",
+      "Less friction",
+      "Toast"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "undo-over-confirm",
+      "beforeTitle": "Modal prompt on every archive",
+      "afterTitle": "Instant action with 5s Undo toast",
+      "beforeDetail": "Interrupts flow and trains blind clicks",
+      "afterDetail": "Fluid reversible action with safety net",
+      "metric": "One fewer modal"
+    }
+  },
+  "touch-targets-44-44px": {
+    "summary": "Expanding clickable hit areas of small 16–20px icons to at least 44×44px with invisible padding so taps and clicks never miss.",
+    "promptExample": "Expand small icon buttons to 44×44px touch targets using transparent pseudo-elements while preserving compact visual size.",
+    "tags": [
+      "Touch target",
+      "44px",
+      "Accessibility"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "touch-targets",
+      "beforeTitle": "Tiny 16px clickable hit box",
+      "afterTitle": "Invisible 44×44px hit padding",
+      "beforeDetail": "Frequent mis-taps on touch or fast mice",
+      "afterDetail": "Crisp icon visuals with generous reach",
+      "metric": "WCAG / iOS guideline"
+    }
+  },
+  "300ms-delay-spinner": {
+    "summary": "Suppressing loading spinners for requests completing under 300ms so fast responses never cause a jarring visual flash.",
+    "promptExample": "Add a 300ms delay spinner rule: render results immediately for fast calls and fade in skeletons only after 300ms.",
+    "tags": [
+      "Delay spinner",
+      "No flicker",
+      "300ms"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "delay-spinner",
+      "beforeTitle": "Flashes spinner on 180ms fetch",
+      "afterTitle": "Shows loader only after 300ms",
+      "beforeDetail": "Brief flicker feels slow and unpolished",
+      "afterDetail": "Fast responses land cleanly in place",
+      "metric": "Eliminates flash"
+    }
+  },
+  "reward-early-punish-late": {
+    "summary": "Wait until blur before flagging initial form errors, then clear the error and turn green the instant the user fixes it.",
+    "promptExample": "Implement reward early, punish late validation: validate on blur first, then clear errors live as soon as input turns valid.",
+    "tags": [
+      "Form validation",
+      "Live praise",
+      "UX tone"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "reward-early",
+      "beforeTitle": "Turns red on the first keystroke",
+      "afterTitle": "Checks on blur, clears instantly",
+      "beforeDetail": "Scolds users mid-typing and breaks focus",
+      "afterDetail": "Forgiving guidance with immediate win",
+      "metric": "Lower form anxiety"
+    }
+  },
+  "poka-yoke": {
+    "summary": "Preventing mistakes structurally through interface constraints (disabled past dates, masked inputs) so invalid states cannot be entered.",
+    "promptExample": "Apply poka-yoke constraints to transfer forms: disable illegal option pairs, cap ranges, and auto-format numeric inputs.",
+    "tags": [
+      "Poka-yoke",
+      "Error prevention",
+      "Constraints"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "poka-yoke",
+      "beforeTitle": "Allows past date then throws error",
+      "afterTitle": "Disables invalid choices upfront",
+      "beforeDetail": "Relies on reactive error messages",
+      "afterDetail": "Wrong path cannot be selected at all",
+      "metric": "Stops mistakes early"
+    }
+  },
+  "doherty-threshold": {
+    "summary": "Keeping system response under 400ms maintains user flow; slower operations need optimistic feedback or explicit progress indicators.",
+    "promptExample": "Treat the 400ms Doherty threshold as the UX budget, adding optimistic updates or live progress for anything slower.",
+    "tags": [
+      "Doherty 400ms",
+      "Flow state",
+      "Latency"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "doherty-threshold",
+      "beforeTitle": "1.4s wait with zero feedback",
+      "afterTitle": "<400ms reply or instant progress",
+      "beforeDetail": "Breaks attention and flow momentum",
+      "afterDetail": "Tight feedback keeps users in rhythm",
+      "metric": "< 400ms flow line"
+    }
+  },
+  "jakobs-law": {
+    "summary": "Users spend most time on other products, so familiar navigation, shortcuts, and icon behaviors outperform novel reinventions.",
+    "promptExample": "Follow Jakob's law for shortcuts: use Cmd+K for search, Esc to close, and logo click to return home.",
+    "tags": [
+      "Jakob's law",
+      "Conventions",
+      "Learnability"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "jakobs-law",
+      "beforeTitle": "Invents odd custom shortcuts",
+      "afterTitle": "Honors Cmd+K / Esc / Home",
+      "beforeDetail": "Forces users to relearn basic habits",
+      "afterDetail": "Transfers muscle memory effortlessly",
+      "metric": "Fits mental models"
+    }
+  },
+  "millers-law": {
+    "summary": "Working memory comfortably holds 5–9 chunks at once, so long menus, forms, and lists benefit from semantic grouping.",
+    "promptExample": "Refactor this flat 20-option panel using Miller's law into 4 labeled sections of no more than 5 controls each.",
+    "tags": [
+      "Miller's law",
+      "Chunking",
+      "Memory"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "millers-law",
+      "beforeTitle": "Flat wall of 20 settings",
+      "afterTitle": "4 clear semantic groups",
+      "beforeDetail": "Slow scanning and missed controls",
+      "afterDetail": "3-5 items per group scan instantly",
+      "metric": "5-9 item chunks"
+    }
+  },
+  "teslers-law": {
+    "summary": "Every system carries irreducible complexity that is either absorbed by engineers inside the product or pushed onto end users.",
+    "promptExample": "Apply Tesler's law to CSV import: auto-detect encoding and field mappings on the backend instead of exposing 8 flags.",
+    "tags": [
+      "Tesler's law",
+      "Complexity",
+      "Automation"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "teslers-law",
+      "beforeTitle": "Exposes 8 technical import fields",
+      "afterTitle": "Auto-detects schema and encoding",
+      "beforeDetail": "Dumps engineering burden onto users",
+      "afterDetail": "Absorbs complexity inside the engine",
+      "metric": "Complexity moved down"
+    }
+  },
+  "von-restorff-effect": {
+    "summary": "Among visually similar options, the single distinct item draws attention and recall—ideal for recommended plans and primary CTAs.",
+    "promptExample": "Use the Von Restorff effect on pricing cards: highlight only the recommended Pro tier with a bold border and primary CTA.",
+    "tags": [
+      "Isolation effect",
+      "Focus",
+      "Pricing CTA"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "von-restorff",
+      "beforeTitle": "Three identical pricing cards",
+      "afterTitle": "One highlighted Pro anchor",
+      "beforeDetail": "Equal weight causes hesitation",
+      "afterDetail": "Distinct element draws instant gaze",
+      "metric": "Guides key choice"
+    }
+  },
+  "aesthetic-usability-effect": {
+    "summary": "People instinctively perceive visually polished interfaces as easier to use and more trustworthy, even granting more forgiveness.",
+    "promptExample": "Honor the aesthetic-usability effect with tight spacing, strong contrast, and aligned radii to earn immediate user trust.",
+    "tags": [
+      "Aesthetics",
+      "Trust",
+      "Craft"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "aesthetic-usability",
+      "beforeTitle": "Sloppy alignment and weak contrast",
+      "afterTitle": "Crisp spacing, radii, and scale",
+      "beforeDetail": "Users subconsciously doubt reliability",
+      "afterDetail": "Orderly craft builds instant trust",
+      "metric": "Polish aids usability"
+    }
+  },
+  "zeigarnik-effect": {
+    "summary": "Unfinished tasks stay active in memory and pull users back to complete them, making progress bars great for onboarding activation.",
+    "promptExample": "Add a Zeigarnik onboarding bar pre-credited with step 1 (25%) done to motivate users to finish the checklist.",
+    "tags": [
+      "Zeigarnik",
+      "Open tasks",
+      "Progress bar"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "zeigarnik-effect",
+      "beforeTitle": "Empty 0% setup checklist",
+      "afterTitle": "Starts pre-filled at 25%",
+      "beforeDetail": "No starting momentum to continue",
+      "afterDetail": "Incomplete loop pulls to finish",
+      "metric": "Boosts activation"
+    }
+  },
+  "serial-position-effect": {
+    "summary": "People recall the first and last items of a list best while skipping the middle—place primary navigation and key points at the edges.",
+    "promptExample": "Order the bottom tab bar via the serial position effect: anchor the core destination first and primary action last.",
+    "tags": [
+      "Serial position",
+      "Primacy",
+      "Nav order"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "serial-position",
+      "beforeTitle": "Hides core link in the middle",
+      "afterTitle": "Anchors key actions at both ends",
+      "beforeDetail": "Middle entries see weakest recall",
+      "afterDetail": "Primacy and recency boost clicks",
+      "metric": "Strongest at edges"
+    }
+  },
+  "peak-end-rule": {
+    "summary": "Users judge an experience mainly by its emotional peak and its final moment rather than the mathematical average across every step.",
+    "promptExample": "Polish completion moments via the peak-end rule with subtle celebratory feedback and a helpful next action.",
+    "tags": [
+      "Peak-end rule",
+      "Completion",
+      "Memory"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "peak-end-rule",
+      "beforeTitle": "Task ends silently and vanishes",
+      "afterTitle": "Warm confirmation + next step",
+      "beforeDetail": "Flat finish sours overall impression",
+      "afterDetail": "High peak and closing anchor delight",
+      "metric": "Shape peak & finish"
+    }
+  },
+  "goal-gradient-effect": {
+    "summary": "Motivation accelerates as people approach a finish line; showing remaining steps and milestones lifts multi-step completion rates.",
+    "promptExample": "Display a crisp stepper bar using the goal gradient effect so users clearly feel only one step remains.",
+    "tags": [
+      "Goal gradient",
+      "Milestones",
+      "Completion"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "goal-gradient",
+      "beforeTitle": "No hint how many steps remain",
+      "afterTitle": "Shows clear remaining distance",
+      "beforeDetail": "Mid-flow ambiguity triggers drop-off",
+      "afterDetail": "Effort speeds up near 100%",
+      "metric": "Visible finish line"
+    }
+  },
+  "command-palette-cmd-k": {
+    "summary": "A keyboard-first fuzzy search dialog giving power users instant jumps to pages, actions, and settings without nested menus.",
+    "promptExample": "Add a Cmd+K command palette with fuzzy search across routes, recent docs, and quick actions.",
+    "tags": [
+      "Command palette",
+      "Cmd+K",
+      "Keyboard UX"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "command-palette",
+      "beforeTitle": "Click through 4 nested menus",
+      "afterTitle": "Cmd+K fuzzy jump in one stroke",
+      "beforeDetail": "Mouse-heavy trips slow frequent work",
+      "afterDetail": "Hands stay on home row for speed",
+      "metric": "Cuts nav depth"
+    }
+  },
+  "hover-intent": {
+    "summary": "Waiting briefly (around 120ms) for the pointer to slow or pause before opening hover menus so stray cursor passes never flicker UI.",
+    "promptExample": "Add hover intent delay to top-nav mega menus and preview cards so quick cursor sweeps do not pop overlays.",
+    "tags": [
+      "Hover intent",
+      "Anti-flicker",
+      "Menus"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "hover-intent",
+      "beforeTitle": "Opens overlay on brief graze",
+      "afterTitle": "Confirms 120ms pause before open",
+      "beforeDetail": "Diagonal pointer sweeps cause jitter",
+      "afterDetail": "Filters accidental passes cleanly",
+      "metric": "Zero menu flicker"
+    }
+  },
+  "direct-manipulation": {
+    "summary": "Letting users drag, resize, and inline-edit canvas objects directly with live visual feedback instead of editing numbers in separate forms.",
+    "promptExample": "Support direct manipulation on the timeline and kanban board via drag-to-resize and cross-column drops.",
+    "tags": [
+      "Direct manip",
+      "Drag & drop",
+      "WYSIWYG"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "direct-manipulation",
+      "beforeTitle": "Opens modal to type start/end",
+      "afterTitle": "Drags bar directly on canvas",
+      "beforeDetail": "Splits object from its controls",
+      "afterDetail": "Instant tactile spatial feedback",
+      "metric": "Act on the object"
+    }
+  },
+  "squint-test": {
+    "summary": "Blurring or squinting at a page to verify that primary headline, main CTA, and layout groups still stand out immediately.",
+    "promptExample": "Audit the landing page with a squint test: lower secondary contrast so the primary CTA still pops while blurred.",
+    "tags": [
+      "Squint test",
+      "Hierarchy",
+      "Quick audit"
+    ],
+    "demo": {
+      "engine": "ui-compare",
+      "variant": "squint-test",
+      "beforeTitle": "Blurs into an even gray mush",
+      "afterTitle": "Title and CTA still pop clearly",
+      "beforeDetail": "Equal weight obscures key focus",
+      "afterDetail": "Hierarchy passes at a glance",
+      "metric": "3s hierarchy check"
+    }
   }
 }

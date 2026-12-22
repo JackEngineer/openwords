@@ -174,7 +174,7 @@ function main() {
     fs.writeFileSync(dumpPath, lines.join('\n'), 'utf8');
   }
 
-  // 检查 184 个词条的 demo key 唯一性（1 对 1 零复用碰撞）与 Schema 变体零悬空
+  // 检查全部词条的 demo key 唯一性（1 对 1 零复用碰撞）与 Schema 变体零悬空
   const seenDemoKeys = new Map();
   const duplicateDemoKeys = [];
   for (const t of terms) {

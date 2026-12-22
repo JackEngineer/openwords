@@ -1,6 +1,11 @@
 import type { DemoSpec } from '@/schema/term';
 import type { DemoRenderProps } from '../DemoStage';
 import { pingPong, useDemoProgress, useDemoStep } from '../useDemoClock';
+import {
+  ExtendedAudioWaveCanvas,
+  ExtendedNarrativeVisual,
+  ExtendedProbeInstrument,
+} from './SecurityAndGrowthDemos';
 
 type TestProbeSpec = Extract<DemoSpec, { engine: 'test-probe' }>;
 type ContextWindowSpec = Extract<DemoSpec, { engine: 'context-window' }>;
@@ -22,6 +27,20 @@ export function TestProbeEngine({
 
   const renderProbeInstrument = () => {
     switch (spec.variant) {
+      case 'p99-tail':
+      case 'cold-start':
+      case 'high-cardinality':
+      case 'friction-log':
+      case 'dogfooding':
+        return (
+          <ExtendedProbeInstrument
+            spec={spec}
+            accent={accent}
+            playing={playing}
+            cycle={cycle}
+          />
+        );
+
       case 'hill-climb':
         return (
           <svg viewBox="0 0 240 42" className="h-[40px] w-full" aria-hidden="true">
@@ -286,6 +305,18 @@ export function AudioWaveEngine({
   const progress = useDemoProgress(playing, cycle, 3400, 0.42);
   const isDetail = mode === 'detail';
 
+  if (spec.variant === 'foley' || spec.variant === 'diegetic-audio') {
+    return (
+      <ExtendedAudioWaveCanvas
+        spec={spec}
+        accent={accent}
+        playing={playing}
+        cycle={cycle}
+        isDetail={isDetail}
+      />
+    );
+  }
+
   if (spec.variant === 'hrtf') {
     const ang = progress * Math.PI * 2;
     const sx = 120 + Math.cos(ang) * 44;
@@ -380,6 +411,31 @@ export function NarrativeFunnelEngine({
   const beat = useDemoStep(playing, cycle, spec.steps.length, 1200, 0);
   const progress = useDemoProgress(playing, cycle, 3200, 0.62);
   const isDetail = mode === 'detail';
+
+  switch (spec.variant) {
+    case 'scarcity':
+    case 'reciprocity':
+    case 'decoy-effect':
+    case 'anchoring-bias':
+    case 'loss-aversion':
+    case 'jtbd':
+    case 'kano-model':
+    case 'low-floor-high-ceiling':
+    case 'time-to-value':
+      return (
+        <div className={`flex w-full flex-col items-center ${isDetail ? 'max-w-lg gap-2.5' : 'h-full justify-center gap-1.5 px-3 py-2'}`}>
+          <ExtendedNarrativeVisual
+            spec={spec}
+            accent={accent}
+            playing={playing}
+            cycle={cycle}
+            isDetail={isDetail}
+          />
+        </div>
+      );
+    default:
+      break;
+  }
 
   // 1. 矩阵与内容支柱形态（修复此前漏实现的 matrix 分支）
   if (spec.shape === 'matrix') {

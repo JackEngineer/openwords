@@ -1,0 +1,172 @@
+{
+  "zero-trust-architecture": {
+    "summary": "Never trust, always verify: authenticate identity, device posture, and least privilege on every call, even inside private networks.",
+    "promptExample": "Replace IP allowlists on internal admin APIs with Zero Trust identity verification and fine-grained authorization.",
+    "tags": [
+      "Zero trust",
+      "Always verify",
+      "Micro-seg"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "zero-trust",
+      "inputLabel": "East/north request",
+      "gateLabel": "ID + Device + ACL",
+      "safeLabel": "Verified pass",
+      "blockedLabel": "Internal spoof blocked"
+    }
+  },
+  "defense-in-depth": {
+    "summary": "Layering independent defenses across network, gateway, app validation, storage, and auditing so one breached layer cannot compromise all.",
+    "promptExample": "Harden file uploads with defense in depth: client checks, magic-byte inspection, isolated bucket, no scripts, and malware scan.",
+    "tags": [
+      "Defense depth",
+      "Layered guard",
+      "Resilience"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "defense-in-depth",
+      "inputLabel": "Upload / attack",
+      "gateLabel": "Edge/App/Store",
+      "safeLabel": "Clears all layers",
+      "blockedLabel": "Stopped mid-stack"
+    }
+  },
+  "threat-modeling": {
+    "summary": "Systematically mapping untrusted inputs, assets, and attack paths (e.g. STRIDE) before coding so flaws die on the whiteboard.",
+    "promptExample": "Run a lightweight STRIDE threat modeling review before coding: map trust boundaries, attack surfaces, and mitigations.",
+    "tags": [
+      "Threat model",
+      "STRIDE",
+      "Shift-left sec"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "threat-modeling",
+      "inputLabel": "Feature design",
+      "gateLabel": "STRIDE sweep",
+      "safeLabel": "Design mitigated",
+      "blockedLabel": "Unprotected gap"
+    }
+  },
+  "principle-of-least-privilege": {
+    "summary": "Granting each user, token, service account, or AI agent only the minimum permissions strictly required for its task—never Admin by default.",
+    "promptExample": "Enforce principle of least privilege on DB credentials: give reporting services read-only table grants instead of superuser keys.",
+    "tags": [
+      "Least privilege",
+      "Scoped token",
+      "Baseline"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "least-privilege",
+      "inputLabel": "Service / agent",
+      "gateLabel": "Task-scoped grant",
+      "safeLabel": "Read-only subset",
+      "blockedLabel": "Admin/* denied"
+    }
+  },
+  "rbac-role-based-access-control": {
+    "summary": "Organizing multi-tenant access through user → role → permission mappings instead of scattering ad-hoc if (isAdmin) checks everywhere.",
+    "promptExample": "Replace scattered hardcoded role checks with a centralized RBAC matrix enforced inside authorization middleware.",
+    "tags": [
+      "RBAC",
+      "Roles",
+      "Access control"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "rbac",
+      "inputLabel": "Tenant request",
+      "gateLabel": "User->Role->Perm",
+      "safeLabel": "Matrix allowed",
+      "blockedLabel": "Privilege denied"
+    }
+  },
+  "xss-cross-site-scripting": {
+    "summary": "Preventing malicious scripts injected into pages from hijacking sessions via strict output escaping, HTML sanitization, and tight CSP.",
+    "promptExample": "Audit rich text and Markdown renderers for XSS: sanitize HTML with an allowlist and enforce a strict Content-Security-Policy.",
+    "tags": [
+      "XSS guard",
+      "Escaping",
+      "CSP"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "xss-guard",
+      "inputLabel": "Rich user input",
+      "gateLabel": "Sanitize + CSP",
+      "safeLabel": "Escaped output",
+      "blockedLabel": "Script neutralized"
+    }
+  },
+  "csrf-cross-site-request-forgery": {
+    "summary": "Blocking cross-origin forged writes carrying victim cookies using SameSite attributes and cryptographically bound anti-CSRF tokens.",
+    "promptExample": "Protect cookie-authenticated mutating routes against CSRF with SameSite=Lax/Strict and anti-CSRF token checks.",
+    "tags": [
+      "CSRF guard",
+      "SameSite",
+      "Token"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "csrf-guard",
+      "inputLabel": "Cross-site POST",
+      "gateLabel": "SameSite + Token",
+      "safeLabel": "Origin verified",
+      "blockedLabel": "Forged cookie blocked"
+    }
+  },
+  "ssrf-server-side-request-forgery": {
+    "summary": "Preventing attackers from tricking servers into fetching private IPs or cloud metadata (169.254.169.254) by validating resolved target IPs.",
+    "promptExample": "Add SSRF protection to webhook and link-preview fetchers: resolve DNS and block private, loopback, and metadata IP ranges.",
+    "tags": [
+      "SSRF guard",
+      "DNS check",
+      "Metadata lock"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "ssrf-guard",
+      "inputLabel": "Callback URL",
+      "gateLabel": "Resolved IP filter",
+      "safeLabel": "Public host ok",
+      "blockedLabel": "169.254 blocked"
+    }
+  },
+  "sql-injection": {
+    "summary": "Eliminating concatenated SQL injection vulnerabilities completely by using parameterized prepared statements and allowlisted identifiers.",
+    "promptExample": "Audit dynamic search queries to eliminate string concatenation and enforce parameterized queries with column allowlists.",
+    "tags": [
+      "SQL injection",
+      "Parameterized",
+      "OWASP"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "sql-injection-guard",
+      "inputLabel": "Filter parameter",
+      "gateLabel": "Prepared bind",
+      "safeLabel": "Bound literal",
+      "blockedLabel": "Concat query blocked"
+    }
+  },
+  "secrets-management": {
+    "summary": "Keeping keys and passwords out of source control via vaults/environment injection, scheduled rotation, and automated secret scanning.",
+    "promptExample": "Harden secrets management by removing hardcoded keys, connecting a secrets vault, and enabling pre-commit leak scanning.",
+    "tags": [
+      "Secrets",
+      "Rotation",
+      "Leak scan"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "secrets-management",
+      "inputLabel": "API key / pass",
+      "gateLabel": "Vault + CI scan",
+      "safeLabel": "Injected rotation",
+      "blockedLabel": "Repo commit blocked"
+    }
+  }
+}

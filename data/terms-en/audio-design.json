@@ -128,5 +128,45 @@
       "metric": "Seamless stem blend",
       "note": "Brings in percussion on danger without restarting the track"
     }
+  },
+  "foley": {
+    "summary": "Custom-recorded physical sound effects—footsteps, cloth rustle, switches—synced to on-screen motion to cure silent plastic video.",
+    "promptExample": "Specify tactile Foley cues in video prompts (rain on glass, gravel footsteps, crisp key clicks) to ground realism.",
+    "tags": [
+      "Foley",
+      "Motion audio",
+      "Presence"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "foley",
+      "channels": [
+        "Gravel steps",
+        "Cloth rustle",
+        "Key click"
+      ],
+      "metric": "Kills silent plasticity",
+      "note": "Syncs crisp physical effects to motion for tangible real-world presence"
+    }
+  },
+  "diegetic-music-sound": {
+    "summary": "Sound originating inside the depicted world—vinyl player, street musician, headphones—reacting naturally to camera distance.",
+    "promptExample": "Switch the score to diegetic music coming from a corner vintage radio that clears up as the camera approaches.",
+    "tags": [
+      "Diegetic audio",
+      "World source",
+      "Spatial fade"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "diegetic-audio",
+      "channels": [
+        "Vinyl deck",
+        "Clear near",
+        "Soft far"
+      ],
+      "metric": "Born inside the scene",
+      "note": "Ties audio to visible world sources with natural distance attenuation"
+    }
   }
 }

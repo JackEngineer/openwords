@@ -503,5 +503,565 @@
       "marker": "覆盖画面",
       "metric": "信息密而不枯燥"
     }
+  },
+  {
+    "id": 265,
+    "slug": "chiaroscuro",
+    "en": "Chiaroscuro",
+    "zh": "明暗对照法",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "源自文艺复兴油画与黑色电影的强烈高反差明暗布光，用深邃阴影衬托极亮主体，瞬间赋予画面戏剧张力与电影史诗感。",
+    "promptExample": "人物特写采用 chiaroscuro 明暗对照布光：一侧脸颊被暖光精准照亮，另一侧没入深邃阴影，充满戏剧张力。",
+    "mentions": 2,
+    "authors": [
+      "@dustinhollywood",
+      "@dilli_builds"
+    ],
+    "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+    "tags": [
+      "明暗对照",
+      "高反差",
+      "戏剧光影"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "chiaroscuro",
+      "labels": [
+        "强反差",
+        "黑色电影"
+      ],
+      "metric": "12:1 戏剧明暗比",
+      "palette": [
+        "#0B090E",
+        "#F59E0B"
+      ]
+    }
+  },
+  {
+    "id": 266,
+    "slug": "rembrandt-lighting",
+    "en": "Rembrandt lighting",
+    "zh": "伦勃朗布光",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "经典人像布光法：45 度高侧主光在人物暗侧脸颊下方投射出一个标志性的倒三角亮区，兼具立体雕塑感与自然情绪。",
+    "promptExample": "人像生成与 3D 角色展示采用 Rembrandt lighting，在暗侧脸颊保留自然柔和的三角光斑，突出面部立体轮廓。",
+    "mentions": 1,
+    "authors": [
+      "@dustinhollywood"
+    ],
+    "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+    "tags": [
+      "伦勃朗布光",
+      "三角亮斑",
+      "人像立体"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "rembrandt-lighting",
+      "labels": [
+        "45° 主光",
+        "暗侧三角"
+      ],
+      "metric": "雕塑感人像经典光",
+      "palette": [
+        "#121016",
+        "#FBBF24"
+      ]
+    }
+  },
+  {
+    "id": 267,
+    "slug": "rim-lighting",
+    "en": "Rim lighting",
+    "zh": "轮廓光 / 边缘勾边光",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "从主体斜后方打出一道窄光勾勒人物发丝、肩线或产品边缘，瞬间将主体从深色背景中利落剥离出来。",
+    "promptExample": "暗黑背景的产品渲染图加上一道柔和的冷色 rim lighting，清晰勾勒机身金属倒角边缘，让主体立刻跳出背景。",
+    "mentions": 1,
+    "authors": [
+      "@dilli_builds"
+    ],
+    "sourceUrl": "https://x.com/dilli_builds/status/2133431243358511378",
+    "tags": [
+      "轮廓光",
+      "边缘勾边",
+      "主体剥离"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "rim-lighting",
+      "labels": [
+        "斜后窄光",
+        "剥离暗底"
+      ],
+      "metric": "发丝与倒角勾边",
+      "palette": [
+        "#0E1117",
+        "#60A5FA"
+      ]
+    }
+  },
+  {
+    "id": 268,
+    "slug": "motivated-practical-lighting",
+    "en": "Motivated / practical lighting",
+    "zh": "有理布光与实景光源",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "画面中的每一束光都来自镜头内可见或合理的真实光源（台灯、霓虹牌、窗光），彻底消除生硬虚假的「棚拍悬浮光」。",
+    "promptExample": "室内夜景采用 motivated practical lighting：仅以桌角暖黄台灯和窗外冷蓝霓虹作为主光源，真实自然不假亮。",
+    "mentions": 1,
+    "authors": [
+      "@dustinhollywood"
+    ],
+    "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+    "tags": [
+      "有理布光",
+      "实景光源",
+      "真实感"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "practical-lighting",
+      "labels": [
+        "台灯暖源",
+        "窗外冷霓虹"
+      ],
+      "metric": "消除悬浮棚拍假亮",
+      "palette": [
+        "#2563EB",
+        "#F59E0B"
+      ]
+    }
+  },
+  {
+    "id": 269,
+    "slug": "golden-hour-blue-hour",
+    "en": "Golden hour / blue hour",
+    "zh": "黄金时刻与蓝调时刻",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "日出后/日落前 1 小时低角度暖金柔光（Golden hour），以及日落后天空呈深邃靛蓝配城市暖灯的冷暖撞色时刻（Blue hour）。",
+    "promptExample": "户外建筑和旅行大片优先选用 golden hour 低角度暖金侧逆光，或 blue hour 靛蓝暮色配温暖室内灯光。",
+    "mentions": 2,
+    "authors": [
+      "@dustinhollywood",
+      "@dilli_builds"
+    ],
+    "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+    "tags": [
+      "黄金时刻",
+      "蓝调时刻",
+      "冷暖撞色"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "golden-blue-hour",
+      "labels": [
+        "低角暖金",
+        "暮色靛蓝"
+      ],
+      "metric": "日落前后魔法光线",
+      "palette": [
+        "#1E3A8A",
+        "#F59E0B"
+      ]
+    }
+  },
+  {
+    "id": 270,
+    "slug": "dolly-zoom-vertigo-shot",
+    "en": "Dolly zoom (Vertigo shot)",
+    "zh": "滑动变焦 / 希区柯克式眩晕镜头",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "摄影机一边向前推（或后拉）一边反向变焦，前景主体大小不变但背景急剧拉伸压缩，制造震撼的心理眩晕与压迫感。",
+    "promptExample": "在主角意识到真相的瞬间使用缓慢 dolly zoom（Vertigo shot）：人物居中大小不变，身后走廊急剧向远方拉伸。",
+    "mentions": 2,
+    "authors": [
+      "@dustinhollywood",
+      "@dilli_builds"
+    ],
+    "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+    "tags": [
+      "滑动变焦",
+      "希区柯克",
+      "眩晕镜头"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "dolly-zoom",
+      "labels": [
+        "主体大小不变",
+        "背景急拉伸"
+      ],
+      "metric": "推轨+反向变焦",
+      "palette": [
+        "#6D28D9",
+        "#EC4899"
+      ]
+    }
+  },
+  {
+    "id": 271,
+    "slug": "rack-focus",
+    "en": "Rack focus",
+    "zh": "移焦 / 焦点切换",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "在同一个连续镜头内，把清晰焦点从前景物体平滑转移到背景人物（或反之），不用剪辑即可精准引导观众视线与叙事重点。",
+    "promptExample": "用 rack focus 衔接前景桌面手机通知与背景人物微表情，镜头不动却自然完成视觉重心转移。",
+    "mentions": 2,
+    "authors": [
+      "@dustinhollywood",
+      "@dilli_builds"
+    ],
+    "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+    "tags": [
+      "移焦",
+      "焦点切换",
+      "视线引导"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "rack-focus",
+      "labels": [
+        "前景锐利",
+        "背景接管"
+      ],
+      "metric": "单镜头内转移重心",
+      "palette": [
+        "#6D28D9",
+        "#0EA5E9"
+      ]
+    }
+  },
+  {
+    "id": 272,
+    "slug": "split-diopter",
+    "en": "Split diopter",
+    "zh": "分焦镜构图",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "使用半片近摄滤镜让极近的前景特写与极远的背景人物同时保持绝对锐利对焦，极具惊悚片与大师级视觉张力。",
+    "promptExample": "悬疑对峙镜头采用 split diopter 构图：画面左侧前景手枪与右侧远处推门而入的人物同时清晰锐利对焦。",
+    "mentions": 1,
+    "authors": [
+      "@dustinhollywood"
+    ],
+    "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+    "tags": [
+      "分焦镜",
+      "双焦清晰",
+      "惊悚构图"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "split-diopter",
+      "labels": [
+        "极近特写",
+        "极远人物"
+      ],
+      "metric": "半片近摄双锐平面",
+      "palette": [
+        "#6D28D9",
+        "#F97316"
+      ]
+    }
+  },
+  {
+    "id": 273,
+    "slug": "dutch-angle",
+    "en": "Dutch angle",
+    "zh": "荷兰角 / 倾斜构图",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "刻意将相机沿水平轴倾斜一定角度，打破地平线稳定感，强烈传递不安、混乱、癫狂或动感张力。",
+    "promptExample": "危机爆发和追逐片段切入轻微 15 度 Dutch angle 倾斜构图，直观传达失衡与紧迫感。",
+    "mentions": 2,
+    "authors": [
+      "@dustinhollywood",
+      "@dilli_builds"
+    ],
+    "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+    "tags": [
+      "荷兰角",
+      "倾斜构图",
+      "不安张力"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "dutch-angle",
+      "labels": [
+        "倾斜地平线",
+        "15° 失衡"
+      ],
+      "metric": "传递危机与紧迫感",
+      "palette": [
+        "#6D28D9",
+        "#E11D48"
+      ]
+    }
+  },
+  {
+    "id": 274,
+    "slug": "whip-pan-crash-zoom",
+    "en": "Whip pan / crash zoom",
+    "zh": "甩镜与急推变焦",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "高速横摇带出动态模糊的转场（Whip pan），或瞬间猛推至人物惊愕特写（Crash zoom），极大幅度提速短视频与喜剧节奏。",
+    "promptExample": "两个场景间用高速 whip pan 动态模糊衔接，在反转笑点瞬间配一个干脆的 crash zoom 急推面部特写。",
+    "mentions": 2,
+    "authors": [
+      "@dustinhollywood",
+      "@dilli_builds"
+    ],
+    "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+    "tags": [
+      "甩镜",
+      "急推变焦",
+      "动态模糊"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "whip-pan",
+      "labels": [
+        "高速横摇",
+        "反转急推"
+      ],
+      "metric": "加速剪辑转场节奏",
+      "palette": [
+        "#6D28D9",
+        "#14B8A6"
+      ]
+    }
+  },
+  {
+    "id": 275,
+    "slug": "anamorphic-lens",
+    "en": "Anamorphic lens",
+    "zh": "变形宽银幕镜头质感",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "2.39:1 超宽画幅、标志性水平蓝色拉丝眩光与椭圆形焦外光斑，一键赋予 AI 视频和图片顶级好莱坞电影感。",
+    "promptExample": "商业宣传片与 AI 视频生成指定 anamorphic lens 质感：宽银幕构图、克制的水平眩光与柔和椭圆散景。",
+    "mentions": 2,
+    "authors": [
+      "@dustinhollywood",
+      "@dilli_builds"
+    ],
+    "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+    "tags": [
+      "变形宽银幕",
+      "水平眩光",
+      "椭圆散景"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "anamorphic-lens",
+      "labels": [
+        "2.39:1 画幅",
+        "蓝色拉丝"
+      ],
+      "metric": "电影级宽银幕光学",
+      "palette": [
+        "#090D16",
+        "#38BDF8"
+      ]
+    }
+  },
+  {
+    "id": 276,
+    "slug": "tilt-shift",
+    "en": "Tilt-shift",
+    "zh": "移轴微缩效果",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "通过极窄焦平面让真实城市、建筑或风景看起来像精致的微缩玩具模型，非常适合俯拍航拍与创意转场。",
+    "promptExample": "俯拍城市车流时加入 tilt-shift 移轴浅景深效果，把真实街景拍出精致的微缩沙盘模型质感。",
+    "mentions": 2,
+    "authors": [
+      "@dustinhollywood",
+      "@dilli_builds"
+    ],
+    "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+    "tags": [
+      "移轴摄影",
+      "微缩沙盘",
+      "极窄焦面"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "tilt-shift",
+      "labels": [
+        "上下虚化",
+        "窄带锐利"
+      ],
+      "metric": "真实街景玩具化",
+      "palette": [
+        "#6D28D9",
+        "#F59E0B"
+      ]
+    }
+  },
+  {
+    "id": 277,
+    "slug": "leading-lines",
+    "en": "Leading lines",
+    "zh": "视觉引导线",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "借助道路、走廊、栏杆或光影线条自然把观众目光从画面边缘一路牵引向核心主体，强化构图秩序与纵深。",
+    "promptExample": "构图时善用走廊透视和地面光带作为 leading lines，把观众视线直接汇聚到画面黄金分割点上的主体。",
+    "mentions": 1,
+    "authors": [
+      "@dilli_builds"
+    ],
+    "sourceUrl": "https://x.com/dilli_builds/status/2133431243358511378",
+    "tags": [
+      "视觉引导线",
+      "透视汇聚",
+      "空间纵深"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "leading-lines",
+      "labels": [
+        "走廊边缘",
+        "地面光带",
+        "视觉焦点"
+      ],
+      "metric": "透视线牵引目光",
+      "focusNote": "利用透视线条把观众视线直引至画面核心主体。"
+    }
+  },
+  {
+    "id": 278,
+    "slug": "rule-of-thirds",
+    "en": "Rule of thirds",
+    "zh": "三分法构图",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "用井字格将画面横竖三等分，把视觉主体和地平线放在交叉点或三分线上而非呆板正中，让画面自然舒展有呼吸感。",
+    "promptExample": "人物半身像按 rule of thirds 放置在右侧三分线，左侧留出柔和虚化环境空间用于叠加文字排版。",
+    "mentions": 1,
+    "authors": [
+      "@dustinhollywood"
+    ],
+    "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+    "tags": [
+      "三分法",
+      "井字构图",
+      "呼吸平衡"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "rule-of-thirds",
+      "labels": [
+        "左三分线",
+        "交叉焦点",
+        "留白区"
+      ],
+      "metric": "黄金交点非居中",
+      "focusNote": "主体落于井字交点而非死板正中，留出叙事呼吸感。"
+    }
+  },
+  {
+    "id": 279,
+    "slug": "frame-within-a-frame",
+    "en": "Frame within a frame",
+    "zh": "框中框构图",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "利用门框、窗户、拱门或前景剪影在画面内再套一层自然画框，瞬间增强层次纵深与窥视叙事感。",
+    "promptExample": "透过前景虚化的咖啡馆木质窗框拍摄室内主角，用 frame within a frame 构图拉出强烈空间层次。",
+    "mentions": 1,
+    "authors": [
+      "@dustinhollywood"
+    ],
+    "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+    "tags": [
+      "框中框",
+      "自然画框",
+      "景深层次"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "frame-in-frame",
+      "labels": [
+        "前景门窗",
+        "画内框",
+        "主体聚焦"
+      ],
+      "metric": "双层画框纵深感",
+      "focusNote": "借门窗或前景剪影再套画框，增强窥视与空间层次。"
+    }
+  },
+  {
+    "id": 280,
+    "slug": "speed-ramp",
+    "en": "Speed ramp",
+    "zh": "变速曲线 / 抽帧快慢切",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "在单镜头内平滑衔接极速快进与瞬间慢动作（如快速推进到动作最高点突然放慢），是高燃产品片与短视频节奏杀手锏。",
+    "promptExample": "剪辑产品演示转场时加入丝滑 speed ramp：镜头快速拉近至关键交互瞬间平滑降至 0.3x 慢放定格细节。",
+    "mentions": 1,
+    "authors": [
+      "@dilli_builds"
+    ],
+    "sourceUrl": "https://x.com/dilli_builds/status/2133431243358511378",
+    "tags": [
+      "变速曲线",
+      "快慢切",
+      "卡点节奏"
+    ],
+    "demo": {
+      "engine": "timeline-tracks",
+      "variant": "speed-ramp",
+      "tracks": [
+        "极速推进 4x",
+        "高光慢放 0.3x",
+        "收尾恢复 1x"
+      ],
+      "marker": "速度平滑衔接",
+      "metric": "高燃节奏杀手锏"
+    }
+  },
+  {
+    "id": 281,
+    "slug": "negative-space",
+    "en": "Negative space",
+    "zh": "负空间 / 刻意留白",
+    "domain": "graphics-cinema",
+    "kind": "visual-style",
+    "summary": "在主体周围保留大面积干净克制的空白区域，不仅让视觉主体极具高级感与呼吸感，也为标题文案留出天然落脚点。",
+    "promptExample": "海报和产品 Hero 图右侧保留至少 40% 干净 negative space，让产品本身成为绝对焦点且方便排版文字。",
+    "mentions": 2,
+    "authors": [
+      "@dilli_builds",
+      "@chris_bgp"
+    ],
+    "sourceUrl": "https://x.com/dilli_builds/status/2133431243358511378",
+    "tags": [
+      "负空间",
+      "刻意留白",
+      "高级呼吸感"
+    ],
+    "demo": {
+      "engine": "spatial-stage",
+      "variant": "negative-space",
+      "labels": [
+        "紧凑主体",
+        "40% 留白",
+        "文案落点"
+      ],
+      "metric": "少即是多视觉聚焦",
+      "focusNote": "大面积克制空白突出核心主体，并为标题提供天然落脚点。"
+    }
   }
 ]

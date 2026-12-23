@@ -91,20 +91,22 @@ export function VisualShaderEngine({
       }
 
       case 'anisotropic': {
-        const blurX = isDetail ? Math.round((1.5 + pulse * 9) * 2) / 2 : 4;
+        const blurX = Math.round((1.5 + pulse * 9) * 2) / 2;
         const filterId = `aniso-${uid}`;
         return (
           <svg viewBox="0 0 220 96" className="h-[98px] w-[220px]" aria-hidden="true">
-            <defs>
-              <filter id={filterId} x="-30%" y="-20%" width="160%" height="140%">
-                <feGaussianBlur stdDeviation={`${blurX.toFixed(1)} 0`} />
-              </filter>
-            </defs>
+            {isDetail && (
+              <defs>
+                <filter id={filterId} x="-30%" y="-20%" width="160%" height="140%">
+                  <feGaussianBlur stdDeviation={`${blurX.toFixed(1)} 0`} />
+                </filter>
+              </defs>
+            )}
             <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
             {/* 水平定向拉丝模糊流光 vs 垂直锐利基准线 */}
-            <g filter={`url(#${filterId})`}>
-              <rect x={44 + pulse * 36} y="34" width="96" height="12" rx="6" fill={secondary} opacity="0.88" />
-              <circle cx={72 + pulse * 66} cy="58" r="10" fill={primary} opacity="0.75" />
+            <g filter={isDetail ? `url(#${filterId})` : undefined}>
+              <rect x={44 + pulse * 36} y="34" width="96" height="12" rx="6" fill={secondary} opacity={isDetail ? 0.88 : 0.45} />
+              <circle cx={72 + pulse * 66} cy="58" r="10" fill={primary} opacity={isDetail ? 0.75 : 0.55} />
             </g>
             <line x1="110" y1="18" x2="110" y2="78" stroke="var(--ink-primary)" strokeWidth="1.5" />
             <text x="52" y="25" fontSize="7.5" fill="var(--ink-secondary)">{spec.labels[0]}</text>
@@ -115,15 +117,17 @@ export function VisualShaderEngine({
 
       case 'displace': {
         const filterId = `disp-${uid}`;
-        const scale = isDetail ? Math.round((3 + pulse * 9) * 2) / 2 : 5;
+        const scale = Math.round((3 + pulse * 9) * 2) / 2;
         return (
           <svg viewBox="0 0 220 96" className="h-[98px] w-[220px]" aria-hidden="true">
-            <defs>
-              <filter id={filterId} x="-15%" y="-20%" width="130%" height="140%">
-                <feTurbulence type="turbulence" baseFrequency="0.035 0.08" numOctaves="2" seed="3" result="noise" />
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale={scale} xChannelSelector="R" yChannelSelector="G" />
-              </filter>
-            </defs>
+            {isDetail && (
+              <defs>
+                <filter id={filterId} x="-15%" y="-20%" width="130%" height="140%">
+                  <feTurbulence type="turbulence" baseFrequency="0.035 0.08" numOctaves="2" seed="3" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale={scale} xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+              </defs>
+            )}
             <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
             <text
               x="110"
@@ -133,7 +137,7 @@ export function VisualShaderEngine({
               fontWeight="700"
               fontFamily="var(--font-serif)"
               fill="var(--ink-primary)"
-              filter={`url(#${filterId})`}
+              filter={isDetail ? `url(#${filterId})` : undefined}
             >
               RIPPLE
             </text>
@@ -477,20 +481,25 @@ export function VisualShaderEngine({
 
       case 'bloom': {
         const glowId = `bloom-${uid}`;
-        const dev = isDetail ? Math.round((2.5 + pulse * 5) * 2) / 2 : 4;
+        const dev = Math.round((2.5 + pulse * 5) * 2) / 2;
         return (
           <svg viewBox="0 0 220 96" className="h-[96px] w-[220px]" aria-hidden="true">
-            <defs>
-              <filter id={glowId} x="-40%" y="-40%" width="180%" height="180%">
-                <feGaussianBlur stdDeviation={dev} result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
+            {isDetail && (
+              <defs>
+                <filter id={glowId} x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation={dev} result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+            )}
             <rect x="6" y="6" width="208" height="84" rx="10" fill={primary} />
-            <g filter={`url(#${glowId})`} opacity={isDetail ? 1 : 0.72 + pulse * 0.28}>
+            <g filter={isDetail ? `url(#${glowId})` : undefined} opacity={isDetail ? 1 : 0.72 + pulse * 0.28}>
+              {!isDetail && (
+                <rect x="60" y="34" width="100" height="28" rx="14" fill={secondary} opacity="0.28" />
+              )}
               <rect x="68" y="42" width="84" height="12" rx="6" fill={secondary} />
               <rect x="76" y="45" width="68" height="6" rx="3" fill="#FFF7ED" />
             </g>

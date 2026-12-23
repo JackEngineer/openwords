@@ -20,9 +20,13 @@ import {
 import { subscribeColorSchemeStorage } from '@/lib/theme';
 import type { Term } from '@/schema/term';
 
+const INITIAL_VISIBLE = 48;
+const LOAD_MORE_STEP = 48;
+
 export default function App() {
   const initial = useMemo(() => readUrlState(), []);
   const [filter, setFilter] = useState<FilterState>(initial.filter);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
   const [locale, setLocale] = useState<'zh' | 'en'>('zh');
   const [activeSlug, setActiveSlug] = useState<string | null>(() =>
@@ -31,6 +35,7 @@ export default function App() {
   const [contributeOpen, setContributeOpen] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const loadMoreRef = useRef<HTMLDivElement>(null);
 
   const terms = useMemo(() => getTerms(locale), [locale]);
   const activeTerm = useMemo(
@@ -79,6 +84,34 @@ export default function App() {
   const domainCounts = useMemo(() => countByDomain(terms, deferredFilter), [terms, deferredFilter]);
   const kindCounts = useMemo(() => countByKind(terms, deferredFilter), [terms, deferredFilter]);
 
+  // 筛选条件变化时回到首屏批次，避免挂载过多历史卡片
+  useEffect(() => {
+    setVisibleCount(INITIAL_VISIBLE);
+  }, [deferredFilter.domain, deferredFilter.kind, deferredFilter.query, deferredFilter.sort]);
+
+  const visibleTerms = useMemo(
+    () => (viewMode === 'list' ? filteredTerms : filteredTerms.slice(0, visibleCount)),
+    [filteredTerms, visibleCount, viewMode],
+  );
+  const hasMore = viewMode === 'grid' && visibleTerms.length < filteredTerms.length;
+
+  // 网格视图接近底部自动分批追加渲染
+  useEffect(() => {
+    if (!hasMore || typeof IntersectionObserver === 'undefined') return;
+    const node = loadMoreRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) => Math.min(filteredTerms.length, prev + LOAD_MORE_STEP));
+        }
+      },
+      { rootMargin: '420px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasMore, filteredTerms.length]);
+
   const handleResetFilter = useCallback(() => setFilter(INITIAL_FILTER), []);
   const handleToggleLocale = useCallback(() => setLocale((l) => (l === 'zh' ? 'en' : 'zh')), []);
   const handleOpenContribute = useCallback(() => setContributeOpen(true), []);
@@ -116,7 +149,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-dvh flex flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <Header
         locale={locale}
         onLocaleToggle={handleToggleLocale}
@@ -159,11 +192,35 @@ export default function App() {
               </button>
             </div>
           ) : viewMode === 'grid' ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {filteredTerms.map((term) => (
-                <TermCard key={term.id} term={term} locale={locale} onOpen={handleOpenTerm} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {visibleTerms.map((term) => (
+                  <TermCard key={term.id} term={term} locale={locale} onOpen={handleOpenTerm} />
+                ))}
+              </div>
+              {hasMore && (
+                <div ref={loadMoreRef} className="mt-8 flex items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleCount((prev) => Math.min(filteredTerms.length, prev + LOAD_MORE_STEP))
+                    }
+                    className="inline-flex h-9 items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--border-strong)] cursor-pointer transition-colors"
+                  >
+                    {locale === 'zh'
+                      ? `加载更多（剩余 ${filteredTerms.length - visibleTerms.length} 条）`
+                      : `Load more (${filteredTerms.length - visibleTerms.length} left)`}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount(filteredTerms.length)}
+                    className="inline-flex h-9 items-center rounded-xl px-3 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
+                  >
+                    {locale === 'zh' ? '展开全部' : 'Show all'}
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
               {filteredTerms.map((term) => (

@@ -229,7 +229,7 @@ export function FilterBar({
 
           {/* 右侧工具区：结果计数 + 排序 + 视图 */}
           <div className="ml-auto flex shrink-0 items-center gap-2">
-            <span className="hidden font-code text-xs text-[var(--ink-muted)] sm:inline">
+            <span className="whitespace-nowrap font-code text-xs text-[var(--ink-muted)]">
               {isZh ? `${resultCount} 条结果` : `${resultCount} results`}
             </span>
 
@@ -281,10 +281,6 @@ export function FilterBar({
         {/* 已选筛选回显条（仅在有筛选条件时显现，零平时视觉噪声） */}
         {hasFilter && (
           <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="font-code text-[var(--ink-muted)] sm:hidden">
-              {isZh ? `${resultCount} 条结果` : `${resultCount} results`}
-            </span>
-
             {activeDomain && isOverflowDomainActive && (
               <button
                 type="button"

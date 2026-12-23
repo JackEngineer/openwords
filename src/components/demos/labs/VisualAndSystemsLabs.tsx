@@ -73,9 +73,13 @@ export function GlassmorphismLab({ mode, accent, locale }: DemoRenderProps) {
         <div
           className="relative rounded-xl border border-white/45 px-4 py-2.5 text-xs font-semibold text-white shadow-[0_1px_0_0_rgba(255,255,255,0.45)_inset]"
           style={{
-            backgroundColor: 'rgba(255, 255, 255, 0.2)',
-            backdropFilter: `blur(${blur}px)`,
-            WebkitBackdropFilter: `blur(${blur}px)`,
+            backgroundColor: isDetail ? 'rgba(255, 255, 255, 0.2)' : 'rgba(255, 255, 255, 0.26)',
+            ...(isDetail
+              ? {
+                  backdropFilter: `blur(${blur}px)`,
+                  WebkitBackdropFilter: `blur(${blur}px)`,
+                }
+              : undefined),
           }}
         >
           <span className="font-code">blur({blur}px)</span> · {locale === 'zh' ? '通透磨砂层' : 'Frosted layer'}

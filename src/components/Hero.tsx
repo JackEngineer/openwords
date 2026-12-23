@@ -165,7 +165,7 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                 <button
                   type="button"
                   onClick={onFocusSearch}
-                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[color-mix(in_srgb,var(--bg-surface)_88%,transparent)] px-4 text-xs sm:text-sm font-medium text-[var(--ink-primary)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] backdrop-blur-sm transition-colors hover:bg-[var(--bg-surface)] cursor-pointer"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-xs sm:text-sm font-medium text-[var(--ink-primary)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] transition-colors hover:bg-[var(--bg-subtle)] cursor-pointer"
                 >
                   <Search className="h-4 w-4 text-[var(--ink-muted)]" aria-hidden="true" />
                   <span>{locale === 'zh' ? '快速搜索' : 'Quick search'}</span>
@@ -208,7 +208,7 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                 }
               }}
               aria-label={locale === 'zh' ? '精选词条活体标本台' : 'Featured live term specimen'}
-              className="hero-specimen-frame overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[color-mix(in_srgb,var(--bg-surface)_94%,transparent)] backdrop-blur-md"
+              className="hero-specimen-frame overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)]"
             >
               {/* 展台顶部编号与控制栏 */}
               <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-4 py-2.5 text-xs">

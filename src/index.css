@@ -108,11 +108,9 @@ dialog::backdrop {
   background-position: center top, center center, center center;
 }
 
-/* 标本卡片悬浮微抬升与微光质感 + 屏外跳过布局与绘制（消除 299 卡滚动闪烁） */
+/* 标本卡片悬浮微抬升与微光质感（移除易引发 WebView 合成器闪黑的 content-visibility: auto） */
 .ow-specimen-card {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 348px;
-  contain: layout style paint;
+  contain: layout style;
   box-shadow: var(--shadow-card);
   transition:
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -358,22 +356,21 @@ dialog::backdrop {
   font-variant-numeric: tabular-nums;
 }
 
-/* 首屏艺术海报背景：瑞士工程坐标网格（四周径向消隐） */
+/* 首屏艺术海报背景：瑞士工程坐标网格（移除 mask-image 降低合成层开销） */
 .hero-architectural-grid {
   background-image:
     linear-gradient(
       to right,
-      color-mix(in srgb, var(--ink-muted) 10%, transparent) 1px,
+      color-mix(in srgb, var(--ink-muted) 9%, transparent) 1px,
       transparent 1px
     ),
     linear-gradient(
       to bottom,
-      color-mix(in srgb, var(--ink-muted) 10%, transparent) 1px,
+      color-mix(in srgb, var(--ink-muted) 9%, transparent) 1px,
       transparent 1px
     );
   background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(ellipse 82% 78% at 62% 46%, #000 18%, transparent 78%);
-  mask-image: radial-gradient(ellipse 82% 78% at 62% 46%, #000 18%, transparent 78%);
+  opacity: 0.55;
 }
 
 /* 首屏领域光晕：跟随当前标本色温平滑渐变 */
@@ -430,12 +427,12 @@ dialog::backdrop {
   transition: background-color 360ms ease;
 }
 
-/* 活体标本台双层光学玻璃框阴影 */
+/* 活体标本台光学玻璃框阴影（收敛模糊半径避免大面积 GPU 纹理抖动） */
 .hero-specimen-frame {
   box-shadow:
     0 1px 0 0 var(--ring-highlight) inset,
-    0 24px 56px -26px color-mix(in srgb, var(--hero-accent, var(--ink-primary)) 34%, transparent),
-    0 4px 16px -4px light-dark(rgba(20, 20, 22, 0.08), rgba(0, 0, 0, 0.56));
+    0 12px 28px -16px color-mix(in srgb, var(--hero-accent, var(--ink-primary)) 26%, transparent),
+    0 2px 8px -2px light-dark(rgba(20, 20, 22, 0.08), rgba(0, 0, 0, 0.45));
   transition:
     border-color 320ms ease,
     box-shadow 420ms ease;

@@ -132,7 +132,7 @@ describe('术语动画演示全量覆盖验证', () => {
     // 进入视口后自动激活播放
     act(() => {
       ioCallback?.(
-        [{ isIntersecting: true } as IntersectionObserverEntry],
+        [{ target: stageEl, isIntersecting: true } as IntersectionObserverEntry],
         {} as IntersectionObserver,
       );
     });
@@ -141,7 +141,7 @@ describe('术语动画演示全量覆盖验证', () => {
     // 滚出视口后自动暂停
     act(() => {
       ioCallback?.(
-        [{ isIntersecting: false } as IntersectionObserverEntry],
+        [{ target: stageEl, isIntersecting: false } as IntersectionObserverEntry],
         {} as IntersectionObserver,
       );
     });
@@ -161,13 +161,13 @@ describe('术语动画演示全量覆盖验证', () => {
     }));
 
     const detailView = render(<TermDemo term={glass} accent="#9A3412" mode="detail" locale="zh" />);
+    const detailRoot = detailView.container.firstElementChild!;
     act(() => {
       ioCallback?.(
-        [{ isIntersecting: true } as IntersectionObserverEntry],
+        [{ target: detailRoot, isIntersecting: true } as IntersectionObserverEntry],
         {} as IntersectionObserver,
       );
     });
-    const detailRoot = detailView.container.firstElementChild!;
     expect(detailRoot.className).not.toContain('ow-play');
 
     fireEvent.click(screen.getByRole('button', { name: '播放' }));

@@ -280,13 +280,31 @@ export function VisualCinemaExtendedCanvas({
       const nearSharp = pulse > 0.5;
       return (
         <svg viewBox="0 0 220 96" className={cls} aria-hidden="true">
-          <defs>
-            <filter id={blurNear}><feGaussianBlur stdDeviation={nearSharp ? '0' : '2.6'} /></filter>
-            <filter id={blurFar}><feGaussianBlur stdDeviation={nearSharp ? '2.6' : '0'} /></filter>
-          </defs>
+          {isDetail && (
+            <defs>
+              <filter id={blurNear}><feGaussianBlur stdDeviation={nearSharp ? '0.01' : '2.6'} /></filter>
+              <filter id={blurFar}><feGaussianBlur stdDeviation={nearSharp ? '2.6' : '0.01'} /></filter>
+            </defs>
+          )}
           <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
-          <circle cx="72" cy="48" r="18" fill={primary} filter={`url(#${blurNear})`} />
-          <rect x="132" y="30" width="38" height="36" rx="7" fill={secondary} filter={`url(#${blurFar})`} />
+          <circle
+            cx="72"
+            cy="48"
+            r={nearSharp ? 18 : 20}
+            fill={primary}
+            opacity={nearSharp ? 1 : 0.36}
+            filter={isDetail ? `url(#${blurNear})` : undefined}
+          />
+          <rect
+            x="132"
+            y="30"
+            width="38"
+            height="36"
+            rx="7"
+            fill={secondary}
+            opacity={nearSharp ? 0.36 : 1}
+            filter={isDetail ? `url(#${blurFar})` : undefined}
+          />
           <text x="72" y="80" textAnchor="middle" fontSize="6.8" fontFamily="var(--font-mono)" fill={nearSharp ? 'var(--accent-ok)' : 'var(--ink-muted)'}>FG</text>
           <text x="151" y="80" textAnchor="middle" fontSize="6.8" fontFamily="var(--font-mono)" fill={!nearSharp ? 'var(--accent-ok)' : 'var(--ink-muted)'}>BG</text>
         </svg>
@@ -323,16 +341,21 @@ export function VisualCinemaExtendedCanvas({
 
     case 'whip-pan': {
       const blur = `wp-${uid}`;
-      const bx = isDetail ? pulse * 10 : 5;
+      const bx = pulse * 10;
       return (
         <svg viewBox="0 0 220 96" className={cls} aria-hidden="true">
-          <defs>
-            <filter id={blur} x="-30%" y="0%" width="160%" height="100%">
-              <feGaussianBlur stdDeviation={`${bx.toFixed(1)} 0`} />
-            </filter>
-          </defs>
+          {isDetail && (
+            <defs>
+              <filter id={blur} x="-30%" y="0%" width="160%" height="100%">
+                <feGaussianBlur stdDeviation={`${bx.toFixed(1)} 0`} />
+              </filter>
+            </defs>
+          )}
           <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
-          <g filter={`url(#${blur})`}>
+          <g filter={isDetail ? `url(#${blur})` : undefined}>
+            {!isDetail && (
+              <rect x={16 + pulse * 96} y="28" width="60" height="40" rx="6" fill={primary} opacity="0.26" />
+            )}
             <rect x={28 + pulse * 96} y="28" width="60" height="40" rx="6" fill={primary} opacity="0.85" />
             <circle cx={60 + pulse * 96} cy="48" r="10" fill={secondary} />
           </g>
@@ -368,11 +391,13 @@ export function VisualCinemaExtendedCanvas({
       const bandY = 30 + pulse * 20;
       return (
         <svg viewBox="0 0 220 96" className={cls} aria-hidden="true">
-          <defs>
-            <filter id={tb}><feGaussianBlur stdDeviation="2.2" /></filter>
-          </defs>
+          {isDetail && (
+            <defs>
+              <filter id={tb}><feGaussianBlur stdDeviation="2.2" /></filter>
+            </defs>
+          )}
           <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-stage)" stroke="var(--border-subtle)" />
-          <g filter={`url(#${tb})`} opacity="0.65">
+          <g filter={isDetail ? `url(#${tb})` : undefined} opacity={isDetail ? 0.65 : 0.28}>
             <rect x="26" y="16" width="38" height="18" rx="2" fill={primary} />
             <rect x="130" y="62" width="54" height="18" rx="2" fill={primary} />
           </g>

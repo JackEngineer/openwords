@@ -297,7 +297,7 @@ export function UiUxExtendedMicroUi({
 
     case 'squint-test':
       return (
-        <div className="flex items-center justify-between" style={{ filter: isAfter ? 'blur(0px)' : 'blur(1.2px)' }}>
+        <div className="flex items-center justify-between" style={{ opacity: isAfter ? 1 : 0.38 }}>
           <span className="h-4 w-16 rounded bg-[var(--ink-primary)]/80" />
           <span className="h-4 w-10 rounded" style={{ backgroundColor: isAfter ? accent : 'var(--ink-muted)' }} />
         </div>

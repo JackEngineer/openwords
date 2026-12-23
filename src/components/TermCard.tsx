@@ -40,7 +40,7 @@ export const TermCard = memo(function TermCard({ term, locale, onOpen }: TermCar
             onOpen(term);
           }
         }}
-        className="relative cursor-pointer rounded-t-[13px] focus-visible:outline-offset-[-2px]"
+        className="relative cursor-pointer overflow-hidden rounded-t-[13px] focus-visible:outline-offset-[-2px]"
       >
         <TermDemo term={term} accent={accent} mode="card" locale={locale} />
         {isCustomLab && (

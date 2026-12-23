@@ -74,7 +74,7 @@ export function DemoStage({
     return (
       <div
         ref={stageRef}
-        className={`stage-grid relative flex items-center justify-center overflow-hidden rounded-t-[13px] border-b border-[var(--border-subtle)] ${
+        className={`stage-grid relative flex items-center justify-center overflow-hidden border-b border-[var(--border-subtle)] ${
           playing ? 'ow-play' : ''
         }`}
         aria-label={label}

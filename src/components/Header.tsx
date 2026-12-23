@@ -1,4 +1,4 @@
-import { Github, Moon, Plus, Search, Sun } from 'lucide-react';
+import { Github, Moon, Plus, Sun } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import { REPO_URL } from '@/data/catalog';
 import { toggleColorScheme } from '@/lib/theme';
@@ -7,14 +7,12 @@ interface HeaderProps {
   locale: 'zh' | 'en';
   onLocaleToggle: () => void;
   onOpenContribute: () => void;
-  onFocusSearch: () => void;
 }
 
 export function Header({
   locale,
   onLocaleToggle,
   onOpenContribute,
-  onFocusSearch,
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-[0_1px_0_0_var(--ring-highlight)_inset]">
@@ -33,18 +31,6 @@ export function Header({
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
-            onClick={onFocusSearch}
-            className="hidden md:inline-flex h-8 items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs text-[var(--ink-muted)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
-          >
-            <Search className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{locale === 'zh' ? '搜索术语' : 'Search'}</span>
-            <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-code text-[10px] text-[var(--ink-secondary)]">
-              ⌘K
-            </kbd>
-          </button>
-
           <button
             type="button"
             onClick={onLocaleToggle}

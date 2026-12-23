@@ -346,6 +346,38 @@ dialog::backdrop {
   display: none;
 }
 
+/* 隐藏 WebKit 原生搜索清除叉号，由组件提供统一样式的清空按钮 */
+.ow-search-input::-webkit-search-cancel-button,
+.ow-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* 筛选浮层面板阴影与平滑入场 */
+.ow-filter-panel {
+  box-shadow:
+    0 1px 0 0 var(--ring-highlight) inset,
+    0 20px 48px -16px light-dark(rgba(20, 20, 22, 0.16), rgba(0, 0, 0, 0.72)),
+    0 4px 12px -2px light-dark(rgba(20, 20, 22, 0.05), rgba(0, 0, 0, 0.4));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ow-filter-panel {
+    animation: ow-filter-enter 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes ow-filter-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* 编辑部展示标题与等宽数字字体 */
 .font-editorial {
   font-family: var(--font-serif);

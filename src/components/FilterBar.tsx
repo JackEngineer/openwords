@@ -60,6 +60,15 @@ const DOMAIN_GROUPS: readonly {
   },
 ];
 
+const SORT_OPTIONS: readonly {
+  value: SortMode;
+  labelZh: string;
+  labelEn: string;
+}[] = [
+  { value: 'id', labelZh: '默认', labelEn: 'Index' },
+  { value: 'alpha', labelZh: 'A–Z', labelEn: 'A–Z' },
+];
+
 export function FilterBar({
   filter,
   onChange,
@@ -73,11 +82,14 @@ export function FilterBar({
   searchInputRef,
 }: FilterBarProps) {
   const [panelOpen, setPanelOpen] = useState(false);
-  const rootRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
 
   const isZh = locale === 'zh';
   const topDomains = useMemo(
-    () => TOP_DOMAIN_IDS.map((id) => DOMAIN_MAP.get(id)).filter((d): d is NonNullable<typeof d> => Boolean(d)),
+    () =>
+      TOP_DOMAIN_IDS.map((id) => DOMAIN_MAP.get(id)).filter((d): d is NonNullable<typeof d> =>
+        Boolean(d),
+      ),
     [],
   );
 
@@ -112,35 +124,120 @@ export function FilterBar({
   const hiddenDomainCount = Math.max(0, DOMAINS.length - topDomains.length);
 
   return (
-    <div
+    <section
       ref={rootRef}
+      aria-label={isZh ? '搜索与筛选' : 'Search and filters'}
       className="sticky top-14 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-[0_1px_0_0_var(--ring-highlight)_inset]"
     >
-      <div className="mx-auto max-w-[1440px] px-4 py-2.5 sm:px-6 lg:px-8">
-        {/* 单行主控条：搜索 + 高频领域快选 + 渐进筛选面板 + 结果与视图 */}
-        <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
-          {/* 搜索框 */}
-          <div className="relative w-full min-w-0 sm:w-auto sm:min-w-[210px] sm:flex-1 lg:max-w-[300px]">
-            <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]"
+      {/* 上层主工具条：全站唯一搜索框 + 结果数 + 排序分段 + 视图分段 */}
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-2.5 px-4 py-2 sm:flex-nowrap sm:px-6 lg:px-8">
+        <div className="relative min-w-0 flex-1 sm:max-w-[380px]">
+          <Search
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-muted)]"
+            aria-hidden="true"
+          />
+          <input
+            ref={searchInputRef}
+            type="search"
+            value={filter.query}
+            onChange={(e) => onChange({ ...filter, query: e.target.value })}
+            placeholder={isZh ? '搜索英文、中文、释义或标签…' : 'Search terms, meanings, or tags…'}
+            aria-label={isZh ? '搜索专业术语' : 'Search terms'}
+            className="ow-search-input h-9 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-9 pr-12 text-sm text-[var(--ink-primary)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none transition-colors"
+          />
+          {filter.query ? (
+            <button
+              type="button"
+              onClick={() => {
+                onChange({ ...filter, query: '' });
+                searchInputRef.current?.focus();
+              }}
+              aria-label={isZh ? '清空搜索' : 'Clear search'}
+              className="absolute right-2 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          ) : (
+            <kbd
               aria-hidden="true"
-            />
-            <input
-              ref={searchInputRef}
-              type="search"
-              value={filter.query}
-              onChange={(e) => onChange({ ...filter, query: e.target.value })}
-              placeholder={
-                isZh
-                  ? '搜索英文、中文、释义或标签…'
-                  : 'Search terms, meanings, or tags…'
-              }
-              aria-label={isZh ? '搜索专业术语' : 'Search terms'}
-              className="h-9 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-9 pr-3 text-sm text-[var(--ink-primary)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none transition-colors"
-            />
+              className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 items-center rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-code text-[10px] leading-none text-[var(--ink-muted)] sm:inline-flex"
+            >
+              ⌘K
+            </kbd>
+          )}
+        </div>
+
+        <div className="ml-auto flex shrink-0 items-center gap-2.5">
+          <span className="font-code text-xs whitespace-nowrap text-[var(--ink-muted)]">
+            {isZh ? `${resultCount} 条结果` : `${resultCount} results`}
+          </span>
+
+          <span className="hidden h-4 w-px bg-[var(--border-subtle)] sm:block" aria-hidden="true" />
+
+          {/* 排序分段切换（替代原生下拉弹层，与视图切换同族视觉） */}
+          <div
+            role="group"
+            aria-label={isZh ? '排序方式' : 'Sort order'}
+            className="inline-flex h-9 items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 shadow-[0_1px_0_0_var(--ring-highlight)_inset]"
+          >
+            {SORT_OPTIONS.map((option) => {
+              const active = filter.sort === option.value;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onChange({ ...filter, sort: option.value })}
+                  className={`inline-flex h-7.5 items-center justify-center rounded-lg px-2.5 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
+                    active
+                      ? 'bg-[var(--bg-subtle)] text-[var(--ink-primary)] shadow-2xs'
+                      : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  {isZh ? option.labelZh : option.labelEn}
+                </button>
+              );
+            })}
           </div>
 
-          {/* 高频领域直显（全部 + Top 4） */}
+          <div
+            role="group"
+            aria-label={isZh ? '视图模式' : 'View mode'}
+            className="inline-flex h-9 items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 shadow-[0_1px_0_0_var(--ring-highlight)_inset]"
+          >
+            <button
+              type="button"
+              aria-pressed={viewMode === 'grid'}
+              onClick={() => onViewModeChange('grid')}
+              aria-label={isZh ? '网格视图' : 'Grid view'}
+              className={`inline-flex h-7.5 w-7.5 items-center justify-center rounded-lg cursor-pointer transition-colors ${
+                viewMode === 'grid'
+                  ? 'bg-[var(--bg-subtle)] text-[var(--ink-primary)] shadow-2xs'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+              }`}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-pressed={viewMode === 'list'}
+              onClick={() => onViewModeChange('list')}
+              aria-label={isZh ? '列表视图' : 'List view'}
+              className={`inline-flex h-7.5 w-7.5 items-center justify-center rounded-lg cursor-pointer transition-colors ${
+                viewMode === 'list'
+                  ? 'bg-[var(--bg-subtle)] text-[var(--ink-primary)] shadow-2xs'
+                  : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
+              }`}
+            >
+              <List className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* 下层领域导航条：全部 + 高频 4 领域 + 更多触发器 + 折叠活跃项回显 + 重置 */}
+      <div className="border-t border-[var(--border-subtle)]/70">
+        <div className="mx-auto flex max-w-[1440px] items-center gap-2 px-4 py-1.5 sm:px-6 lg:px-8">
           <div
             className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"
             role="group"
@@ -149,7 +246,7 @@ export function FilterBar({
             <button
               type="button"
               onClick={() => onChange({ ...filter, domain: null })}
-              className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-all cursor-pointer ${
+              className={`inline-flex h-7 shrink-0 items-center rounded-full border px-3 text-xs font-medium transition-all cursor-pointer ${
                 filter.domain === null
                   ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-canvas)] shadow-xs'
                   : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
@@ -167,7 +264,7 @@ export function FilterBar({
                   key={domain.id}
                   type="button"
                   onClick={() => onChange({ ...filter, domain: active ? null : domain.id })}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all cursor-pointer ${
+                  className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition-all cursor-pointer ${
                     active
                       ? 'border-transparent text-white shadow-xs'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
@@ -198,13 +295,12 @@ export function FilterBar({
               );
             })}
 
-            {/* 渐进披露触发按钮：收拢其余领域与概念类型 */}
             <button
               type="button"
               aria-expanded={panelOpen}
               aria-controls="openwords-filter-panel"
               onClick={() => setPanelOpen((prev) => !prev)}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-all cursor-pointer ${
+              className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition-all cursor-pointer ${
                 panelOpen || advancedFilterCount > 0
                   ? 'border-[var(--ink-primary)] bg-[var(--bg-subtle)] text-[var(--ink-primary)]'
                   : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
@@ -225,67 +321,12 @@ export function FilterBar({
                 aria-hidden="true"
               />
             </button>
-          </div>
 
-          {/* 右侧工具区：结果计数 + 排序 + 视图 */}
-          <div className="ml-auto flex shrink-0 items-center gap-2">
-            <span className="whitespace-nowrap font-code text-xs text-[var(--ink-muted)]">
-              {isZh ? `${resultCount} 条结果` : `${resultCount} results`}
-            </span>
-
-            <div className="relative">
-              <select
-                aria-label={isZh ? '排序方式' : 'Sort order'}
-                value={filter.sort}
-                onChange={(e) => onChange({ ...filter, sort: e.target.value as SortMode })}
-                className="h-9 appearance-none rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-3 pr-8 text-xs font-medium text-[var(--ink-secondary)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] hover:border-[var(--border-strong)] focus:border-[var(--border-strong)] focus:outline-none cursor-pointer transition-colors"
-              >
-                <option value="id">{isZh ? '默认排序' : 'Index'}</option>
-                <option value="alpha">{isZh ? '按 A–Z' : 'A–Z'}</option>
-              </select>
-              <ChevronDown
-                className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]"
-                aria-hidden="true"
-              />
-            </div>
-
-            <div className="inline-flex h-9 items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 shadow-[0_1px_0_0_var(--ring-highlight)_inset]">
-              <button
-                type="button"
-                onClick={() => onViewModeChange('grid')}
-                aria-label={isZh ? '网格视图' : 'Grid view'}
-                className={`inline-flex h-7.5 w-7.5 items-center justify-center rounded-lg cursor-pointer transition-colors ${
-                  viewMode === 'grid'
-                    ? 'bg-[var(--bg-subtle)] text-[var(--ink-primary)] shadow-2xs'
-                    : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onViewModeChange('list')}
-                aria-label={isZh ? '列表视图' : 'List view'}
-                className={`inline-flex h-7.5 w-7.5 items-center justify-center rounded-lg cursor-pointer transition-colors ${
-                  viewMode === 'list'
-                    ? 'bg-[var(--bg-subtle)] text-[var(--ink-primary)] shadow-2xs'
-                    : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
-                }`}
-              >
-                <List className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* 已选筛选回显条（仅在有筛选条件时显现，零平时视觉噪声） */}
-        {hasFilter && (
-          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs">
             {activeDomain && isOverflowDomainActive && (
               <button
                 type="button"
                 onClick={() => onChange({ ...filter, domain: null })}
-                className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] font-medium text-white cursor-pointer hover:opacity-90 transition-opacity"
+                className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2.5 text-xs font-medium text-white cursor-pointer hover:opacity-90 transition-opacity"
                 style={{ backgroundColor: activeDomain.accent }}
               >
                 <span>{isZh ? activeDomain.nameZh : activeDomain.nameEn}</span>
@@ -297,133 +338,133 @@ export function FilterBar({
               <button
                 type="button"
                 onClick={() => onChange({ ...filter, kind: null })}
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--bg-canvas)] cursor-pointer hover:opacity-90 transition-opacity"
+                className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full border border-[var(--ink-primary)] bg-[var(--ink-primary)] px-2.5 text-xs font-medium text-[var(--bg-canvas)] cursor-pointer hover:opacity-90 transition-opacity"
               >
                 <span>{isZh ? activeKind.nameZh : activeKind.nameEn}</span>
                 <X className="h-3 w-3" aria-hidden="true" />
               </button>
             )}
+          </div>
 
-            {filter.query.trim() && (
-              <button
-                type="button"
-                onClick={() => onChange({ ...filter, query: '' })}
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--ink-primary)] cursor-pointer hover:bg-[var(--bg-subtle)] transition-colors"
-              >
-                <span>“{filter.query.trim()}”</span>
-                <X className="h-3 w-3" aria-hidden="true" />
-              </button>
-            )}
-
+          {hasFilter && (
             <button
               type="button"
               onClick={onReset}
-              className="inline-flex items-center gap-1 px-1.5 py-0.5 font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
+              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               <span>{isZh ? '重置' : 'Reset'}</span>
             </button>
-          </div>
-        )}
+          )}
+        </div>
+      </div>
 
-        {/* 按需展开的分组筛选面板：11 领域拆 3 簇 + 5 概念类型 */}
-        {panelOpen && (
-          <div
-            id="openwords-filter-panel"
-            className="mt-2.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.16)]"
-          >
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {DOMAIN_GROUPS.map((group) => (
-                <div key={group.id} className="space-y-2">
-                  <div className="text-[11px] font-semibold tracking-wide text-[var(--ink-muted)]">
-                    {isZh ? group.labelZh : group.labelEn}
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {group.ids.map((id) => {
-                      const domain = DOMAIN_MAP.get(id);
-                      if (!domain) return null;
-                      const active = filter.domain === domain.id;
-                      const count = domainCounts.get(domain.id) ?? 0;
-                      const dimmed = count === 0 && !active;
-                      return (
-                        <button
-                          key={domain.id}
-                          type="button"
-                          onClick={() => {
-                            onChange({ ...filter, domain: active ? null : domain.id });
-                          }}
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-all cursor-pointer ${
-                            active
-                              ? 'border-transparent text-white shadow-xs'
-                              : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
-                          } ${dimmed ? 'opacity-40' : ''}`}
-                          style={active ? { backgroundColor: domain.accent } : undefined}
-                        >
-                          <span
-                            className="h-1.5 w-1.5 rounded-full"
-                            style={{ backgroundColor: active ? '#FFFFFF' : domain.accent }}
-                            aria-hidden="true"
-                          />
-                          <span>{isZh ? domain.nameZh : domain.nameEn}</span>
-                          <span
-                            className={`font-code text-[10px] ${
-                              active ? 'opacity-85' : 'text-[var(--ink-muted)]'
-                            }`}
+      {/* 按需浮层展开的分组筛选面板（不推动下方网格产生跳动） */}
+      {panelOpen && (
+        <div className="absolute inset-x-0 top-full z-30">
+          <div className="mx-auto max-w-[1440px] px-4 pt-2 sm:px-6 lg:px-8">
+            <div
+              id="openwords-filter-panel"
+              className="ow-filter-panel max-h-[calc(100dvh-11rem)] overflow-y-auto rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 sm:p-5"
+            >
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[var(--border-subtle)]">
+                {DOMAIN_GROUPS.map((group, idx) => (
+                  <div
+                    key={group.id}
+                    className={`space-y-2.5 ${
+                      idx === 0 ? 'md:pr-5' : idx === DOMAIN_GROUPS.length - 1 ? 'md:pl-5' : 'md:px-5'
+                    }`}
+                  >
+                    <div className="text-[11px] font-semibold tracking-wide text-[var(--ink-muted)]">
+                      {isZh ? group.labelZh : group.labelEn}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {group.ids.map((id) => {
+                        const domain = DOMAIN_MAP.get(id);
+                        if (!domain) return null;
+                        const active = filter.domain === domain.id;
+                        const count = domainCounts.get(domain.id) ?? 0;
+                        const dimmed = count === 0 && !active;
+                        return (
+                          <button
+                            key={domain.id}
+                            type="button"
+                            onClick={() => {
+                              onChange({ ...filter, domain: active ? null : domain.id });
+                            }}
+                            className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition-all cursor-pointer ${
+                              active
+                                ? 'border-transparent text-white shadow-xs'
+                                : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                            } ${dimmed ? 'opacity-40' : ''}`}
+                            style={active ? { backgroundColor: domain.accent } : undefined}
                           >
-                            {count}
-                          </span>
-                        </button>
-                      );
-                    })}
+                            <span
+                              className="h-1.5 w-1.5 rounded-full"
+                              style={{ backgroundColor: active ? '#FFFFFF' : domain.accent }}
+                              aria-hidden="true"
+                            />
+                            <span>{isZh ? domain.nameZh : domain.nameEn}</span>
+                            <span
+                              className={`font-code text-[10px] ${
+                                active ? 'opacity-85' : 'text-[var(--ink-muted)]'
+                              }`}
+                            >
+                              {count}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="mr-1 text-[11px] font-semibold text-[var(--ink-muted)]">
-                  {isZh ? '概念类型' : 'Type'}
-                </span>
-                {KINDS.map((kind) => {
-                  const active = filter.kind === kind.id;
-                  const count = kindCounts.get(kind.id) ?? 0;
-                  const dimmed = count === 0 && !active;
-                  return (
-                    <button
-                      key={kind.id}
-                      type="button"
-                      onClick={() => onChange({ ...filter, kind: active ? null : kind.id })}
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11.5px] font-medium transition-all cursor-pointer ${
-                        active
-                          ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-canvas)]'
-                          : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
-                      } ${dimmed ? 'opacity-40' : ''}`}
-                    >
-                      <span>{isZh ? kind.nameZh : kind.nameEn}</span>
-                      <span
-                        className={`font-code text-[10px] ${
-                          active ? 'opacity-80' : 'text-[var(--ink-muted)]'
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    </button>
-                  );
-                })}
+                ))}
               </div>
 
-              <button
-                type="button"
-                onClick={() => setPanelOpen(false)}
-                className="inline-flex h-8 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-xs font-medium text-[var(--bg-canvas)] cursor-pointer hover:opacity-90 transition-opacity"
-              >
-                {isZh ? `查看 ${resultCount} 条` : `Show ${resultCount}`}
-              </button>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="mr-1 text-[11px] font-semibold text-[var(--ink-muted)]">
+                    {isZh ? '概念类型' : 'Type'}
+                  </span>
+                  {KINDS.map((kind) => {
+                    const active = filter.kind === kind.id;
+                    const count = kindCounts.get(kind.id) ?? 0;
+                    const dimmed = count === 0 && !active;
+                    return (
+                      <button
+                        key={kind.id}
+                        type="button"
+                        onClick={() => onChange({ ...filter, kind: active ? null : kind.id })}
+                        className={`inline-flex h-7 items-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-medium transition-all cursor-pointer ${
+                          active
+                            ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-canvas)]'
+                            : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                        } ${dimmed ? 'opacity-40' : ''}`}
+                      >
+                        <span>{isZh ? kind.nameZh : kind.nameEn}</span>
+                        <span
+                          className={`font-code text-[10px] ${
+                            active ? 'opacity-80' : 'text-[var(--ink-muted)]'
+                          }`}
+                        >
+                          {count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setPanelOpen(false)}
+                  className="inline-flex h-8 shrink-0 items-center rounded-lg bg-[var(--ink-primary)] px-3.5 text-xs font-medium text-[var(--bg-canvas)] cursor-pointer hover:opacity-90 transition-opacity"
+                >
+                  {isZh ? `查看 ${resultCount} 条` : `Show ${resultCount}`}
+                </button>
+              </div>
             </div>
           </div>
-        )}
-      </div>
-    </div>
+        </div>
+      )}
+    </section>
   );
 }

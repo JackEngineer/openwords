@@ -141,24 +141,16 @@ export default function App() {
     if (next) setActiveSlug(next.slug);
   }, [activeTerm, filteredTerms]);
 
-  const focusSearch = useCallback(() => {
-    window.setTimeout(() => {
-      searchInputRef.current?.focus();
-      searchInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 20);
-  }, []);
-
   return (
     <div className="min-h-screen flex flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <Header
         locale={locale}
         onLocaleToggle={handleToggleLocale}
         onOpenContribute={handleOpenContribute}
-        onFocusSearch={focusSearch}
       />
 
       <main className="flex-1">
-        <Hero locale={locale} onOpenTerm={handleOpenTerm} onFocusSearch={focusSearch} />
+        <Hero locale={locale} onOpenTerm={handleOpenTerm} />
         <FilterBar
           filter={filter}
           onChange={setFilter}

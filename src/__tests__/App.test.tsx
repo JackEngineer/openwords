@@ -99,4 +99,24 @@ describe('OpenWords 主界面行为验证', () => {
     fireEvent.click(screen.getByRole('button', { name: '重置' }));
     expect(screen.getByText('299 条结果')).toBeInTheDocument();
   });
+
+  it('全站仅保留筛选栏一个搜索入口，并支持清空搜索与分段排序切换', () => {
+    render(<App />);
+    expect(screen.getAllByRole('searchbox')).toHaveLength(1);
+    expect(screen.queryByRole('button', { name: /搜索术语/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /快速搜索/ })).not.toBeInTheDocument();
+
+    const search = screen.getByRole('searchbox', { name: '搜索专业术语' });
+    fireEvent.change(search, { target: { value: 'coyote' } });
+    expect(screen.getByText('1 条结果')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '清空搜索' }));
+    expect(screen.getByText('299 条结果')).toBeInTheDocument();
+
+    const defaultSort = screen.getByRole('button', { name: '默认' });
+    const alphaSort = screen.getByRole('button', { name: 'A–Z' });
+    expect(defaultSort).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(alphaSort);
+    expect(alphaSort).toHaveAttribute('aria-pressed', 'true');
+    expect(defaultSort).toHaveAttribute('aria-pressed', 'false');
+  });
 });

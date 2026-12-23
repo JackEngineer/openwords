@@ -5,7 +5,6 @@ import {
   ChevronRight,
   Pause,
   Play,
-  Search,
   Shuffle,
 } from 'lucide-react';
 import { DOMAIN_MAP, DOMAINS, getTerms, KINDS } from '@/data/catalog';
@@ -15,7 +14,6 @@ import { TermDemo } from './demos/registry';
 interface HeroProps {
   locale: 'zh' | 'en';
   onOpenTerm?: (term: Term) => void;
-  onFocusSearch?: () => void;
 }
 
 /** 首屏精选活体标本词条（覆盖游戏、交互、视觉、渲染、AI 与音频） */
@@ -31,7 +29,7 @@ const SHOWCASE_SLUGS = [
 
 const ROTATE_INTERVAL_MS = 6000;
 
-export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
+export function Hero({ locale, onOpenTerm }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const terms = useMemo(() => getTerms(locale), [locale]);
 
@@ -160,20 +158,6 @@ export function Hero({ locale, onOpenTerm, onFocusSearch }: HeroProps) {
                 <Shuffle className="h-4 w-4" aria-hidden="true" />
                 <span>{locale === 'zh' ? '随机探索实验室' : 'Explore a random lab'}</span>
               </button>
-
-              {onFocusSearch && (
-                <button
-                  type="button"
-                  onClick={onFocusSearch}
-                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 text-xs sm:text-sm font-medium text-[var(--ink-primary)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] transition-colors hover:bg-[var(--bg-subtle)] cursor-pointer"
-                >
-                  <Search className="h-4 w-4 text-[var(--ink-muted)]" aria-hidden="true" />
-                  <span>{locale === 'zh' ? '快速搜索' : 'Quick search'}</span>
-                  <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-1.5 py-0.5 font-code text-[10px] text-[var(--ink-muted)]">
-                    ⌘K
-                  </kbd>
-                </button>
-              )}
             </div>
 
             <dl className="mt-9 grid max-w-xl grid-cols-2 gap-4 border-t border-[var(--border-subtle)] pt-5 sm:grid-cols-4">

@@ -1,5 +1,50 @@
 import { useEffect, useState } from 'react';
 
+type TickListener = (now: number) => void;
+
+/** 全站共享单例 rAF 时钟：无论视口内多少张卡片播放，最多只运行 1 条 rAF 循环 */
+const tickListeners = new Set<TickListener>();
+let sharedRafId: number | null = null;
+let lastFrameEmit = -100;
+
+function stopSharedClock() {
+  if (sharedRafId !== null) {
+    window.cancelAnimationFrame(sharedRafId);
+    sharedRafId = null;
+  }
+  lastFrameEmit = -100;
+}
+
+function onSharedTick(now: number) {
+  sharedRafId = null;
+  if (tickListeners.size === 0) {
+    lastFrameEmit = -100;
+    return;
+  }
+  if (now - lastFrameEmit >= 42) {
+    lastFrameEmit = now;
+    for (const listener of tickListeners) {
+      listener(now);
+    }
+  }
+  if (tickListeners.size > 0) {
+    sharedRafId = window.requestAnimationFrame(onSharedTick);
+  }
+}
+
+function subscribeClock(listener: TickListener): () => void {
+  tickListeners.add(listener);
+  if (sharedRafId === null) {
+    sharedRafId = window.requestAnimationFrame(onSharedTick);
+  }
+  return () => {
+    tickListeners.delete(listener);
+    if (tickListeners.size === 0) {
+      stopSharedClock();
+    }
+  };
+}
+
 /**
  * 离散节拍推进钩子：支持视口外自动冻结、重播立即归零，在静态暂停态停在黄金展示帧。
  */
@@ -29,7 +74,7 @@ export function useDemoStep(
 }
 
 /**
- * 连续归一化相位钩子 t ∈ [0, 1)：使用 requestAnimationFrame 提供丝滑插值。
+ * 连续归一化相位钩子 t ∈ [0, 1)：共用全站单例 requestAnimationFrame 时钟驱动。
  * 当 !playing 时零开销停止在 restProgress（默认 0.62 黄金关键帧）。
  */
 export function useDemoProgress(
@@ -46,21 +91,11 @@ export function useDemoProgress(
       return;
     }
 
-    let rafId = 0;
     const start = performance.now();
-    let lastEmit = -100;
-
-    const tick = (now: number) => {
-      if (now - lastEmit >= 28) {
-        lastEmit = now;
-        const elapsed = (now - start) % durationMs;
-        setProgress(elapsed / durationMs);
-      }
-      rafId = window.requestAnimationFrame(tick);
-    };
-
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    return subscribeClock((now) => {
+      const elapsed = Math.max(0, now - start) % durationMs;
+      setProgress(elapsed / durationMs);
+    });
   }, [playing, cycle, durationMs, restProgress]);
 
   return progress;

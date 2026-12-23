@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { FilterBar } from '@/components/FilterBar';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
@@ -69,9 +69,19 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const filteredTerms = useMemo(() => filterTerms(terms, filter), [terms, filter]);
-  const domainCounts = useMemo(() => countByDomain(terms, filter), [terms, filter]);
-  const kindCounts = useMemo(() => countByKind(terms, filter), [terms, filter]);
+  const deferredQuery = useDeferredValue(filter.query);
+  const deferredFilter = useMemo(
+    () => (deferredQuery === filter.query ? filter : { ...filter, query: deferredQuery }),
+    [filter, deferredQuery],
+  );
+
+  const filteredTerms = useMemo(() => filterTerms(terms, deferredFilter), [terms, deferredFilter]);
+  const domainCounts = useMemo(() => countByDomain(terms, deferredFilter), [terms, deferredFilter]);
+  const kindCounts = useMemo(() => countByKind(terms, deferredFilter), [terms, deferredFilter]);
+
+  const handleResetFilter = useCallback(() => setFilter(INITIAL_FILTER), []);
+  const handleToggleLocale = useCallback(() => setLocale((l) => (l === 'zh' ? 'en' : 'zh')), []);
+  const handleOpenContribute = useCallback(() => setContributeOpen(true), []);
 
   const handleOpenTerm = useCallback((term: Term) => {
     const update = () => setActiveSlug(term.slug);
@@ -109,8 +119,8 @@ export default function App() {
     <div className="min-h-dvh flex flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
       <Header
         locale={locale}
-        onLocaleToggle={() => setLocale((l) => (l === 'zh' ? 'en' : 'zh'))}
-        onOpenContribute={() => setContributeOpen(true)}
+        onLocaleToggle={handleToggleLocale}
+        onOpenContribute={handleOpenContribute}
         onFocusSearch={focusSearch}
       />
 
@@ -119,7 +129,7 @@ export default function App() {
         <FilterBar
           filter={filter}
           onChange={setFilter}
-          onReset={() => setFilter(INITIAL_FILTER)}
+          onReset={handleResetFilter}
           domainCounts={domainCounts}
           kindCounts={kindCounts}
           resultCount={filteredTerms.length}

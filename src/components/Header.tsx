@@ -17,7 +17,7 @@ export function Header({
   onFocusSearch,
 }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-canvas)_86%,transparent)] backdrop-blur-xl shadow-[0_1px_0_0_var(--ring-highlight)_inset]">
+    <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-[0_1px_0_0_var(--ring-highlight)_inset]">
       <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
         <div className="flex min-w-0 items-center gap-2.5">
           <button

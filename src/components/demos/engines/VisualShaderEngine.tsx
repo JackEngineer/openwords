@@ -91,7 +91,7 @@ export function VisualShaderEngine({
       }
 
       case 'anisotropic': {
-        const blurX = Math.round((1.5 + pulse * 9) * 2) / 2;
+        const blurX = isDetail ? Math.round((1.5 + pulse * 9) * 2) / 2 : 4;
         const filterId = `aniso-${uid}`;
         return (
           <svg viewBox="0 0 220 96" className="h-[98px] w-[220px]" aria-hidden="true">
@@ -115,7 +115,7 @@ export function VisualShaderEngine({
 
       case 'displace': {
         const filterId = `disp-${uid}`;
-        const scale = Math.round((3 + pulse * 9) * 2) / 2;
+        const scale = isDetail ? Math.round((3 + pulse * 9) * 2) / 2 : 5;
         return (
           <svg viewBox="0 0 220 96" className="h-[98px] w-[220px]" aria-hidden="true">
             <defs>
@@ -127,7 +127,7 @@ export function VisualShaderEngine({
             <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
             <text
               x="110"
-              y="56"
+              y={isDetail ? 56 : 56 + (pulse - 0.5) * 4}
               textAnchor="middle"
               fontSize="24"
               fontWeight="700"
@@ -477,7 +477,7 @@ export function VisualShaderEngine({
 
       case 'bloom': {
         const glowId = `bloom-${uid}`;
-        const dev = Math.round((2.5 + pulse * 5) * 2) / 2;
+        const dev = isDetail ? Math.round((2.5 + pulse * 5) * 2) / 2 : 4;
         return (
           <svg viewBox="0 0 220 96" className="h-[96px] w-[220px]" aria-hidden="true">
             <defs>
@@ -490,7 +490,7 @@ export function VisualShaderEngine({
               </filter>
             </defs>
             <rect x="6" y="6" width="208" height="84" rx="10" fill={primary} />
-            <g filter={`url(#${glowId})`}>
+            <g filter={`url(#${glowId})`} opacity={isDetail ? 1 : 0.72 + pulse * 0.28}>
               <rect x="68" y="42" width="84" height="12" rx="6" fill={secondary} />
               <rect x="76" y="45" width="68" height="6" rx="3" fill="#FFF7ED" />
             </g>

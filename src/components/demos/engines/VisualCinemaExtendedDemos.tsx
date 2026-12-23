@@ -323,7 +323,7 @@ export function VisualCinemaExtendedCanvas({
 
     case 'whip-pan': {
       const blur = `wp-${uid}`;
-      const bx = pulse * 10;
+      const bx = isDetail ? pulse * 10 : 5;
       return (
         <svg viewBox="0 0 220 96" className={cls} aria-hidden="true">
           <defs>

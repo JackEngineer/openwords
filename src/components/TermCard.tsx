@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Check, Copy, Sparkles } from 'lucide-react';
 import { DOMAIN_MAP, KIND_MAP } from '@/data/catalog';
 import type { Term } from '@/schema/term';
@@ -10,7 +10,7 @@ interface TermCardProps {
   onOpen: (term: Term) => void;
 }
 
-export function TermCard({ term, locale, onOpen }: TermCardProps) {
+export const TermCard = memo(function TermCard({ term, locale, onOpen }: TermCardProps) {
   const [copied, setCopied] = useState(false);
   const domain = DOMAIN_MAP.get(term.domain);
   const kind = KIND_MAP.get(term.kind);
@@ -45,7 +45,7 @@ export function TermCard({ term, locale, onOpen }: TermCardProps) {
         <TermDemo term={term} accent={accent} mode="card" locale={locale} />
         {isCustomLab && (
           <span
-            className="pointer-events-none absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-surface)_86%,transparent)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-secondary)] backdrop-blur-sm opacity-90 group-hover:opacity-100 transition-opacity"
+            className="pointer-events-none absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-secondary)] opacity-90 group-hover:opacity-100 transition-opacity"
           >
             <Sparkles className="h-2.5 w-2.5" style={{ color: accent }} aria-hidden="true" />
             <span>{locale === 'zh' ? '实验室' : 'Lab'}</span>
@@ -115,10 +115,10 @@ export function TermCard({ term, locale, onOpen }: TermCardProps) {
       </div>
     </article>
   );
-}
+});
 
 /** 紧凑索引列表行 */
-export function TermTableRow({ term, locale, onOpen }: TermCardProps) {
+export const TermTableRow = memo(function TermTableRow({ term, locale, onOpen }: TermCardProps) {
   const domain = DOMAIN_MAP.get(term.domain);
   const kind = KIND_MAP.get(term.kind);
   const accent = domain?.accent ?? '#161618';
@@ -156,4 +156,4 @@ export function TermTableRow({ term, locale, onOpen }: TermCardProps) {
       </div>
     </button>
   );
-}
+});

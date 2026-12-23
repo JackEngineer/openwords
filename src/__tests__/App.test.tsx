@@ -82,4 +82,21 @@ describe('OpenWords 主界面行为验证', () => {
     expect(contributeDialog.textContent ?? '').not.toMatch(/[\u4e00-\u9fa5]/);
     expect(screen.getByText('✓ Schema valid')).toBeInTheDocument();
   });
+
+  it('筛选栏遵循希克定律默认收起低频领域与类型，支持展开分组面板并回显活跃标签', () => {
+    render(<App />);
+    // 默认不直接渲染低频领域按钮
+    expect(screen.queryByRole('button', { name: /安全与隐私工程/ })).not.toBeInTheDocument();
+
+    // 点击「更多 (+7)」展开分组筛选面板
+    fireEvent.click(screen.getByRole('button', { name: /更多 \(\+7\)/ }));
+    fireEvent.click(screen.getByRole('button', { name: /安全与隐私工程/ }));
+    expect(screen.getByText('10 条结果')).toBeInTheDocument();
+
+    // 收起面板后仍回显当前选中的低频领域标签并支持一键重置
+    fireEvent.click(screen.getByRole('button', { name: '查看 10 条' }));
+    expect(screen.getByRole('button', { name: /筛选 · 1/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '重置' }));
+    expect(screen.getByText('299 条结果')).toBeInTheDocument();
+  });
 });

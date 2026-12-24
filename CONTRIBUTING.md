@@ -70,7 +70,8 @@
 
 1. **零环境投稿**：点击网页右上角「贡献词条」，填写术语并预览动画，点击「带全字段跳转 GitHub 提交」，全部字段自动预填到 `.github/ISSUE_TEMPLATE/new-term.yml`。
 2. **本地一键加词**：运行 `pnpm add:term --en "Second brain" --zh "第二大脑" --domain mental-models --kind pattern --engine mental-model`，自动查重 `slug`、分配 `id` 并生成中英词条与 5 条提示词骨架（加 `--dry-run` 可先预览）。
-3. **自动聚合**：`src/data/catalog.ts` 已改为 `import.meta.glob` 自动聚合分片，新增领域无需修改聚合入口。
+3. **自动草拟 PR（维护者专属）**：维护者在带 `new-term` 标签的 Issue 下评论 `/draft`，`.github/workflows/issue-to-term-pr.yml` 将自动调用 `scripts/issue-to-term.mjs`（若仓库配置 `OPENAI_API_KEY` 则自动补全英文翻译与 5 场景提示词，否则零费用生成确定性骨架）、跑通全套校验并创建关联 PR。
+4. **自动聚合**：`src/data/catalog.ts` 已改为 `import.meta.glob` 自动聚合分片，新增领域无需修改聚合入口。
 
 ## 四、提交前自检
 

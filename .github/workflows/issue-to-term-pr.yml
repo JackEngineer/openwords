@@ -1,0 +1,92 @@
+name: Draft Term PR from Issue
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  draft:
+    if: >-
+      !github.event.issue.pull_request &&
+      contains(github.event.issue.labels.*.name, 'new-term') &&
+      trim(github.event.comment.body) == '/draft' &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 安装 pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+
+      - name: 导出 Issue 内容
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue view "$ISSUE_NUMBER" --json number,title,body > /tmp/issue.json
+
+      - name: 生成词条数据（中英词条与 5 场景提示词）
+        id: draft_term
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+        run: |
+          if node scripts/issue-to-term.mjs --issue-file /tmp/issue.json --meta-out /tmp/term-meta.json; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+      - name: 执行全量质量门禁
+        run: pnpm validate && pnpm audit:demos && pnpm typecheck && pnpm test && pnpm build
+
+      - name: 创建分支并提交 PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          BRANCH=$(node -e "console.log(JSON.parse(require('fs').readFileSync('/tmp/term-meta.json','utf8')).branch)")
+          COMMIT_MSG=$(node -e "console.log(JSON.parse(require('fs').readFileSync('/tmp/term-meta.json','utf8')).commitMessage)")
+          TERM_ID=$(node -e "console.log(JSON.parse(require('fs').readFileSync('/tmp/term-meta.json','utf8')).id)")
+          TERM_ZH=$(node -e "console.log(JSON.parse(require('fs').readFileSync('/tmp/term-meta.json','utf8')).zh)")
+          TERM_EN=$(node -e "console.log(JSON.parse(require('fs').readFileSync('/tmp/term-meta.json','utf8')).en)")
+          TERM_DOMAIN=$(node -e "console.log(JSON.parse(require('fs').readFileSync('/tmp/term-meta.json','utf8')).domain)")
+          USED_LLM=$(node -e "console.log(JSON.parse(require('fs').readFileSync('/tmp/term-meta.json','utf8')).usedLlm)")
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add data/
+          git commit -m "$COMMIT_MSG"
+          git push -u origin "$BRANCH" --force-with-lease
+
+          BODY=$(printf "## 背景与目标\n\n基于 #%s 自动草拟词条 **%s**（%s）。\n\n## 主要变更\n\n- 编号：\`#%s\`\n- 领域：\`%s\`\n- LLM 自动补全英文与提示词：\`%s\`\n- 已写入 \`data/terms/%s.json\`、\`data/terms-en/%s.json\` 与 \`data/prompts/%s.json\`\n\n## 验证结果\n\n- 已通过 \`pnpm validate && pnpm audit:demos && pnpm typecheck && pnpm test && pnpm build\`\n\nCloses #%s\n" \
+            "$ISSUE_NUMBER" "$TERM_ZH" "$TERM_EN" "$TERM_ID" "$TERM_DOMAIN" "$USED_LLM" "$TERM_DOMAIN" "$TERM_DOMAIN" "$TERM_DOMAIN" "$ISSUE_NUMBER")
+
+          PR_URL=$(gh pr create --base main --head "$BRANCH" --title "$COMMIT_MSG" --body "$BODY")
+          gh issue comment "$ISSUE_NUMBER" --body "已自动生成词条草稿 PR：$PR_URL（已通过全部数据、演示、类型、单测与构建校验）。"
+
+      - name: 失败时回帖提示
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue comment "$ISSUE_NUMBER" --body "自动草拟词条失败，请维护者检查 [工作流日志](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})。"

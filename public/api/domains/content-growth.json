@@ -1,0 +1,1525 @@
+{
+  "domain": {
+    "id": "content-growth",
+    "nameZh": "内容创作与增长营销",
+    "nameEn": "Content & Growth",
+    "accent": "#B45309",
+    "descriptionZh": "精准控制脚本钩子、留存叙事、转化漏斗与 AI 搜索引用。",
+    "descriptionEn": "Shape hooks, narrative retention, conversion funnels, and AI search citations.",
+    "expectedCount": 28
+  },
+  "count": 28,
+  "terms": [
+    {
+      "id": 161,
+      "slug": "curiosity-gap",
+      "en": "Curiosity gap",
+      "zh": "好奇心缺口",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "在标题或开头揭示部分反常识结果却故意藏起关键原因，制造「不点进去看就不舒服」的强烈点击欲。",
+      "promptExample": "帮我重写 5 个标题，利用 curiosity gap 点出惊人结果但保留核心悬念，不要变成空洞标题党。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "好奇心缺口",
+        "点击动机",
+        "标题钩子"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "curiosity",
+        "steps": [
+          "已知常识",
+          "缺失关键一环",
+          "触发点击求解"
+        ],
+        "metric": "张力适中不标题党",
+        "shape": "curve"
+      },
+      "agentSpec": {
+        "triggers": [
+          "好奇心缺口",
+          "点击动机",
+          "标题钩子",
+          "Curiosity gap"
+        ],
+        "directive": "帮我重写 5 个标题，利用 curiosity gap 点出惊人结果但保留核心悬念，不要变成空洞标题党。 参考基准：张力适中不标题党。",
+        "check": "复盘最终方案，指出至少一处体现 Curiosity gap 的具体取舍或可观测证据。",
+        "metric": "张力适中不标题党"
+      },
+      "enSpec": {
+        "triggers": [
+          "Curiosity Gap",
+          "CTR",
+          "Headline Hook"
+        ],
+        "directive": "Rewrite 5 headlines using a curiosity gap that hints at the surprising outcome without turning into hollow clickbait. Target benchmark: Tension without bait.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Curiosity gap.",
+        "metric": "Tension without bait"
+      }
+    },
+    {
+      "id": 162,
+      "slug": "cold-open",
+      "en": "Cold open",
+      "zh": "冷开场",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "省去自我介绍和寒暄，第一秒直接抛出最具冲击力的冲突、结果或高能画面，瞬间锁住前 3 秒留存。",
+      "promptExample": "删掉「大家好欢迎来到本期视频」的废话，改成 5 秒内的 cold open，直接展示改词前后的惊人对比。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "冷开场",
+        "前三秒",
+        "直奔冲突"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "cold-open",
+        "tracks": [
+          "跳过客套片头",
+          "第 0 秒抛高潮",
+          "再展开前因"
+        ],
+        "marker": "3s 留住观众",
+        "metric": "流失率明显降低"
+      },
+      "agentSpec": {
+        "triggers": [
+          "冷开场",
+          "前三秒",
+          "直奔冲突",
+          "Cold open"
+        ],
+        "directive": "删掉「大家好欢迎来到本期视频」的废话，改成 5 秒内的 cold open，直接展示改词前后的惊人对比。 参考基准：流失率明显降低。",
+        "check": "检查模块边界与状态流转是否符合 Cold open，无平行状态或临时补丁。",
+        "metric": "流失率明显降低"
+      },
+      "enSpec": {
+        "triggers": [
+          "Cold Open",
+          "First 3s",
+          "Retention"
+        ],
+        "directive": "Cut the welcome intro and start with a 5-second cold open showing the stark before-and-after result right away. Target benchmark: Lower early drop-off.",
+        "check": "Verify module boundaries and state flow follow Cold open with no duplicate state.",
+        "metric": "Lower early drop-off"
+      }
+    },
+    {
+      "id": 163,
+      "slug": "open-loop",
+      "en": "Open loop",
+      "zh": "开放式悬念环",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "在内容前段埋下一个未解答的问题或承诺，拖到中后段才揭晓答案（Payoff），显著拉长完播率与停留时长。",
+      "promptExample": "在文章和脚本开头埋一个 open loop，先预告最致命的常见错误，讲完核心方法后再揭晓并给完整解法。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "悬念环",
+        "完播留存",
+        "回收伏笔"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "open-loop",
+        "steps": [
+          "开头埋疑问",
+          "中段推进线索",
+          "再抛子问题",
+          "结尾完整回收"
+        ],
+        "metric": "驱动看到最后",
+        "shape": "loop"
+      },
+      "agentSpec": {
+        "triggers": [
+          "悬念环",
+          "完播留存",
+          "回收伏笔",
+          "开放式悬念环",
+          "Open loop"
+        ],
+        "directive": "在文章和脚本开头埋一个 open loop，先预告最致命的常见错误，讲完核心方法后再揭晓并给完整解法。 参考基准：驱动看到最后。",
+        "check": "检查模块边界与状态流转是否符合 Open loop，无平行状态或临时补丁。",
+        "metric": "驱动看到最后"
+      },
+      "enSpec": {
+        "triggers": [
+          "Open Loop",
+          "Completion",
+          "Payoff"
+        ],
+        "directive": "Open the script with an open loop teasing the costliest mistake, then pay it off with the full fix after teaching the core method. Target benchmark: Pulls to the end.",
+        "check": "Verify module boundaries and state flow follow Open loop with no duplicate state.",
+        "metric": "Pulls to the end"
+      }
+    },
+    {
+      "id": 164,
+      "slug": "but-therefore-storytelling",
+      "en": "But / therefore storytelling",
+      "zh": "「但是/因此」因果叙事法",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "避免流水账式的「然后…然后…」，用「但是（转折冲突）→ 因此（引发行动）」串联每一段，让叙事张力拉满。",
+      "promptExample": "用 but/therefore storytelling 重构这篇案例复盘，把平铺直叙的时间线改成「遇到瓶颈→但是→因此」的紧凑推进。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "因果叙事",
+        "剧本结构",
+        "拒绝流水账"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "but-therefore",
+        "steps": [
+          "设定起点",
+          "但是遇到转折",
+          "因此被迫行动",
+          "引发新结果"
+        ],
+        "metric": "替代“然后…然后…”",
+        "shape": "curve"
+      },
+      "agentSpec": {
+        "triggers": [
+          "因果叙事",
+          "剧本结构",
+          "拒绝流水账",
+          "「但是/因此」因果叙事法",
+          "But / therefore storytelling"
+        ],
+        "directive": "用 but/therefore storytelling 重构这篇案例复盘，把平铺直叙的时间线改成「遇到瓶颈→但是→因此」的紧凑推进。 参考基准：替代“然后…然后…”。",
+        "check": "复盘最终方案，指出至少一处体现 But / therefore storytelling 的具体取舍或可观测证据。",
+        "metric": "替代“然后…然后…”"
+      },
+      "enSpec": {
+        "triggers": [
+          "Story Structure",
+          "Causality",
+          "Pacing",
+          "But / therefore storytelling"
+        ],
+        "directive": "Restructure this case study with but/therefore storytelling, turning the chronology into a tight chain of obstacles and pivots. Target benchmark: No 'and then...'.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing But / therefore storytelling.",
+        "metric": "No 'and then...'"
+      }
+    },
+    {
+      "id": 165,
+      "slug": "re-hook",
+      "en": "Re-hook",
+      "zh": "中段二次钩子",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "在视频或长文读者注意力容易下滑的中段再次抛出新转折、新利益点或反常识结论，重新拉回注意力。",
+      "promptExample": "在长文第 30% 和第 65% 处各设计一个 re-hook 过渡句，防止读者看完开头后中途流失。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "二次钩子",
+        "防掉线",
+        "节奏重拉"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "re-hook",
+        "steps": [
+          "首段钩子",
+          "注意自然回落",
+          "40% 处抛新转折",
+          "二次拉升完播"
+        ],
+        "metric": "拯救中段流失谷",
+        "shape": "curve"
+      },
+      "agentSpec": {
+        "triggers": [
+          "二次钩子",
+          "防掉线",
+          "节奏重拉",
+          "中段二次钩子",
+          "Re-hook"
+        ],
+        "directive": "在长文第 30% 和第 65% 处各设计一个 re-hook 过渡句，防止读者看完开头后中途流失。 参考基准：拯救中段流失谷。",
+        "check": "检查模块边界与状态流转是否符合 Re-hook，无平行状态或临时补丁。",
+        "metric": "拯救中段流失谷"
+      },
+      "enSpec": {
+        "triggers": [
+          "Re-Hook",
+          "Mid-Roll",
+          "Pacing"
+        ],
+        "directive": "Place a re-hook transition at the 30% and 65% marks of this essay to stop readers from dropping off mid-way. Target benchmark: Save the mid-dip.",
+        "check": "Verify module boundaries and state flow follow Re-hook with no duplicate state.",
+        "metric": "Save the mid-dip"
+      }
+    },
+    {
+      "id": 166,
+      "slug": "content-pillars",
+      "en": "Content pillars",
+      "zh": "内容支柱",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "围绕目标受众确立 3-4 个长期反复深耕的核心主题方向，建立清晰账号定位并持续稳定产出。",
+      "promptExample": "围绕我们的 ICP 目标用户，帮我规划 3 个清晰的 content pillars 及每个支柱下可复用的选题模板。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "内容支柱",
+        "定位清晰",
+        "长期复利"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "pillars",
+        "steps": [
+          "方法拆解",
+          "真实案例",
+          "行业观察",
+          "产品共创"
+        ],
+        "metric": "3–4 根稳定主题柱",
+        "shape": "matrix"
+      },
+      "agentSpec": {
+        "triggers": [
+          "内容支柱",
+          "定位清晰",
+          "长期复利",
+          "Content pillars"
+        ],
+        "directive": "围绕我们的 ICP 目标用户，帮我规划 3 个清晰的 content pillars 及每个支柱下可复用的选题模板。 参考基准：3–4 根稳定主题柱。",
+        "check": "检查模块边界与状态流转是否符合 Content pillars，无平行状态或临时补丁。",
+        "metric": "3–4 根稳定主题柱"
+      },
+      "enSpec": {
+        "triggers": [
+          "Content Pillars",
+          "Positioning",
+          "Consistency"
+        ],
+        "directive": "Define 3 clear content pillars for our ICP along with reusable topic templates for each pillar. Target benchmark: 3-4 durable pillars.",
+        "check": "Verify module boundaries and state flow follow Content pillars with no duplicate state.",
+        "metric": "3-4 durable pillars"
+      }
+    },
+    {
+      "id": 167,
+      "slug": "icp-ideal-customer-profile",
+      "en": "ICP (Ideal customer profile)",
+      "zh": "理想客户画像",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "精准刻画最愿付费、留存最高、痛点最痛的核心目标客户特征，避免内容和产品泛泛而谈谁都打不中。",
+      "promptExample": "先基于我们的 ICP 细化痛点、常用术语和决策阻力，再针对性地写着陆页文案与核心卖点。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "理想客户",
+        "受众聚焦",
+        "精准表达"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "icp",
+        "steps": [
+          "全网泛流量",
+          "行业角色",
+          "核心痛点人群",
+          "高付费意愿 ICP"
+        ],
+        "metric": "宁缺毋滥更易转化",
+        "shape": "funnel"
+      },
+      "agentSpec": {
+        "triggers": [
+          "理想客户",
+          "受众聚焦",
+          "精准表达",
+          "理想客户画像",
+          "ICP (Ideal customer profile)"
+        ],
+        "directive": "先基于我们的 ICP 细化痛点、常用术语和决策阻力，再针对性地写着陆页文案与核心卖点。 参考基准：宁缺毋滥更易转化。",
+        "check": "复盘最终方案，指出至少一处体现 ICP (Ideal customer profile) 的具体取舍或可观测证据。",
+        "metric": "宁缺毋滥更易转化"
+      },
+      "enSpec": {
+        "triggers": [
+          "ICP",
+          "Audience",
+          "Positioning",
+          "ICP (Ideal customer profile)"
+        ],
+        "directive": "Spell out our ICP's pain points, jargon, and buying objections before drafting landing page copy and value props. Target benchmark: Narrower converts best.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing ICP (Ideal customer profile).",
+        "metric": "Narrower converts best"
+      }
+    },
+    {
+      "id": 168,
+      "slug": "tofu-mofu-bofu",
+      "en": "TOFU / MOFU / BOFU",
+      "zh": "漏斗顶/中/底部内容分层",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "按用户认知阶段划分内容：TOFU 破圈拉新、MOFU 深度建信对比、BOFU 临门一脚促成转化。",
+      "promptExample": "按 TOFU / MOFU / BOFU 漏斗三层规划本月内容日历，分别服务于涨粉曝光、方案教育与试用到付费转化。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "内容漏斗",
+        "TOFU",
+        "转化分层"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "funnel",
+        "steps": [
+          "TOFU 广泛触达",
+          "MOFU 信任论证",
+          "BOFU 方案转化"
+        ],
+        "metric": "三层配比协同",
+        "shape": "funnel"
+      },
+      "agentSpec": {
+        "triggers": [
+          "内容漏斗",
+          "TOFU",
+          "转化分层",
+          "漏斗顶/中/底部内容分层",
+          "TOFU / MOFU / BOFU"
+        ],
+        "directive": "按 TOFU / MOFU / BOFU 漏斗三层规划本月内容日历，分别服务于涨粉曝光、方案教育与试用到付费转化。 参考基准：三层配比协同。",
+        "check": "检查模块边界与状态流转是否符合 TOFU / MOFU / BOFU，无平行状态或临时补丁。",
+        "metric": "三层配比协同"
+      },
+      "enSpec": {
+        "triggers": [
+          "Funnel",
+          "TOFU",
+          "Conversion",
+          "TOFU / MOFU / BOFU"
+        ],
+        "directive": "Plan this month's calendar across TOFU, MOFU, and BOFU covering reach, solution education, and trial-to-paid conversion. Target benchmark: Balanced stage mix.",
+        "check": "Verify module boundaries and state flow follow TOFU / MOFU / BOFU with no duplicate state.",
+        "metric": "Balanced stage mix"
+      }
+    },
+    {
+      "id": 169,
+      "slug": "lead-magnet",
+      "en": "Lead magnet",
+      "zh": "获客诱饵 / 钩子资料",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "提供高价值且立即可用的免费工具、清单或模板，换取潜在客户留资、关注或进入私域转化链路。",
+      "promptExample": "围绕这篇文章设计一个可立刻下载复用的 lead magnet（如速查表或 Prompt 模板），放在文末承接转化。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "获客诱饵",
+        "私域沉淀",
+        "交换价值"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "lead-magnet",
+        "steps": [
+          "高价值工具包",
+          "即时领取体验",
+          "留资进入长期沟通"
+        ],
+        "metric": "用成品换取信任",
+        "shape": "funnel"
+      },
+      "agentSpec": {
+        "triggers": [
+          "获客诱饵",
+          "私域沉淀",
+          "交换价值",
+          "获客诱饵 / 钩子资料",
+          "Lead magnet"
+        ],
+        "directive": "围绕这篇文章设计一个可立刻下载复用的 lead magnet（如速查表或 Prompt 模板），放在文末承接转化。 参考基准：用成品换取信任。",
+        "check": "检查模块边界与状态流转是否符合 Lead magnet，无平行状态或临时补丁。",
+        "metric": "用成品换取信任"
+      },
+      "enSpec": {
+        "triggers": [
+          "Lead Magnet",
+          "List Building",
+          "Value Exchange"
+        ],
+        "directive": "Design an instant-download lead magnet—like a cheat sheet or prompt pack—to pair with this article's closing CTA. Target benchmark: Trade value for trust.",
+        "check": "Verify module boundaries and state flow follow Lead magnet with no duplicate state.",
+        "metric": "Trade value for trust"
+      }
+    },
+    {
+      "id": 170,
+      "slug": "swipe-file",
+      "en": "Swipe file",
+      "zh": "灵感素材库",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "长期收集高转化标题、爆款钩子、优秀落地页与广告结构的私人案例库，创作时直接拆解结构复用。",
+      "promptExample": "把这 10 篇高赞帖子的开头钩子和结构公式提炼成结构化 swipe file，方便后续套用创作。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "灵感素材库",
+        "结构拆解",
+        "持续积累"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "swipe",
+        "steps": [
+          "收集爆款案例",
+          "标注钩子结构",
+          "按场景检索",
+          "迁移改写创作"
+        ],
+        "metric": "从零创作变有谱",
+        "shape": "matrix"
+      },
+      "agentSpec": {
+        "triggers": [
+          "灵感素材库",
+          "结构拆解",
+          "持续积累",
+          "Swipe file"
+        ],
+        "directive": "把这 10 篇高赞帖子的开头钩子和结构公式提炼成结构化 swipe file，方便后续套用创作。 参考基准：从零创作变有谱。",
+        "check": "检查模块边界与状态流转是否符合 Swipe file，无平行状态或临时补丁。",
+        "metric": "从零创作变有谱"
+      },
+      "enSpec": {
+        "triggers": [
+          "Swipe File",
+          "Teardowns",
+          "Library"
+        ],
+        "directive": "Distill the opening hooks and formulas from these 10 top posts into a structured swipe file for future drafts. Target benchmark: Never start blank.",
+        "check": "Verify module boundaries and state flow follow Swipe file with no duplicate state.",
+        "metric": "Never start blank"
+      }
+    },
+    {
+      "id": 171,
+      "slug": "query-fan-out",
+      "en": "Query fan out",
+      "zh": "查询扇出（AI 搜索机制）",
+      "domain": "content-growth",
+      "kind": "mechanism",
+      "summary": "AI 搜索引擎会把用户的复杂长提问拆分成多个并行子查询去检索再综合回答，内容需覆盖完整子问题簇。",
+      "promptExample": "针对核心业务词做 query fan out 拆解，列出 AI 搜索可能衍生出的 10 个子问题并在页面中逐一清晰作答。",
+      "mentions": 1,
+      "authors": [
+        "@wleatherman9"
+      ],
+      "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+      "tags": [
+        "查询扇出",
+        "AI搜索",
+        "多维召回"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "query-fanout",
+        "nodes": [
+          "用户主问题",
+          "子查询 A",
+          "子查询 B",
+          "子查询 C",
+          "汇总引用"
+        ],
+        "edgeLabel": "并行扇出",
+        "metric": "GEO 覆盖多子意图"
+      },
+      "agentSpec": {
+        "triggers": [
+          "查询扇出",
+          "AI搜索",
+          "多维召回",
+          "查询扇出（AI 搜索机制）",
+          "Query fan out"
+        ],
+        "directive": "针对核心业务词做 query fan out 拆解，列出 AI 搜索可能衍生出的 10 个子问题并在页面中逐一清晰作答。 参考基准：GEO 覆盖多子意图。",
+        "check": "验证关键参数或窗口已对齐「GEO 覆盖多子意图」，并在边界输入下实测 Query fan out 生效。",
+        "metric": "GEO 覆盖多子意图"
+      },
+      "enSpec": {
+        "triggers": [
+          "Query Fan Out",
+          "AI Search",
+          "GEO"
+        ],
+        "directive": "Run a query fan out on our core topic: list 10 likely AI search sub-queries and answer each clearly on the page. Target benchmark: Cover sub-intents.",
+        "check": "Verify key thresholds match \"Cover sub-intents\" and confirm Query fan out activates under boundary inputs.",
+        "metric": "Cover sub-intents"
+      }
+    },
+    {
+      "id": 172,
+      "slug": "information-gain",
+      "en": "Information gain",
+      "zh": "信息增量",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "相比全网已有文章，你的内容提供了多少独家实测数据、一手视角或新框架；决定能否被搜索引擎与大模型优先引用。",
+      "promptExample": "审稿并提升这篇文章的 information gain：删掉泛泛而谈的常识，补入具体对比指标、踩坑数据和可复用结论。",
+      "mentions": 1,
+      "authors": [
+        "@wleatherman9"
+      ],
+      "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+      "tags": [
+        "信息增量",
+        "原创实测",
+        "SEO/GEO"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "info-gain",
+        "steps": [
+          "全网同质复述",
+          "补入一手数据",
+          "独有结论与图表"
+        ],
+        "metric": "不可替代才被引用",
+        "shape": "pyramid"
+      },
+      "agentSpec": {
+        "triggers": [
+          "信息增量",
+          "原创实测",
+          "SEO/GEO",
+          "Information gain"
+        ],
+        "directive": "审稿并提升这篇文章的 information gain：删掉泛泛而谈的常识，补入具体对比指标、踩坑数据和可复用结论。 参考基准：不可替代才被引用。",
+        "check": "复盘最终方案，指出至少一处体现 Information gain 的具体取舍或可观测证据。",
+        "metric": "不可替代才被引用"
+      },
+      "enSpec": {
+        "triggers": [
+          "Information Gain",
+          "Original Data",
+          "SEO/GEO"
+        ],
+        "directive": "Raise this draft's information gain: cut generic platitudes and add concrete metrics, lessons learned, and reusable takeaways. Target benchmark: Unique gets cited.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Information gain.",
+        "metric": "Unique gets cited"
+      }
+    },
+    {
+      "id": 173,
+      "slug": "citation-share",
+      "en": "Citation share",
+      "zh": "AI 引用份额",
+      "domain": "content-growth",
+      "kind": "verification",
+      "summary": "在 ChatGPT、Perplexity、Grok 等 AI 搜索回答行业核心问题时，你的品牌或站点被作为信源引用的占比。",
+      "promptExample": "围绕提升 citation share 优化官网文档：多用清晰定义段、结构化对比表、Schema 标记与可验证一手数据。",
+      "mentions": 1,
+      "authors": [
+        "@wleatherman9"
+      ],
+      "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+      "tags": [
+        "引用份额",
+        "品牌可见度",
+        "GEO指标"
+      ],
+      "demo": {
+        "engine": "context-window",
+        "variant": "citation",
+        "slots": [
+          "模型回答",
+          "竞品 A 引用",
+          "本站引用 ✓",
+          "竞品 B 引用"
+        ],
+        "highlightSlot": 2,
+        "metric": "AI 搜索占比指标"
+      },
+      "agentSpec": {
+        "triggers": [
+          "引用份额",
+          "品牌可见度",
+          "GEO指标",
+          "AI 引用份额",
+          "Citation share"
+        ],
+        "directive": "围绕提升 citation share 优化官网文档：多用清晰定义段、结构化对比表、Schema 标记与可验证一手数据。 参考基准：AI 搜索占比指标。",
+        "check": "为 Citation share 编写会因真实缺陷而失败的断言或检查，并确认在修复前红、修复后绿。",
+        "metric": "AI 搜索占比指标"
+      },
+      "enSpec": {
+        "triggers": [
+          "Citation Share",
+          "AI Visibility",
+          "GEO Metric"
+        ],
+        "directive": "Optimize docs to raise citation share using crisp definitions, comparison tables, Schema markup, and verifiable data. Target benchmark: AI share of voice.",
+        "check": "Add a check for Citation share that fails on a real defect and passes only after the fix.",
+        "metric": "AI share of voice"
+      }
+    },
+    {
+      "id": 174,
+      "slug": "llms-txt",
+      "en": "llms.txt",
+      "zh": "大模型站点索引规范",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "放在网站根目录的精简 Markdown 导航文件，专门告诉大模型与爬虫本站最核心的文档结构和权威页面。",
+      "promptExample": "帮我为官网文档生成一份规范的 /llms.txt 文件，按主题列出核心页面摘要与规范链接方便 AI 检索。",
+      "mentions": 1,
+      "authors": [
+        "@wleatherman9"
+      ],
+      "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+      "tags": [
+        "llms.txt",
+        "AI索引",
+        "开放站点"
+      ],
+      "demo": {
+        "engine": "context-window",
+        "variant": "llms-txt",
+        "slots": [
+          "站点概述",
+          "核心章节",
+          "JSON 数据入口",
+          "许可说明"
+        ],
+        "highlightSlot": 2,
+        "metric": "本项目已自动生成"
+      },
+      "agentSpec": {
+        "triggers": [
+          "llms.txt",
+          "AI索引",
+          "开放站点",
+          "大模型站点索引规范"
+        ],
+        "directive": "帮我为官网文档生成一份规范的 /llms.txt 文件，按主题列出核心页面摘要与规范链接方便 AI 检索。 参考基准：本项目已自动生成。",
+        "check": "检查模块边界与状态流转是否符合 llms.txt，无平行状态或临时补丁。",
+        "metric": "本项目已自动生成"
+      },
+      "enSpec": {
+        "triggers": [
+          "llms.txt",
+          "AI Index",
+          "Open Web"
+        ],
+        "directive": "Generate a clean /llms.txt for our docs listing topic summaries and canonical links for AI retrieval. Target benchmark: Auto-generated here.",
+        "check": "Verify module boundaries and state flow follow llms.txt with no duplicate state.",
+        "metric": "Auto-generated here"
+      }
+    },
+    {
+      "id": 175,
+      "slug": "schema-markup",
+      "en": "Schema markup",
+      "zh": "结构化语义标记",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "在网页中嵌入 JSON-LD 结构化元数据（FAQ、产品、作者、评测），让传统搜索与 AI 爬虫零歧义理解实体关系。",
+      "promptExample": "为产品页和文章页生成规范的 JSON-LD schema markup，包含 Product、FAQPage 和 Author 实体信息。",
+      "mentions": 1,
+      "authors": [
+        "@wleatherman9"
+      ],
+      "sourceUrl": "https://x.com/wleatherman9/status/2128838340908581002",
+      "tags": [
+        "结构化标记",
+        "JSON-LD",
+        "语义可读"
+      ],
+      "demo": {
+        "engine": "context-window",
+        "variant": "schema-markup",
+        "slots": [
+          "HTML 展示",
+          "DefinedTermSet",
+          "搜索引擎",
+          "AI 摘要理解"
+        ],
+        "highlightSlot": 1,
+        "metric": "机器无歧义解析"
+      },
+      "agentSpec": {
+        "triggers": [
+          "结构化标记",
+          "JSON-LD",
+          "语义可读",
+          "结构化语义标记",
+          "Schema markup"
+        ],
+        "directive": "为产品页和文章页生成规范的 JSON-LD schema markup，包含 Product、FAQPage 和 Author 实体信息。 参考基准：机器无歧义解析。",
+        "check": "检查模块边界与状态流转是否符合 Schema markup，无平行状态或临时补丁。",
+        "metric": "机器无歧义解析"
+      },
+      "enSpec": {
+        "triggers": [
+          "Schema Markup",
+          "JSON-LD",
+          "Semantics"
+        ],
+        "directive": "Generate valid JSON-LD schema markup for our product and article pages covering Product, FAQPage, and Author entities. Target benchmark: Unambiguous parsing.",
+        "check": "Verify module boundaries and state flow follow Schema markup with no duplicate state.",
+        "metric": "Unambiguous parsing"
+      }
+    },
+    {
+      "id": 282,
+      "slug": "scarcity",
+      "en": "Scarcity",
+      "zh": "稀缺性原则",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "人们对限时、限量或稀缺席位的东西主观价值评估更高；需建立在真实供给限制上以激发决策紧迫感。",
+      "promptExample": "在早鸟活动页合理运用真实 scarcity：明确展示剩余内测名额与截止倒计时，而非虚假循环倒计时。",
+      "mentions": 1,
+      "authors": [
+        "@pxrkvr_"
+      ],
+      "sourceUrl": "https://x.com/pxrkvr_/status/1897755198442946867",
+      "tags": [
+        "稀缺性",
+        "限时限量",
+        "决策紧迫"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "scarcity",
+        "steps": [
+          "真实供给上限",
+          "剩余席位提示",
+          "理性促成决策"
+        ],
+        "metric": "真实稀缺提升紧迫感",
+        "shape": "funnel"
+      },
+      "agentSpec": {
+        "triggers": [
+          "稀缺性",
+          "限时限量",
+          "决策紧迫",
+          "稀缺性原则",
+          "Scarcity"
+        ],
+        "directive": "在早鸟活动页合理运用真实 scarcity：明确展示剩余内测名额与截止倒计时，而非虚假循环倒计时。 参考基准：真实稀缺提升紧迫感。",
+        "check": "复盘最终方案，指出至少一处体现 Scarcity 的具体取舍或可观测证据。",
+        "metric": "真实稀缺提升紧迫感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Scarcity",
+          "Real limit",
+          "Urgency"
+        ],
+        "directive": "Apply honest scarcity on the early-bird page by showing actual remaining beta seats and the real closing date. Target benchmark: Honest scarcity lifts urgency.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Scarcity.",
+        "metric": "Honest scarcity lifts urgency"
+      }
+    },
+    {
+      "id": 283,
+      "slug": "reciprocity",
+      "en": "Reciprocity",
+      "zh": "互惠原则",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "先毫无保留地提供高价值免费工具、深度干货或可复用模板，用户会在心理上自然产生信任与回馈意愿，大幅降低转化阻力。",
+      "promptExample": "按 reciprocity 思路重构获客漏斗：先免费开放无需注册的核心诊断工具，再在结果页自然承接深度付费方案。",
+      "mentions": 1,
+      "authors": [
+        "@pxrkvr_"
+      ],
+      "sourceUrl": "https://x.com/pxrkvr_/status/1897755198442946867",
+      "tags": [
+        "互惠原则",
+        "免费价值",
+        "信任转化"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "reciprocity",
+        "steps": [
+          "先送干货工具",
+          "建立专业信任",
+          "自然回馈转化"
+        ],
+        "metric": "先予后取降阻力",
+        "shape": "loop"
+      },
+      "agentSpec": {
+        "triggers": [
+          "互惠原则",
+          "免费价值",
+          "信任转化",
+          "Reciprocity"
+        ],
+        "directive": "按 reciprocity 思路重构获客漏斗：先免费开放无需注册的核心诊断工具，再在结果页自然承接深度付费方案。 参考基准：先予后取降阻力。",
+        "check": "复盘最终方案，指出至少一处体现 Reciprocity 的具体取舍或可观测证据。",
+        "metric": "先予后取降阻力"
+      },
+      "enSpec": {
+        "triggers": [
+          "Reciprocity",
+          "Give first",
+          "Trust"
+        ],
+        "directive": "Structure the funnel around reciprocity: offer a free no-signup diagnostic tool before presenting paid deep-dive plans. Target benchmark: Give first lowers friction.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Reciprocity.",
+        "metric": "Give first lowers friction"
+      }
+    },
+    {
+      "id": 284,
+      "slug": "decoy-effect",
+      "en": "Decoy effect",
+      "zh": "诱饵效应",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "在两个定价方案旁加入一个性价比明显略逊的第三选项（诱饵），瞬间让目标主推套餐显得超值并显著拉高其选择占比。",
+      "promptExample": "优化三档 SaaS 定价表结构，通过合理的 decoy effect 让 Pro 档在功能密度与单价上成为最显然的高性价比之选。",
+      "mentions": 1,
+      "authors": [
+        "@pxrkvr_"
+      ],
+      "sourceUrl": "https://x.com/pxrkvr_/status/1897755198442946867",
+      "tags": [
+        "诱饵效应",
+        "定价锚点",
+        "套餐设计"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "decoy-effect",
+        "steps": [
+          "基础版",
+          "略逊诱饵档",
+          "主推 Pro"
+        ],
+        "metric": "对比突出主推性价比",
+        "shape": "matrix"
+      },
+      "agentSpec": {
+        "triggers": [
+          "诱饵效应",
+          "定价锚点",
+          "套餐设计",
+          "Decoy effect"
+        ],
+        "directive": "优化三档 SaaS 定价表结构，通过合理的 decoy effect 让 Pro 档在功能密度与单价上成为最显然的高性价比之选。 参考基准：对比突出主推性价比。",
+        "check": "复盘最终方案，指出至少一处体现 Decoy effect 的具体取舍或可观测证据。",
+        "metric": "对比突出主推性价比"
+      },
+      "enSpec": {
+        "triggers": [
+          "Decoy effect",
+          "Pricing tier",
+          "Choice"
+        ],
+        "directive": "Balance the three SaaS tiers with a thoughtful decoy effect so Pro clearly stands out on value per seat. Target benchmark: Highlights best value.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Decoy effect.",
+        "metric": "Highlights best value"
+      }
+    },
+    {
+      "id": 285,
+      "slug": "anchoring-bias",
+      "en": "Anchoring bias",
+      "zh": "锚定效应",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "人们做价值判断时高度依赖最先看到的第一个参考数字（锚）；先展示高价值基准或年省金额能让后续定价显得极其划算。",
+      "promptExample": "在报价页应用 anchoring bias：先量化对比传统人工外包成本或旗舰定制档，再呈现标准 SaaS 订阅价。",
+      "mentions": 3,
+      "authors": [
+        "@pxrkvr_",
+        "@theprasad_",
+        "@GeniusGTX"
+      ],
+      "sourceUrl": "https://x.com/pxrkvr_/status/1897755198442946867",
+      "tags": [
+        "锚定效应",
+        "价格基准",
+        "心理参照"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "anchoring-bias",
+        "steps": [
+          "高价基准锚",
+          "标准订阅价",
+          "感知超值"
+        ],
+        "metric": "首见数字定心理价",
+        "shape": "curve"
+      },
+      "agentSpec": {
+        "triggers": [
+          "锚定效应",
+          "价格基准",
+          "心理参照",
+          "Anchoring bias"
+        ],
+        "directive": "在报价页应用 anchoring bias：先量化对比传统人工外包成本或旗舰定制档，再呈现标准 SaaS 订阅价。 参考基准：首见数字定心理价。",
+        "check": "复盘最终方案，指出至少一处体现 Anchoring bias 的具体取舍或可观测证据。",
+        "metric": "首见数字定心理价"
+      },
+      "enSpec": {
+        "triggers": [
+          "Anchoring",
+          "Price frame",
+          "Benchmark",
+          "Anchoring bias"
+        ],
+        "directive": "Use anchoring bias on the pricing page by quantifying manual agency cost before introducing the SaaS subscription. Target benchmark: First number sets frame.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Anchoring bias.",
+        "metric": "First number sets frame"
+      }
+    },
+    {
+      "id": 286,
+      "slug": "loss-aversion",
+      "en": "Loss aversion",
+      "zh": "损失厌恶",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "人类对「失去已有东西」的痛苦感约为「获得同等东西」快乐感的两倍；强调「不行动会错失/浪费什么」往往比空谈收益更有力。",
+      "promptExample": "改写这组落地页痛点文案，运用 loss aversion 具体量化用户每周因低效流程白白浪费的小时数与流失客户。",
+      "mentions": 1,
+      "authors": [
+        "@pxrkvr_"
+      ],
+      "sourceUrl": "https://x.com/pxrkvr_/status/1897755198442946867",
+      "tags": [
+        "损失厌恶",
+        "痛点量化",
+        "转化文案"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "loss-aversion",
+        "steps": [
+          "失去痛感 2×",
+          "获得快感 1×",
+          "行动规避流失"
+        ],
+        "metric": "量化不行动代价",
+        "shape": "curve"
+      },
+      "agentSpec": {
+        "triggers": [
+          "损失厌恶",
+          "痛点量化",
+          "转化文案",
+          "Loss aversion"
+        ],
+        "directive": "改写这组落地页痛点文案，运用 loss aversion 具体量化用户每周因低效流程白白浪费的小时数与流失客户。 参考基准：量化不行动代价。",
+        "check": "复盘最终方案，指出至少一处体现 Loss aversion 的具体取舍或可观测证据。",
+        "metric": "量化不行动代价"
+      },
+      "enSpec": {
+        "triggers": [
+          "Loss aversion",
+          "Pain frame",
+          "Copywriting"
+        ],
+        "directive": "Rewrite landing-page pain copy using loss aversion to quantify hours and leads lost each week without automation. Target benchmark: Quantify cost of inaction.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Loss aversion.",
+        "metric": "Quantify cost of inaction"
+      }
+    },
+    {
+      "id": 433,
+      "slug": "anaphora",
+      "en": "Anaphora",
+      "zh": "首语重复法",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "在连续多个分句或段落的开头刻意重复相同词组（如「我们看见……我们相信……我们行动……」），制造层层递进的演说节奏与情绪推力。",
+      "promptExample": "请用 anaphora 首语重复法重写这段发布会结尾宣言，连续三句以同一短语起势，把节奏与感染力推向高潮。",
+      "mentions": 5,
+      "authors": [
+        "@javier_otieno1",
+        "@atrei8es",
+        "@GuureGeedi",
+        "@EmailProff",
+        "@5ug4rfly"
+      ],
+      "sourceUrl": "https://x.com/javier_otieno1/status/2071452501182759402",
+      "tags": [
+        "首语重复",
+        "修辞节奏",
+        "情绪递进"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "anaphora",
+        "steps": [
+          "首句起势",
+          "重复蓄力",
+          "三句成势",
+          "高潮落点"
+        ],
+        "metric": "情绪推力逐句递进",
+        "shape": "pyramid"
+      },
+      "agentSpec": {
+        "triggers": [
+          "首语重复",
+          "修辞节奏",
+          "情绪递进",
+          "首语重复法",
+          "Anaphora"
+        ],
+        "directive": "请用 anaphora 首语重复法重写这段发布会结尾宣言，连续三句以同一短语起势，把节奏与感染力推向高潮。 参考基准：情绪推力逐句递进。",
+        "check": "检查模块边界与状态流转是否符合 Anaphora，无平行状态或临时补丁。",
+        "metric": "情绪推力逐句递进"
+      },
+      "enSpec": {
+        "triggers": [
+          "Anaphora",
+          "Rhetorical rhythm",
+          "Emotional build"
+        ],
+        "directive": "Rewrite this keynote closing manifesto using anaphora: start three consecutive sentences with the same phrase to drive rhythm and conviction to a climax. Target benchmark: Momentum climbs per line.",
+        "check": "Verify module boundaries and state flow follow Anaphora with no duplicate state.",
+        "metric": "Momentum climbs per line"
+      }
+    },
+    {
+      "id": 434,
+      "slug": "epistrophe",
+      "en": "Epistrophe",
+      "zh": "结语重复法",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "在连续多个分句的末尾重复相同词组（如「民有、民治、民享」），在听觉上形成强力落槌与洗脑记忆点。",
+      "promptExample": "把这句品牌 Slogan 改写成带 epistrophe 结语重复的短句结构，让核心价值词在每个分句结尾反复敲击读者心智。",
+      "mentions": 4,
+      "authors": [
+        "@atrei8es",
+        "@EmailProff",
+        "@eightspringdays",
+        "@starniite"
+      ],
+      "sourceUrl": "https://x.com/atrei8es/status/2062061358569693622",
+      "tags": [
+        "结语重复",
+        "记忆锤点",
+        "品牌金句"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "epistrophe",
+        "steps": [
+          "多句展开",
+          "句尾同词",
+          "听觉落槌",
+          "心智钉牢"
+        ],
+        "metric": "结尾复现强化记忆",
+        "shape": "funnel"
+      },
+      "agentSpec": {
+        "triggers": [
+          "结语重复",
+          "记忆锤点",
+          "品牌金句",
+          "结语重复法",
+          "Epistrophe"
+        ],
+        "directive": "把这句品牌 Slogan 改写成带 epistrophe 结语重复的短句结构，让核心价值词在每个分句结尾反复敲击读者心智。 参考基准：结尾复现强化记忆。",
+        "check": "检查模块边界与状态流转是否符合 Epistrophe，无平行状态或临时补丁。",
+        "metric": "结尾复现强化记忆"
+      },
+      "enSpec": {
+        "triggers": [
+          "Epistrophe",
+          "Memory hook",
+          "Brand copy"
+        ],
+        "directive": "Refactor this brand slogan into tight clauses using epistrophe so the core value word strikes the reader at the end of every beat. Target benchmark: End echoes cement memory.",
+        "check": "Verify module boundaries and state flow follow Epistrophe with no duplicate state.",
+        "metric": "End echoes cement memory"
+      }
+    },
+    {
+      "id": 435,
+      "slug": "chiasmus",
+      "en": "Chiasmus",
+      "zh": "交叉对偶（交错排比）",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "前后两个分句在概念或语义结构上呈 AB-BA 镜像反转，制造出极强的哲理金句感与对称美。",
+      "promptExample": "帮我把这条核心观点打磨成一句使用 chiasmus 交叉对偶的 15 字金句，让读者一眼记住且忍不住转发。",
+      "mentions": 2,
+      "authors": [
+        "@javier_otieno1",
+        "@atrei8es"
+      ],
+      "sourceUrl": "https://x.com/javier_otieno1/status/2071452501182759402",
+      "tags": [
+        "交叉对偶",
+        "镜像结构",
+        "金句修辞"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "chiasmus",
+        "steps": [
+          "先立 A—B",
+          "语义折返",
+          "倒置 B'—A'",
+          "对称成句"
+        ],
+        "metric": "镜像反转增强哲理感",
+        "shape": "matrix"
+      },
+      "agentSpec": {
+        "triggers": [
+          "交叉对偶",
+          "镜像结构",
+          "金句修辞",
+          "交叉对偶（交错排比）",
+          "Chiasmus"
+        ],
+        "directive": "帮我把这条核心观点打磨成一句使用 chiasmus 交叉对偶的 15 字金句，让读者一眼记住且忍不住转发。 参考基准：镜像反转增强哲理感。",
+        "check": "检查模块边界与状态流转是否符合 Chiasmus，无平行状态或临时补丁。",
+        "metric": "镜像反转增强哲理感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Chiasmus",
+          "Mirror structure",
+          "Aphorism"
+        ],
+        "directive": "Polish this core thesis into a single quotable line using chiasmus so readers remember it instantly and want to share it. Target benchmark: Mirror flip sparks insight.",
+        "check": "Verify module boundaries and state flow follow Chiasmus with no duplicate state.",
+        "metric": "Mirror flip sparks insight"
+      }
+    },
+    {
+      "id": 436,
+      "slug": "antimetabole",
+      "en": "Antimetabole",
+      "zh": "回文倒装修辞",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "交叉对偶的严格升级版：原封不动复用完全相同的词语，将其顺序彻底颠倒反转（如「不要问国家能为你做什么，要问你能为国家做什么」），极具权威与传播力。",
+      "promptExample": "请用 antimetabole 回文倒装修辞把「好工具服务于人，而不是人迁就工具」精炼成一句更有传播力的开篇钩子。",
+      "mentions": 1,
+      "authors": [
+        "@javier_otieno1"
+      ],
+      "sourceUrl": "https://x.com/javier_otieno1/status/2071452501182759402",
+      "tags": [
+        "回文倒装",
+        "原词反转",
+        "传播钩子"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "antimetabole",
+        "steps": [
+          "原句 A→B",
+          "锁定原词",
+          "顺序反转",
+          "反转 B→A"
+        ],
+        "metric": "原词倒序双倍冲击",
+        "shape": "loop"
+      },
+      "agentSpec": {
+        "triggers": [
+          "回文倒装",
+          "原词反转",
+          "传播钩子",
+          "回文倒装修辞",
+          "Antimetabole"
+        ],
+        "directive": "请用 antimetabole 回文倒装修辞把「好工具服务于人，而不是人迁就工具」精炼成一句更有传播力的开篇钩子。 参考基准：原词倒序双倍冲击。",
+        "check": "检查模块边界与状态流转是否符合 Antimetabole，无平行状态或临时补丁。",
+        "metric": "原词倒序双倍冲击"
+      },
+      "enSpec": {
+        "triggers": [
+          "Antimetabole",
+          "Exact reversal",
+          "Viral hook"
+        ],
+        "directive": "Use antimetabole to sharpen \"Good tools serve people, rather than people serving tools\" into a punchier opening hook. Target benchmark: Exact flip doubles punch.",
+        "check": "Verify module boundaries and state flow follow Antimetabole with no duplicate state.",
+        "metric": "Exact flip doubles punch"
+      }
+    },
+    {
+      "id": 437,
+      "slug": "anadiplosis",
+      "en": "Anadiplosis",
+      "zh": "顶针修辞",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "用上一个分句的结尾词作为下一个分句的开头词（如「愤怒滋生怨恨，怨恨催生仇恨」），营造环环相扣、不可阻挡的因果推进动势。",
+      "promptExample": "用 anadiplosis 顶针修辞串起我们产品从「数据 → 洞察 → 决策 → 增长」的四步价值链，增强阅读推进感。",
+      "mentions": 2,
+      "authors": [
+        "@javier_otieno1",
+        "@atrei8es"
+      ],
+      "sourceUrl": "https://x.com/javier_otieno1/status/2071452501182759402",
+      "tags": [
+        "顶针修辞",
+        "因果咬合",
+        "叙事推进"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "anadiplosis",
+        "steps": [
+          "句尾定锚",
+          "次句承接",
+          "链式传导",
+          "直达结论"
+        ],
+        "metric": "首尾咬合推进因果",
+        "shape": "loop"
+      },
+      "agentSpec": {
+        "triggers": [
+          "顶针修辞",
+          "因果咬合",
+          "叙事推进",
+          "Anadiplosis"
+        ],
+        "directive": "用 anadiplosis 顶针修辞串起我们产品从「数据 → 洞察 → 决策 → 增长」的四步价值链，增强阅读推进感。 参考基准：首尾咬合推进因果。",
+        "check": "检查模块边界与状态流转是否符合 Anadiplosis，无平行状态或临时补丁。",
+        "metric": "首尾咬合推进因果"
+      },
+      "enSpec": {
+        "triggers": [
+          "Anadiplosis",
+          "Causal chain",
+          "Forward flow"
+        ],
+        "directive": "Chain our four-step product value flow (Data -> Insight -> Decision -> Growth) with anadiplosis to sharpen forward reading momentum. Target benchmark: Tail-to-head causal pull.",
+        "check": "Verify module boundaries and state flow follow Anadiplosis with no duplicate state.",
+        "metric": "Tail-to-head causal pull"
+      }
+    },
+    {
+      "id": 438,
+      "slug": "tricolon",
+      "en": "Tricolon",
+      "zh": "三段式排比（三法则）",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "用三个长度和结构相近的并列成分组成节奏单元（如「我来，我见，我征服」），是人类大脑最易记、最具韵律感的古典修辞，但在 AI 写作中需克制使用以免显套路。",
+      "promptExample": "全篇只在最关键的结论段保留 1 处精炼的 tricolon 三段式排比，删掉其余段落里机械泛滥的三连排比以消除 AI 味。",
+      "mentions": 3,
+      "authors": [
+        "@AnnaStaver",
+        "@ulteriority1",
+        "@nightwashs"
+      ],
+      "sourceUrl": "https://x.com/AnnaStaver/status/2028846837646369172",
+      "tags": [
+        "三段排比",
+        "节奏单元",
+        "去套路"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "tricolon",
+        "steps": [
+          "铺垫意象",
+          "强化递进",
+          "收束落点"
+        ],
+        "metric": "全篇克制保留 1 处",
+        "shape": "pyramid"
+      },
+      "agentSpec": {
+        "triggers": [
+          "三段排比",
+          "节奏单元",
+          "去套路",
+          "三段式排比（三法则）",
+          "Tricolon"
+        ],
+        "directive": "全篇只在最关键的结论段保留 1 处精炼的 tricolon 三段式排比，删掉其余段落里机械泛滥的三连排比以消除 AI 味。 参考基准：全篇克制保留 1 处。",
+        "check": "复盘最终方案，指出至少一处体现 Tricolon 的具体取舍或可观测证据。",
+        "metric": "全篇克制保留 1 处"
+      },
+      "enSpec": {
+        "triggers": [
+          "Tricolon",
+          "Rule of three",
+          "Restraint"
+        ],
+        "directive": "Keep only one crisp tricolon in the pivotal conclusion and cut all repetitive rule-of-three padding elsewhere so the draft stops sounding AI-generated. Target benchmark: Limit to 1 per piece.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Tricolon.",
+        "metric": "Limit to 1 per piece"
+      }
+    },
+    {
+      "id": 439,
+      "slug": "hypophora",
+      "en": "Hypophora",
+      "zh": "自问自答修辞",
+      "domain": "content-growth",
+      "kind": "pattern",
+      "summary": "作者先抛出一个精准戳中读者疑虑的问题，紧接着自己立刻给出犀利解答，用来牢牢掌控叙事节奏并提前化解反对意见。",
+      "promptExample": "在推文开头和转折处运用 hypophora 自问自答：先替读者问出「为什么换了更贵模型效果还是差？」，再直接甩出核心洞见。",
+      "mentions": 1,
+      "authors": [
+        "@atrei8es"
+      ],
+      "sourceUrl": "https://x.com/atrei8es/status/2062061358569693622",
+      "tags": [
+        "自问自答",
+        "异议化解",
+        "叙事控场"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "hypophora",
+        "steps": [
+          "抛准痛点",
+          "制造停顿",
+          "即刻破题",
+          "掌控节奏"
+        ],
+        "metric": "先问后答化解疑虑",
+        "shape": "curve"
+      },
+      "agentSpec": {
+        "triggers": [
+          "自问自答",
+          "异议化解",
+          "叙事控场",
+          "自问自答修辞",
+          "Hypophora"
+        ],
+        "directive": "在推文开头和转折处运用 hypophora 自问自答：先替读者问出「为什么换了更贵模型效果还是差？」，再直接甩出核心洞见。 参考基准：先问后答化解疑虑。",
+        "check": "检查模块边界与状态流转是否符合 Hypophora，无平行状态或临时补丁。",
+        "metric": "先问后答化解疑虑"
+      },
+      "enSpec": {
+        "triggers": [
+          "Hypophora",
+          "Objection handling",
+          "Pacing"
+        ],
+        "directive": "Use hypophora at the hook and pivot of this thread: ask \"Why did output quality drop after upgrading to a pricier model?\" then deliver the core insight right away. Target benchmark: Disarms doubt in one beat.",
+        "check": "Verify module boundaries and state flow follow Hypophora with no duplicate state.",
+        "metric": "Disarms doubt in one beat"
+      }
+    },
+    {
+      "id": 440,
+      "slug": "structural-de-ai-ification",
+      "en": "Structural de-AI-ification",
+      "zh": "叙事骨架去 AI 味",
+      "domain": "content-growth",
+      "kind": "principle",
+      "summary": "去 AI 味不能只在表面替换词汇，必须从叙事结构层动刀：不让叙述者直接说破主题、适当放松过于工整的因果链、打破对称总分总模板。",
+      "promptExample": "请从 structural de-AI-ification 叙事结构层重构这篇文章：不要在结尾强行升华说教，把过于工整的排比和对称过渡句拆散成自然人话。",
+      "mentions": 3,
+      "authors": [
+        "@Jolyne_AI",
+        "@GitHub_Daily",
+        "@Chenfacai0"
+      ],
+      "sourceUrl": "https://x.com/Jolyne_AI/status/2095904478713328112",
+      "tags": [
+        "去AI味",
+        "叙事骨架",
+        "自然写作"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "structural-de-ai-ification",
+        "steps": [
+          "删尾升华",
+          "打散对称",
+          "松弛因果",
+          "留白言意"
+        ],
+        "metric": "骨架去模板更像人话",
+        "shape": "matrix"
+      },
+      "agentSpec": {
+        "triggers": [
+          "去AI味",
+          "叙事骨架",
+          "自然写作",
+          "叙事骨架去 AI 味",
+          "Structural de-AI-ification"
+        ],
+        "directive": "请从 structural de-AI-ification 叙事结构层重构这篇文章：不要在结尾强行升华说教，把过于工整的排比和对称过渡句拆散成自然人话。 参考基准：骨架去模板更像人话。",
+        "check": "复盘最终方案，指出至少一处体现 Structural de-AI-ification 的具体取舍或可观测证据。",
+        "metric": "骨架去模板更像人话"
+      },
+      "enSpec": {
+        "triggers": [
+          "De-AI-ification",
+          "Narrative structure",
+          "Human voice",
+          "Structural de-AI-ification"
+        ],
+        "directive": "Apply structural de-AI-ification to this essay: drop the preachy wrap-up, break overly symmetrical parallels and formulaic transitions, and let the prose breathe naturally. Target benchmark: Breaks template voice.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Structural de-AI-ification.",
+        "metric": "Breaks template voice"
+      }
+    }
+  ]
+}

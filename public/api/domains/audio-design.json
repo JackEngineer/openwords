@@ -1,0 +1,806 @@
+{
+  "domain": {
+    "id": "audio-design",
+    "nameZh": "音频与声音设计",
+    "nameEn": "Audio & Sound Design",
+    "accent": "#0F766E",
+    "descriptionZh": "通过空间音频、遮挡、闪避与动态配乐补齐听觉沉浸感。",
+    "descriptionEn": "Add spatial depth, occlusion, ducking, and adaptive music for audio clarity.",
+    "expectedCount": 15
+  },
+  "count": 15,
+  "terms": [
+    {
+      "id": 154,
+      "slug": "sound-occlusion",
+      "en": "Sound occlusion",
+      "zh": "声音遮挡",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "当声源与听者之间隔着墙壁或障碍物时，自动应用低通滤波让声音变闷衰减，实现真实的听声辨位沉浸感。",
+      "promptExample": "给空间音效加上 sound occlusion：敌人隔墙开火或走动时自动做低通滤波，穿过门洞时再恢复清脆。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "声音遮挡",
+        "墙体衰减",
+        "低通滤波"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "sound-occlusion",
+        "caption": "开关隔墙观察声波衰减，可选静音试听"
+      },
+      "agentSpec": {
+        "triggers": [
+          "声音遮挡",
+          "墙体衰减",
+          "低通滤波",
+          "Sound occlusion"
+        ],
+        "directive": "给空间音效加上 sound occlusion：敌人隔墙开火或走动时自动做低通滤波，穿过门洞时再恢复清脆。",
+        "check": "在真实交互或运行路径中实测触发 Sound occlusion，确认边界条件不会回退为旧行为。"
+      },
+      "enSpec": {
+        "triggers": [
+          "Occlusion",
+          "Wall damping",
+          "Low-pass filter",
+          "Sound occlusion"
+        ],
+        "directive": "Add sound occlusion so footsteps and gunfire behind walls sound muffled through a low-pass filter and clear up through doorways.",
+        "check": "Exercise the real interaction or runtime path and confirm Sound occlusion activates on edge cases."
+      }
+    },
+    {
+      "id": 155,
+      "slug": "audio-prioritization",
+      "en": "Audio prioritization",
+      "zh": "音频优先级 / 声道限流",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "同屏爆发几十个音效时优先保留关键提示音（大招预警、近处脚步、人声），自动裁剪次要杂音防止爆音糊成一团。",
+      "promptExample": "实现 audio prioritization 混音策略：高优先级保住警报和近身交互音，超过 16 路并发时自动淡出远处环境音。",
+      "mentions": 3,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "音频优先级",
+        "声道限流",
+        "防爆音"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "prioritize",
+        "channels": [
+          "关键警报 P0",
+          "角色语音 P1",
+          "近处爆炸 P2",
+          "远处雨声 P3"
+        ],
+        "metric": "最多保留 16 声道",
+        "note": "混战时自动裁掉低优杂音，保住关键信息清晰度"
+      },
+      "agentSpec": {
+        "triggers": [
+          "音频优先级",
+          "声道限流",
+          "防爆音",
+          "音频优先级 / 声道限流",
+          "Audio prioritization"
+        ],
+        "directive": "实现 audio prioritization 混音策略：高优先级保住警报和近身交互音，超过 16 路并发时自动淡出远处环境音。 参考基准：最多保留 16 声道。",
+        "check": "验证关键参数或窗口已对齐「最多保留 16 声道」，并在边界输入下实测 Audio prioritization 生效。",
+        "metric": "最多保留 16 声道"
+      },
+      "enSpec": {
+        "triggers": [
+          "Prioritization",
+          "Voice culling",
+          "Anti-clipping",
+          "Audio prioritization"
+        ],
+        "directive": "Build audio prioritization that protects alerts and voice lines while fading distant ambience beyond 16 active voices. Target benchmark: Cap at 16 voices.",
+        "check": "Verify key thresholds match \"Cap at 16 voices\" and confirm Audio prioritization activates under boundary inputs.",
+        "metric": "Cap at 16 voices"
+      }
+    },
+    {
+      "id": 156,
+      "slug": "audio-ducking",
+      "en": "Audio ducking",
+      "zh": "音频闪避",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "当人声旁白、语音对话或重要系统提示出现时，自动平滑压低背景音乐音量，播完后再自然恢复。",
+      "promptExample": "为语音播报和视频配音加上 audio ducking：人声触发时背景音乐自动在 200ms 内压低 12dB，结束平滑回升。",
+      "mentions": 2,
+      "authors": [
+        "@poteto",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
+      "tags": [
+        "音频闪避",
+        "旁白压低",
+        "混音清晰"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "audio-ducking",
+        "caption": "人声触发时自动把背景音乐压低 10dB"
+      },
+      "agentSpec": {
+        "triggers": [
+          "音频闪避",
+          "旁白压低",
+          "混音清晰",
+          "Audio ducking"
+        ],
+        "directive": "为语音播报和视频配音加上 audio ducking：人声触发时背景音乐自动在 200ms 内压低 12dB，结束平滑回升。",
+        "check": "在真实交互或运行路径中实测触发 Audio ducking，确认边界条件不会回退为旧行为。"
+      },
+      "enSpec": {
+        "triggers": [
+          "Audio ducking",
+          "Voice clarity",
+          "Mix balance"
+        ],
+        "directive": "Add audio ducking for voiceover cues: lower music by 12dB within 200ms when speech starts and ramp back smoothly.",
+        "check": "Exercise the real interaction or runtime path and confirm Audio ducking activates on edge cases."
+      }
+    },
+    {
+      "id": 157,
+      "slug": "spatial-audio-hrtf",
+      "en": "Spatial audio / HRTF",
+      "zh": "空间音频与头部相关传输函数",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "利用双耳时间差、强度差与耳廓频响特征，在普通耳机里也能精准还原声音来自前后左右上下的三维方位感。",
+      "promptExample": "为 3D 交互场景接入 HRTF spatial audio，让提示音和环境声随视角转动呈现精准的三维方位变化。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "空间音频",
+        "HRTF定位",
+        "双耳时间差"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "hrtf",
+        "channels": [
+          "左耳先达",
+          "右耳微延",
+          "耳廓滤波"
+        ],
+        "metric": "听声辨位 360°",
+        "note": "模拟声音绕过头部的微秒级时间差与频响变化"
+      },
+      "agentSpec": {
+        "triggers": [
+          "空间音频",
+          "HRTF定位",
+          "双耳时间差",
+          "空间音频与头部相关传输函数",
+          "Spatial audio / HRTF"
+        ],
+        "directive": "为 3D 交互场景接入 HRTF spatial audio，让提示音和环境声随视角转动呈现精准的三维方位变化。 参考基准：听声辨位 360°。",
+        "check": "验证关键参数或窗口已对齐「听声辨位 360°」，并在边界输入下实测 Spatial audio / HRTF 生效。",
+        "metric": "听声辨位 360°"
+      },
+      "enSpec": {
+        "triggers": [
+          "Spatial audio",
+          "HRTF cues",
+          "Binaural delay",
+          "Spatial audio / HRTF"
+        ],
+        "directive": "Integrate HRTF spatial audio in the 3D scene so cues and ambience track direction accurately as the camera turns. Target benchmark: 360° sound cues.",
+        "check": "Verify key thresholds match \"360° sound cues\" and confirm Spatial audio / HRTF activates under boundary inputs.",
+        "metric": "360° sound cues"
+      }
+    },
+    {
+      "id": 158,
+      "slug": "reverb-zones",
+      "en": "Reverb zones",
+      "zh": "混响分区",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "根据所处空间材质与大小动态切换混响特性（如空旷教堂长回声、狭小木屋短干声），瞬间拉满空间真实感。",
+      "promptExample": "为不同房间配置差异化 reverb zones，角色从户外走进隧道或大厅时脚步声混响平滑过渡。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "混响分区",
+        "室内外切换",
+        "空间质感"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "reverb",
+        "channels": [
+          "开阔草地 0.2s",
+          "木屋客厅 0.7s",
+          "石质教堂 2.8s"
+        ],
+        "metric": "混响尾音平滑过渡",
+        "note": "角色穿过门廊时声音自然染上对应空间反射"
+      },
+      "agentSpec": {
+        "triggers": [
+          "混响分区",
+          "室内外切换",
+          "空间质感",
+          "Reverb zones"
+        ],
+        "directive": "为不同房间配置差异化 reverb zones，角色从户外走进隧道或大厅时脚步声混响平滑过渡。 参考基准：混响尾音平滑过渡。",
+        "check": "验证关键参数或窗口已对齐「混响尾音平滑过渡」，并在边界输入下实测 Reverb zones 生效。",
+        "metric": "混响尾音平滑过渡"
+      },
+      "enSpec": {
+        "triggers": [
+          "Reverb zones",
+          "Room blend",
+          "Space realism"
+        ],
+        "directive": "Set up distinct reverb zones so footsteps blend smoothly from open air into tunnels and stone halls. Target benchmark: Smooth tail blend.",
+        "check": "Verify key thresholds match \"Smooth tail blend\" and confirm Reverb zones activates under boundary inputs.",
+        "metric": "Smooth tail blend"
+      }
+    },
+    {
+      "id": 159,
+      "slug": "randomized-variation-pitch-volume",
+      "en": "Randomized variation (pitch/volume)",
+      "zh": "音高与音量微随机化",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "同一音效（脚步、点击、射击）每次播放时对音高和音量做 ±5% 微小随机抖动，彻底消除机械重复感。",
+      "promptExample": "给 UI 点击和脚步音效加入 randomized variation，每次触发在 ±5% 音高范围内微随机，避免听觉疲劳。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "音高随机",
+        "防机械感",
+        "自然拟真"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "variation",
+        "channels": [
+          "基准音高",
+          "+4% 微偏",
+          "-3% 微偏",
+          "音量 ±10%"
+        ],
+        "metric": "告别机关枪重复",
+        "note": "脚步、点击、射击每次播放施加人耳舒适的微扰动"
+      },
+      "agentSpec": {
+        "triggers": [
+          "音高随机",
+          "防机械感",
+          "自然拟真",
+          "音高与音量微随机化",
+          "Randomized variation (pitch/volume)"
+        ],
+        "directive": "给 UI 点击和脚步音效加入 randomized variation，每次触发在 ±5% 音高范围内微随机，避免听觉疲劳。 参考基准：告别机关枪重复。",
+        "check": "验证关键参数或窗口已对齐「告别机关枪重复」，并在边界输入下实测 Randomized variation (pitch/volume) 生效。",
+        "metric": "告别机关枪重复"
+      },
+      "enSpec": {
+        "triggers": [
+          "Pitch jitter",
+          "Anti-machinegun",
+          "Natural foley",
+          "Randomized variation (pitch/volume)"
+        ],
+        "directive": "Add randomized variation to UI clicks and footsteps with ±5% pitch jitter to prevent ear fatigue. Target benchmark: No robotic repeats.",
+        "check": "Verify key thresholds match \"No robotic repeats\" and confirm Randomized variation (pitch/volume) activates under boundary inputs.",
+        "metric": "No robotic repeats"
+      }
+    },
+    {
+      "id": 160,
+      "slug": "adaptive-dynamic-music",
+      "en": "Adaptive / dynamic music",
+      "zh": "自适应动态配乐",
+      "domain": "audio-design",
+      "kind": "pattern",
+      "summary": "背景音乐按不同乐器分轨实时混合，随场景紧张度、战斗状态或进度无缝加减轨，而非生硬切歌。",
+      "promptExample": "设计 adaptive music 分轨逻辑：探索时只播环境铺底轨，进入倒计时或战斗时在节拍点无缝叠入鼓点与弦乐。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "自适应配乐",
+        "分轨渐变",
+        "情绪联动"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "adaptive",
+        "channels": [
+          "探索钢琴轨",
+          "紧张打击轨",
+          "战斗铜管轨"
+        ],
+        "metric": "按态势无痕叠轨",
+        "note": "危险迫近时平滑推入鼓点，无需生硬重开歌曲"
+      },
+      "agentSpec": {
+        "triggers": [
+          "自适应配乐",
+          "分轨渐变",
+          "情绪联动",
+          "自适应动态配乐",
+          "Adaptive / dynamic music"
+        ],
+        "directive": "设计 adaptive music 分轨逻辑：探索时只播环境铺底轨，进入倒计时或战斗时在节拍点无缝叠入鼓点与弦乐。 参考基准：按态势无痕叠轨。",
+        "check": "检查模块边界与状态流转是否符合 Adaptive / dynamic music，无平行状态或临时补丁。",
+        "metric": "按态势无痕叠轨"
+      },
+      "enSpec": {
+        "triggers": [
+          "Adaptive score",
+          "Stem layering",
+          "Mood sync",
+          "Adaptive / dynamic music"
+        ],
+        "directive": "Design adaptive music stems: play ambient pads while exploring, then fade in drums and strings on the beat for combat. Target benchmark: Seamless stem blend.",
+        "check": "Verify module boundaries and state flow follow Adaptive / dynamic music with no duplicate state.",
+        "metric": "Seamless stem blend"
+      }
+    },
+    {
+      "id": 298,
+      "slug": "foley",
+      "en": "Foley",
+      "zh": "拟音艺术",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "为画面里的脚步、衣料摩擦、杯盘碰撞、开关按键等细微物理动作专门录制的同步环境音效，是消除视频「无声塑料感」的关键。",
+      "promptExample": "在 AI 视频和交互原型提示词中补上具体的 Foley 拟音描述（如雨滴敲窗、鞋底踩碎石、机械键盘清脆回弹），瞬间拉满真实临场感。",
+      "mentions": 1,
+      "authors": [
+        "@dilli_builds"
+      ],
+      "sourceUrl": "https://x.com/dilli_builds/status/2133431243358511378",
+      "tags": [
+        "拟音艺术",
+        "动作音效",
+        "临场感"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "foley",
+        "channels": [
+          "脚步碎石",
+          "衣料摩擦",
+          "机械回弹"
+        ],
+        "metric": "消除无声塑料感",
+        "note": "为细微物理动作录制精准同步音效，拉满画面触感与临场真实度"
+      },
+      "agentSpec": {
+        "triggers": [
+          "拟音艺术",
+          "动作音效",
+          "临场感",
+          "Foley"
+        ],
+        "directive": "在 AI 视频和交互原型提示词中补上具体的 Foley 拟音描述（如雨滴敲窗、鞋底踩碎石、机械键盘清脆回弹），瞬间拉满真实临场感。 参考基准：消除无声塑料感。",
+        "check": "验证关键参数或窗口已对齐「消除无声塑料感」，并在边界输入下实测 Foley 生效。",
+        "metric": "消除无声塑料感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Foley",
+          "Motion audio",
+          "Presence"
+        ],
+        "directive": "Specify tactile Foley cues in video prompts (rain on glass, gravel footsteps, crisp key clicks) to ground realism. Target benchmark: Kills silent plasticity.",
+        "check": "Verify key thresholds match \"Kills silent plasticity\" and confirm Foley activates under boundary inputs.",
+        "metric": "Kills silent plasticity"
+      }
+    },
+    {
+      "id": 299,
+      "slug": "diegetic-music-sound",
+      "en": "Diegetic music / sound",
+      "zh": "叙事内音乐与声源",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "声音来自画面世界内部真实存在的发声体（如房间里的黑胶唱片机、街角乐手、角色耳机漏音），而非画面外凭空响起的配乐。",
+      "promptExample": "场景配乐改用 diegetic music：从街角老式收音机传出略带底噪的爵士乐，镜头靠近时声音变清晰、远离时自然衰减。",
+      "mentions": 1,
+      "authors": [
+        "@dilli_builds"
+      ],
+      "sourceUrl": "https://x.com/dilli_builds/status/2133431243358511378",
+      "tags": [
+        "叙事内声源",
+        "空间衰减",
+        "沉浸声景"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "diegetic-audio",
+        "channels": [
+          "黑胶唱片机",
+          "靠近变清晰",
+          "远离自然衰减"
+        ],
+        "metric": "声源来自画面内部",
+        "note": "声音附着于场景内的真实发声体，随镜头距离实时变化音量与质感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "叙事内声源",
+          "空间衰减",
+          "沉浸声景",
+          "叙事内音乐与声源",
+          "Diegetic music / sound"
+        ],
+        "directive": "场景配乐改用 diegetic music：从街角老式收音机传出略带底噪的爵士乐，镜头靠近时声音变清晰、远离时自然衰减。 参考基准：声源来自画面内部。",
+        "check": "验证关键参数或窗口已对齐「声源来自画面内部」，并在边界输入下实测 Diegetic music / sound 生效。",
+        "metric": "声源来自画面内部"
+      },
+      "enSpec": {
+        "triggers": [
+          "Diegetic audio",
+          "World source",
+          "Spatial fade",
+          "Diegetic music / sound"
+        ],
+        "directive": "Switch the score to diegetic music coming from a corner vintage radio that clears up as the camera approaches. Target benchmark: Born inside the scene.",
+        "check": "Verify key thresholds match \"Born inside the scene\" and confirm Diegetic music / sound activates under boundary inputs.",
+        "metric": "Born inside the scene"
+      }
+    },
+    {
+      "id": 458,
+      "slug": "sidechain-compression",
+      "en": "Sidechain compression",
+      "zh": "侧链压缩",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "用一个音轨（如底鼓或人声旁白）的音量信号去自动触发另一音轨（如贝斯或背景音乐）的瞬间压低，既让出清晰频段又营造律动呼吸感。",
+      "promptExample": "混音方案里对背景音乐加上对人声旁白的 sidechain compression：人声一响背景乐自动平滑压低 6dB，停顿时自然回升。",
+      "mentions": 1,
+      "authors": [
+        "@Esky33junglist"
+      ],
+      "sourceUrl": "https://x.com/Esky33junglist/status/2057696153802510768",
+      "tags": [
+        "侧链压缩",
+        "动态闪避",
+        "频段让位"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "sidechain-compression",
+        "channels": [
+          "触发轨 人声",
+          "被压轨 配乐",
+          "阈值回升"
+        ],
+        "metric": "自动平滑压低 6dB",
+        "note": "人声起时压低配乐，停顿后自然回升"
+      },
+      "agentSpec": {
+        "triggers": [
+          "侧链压缩",
+          "动态闪避",
+          "频段让位",
+          "Sidechain compression"
+        ],
+        "directive": "混音方案里对背景音乐加上对人声旁白的 sidechain compression：人声一响背景乐自动平滑压低 6dB，停顿时自然回升。 参考基准：自动平滑压低 6dB。",
+        "check": "验证关键参数或窗口已对齐「自动平滑压低 6dB」，并在边界输入下实测 Sidechain compression 生效。",
+        "metric": "自动平滑压低 6dB"
+      },
+      "enSpec": {
+        "triggers": [
+          "Sidechain",
+          "Dynamic ducking",
+          "Mixing",
+          "Sidechain compression"
+        ],
+        "directive": "Add sidechain compression from the voiceover to the background score so the music smoothly dips 6dB during speech and swells back naturally in pauses. Target benchmark: Smooth 6dB auto-duck.",
+        "check": "Verify key thresholds match \"Smooth 6dB auto-duck\" and confirm Sidechain compression activates under boundary inputs.",
+        "metric": "Smooth 6dB auto-duck"
+      }
+    },
+    {
+      "id": 459,
+      "slug": "reverb-pre-delay",
+      "en": "Reverb pre-delay",
+      "zh": "混响预延迟",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "干声响起后到第一波空间混响反射声到达之间的极短时间间隔（通常 15–60ms）；恰当的预延迟既保留宏大空间感，又不会让主唱或台词被混响糊掉。",
+      "promptExample": "给人声大厅混响设置 35ms 的 reverb pre-delay，既保留空旷空间尾音，又确保每个字的唇齿音清晰贴耳不发浑。",
+      "mentions": 1,
+      "authors": [
+        "@Esky33junglist"
+      ],
+      "sourceUrl": "https://x.com/Esky33junglist/status/2057696153802510768",
+      "tags": [
+        "混响预延迟",
+        "干湿分离",
+        "人声清晰"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "reverb-pre-delay",
+        "channels": [
+          "干声直达",
+          "预延迟 35ms",
+          "早期反射",
+          "大厅尾音"
+        ],
+        "metric": "15–60ms 黄金区间",
+        "note": "先听清唇齿咬字，再展开宏大空间尾音"
+      },
+      "agentSpec": {
+        "triggers": [
+          "混响预延迟",
+          "干湿分离",
+          "人声清晰",
+          "Reverb pre-delay"
+        ],
+        "directive": "给人声大厅混响设置 35ms 的 reverb pre-delay，既保留空旷空间尾音，又确保每个字的唇齿音清晰贴耳不发浑。 参考基准：15–60ms 黄金区间。",
+        "check": "验证关键参数或窗口已对齐「15–60ms 黄金区间」，并在边界输入下实测 Reverb pre-delay 生效。",
+        "metric": "15–60ms 黄金区间"
+      },
+      "enSpec": {
+        "triggers": [
+          "Pre-delay",
+          "Reverb depth",
+          "Vocal clarity",
+          "Reverb pre-delay"
+        ],
+        "directive": "Set a 35ms reverb pre-delay on the vocal hall reverb so every consonant stays crisp and upfront while the wide tail blooms behind it. Target benchmark: 15-60ms sweet spot.",
+        "check": "Verify key thresholds match \"15-60ms sweet spot\" and confirm Reverb pre-delay activates under boundary inputs.",
+        "metric": "15-60ms sweet spot"
+      }
+    },
+    {
+      "id": 460,
+      "slug": "frequency-masking",
+      "en": "Frequency masking",
+      "zh": "频率掩蔽效应",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "两个乐器或声源在同一频段能量重叠时，响度更大或更浑浊的那个会彻底「盖住」另一个的清晰度；混音的核心就是用 EQ 错峰让位。",
+      "promptExample": "排查这段配乐和旁白的 frequency masking 问题：在背景吉他 300Hz–2kHz 人声核心区用 EQ 温和衰减 3dB，让旁白立刻透出来。",
+      "mentions": 1,
+      "authors": [
+        "@soundverse_ai"
+      ],
+      "sourceUrl": "https://x.com/soundverse_ai/status/2133430784598172087",
+      "tags": [
+        "频率掩蔽",
+        "EQ让位",
+        "混音清晰"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "frequency-masking",
+        "channels": [
+          "人声核心区",
+          "冲突频段",
+          "EQ 衰减 3dB"
+        ],
+        "metric": "300Hz–2kHz 错峰",
+        "note": "削弱伴奏重叠频段，把清晰度还给人声"
+      },
+      "agentSpec": {
+        "triggers": [
+          "频率掩蔽",
+          "EQ让位",
+          "混音清晰",
+          "频率掩蔽效应",
+          "Frequency masking"
+        ],
+        "directive": "排查这段配乐和旁白的 frequency masking 问题：在背景吉他 300Hz–2kHz 人声核心区用 EQ 温和衰减 3dB，让旁白立刻透出来。 参考基准：300Hz–2kHz 错峰。",
+        "check": "验证关键参数或窗口已对齐「300Hz–2kHz 错峰」，并在边界输入下实测 Frequency masking 生效。",
+        "metric": "300Hz–2kHz 错峰"
+      },
+      "enSpec": {
+        "triggers": [
+          "Masking",
+          "EQ carving",
+          "Separation",
+          "Frequency masking"
+        ],
+        "directive": "Fix frequency masking between the guitar bed and narration by gently cutting 3dB in the 300Hz-2kHz vocal band so the voice steps forward clearly. Target benchmark: Carve 300Hz-2kHz.",
+        "check": "Verify key thresholds match \"Carve 300Hz-2kHz\" and confirm Frequency masking activates under boundary inputs.",
+        "metric": "Carve 300Hz-2kHz"
+      }
+    },
+    {
+      "id": 461,
+      "slug": "lfo-low-frequency-oscillator",
+      "en": "LFO (Low-Frequency Oscillator)",
+      "zh": "低频振荡器调制",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "低于人耳听觉下限（通常 0.1–20Hz）的周期波形信号，不直接发声，而是用来持续自动调制音量、滤波器截止频率或声像，赋予电子音效有机呼吸与律动感。",
+      "promptExample": "给这段合成器铺底音色加上 0.25Hz 正弦波 LFO 调制低通滤波器，制造缓慢深邃的呼吸起伏感，消除死板静态感。",
+      "mentions": 1,
+      "authors": [
+        "@Esky33junglist"
+      ],
+      "sourceUrl": "https://x.com/Esky33junglist/status/2057696153802510768",
+      "tags": [
+        "低频振荡器",
+        "自动调制",
+        "声音律动"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "lfo-low-frequency-oscillator",
+        "channels": [
+          "LFO 正弦波",
+          "滤波截止",
+          "声像摇摆"
+        ],
+        "metric": "0.1–20Hz 次声调制",
+        "note": "不直接发声，用慢波形赋予音色呼吸感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "低频振荡器",
+          "自动调制",
+          "声音律动",
+          "低频振荡器调制",
+          "LFO (Low-Frequency Oscillator)"
+        ],
+        "directive": "给这段合成器铺底音色加上 0.25Hz 正弦波 LFO 调制低通滤波器，制造缓慢深邃的呼吸起伏感，消除死板静态感。 参考基准：0.1–20Hz 次声调制。",
+        "check": "验证关键参数或窗口已对齐「0.1–20Hz 次声调制」，并在边界输入下实测 LFO (Low-Frequency Oscillator) 生效。",
+        "metric": "0.1–20Hz 次声调制"
+      },
+      "enSpec": {
+        "triggers": [
+          "LFO",
+          "Modulation",
+          "Sound design",
+          "LFO (Low-Frequency Oscillator)"
+        ],
+        "directive": "Route a 0.25Hz sine-wave LFO to this synth pad's low-pass filter cutoff to create a slow, deep breathing sweep instead of a flat drone. Target benchmark: 0.1-20Hz control wave.",
+        "check": "Verify key thresholds match \"0.1-20Hz control wave\" and confirm LFO (Low-Frequency Oscillator) activates under boundary inputs.",
+        "metric": "0.1-20Hz control wave"
+      }
+    },
+    {
+      "id": 462,
+      "slug": "reference-track-mixing",
+      "en": "Reference track mixing",
+      "zh": "参考音轨混音校准",
+      "domain": "audio-design",
+      "kind": "pattern",
+      "summary": "在混音与母带阶段反复与同风格商业标杆音轨做等响度 A/B 对比，防止人耳听觉疲劳导致的低频过轰或高频刺耳。",
+      "promptExample": "请按 reference track mixing 工作流帮我检查这段播客/配乐的频谱平衡、响度（LUFS）与立体声宽度，对照商业级标准指出偏差。",
+      "mentions": 1,
+      "authors": [
+        "@natemixing"
+      ],
+      "sourceUrl": "https://x.com/natemixing/status/1958529711065194802",
+      "tags": [
+        "参考音轨",
+        "等响度AB",
+        "母带校准"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "reference-track-mixing",
+        "channels": [
+          "当前混音轨",
+          "标杆参考轨",
+          "频谱与响度"
+        ],
+        "metric": "等响度 A/B 校准",
+        "note": "消除听觉疲劳误判，对齐商业级响度与频谱"
+      },
+      "agentSpec": {
+        "triggers": [
+          "参考音轨",
+          "等响度AB",
+          "母带校准",
+          "参考音轨混音校准",
+          "Reference track mixing"
+        ],
+        "directive": "请按 reference track mixing 工作流帮我检查这段播客/配乐的频谱平衡、响度（LUFS）与立体声宽度，对照商业级标准指出偏差。 参考基准：等响度 A/B 校准。",
+        "check": "检查模块边界与状态流转是否符合 Reference track mixing，无平行状态或临时补丁。",
+        "metric": "等响度 A/B 校准"
+      },
+      "enSpec": {
+        "triggers": [
+          "Reference track",
+          "A/B check",
+          "Mastering",
+          "Reference track mixing"
+        ],
+        "directive": "Review this podcast mix using a reference track mixing workflow: compare spectral balance, LUFS loudness, and stereo width against commercial standards and flag any drift. Target benchmark: Matched-level A/B check.",
+        "check": "Verify module boundaries and state flow follow Reference track mixing with no duplicate state.",
+        "metric": "Matched-level A/B check"
+      }
+    },
+    {
+      "id": 463,
+      "slug": "pitch-shifting",
+      "en": "Pitch shifting",
+      "zh": "变调处理",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "在不改变音频播放时长的前提下精确升降音高，是影视与游戏音效师把日常录音（如关门声、水滴声）变成巨兽咆哮或科幻 UI 提示音的核心武器。",
+      "promptExample": "把录制的金属碰撞干声做 -8 半音 pitch shifting 变调处理并叠加短混响，合成厚重低沉的科幻重型闸门闭合音效。",
+      "mentions": 1,
+      "authors": [
+        "@tvnxty"
+      ],
+      "sourceUrl": "https://x.com/tvnxty/status/2009978502611665279",
+      "tags": [
+        "变调处理",
+        "保时升降",
+        "音效合成"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "pitch-shifting",
+        "channels": [
+          "日常干声",
+          "时长锁定",
+          "降 8 半音",
+          "短混响叠"
+        ],
+        "metric": "时长不变精确变调",
+        "note": "保持原始节奏不变，把日常录音塑造成重型音效"
+      },
+      "agentSpec": {
+        "triggers": [
+          "变调处理",
+          "保时升降",
+          "音效合成",
+          "Pitch shifting"
+        ],
+        "directive": "把录制的金属碰撞干声做 -8 半音 pitch shifting 变调处理并叠加短混响，合成厚重低沉的科幻重型闸门闭合音效。 参考基准：时长不变精确变调。",
+        "check": "验证关键参数或窗口已对齐「时长不变精确变调」，并在边界输入下实测 Pitch shifting 生效。",
+        "metric": "时长不变精确变调"
+      },
+      "enSpec": {
+        "triggers": [
+          "Pitch shifting",
+          "Time-preserving",
+          "Foley SFX"
+        ],
+        "directive": "Apply -8 semitone pitch shifting and a short reverb tail to this dry metal clang recording to craft a heavy sci-fi blast-door seal. Target benchmark: Shift pitch, keep timing.",
+        "check": "Verify key thresholds match \"Shift pitch, keep timing\" and confirm Pitch shifting activates under boundary inputs.",
+        "metric": "Shift pitch, keep timing"
+      }
+    }
+  ]
+}

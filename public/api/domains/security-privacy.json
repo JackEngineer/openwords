@@ -1,0 +1,594 @@
+{
+  "domain": {
+    "id": "security-privacy",
+    "nameZh": "安全与隐私工程",
+    "nameEn": "Security & Privacy Engineering",
+    "accent": "#991B1B",
+    "descriptionZh": "用零信任、纵深防御、威胁建模与 OWASP 防护体系堵死安全漏洞。",
+    "descriptionEn": "Harden systems with zero trust, defense in depth, threat modeling, and OWASP guards.",
+    "expectedCount": 10
+  },
+  "count": 10,
+  "terms": [
+    {
+      "id": 255,
+      "slug": "zero-trust-architecture",
+      "en": "Zero Trust Architecture",
+      "zh": "零信任安全架构",
+      "domain": "security-privacy",
+      "kind": "principle",
+      "summary": "核心原则「永不信任、始终验证」：哪怕请求来自内网或已有防火墙，每次访问资源仍须校验身份、设备状态与最小权限。",
+      "promptExample": "内部管理接口不要只靠内网 IP 白名单，按 Zero Trust Architecture 为每次服务间调用启用强身份校验与细粒度鉴权。",
+      "mentions": 1,
+      "authors": [
+        "@e_opore"
+      ],
+      "sourceUrl": "https://x.com/e_opore/status/2105747373712396468",
+      "tags": [
+        "零信任",
+        "持续验证",
+        "微隔离"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "zero-trust",
+        "inputLabel": "内网/外网请求",
+        "gateLabel": "身份+设备+ACL",
+        "safeLabel": "每次校验放行",
+        "blockedLabel": "拦截伪造内网源"
+      },
+      "agentSpec": {
+        "triggers": [
+          "零信任",
+          "持续验证",
+          "微隔离",
+          "拦截伪造内网源",
+          "零信任安全架构"
+        ],
+        "directive": "内部管理接口不要只靠内网 IP 白名单，按 Zero Trust Architecture 为每次服务间调用启用强身份校验与细粒度鉴权。 避免：拦截伪造内网源；改为：每次校验放行。",
+        "check": "自检设计取舍：避免「拦截伪造内网源」，优先达成「每次校验放行」。",
+        "contrast": {
+          "avoid": "拦截伪造内网源",
+          "prefer": "每次校验放行"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Zero trust",
+          "Always verify",
+          "Micro-seg",
+          "Internal spoof blocked",
+          "Zero Trust Architecture"
+        ],
+        "directive": "Replace IP allowlists on internal admin APIs with Zero Trust identity verification and fine-grained authorization. Avoid: Internal spoof blocked. Prefer: Verified pass.",
+        "check": "Review tradeoffs: confirm \"Internal spoof blocked\" is avoided in favor of \"Verified pass\".",
+        "contrast": {
+          "avoid": "Internal spoof blocked",
+          "prefer": "Verified pass"
+        }
+      }
+    },
+    {
+      "id": 256,
+      "slug": "defense-in-depth",
+      "en": "Defense in depth",
+      "zh": "纵深防御",
+      "domain": "security-privacy",
+      "kind": "pattern",
+      "summary": "不把安全押宝在单一防线上，而是从网络、网关、应用校验、数据库权限到审计告警层层设防，单层被破仍可阻断攻击。",
+      "promptExample": "按 defense in depth 审查上传功能：前端校验、服务端魔数检测、隔离对象存储、禁用脚本执行与防病毒扫描多层配合。",
+      "mentions": 1,
+      "authors": [
+        "@e_opore"
+      ],
+      "sourceUrl": "https://x.com/e_opore/status/2105747373712396468",
+      "tags": [
+        "纵深防御",
+        "多层安全",
+        "冗余防线"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "defense-in-depth",
+        "inputLabel": "上传与攻击流量",
+        "gateLabel": "网关/应用/存储多层",
+        "safeLabel": "逐层审查通过",
+        "blockedLabel": "纵深任一层截断"
+      },
+      "agentSpec": {
+        "triggers": [
+          "纵深防御",
+          "多层安全",
+          "冗余防线",
+          "纵深任一层截断",
+          "Defense in depth"
+        ],
+        "directive": "按 defense in depth 审查上传功能：前端校验、服务端魔数检测、隔离对象存储、禁用脚本执行与防病毒扫描多层配合。 避免：纵深任一层截断；改为：逐层审查通过。",
+        "check": "对照 diff 确认已消除「纵深任一层截断」，并落地「逐层审查通过」。",
+        "contrast": {
+          "avoid": "纵深任一层截断",
+          "prefer": "逐层审查通过"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Defense depth",
+          "Layered guard",
+          "Resilience",
+          "Stopped mid-stack",
+          "Defense in depth"
+        ],
+        "directive": "Harden file uploads with defense in depth: client checks, magic-byte inspection, isolated bucket, no scripts, and malware scan. Avoid: Stopped mid-stack. Prefer: Clears all layers.",
+        "check": "Check the diff removes \"Stopped mid-stack\" and implements \"Clears all layers\".",
+        "contrast": {
+          "avoid": "Stopped mid-stack",
+          "prefer": "Clears all layers"
+        }
+      }
+    },
+    {
+      "id": 257,
+      "slug": "threat-modeling",
+      "en": "Threat modeling",
+      "zh": "威胁建模",
+      "domain": "security-privacy",
+      "kind": "verification",
+      "summary": "在写代码前系统化推演攻击者可能从哪里入侵、篡改、提权或窃取数据（如 STRIDE 框架），提前在架构期堵死漏洞。",
+      "promptExample": "新功能写代码前先做一次轻量 threat modeling：列出所有外部不可信入口、资产边界、潜在攻击面与对应缓解措施。",
+      "mentions": 1,
+      "authors": [
+        "@e_opore"
+      ],
+      "sourceUrl": "https://x.com/e_opore/status/2105747373712396468",
+      "tags": [
+        "威胁建模",
+        "STRIDE",
+        "安全左移"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "threat-modeling",
+        "inputLabel": "新功能架构图",
+        "gateLabel": "STRIDE 面推演",
+        "safeLabel": "设计期封堵风险",
+        "blockedLabel": "暴露未防攻击面"
+      },
+      "agentSpec": {
+        "triggers": [
+          "威胁建模",
+          "STRIDE",
+          "安全左移",
+          "暴露未防攻击面",
+          "Threat modeling"
+        ],
+        "directive": "新功能写代码前先做一次轻量 threat modeling：列出所有外部不可信入口、资产边界、潜在攻击面与对应缓解措施。 避免：暴露未防攻击面；改为：设计期封堵风险。",
+        "check": "构造反例验证检查会拦住「暴露未防攻击面」，且正常路径满足「设计期封堵风险」。",
+        "contrast": {
+          "avoid": "暴露未防攻击面",
+          "prefer": "设计期封堵风险"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Threat model",
+          "STRIDE",
+          "Shift-left sec",
+          "Unprotected gap",
+          "Threat modeling"
+        ],
+        "directive": "Run a lightweight STRIDE threat modeling review before coding: map trust boundaries, attack surfaces, and mitigations. Avoid: Unprotected gap. Prefer: Design mitigated.",
+        "check": "Prove the check rejects \"Unprotected gap\" and passes on \"Design mitigated\".",
+        "contrast": {
+          "avoid": "Unprotected gap",
+          "prefer": "Design mitigated"
+        }
+      }
+    },
+    {
+      "id": 258,
+      "slug": "principle-of-least-privilege",
+      "en": "Principle of least privilege",
+      "zh": "最小权限原则",
+      "domain": "security-privacy",
+      "kind": "principle",
+      "summary": "每个用户、API Token、服务账号或 AI Agent 只授予完成当前任务绝对必需的最小权限，绝不图省事直接给 Admin/root。",
+      "promptExample": "遵循 principle of least privilege 收敛数据库和云账号权限：只读报表服务只给只读表权限，禁止使用超级管理员密钥。",
+      "mentions": 1,
+      "authors": [
+        "@e_opore"
+      ],
+      "sourceUrl": "https://x.com/e_opore/status/2105747373712396468",
+      "tags": [
+        "最小权限",
+        "Token 收敛",
+        "安全底线"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "least-privilege",
+        "inputLabel": "服务账号与 Agent",
+        "gateLabel": "按任务最小授权",
+        "safeLabel": "仅限只读必要表",
+        "blockedLabel": "禁止 Admin/* 通配"
+      },
+      "agentSpec": {
+        "triggers": [
+          "最小权限",
+          "Token 收敛",
+          "安全底线",
+          "禁止 Admin/* 通配",
+          "最小权限原则"
+        ],
+        "directive": "遵循 principle of least privilege 收敛数据库和云账号权限：只读报表服务只给只读表权限，禁止使用超级管理员密钥。 避免：禁止 Admin/* 通配；改为：仅限只读必要表。",
+        "check": "自检设计取舍：避免「禁止 Admin/* 通配」，优先达成「仅限只读必要表」。",
+        "contrast": {
+          "avoid": "禁止 Admin/* 通配",
+          "prefer": "仅限只读必要表"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Least privilege",
+          "Scoped token",
+          "Baseline",
+          "Admin/* denied",
+          "Principle of least privilege"
+        ],
+        "directive": "Enforce principle of least privilege on DB credentials: give reporting services read-only table grants instead of superuser keys. Avoid: Admin/* denied. Prefer: Read-only subset.",
+        "check": "Review tradeoffs: confirm \"Admin/* denied\" is avoided in favor of \"Read-only subset\".",
+        "contrast": {
+          "avoid": "Admin/* denied",
+          "prefer": "Read-only subset"
+        }
+      }
+    },
+    {
+      "id": 259,
+      "slug": "rbac-role-based-access-control",
+      "en": "RBAC (Role-Based Access Control)",
+      "zh": "基于角色的访问控制",
+      "domain": "security-privacy",
+      "kind": "pattern",
+      "summary": "通过「用户→角色→权限」三层映射清晰管理多租户系统权限，避免把散落的 if (isAdmin) 硬编码到业务代码各处。",
+      "promptExample": "把散落的硬编码权限判断重构成清晰的 RBAC 权限矩阵，在统一鉴权中间件校验资源级操作权限。",
+      "mentions": 1,
+      "authors": [
+        "@e_opore"
+      ],
+      "sourceUrl": "https://x.com/e_opore/status/2105747373712396468",
+      "tags": [
+        "RBAC",
+        "角色权限",
+        "访问控制"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "rbac",
+        "inputLabel": "多租户用户请求",
+        "gateLabel": "用户→角色→权限",
+        "safeLabel": "矩阵校验放行",
+        "blockedLabel": "拒绝对越权操作"
+      },
+      "agentSpec": {
+        "triggers": [
+          "RBAC",
+          "角色权限",
+          "访问控制",
+          "拒绝对越权操作",
+          "基于角色的访问控制"
+        ],
+        "directive": "把散落的硬编码权限判断重构成清晰的 RBAC 权限矩阵，在统一鉴权中间件校验资源级操作权限。 避免：拒绝对越权操作；改为：矩阵校验放行。",
+        "check": "对照 diff 确认已消除「拒绝对越权操作」，并落地「矩阵校验放行」。",
+        "contrast": {
+          "avoid": "拒绝对越权操作",
+          "prefer": "矩阵校验放行"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "RBAC",
+          "Roles",
+          "Access control",
+          "Privilege denied",
+          "RBAC (Role-Based Access Control)"
+        ],
+        "directive": "Replace scattered hardcoded role checks with a centralized RBAC matrix enforced inside authorization middleware. Avoid: Privilege denied. Prefer: Matrix allowed.",
+        "check": "Check the diff removes \"Privilege denied\" and implements \"Matrix allowed\".",
+        "contrast": {
+          "avoid": "Privilege denied",
+          "prefer": "Matrix allowed"
+        }
+      }
+    },
+    {
+      "id": 260,
+      "slug": "xss-cross-site-scripting",
+      "en": "XSS (Cross-Site Scripting)",
+      "zh": "跨站脚本攻击防护",
+      "domain": "security-privacy",
+      "kind": "verification",
+      "summary": "攻击者将恶意脚本注入网页在他人浏览器执行以窃取会话；严格输出转义、禁用不安全 HTML 注入与配置 CSP 即可根治。",
+      "promptExample": "全面排查富文本和 Markdown 渲染处的 XSS 风险：严格做 HTML 白名单清洗并配置严格的 Content-Security-Policy。",
+      "mentions": 1,
+      "authors": [
+        "@e_opore"
+      ],
+      "sourceUrl": "https://x.com/e_opore/status/2105747373712396468",
+      "tags": [
+        "XSS 防护",
+        "输出转义",
+        "CSP"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "xss-guard",
+        "inputLabel": "富文本用户输入",
+        "gateLabel": "白名单清洗+CSP",
+        "safeLabel": "安全文本转义输出",
+        "blockedLabel": "拦截恶意脚本执行"
+      },
+      "agentSpec": {
+        "triggers": [
+          "XSS 防护",
+          "输出转义",
+          "CSP",
+          "拦截恶意脚本执行",
+          "跨站脚本攻击防护"
+        ],
+        "directive": "全面排查富文本和 Markdown 渲染处的 XSS 风险：严格做 HTML 白名单清洗并配置严格的 Content-Security-Policy。 避免：拦截恶意脚本执行；改为：安全文本转义输出。",
+        "check": "构造反例验证检查会拦住「拦截恶意脚本执行」，且正常路径满足「安全文本转义输出」。",
+        "contrast": {
+          "avoid": "拦截恶意脚本执行",
+          "prefer": "安全文本转义输出"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "XSS guard",
+          "Escaping",
+          "CSP",
+          "Script neutralized",
+          "XSS (Cross-Site Scripting)"
+        ],
+        "directive": "Audit rich text and Markdown renderers for XSS: sanitize HTML with an allowlist and enforce a strict Content-Security-Policy. Avoid: Script neutralized. Prefer: Escaped output.",
+        "check": "Prove the check rejects \"Script neutralized\" and passes on \"Escaped output\".",
+        "contrast": {
+          "avoid": "Script neutralized",
+          "prefer": "Escaped output"
+        }
+      }
+    },
+    {
+      "id": 261,
+      "slug": "csrf-cross-site-request-forgery",
+      "en": "CSRF (Cross-Site Request Forgery)",
+      "zh": "跨站请求伪造防护",
+      "domain": "security-privacy",
+      "kind": "verification",
+      "summary": "诱导已登录用户在不知情下向目标站点发送带 Cookie 的恶意写操作请求；配合 SameSite Cookie 与 CSRF Token 可有效拦截。",
+      "promptExample": "为所有基于 Cookie 会话的写操作接口补齐 CSRF 防护：设置 SameSite=Lax/Strict 并校验 Anti-CSRF Token。",
+      "mentions": 1,
+      "authors": [
+        "@e_opore"
+      ],
+      "sourceUrl": "https://x.com/e_opore/status/2105747373712396468",
+      "tags": [
+        "CSRF 防护",
+        "SameSite",
+        "Token"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "csrf-guard",
+        "inputLabel": "跨站写操作请求",
+        "gateLabel": "SameSite+CSRF 票据",
+        "safeLabel": "同源合法提交",
+        "blockedLabel": "拦截伪造 Cookie 请求"
+      },
+      "agentSpec": {
+        "triggers": [
+          "CSRF 防护",
+          "SameSite",
+          "Token",
+          "拦截伪造 Cookie 请求",
+          "跨站请求伪造防护"
+        ],
+        "directive": "为所有基于 Cookie 会话的写操作接口补齐 CSRF 防护：设置 SameSite=Lax/Strict 并校验 Anti-CSRF Token。 避免：拦截伪造 Cookie 请求；改为：同源合法提交。",
+        "check": "构造反例验证检查会拦住「拦截伪造 Cookie 请求」，且正常路径满足「同源合法提交」。",
+        "contrast": {
+          "avoid": "拦截伪造 Cookie 请求",
+          "prefer": "同源合法提交"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "CSRF guard",
+          "SameSite",
+          "Token",
+          "Forged cookie blocked",
+          "CSRF (Cross-Site Request Forgery)"
+        ],
+        "directive": "Protect cookie-authenticated mutating routes against CSRF with SameSite=Lax/Strict and anti-CSRF token checks. Avoid: Forged cookie blocked. Prefer: Origin verified.",
+        "check": "Prove the check rejects \"Forged cookie blocked\" and passes on \"Origin verified\".",
+        "contrast": {
+          "avoid": "Forged cookie blocked",
+          "prefer": "Origin verified"
+        }
+      }
+    },
+    {
+      "id": 262,
+      "slug": "ssrf-server-side-request-forgery",
+      "en": "SSRF (Server-Side Request Forgery)",
+      "zh": "服务端请求伪造防护",
+      "domain": "security-privacy",
+      "kind": "verification",
+      "summary": "攻击者诱导服务器去请求内网地址或云元数据接口（如 169.254.169.254）窃取凭证；抓取外部 URL 时必须校验解析后 IP 禁访私网。",
+      "promptExample": "网页预览和 Webhook 回调接口做好 SSRF 防护：解析 DNS 后严格禁止访问私网段、回环地址与云厂商元数据 IP。",
+      "mentions": 1,
+      "authors": [
+        "@e_opore"
+      ],
+      "sourceUrl": "https://x.com/e_opore/status/2105747373712396468",
+      "tags": [
+        "SSRF 防护",
+        "DNS 校验",
+        "元数据隔离"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "ssrf-guard",
+        "inputLabel": "外部回调 URL",
+        "gateLabel": "IP 段黑名单解析",
+        "safeLabel": "放行公网合法地址",
+        "blockedLabel": "封锁 169.254 内网"
+      },
+      "agentSpec": {
+        "triggers": [
+          "SSRF 防护",
+          "DNS 校验",
+          "元数据隔离",
+          "封锁 169.254 内网",
+          "服务端请求伪造防护"
+        ],
+        "directive": "网页预览和 Webhook 回调接口做好 SSRF 防护：解析 DNS 后严格禁止访问私网段、回环地址与云厂商元数据 IP。 避免：封锁 169.254 内网；改为：放行公网合法地址。",
+        "check": "构造反例验证检查会拦住「封锁 169.254 内网」，且正常路径满足「放行公网合法地址」。",
+        "contrast": {
+          "avoid": "封锁 169.254 内网",
+          "prefer": "放行公网合法地址"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "SSRF guard",
+          "DNS check",
+          "Metadata lock",
+          "169.254 blocked",
+          "SSRF (Server-Side Request Forgery)"
+        ],
+        "directive": "Add SSRF protection to webhook and link-preview fetchers: resolve DNS and block private, loopback, and metadata IP ranges. Avoid: 169.254 blocked. Prefer: Public host ok.",
+        "check": "Prove the check rejects \"169.254 blocked\" and passes on \"Public host ok\".",
+        "contrast": {
+          "avoid": "169.254 blocked",
+          "prefer": "Public host ok"
+        }
+      }
+    },
+    {
+      "id": 263,
+      "slug": "sql-injection",
+      "en": "SQL Injection",
+      "zh": "SQL 注入防护",
+      "domain": "security-privacy",
+      "kind": "verification",
+      "summary": "将用户输入直接拼接进 SQL 字符串导致攻击者任意读库删表；100% 使用参数化预编译查询（Parameterized Queries）彻底杜绝。",
+      "promptExample": "审计所有动态查询与报表筛选代码，彻底消除字符串拼接 SQL，100% 改为参数化查询与字段名白名单校验。",
+      "mentions": 1,
+      "authors": [
+        "@e_opore"
+      ],
+      "sourceUrl": "https://x.com/e_opore/status/2105747373712396468",
+      "tags": [
+        "SQL 注入",
+        "参数化查询",
+        "OWASP"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "sql-injection-guard",
+        "inputLabel": "查询筛选参数",
+        "gateLabel": "预编译参数绑定",
+        "safeLabel": "字面值安全查询",
+        "blockedLabel": "阻断语句拼接注入"
+      },
+      "agentSpec": {
+        "triggers": [
+          "SQL 注入",
+          "参数化查询",
+          "OWASP",
+          "阻断语句拼接注入",
+          "SQL 注入防护"
+        ],
+        "directive": "审计所有动态查询与报表筛选代码，彻底消除字符串拼接 SQL，100% 改为参数化查询与字段名白名单校验。 避免：阻断语句拼接注入；改为：字面值安全查询。",
+        "check": "构造反例验证检查会拦住「阻断语句拼接注入」，且正常路径满足「字面值安全查询」。",
+        "contrast": {
+          "avoid": "阻断语句拼接注入",
+          "prefer": "字面值安全查询"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "SQL injection",
+          "Parameterized",
+          "OWASP",
+          "Concat query blocked"
+        ],
+        "directive": "Audit dynamic search queries to eliminate string concatenation and enforce parameterized queries with column allowlists. Avoid: Concat query blocked. Prefer: Bound literal.",
+        "check": "Prove the check rejects \"Concat query blocked\" and passes on \"Bound literal\".",
+        "contrast": {
+          "avoid": "Concat query blocked",
+          "prefer": "Bound literal"
+        }
+      }
+    },
+    {
+      "id": 264,
+      "slug": "secrets-management",
+      "en": "Secrets management",
+      "zh": "密钥生命周期管理",
+      "domain": "security-privacy",
+      "kind": "pattern",
+      "summary": "严禁把 API Key、数据库密码硬编码进源码或 Git 历史，统一由环境变量/密钥库注入并支持安全轮换与泄露自动扫描。",
+      "promptExample": "规范项目 secrets management：移除所有硬编码凭证、接入密钥管理服务，并在 CI 中加入防密钥误提交扫描。",
+      "mentions": 2,
+      "authors": [
+        "@e_opore",
+        "@anuragdotdev"
+      ],
+      "sourceUrl": "https://x.com/e_opore/status/2105747373712396468",
+      "tags": [
+        "密钥管理",
+        "轮换",
+        "防泄露扫描"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "secrets-management",
+        "inputLabel": "API Key / 密码",
+        "gateLabel": "Vault 注入+CI 扫描",
+        "safeLabel": "环境变量安全轮换",
+        "blockedLabel": "阻止硬编码提交仓库"
+      },
+      "agentSpec": {
+        "triggers": [
+          "密钥管理",
+          "轮换",
+          "防泄露扫描",
+          "阻止硬编码提交仓库",
+          "密钥生命周期管理"
+        ],
+        "directive": "规范项目 secrets management：移除所有硬编码凭证、接入密钥管理服务，并在 CI 中加入防密钥误提交扫描。 避免：阻止硬编码提交仓库；改为：环境变量安全轮换。",
+        "check": "对照 diff 确认已消除「阻止硬编码提交仓库」，并落地「环境变量安全轮换」。",
+        "contrast": {
+          "avoid": "阻止硬编码提交仓库",
+          "prefer": "环境变量安全轮换"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Secrets",
+          "Rotation",
+          "Leak scan",
+          "Repo commit blocked",
+          "Secrets management"
+        ],
+        "directive": "Harden secrets management by removing hardcoded keys, connecting a secrets vault, and enabling pre-commit leak scanning. Avoid: Repo commit blocked. Prefer: Injected rotation.",
+        "check": "Check the diff removes \"Repo commit blocked\" and implements \"Injected rotation\".",
+        "contrast": {
+          "avoid": "Repo commit blocked",
+          "prefer": "Injected rotation"
+        }
+      }
+    }
+  ]
+}

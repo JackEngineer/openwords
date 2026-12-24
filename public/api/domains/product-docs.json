@@ -1,0 +1,1159 @@
+{
+  "domain": {
+    "id": "product-docs",
+    "nameZh": "产品设计与文档规范",
+    "nameEn": "Product & Documentation",
+    "accent": "#3F6212",
+    "descriptionZh": "提升产品沉淀价值、新手引导效率与模块化技术文档可读性。",
+    "descriptionEn": "Build lasting product value, faster onboarding, and modular documentation.",
+    "expectedCount": 20
+  },
+  "count": 20,
+  "terms": [
+    {
+      "id": 176,
+      "slug": "stored-value",
+      "en": "Stored value",
+      "zh": "沉淀价值 / 累积价值",
+      "domain": "product-docs",
+      "kind": "principle",
+      "summary": "用户越常使用产品，在其中积累的数据、偏好、笔记或资产越有价值，从而自然提升留存与迁移成本。",
+      "promptExample": "不要空喊「让产品越用越聪明」，请设计具体的 stored value 机制：自动沉淀用户高频词库与历史模板。",
+      "mentions": 1,
+      "authors": [
+        "@peter_trost"
+      ],
+      "sourceUrl": "https://x.com/peter_trost/status/2134713979859562787",
+      "tags": [
+        "沉淀价值",
+        "留存护城河",
+        "长期积累"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "stored-value",
+        "beforeTitle": "用完即走无残留资产",
+        "afterTitle": "越用越顺手的个人词库与记录",
+        "beforeDetail": "迁移成本低，随时流失",
+        "afterDetail": "数据、偏好与贡献随时间增值",
+        "metric": "驱动自然复访"
+      },
+      "agentSpec": {
+        "triggers": [
+          "沉淀价值",
+          "留存护城河",
+          "长期积累",
+          "用完即走无残留资产: 迁移成本低，随时流失",
+          "沉淀价值 / 累积价值"
+        ],
+        "directive": "不要空喊「让产品越用越聪明」，请设计具体的 stored value 机制：自动沉淀用户高频词库与历史模板。 避免：用完即走无残留资产: 迁移成本低，随时流失；改为：越用越顺手的个人词库与记录: 数据、偏好与贡献随时间增值。 参考基准：驱动自然复访。",
+        "check": "自检设计取舍：避免「用完即走无残留资产: 迁移成本低，随时流失」，优先达成「越用越顺手的个人词库与记录: 数据、偏好与贡献随时间增值」。",
+        "metric": "驱动自然复访",
+        "contrast": {
+          "avoid": "用完即走无残留资产: 迁移成本低，随时流失",
+          "prefer": "越用越顺手的个人词库与记录: 数据、偏好与贡献随时间增值"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Stored Value",
+          "Retention Moat",
+          "Compounding Data",
+          "Use once, leave nothing behind: Low switching cost, easy churn"
+        ],
+        "directive": "Skip vague slogans like 'gets smarter over time' and design a concrete stored value mechanism that accumulates user glossaries and reusable templates. Avoid: Use once, leave nothing behind: Low switching cost, easy churn. Prefer: Personal glossary & history compound: Data and preferences appreciate over time. Target benchmark: Drives natural return.",
+        "check": "Review tradeoffs: confirm \"Use once, leave nothing behind: Low switching cost, easy churn\" is avoided in favor of \"Personal glossary & history compound: Data and preferences appreciate over time\".",
+        "metric": "Drives natural return",
+        "contrast": {
+          "avoid": "Use once, leave nothing behind: Low switching cost, easy churn",
+          "prefer": "Personal glossary & history compound: Data and preferences appreciate over time"
+        }
+      }
+    },
+    {
+      "id": 177,
+      "slug": "cooperative-quest",
+      "en": "Cooperative quest",
+      "zh": "协作共创任务",
+      "domain": "product-docs",
+      "kind": "pattern",
+      "summary": "源自游戏团队副本的产品机制：多人围绕一个共享目标各自贡献一小块拼图，比冷冰冰的共享列表更有社交黏性。",
+      "promptExample": "把共享清单改造成 cooperative quest：展示团队总进度条、每人贡献记录与达成后的共同庆祝反馈。",
+      "mentions": 1,
+      "authors": [
+        "@peter_trost"
+      ],
+      "sourceUrl": "https://x.com/peter_trost/status/2134713979859562787",
+      "tags": [
+        "协作任务",
+        "社区共创",
+        "开源机制"
+      ],
+      "demo": {
+        "engine": "game-loop",
+        "variant": "quest",
+        "nodes": [
+          "发现缺口词",
+          "提交小 PR",
+          "互审合并",
+          "全员共享词库"
+        ],
+        "metric": "共同推进大目标",
+        "highlightIndex": 3
+      },
+      "agentSpec": {
+        "triggers": [
+          "协作任务",
+          "社区共创",
+          "开源机制",
+          "协作共创任务",
+          "Cooperative quest"
+        ],
+        "directive": "把共享清单改造成 cooperative quest：展示团队总进度条、每人贡献记录与达成后的共同庆祝反馈。 参考基准：共同推进大目标。",
+        "check": "检查模块边界与状态流转是否符合 Cooperative quest，无平行状态或临时补丁。",
+        "metric": "共同推进大目标"
+      },
+      "enSpec": {
+        "triggers": [
+          "Co-op Quest",
+          "Community",
+          "Open-Source Loop",
+          "Cooperative quest"
+        ],
+        "directive": "Turn this shared checklist into a cooperative quest with a team progress bar, per-member contributions, and a shared celebration state. Target benchmark: Shared team milestone.",
+        "check": "Verify module boundaries and state flow follow Cooperative quest with no duplicate state.",
+        "metric": "Shared team milestone"
+      }
+    },
+    {
+      "id": 178,
+      "slug": "inverted-pyramid",
+      "en": "Inverted pyramid",
+      "zh": "倒金字塔结构",
+      "domain": "product-docs",
+      "kind": "principle",
+      "summary": "新闻与技术文档黄金写法：第一句直接给最重要结论与核心操作，背景细节和边缘例外按重要性递减放后面。",
+      "promptExample": "按 inverted pyramid 重写这篇产品说明和更新公告：首段直接说结论和收益，技术背景放到后半段。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "倒金字塔",
+        "结论先行",
+        "阅读效率"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "inverted-pyramid",
+        "steps": [
+          "核心结论与做法",
+          "关键依据与示例",
+          "补充背景与细节"
+        ],
+        "metric": "前 2 句给足答案",
+        "shape": "pyramid"
+      },
+      "agentSpec": {
+        "triggers": [
+          "倒金字塔",
+          "结论先行",
+          "阅读效率",
+          "倒金字塔结构",
+          "Inverted pyramid"
+        ],
+        "directive": "按 inverted pyramid 重写这篇产品说明和更新公告：首段直接说结论和收益，技术背景放到后半段。 参考基准：前 2 句给足答案。",
+        "check": "复盘最终方案，指出至少一处体现 Inverted pyramid 的具体取舍或可观测证据。",
+        "metric": "前 2 句给足答案"
+      },
+      "enSpec": {
+        "triggers": [
+          "Inverted Pyramid",
+          "Conclusion First",
+          "Scannability"
+        ],
+        "directive": "Rewrite this release note using the inverted pyramid: open with the outcome and user benefit, and move technical background to the second half. Target benchmark: Answer in first 2 lines.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Inverted pyramid.",
+        "metric": "Answer in first 2 lines"
+      }
+    },
+    {
+      "id": 179,
+      "slug": "task-analysis",
+      "en": "Task analysis",
+      "zh": "任务拆解分析",
+      "domain": "product-docs",
+      "kind": "pattern",
+      "summary": "在画界面或写文档前，先逐步拆解真实用户为达成目标需要做的每一步动作、前置条件与可能卡点。",
+      "promptExample": "先对「新用户导入数据」做一次 task analysis，列出完整步骤和潜在卡点，再设计交互流程与文档。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "任务分析",
+        "步骤拆解",
+        "用户视角"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "task-analysis",
+        "steps": [
+          "识别目标",
+          "拆分原子动作",
+          "标出易错点",
+          "设计对应帮助"
+        ],
+        "metric": "按任务而非菜单写",
+        "shape": "matrix"
+      },
+      "agentSpec": {
+        "triggers": [
+          "任务分析",
+          "步骤拆解",
+          "用户视角",
+          "任务拆解分析",
+          "Task analysis"
+        ],
+        "directive": "先对「新用户导入数据」做一次 task analysis，列出完整步骤和潜在卡点，再设计交互流程与文档。 参考基准：按任务而非菜单写。",
+        "check": "检查模块边界与状态流转是否符合 Task analysis，无平行状态或临时补丁。",
+        "metric": "按任务而非菜单写"
+      },
+      "enSpec": {
+        "triggers": [
+          "Task Analysis",
+          "Step Breakdown",
+          "User Perspective"
+        ],
+        "directive": "Run a task analysis for 'new user imports data' listing every step and likely snag before designing the flow and docs. Target benchmark: Docs by task, not menu.",
+        "check": "Verify module boundaries and state flow follow Task analysis with no duplicate state.",
+        "metric": "Docs by task, not menu"
+      }
+    },
+    {
+      "id": 180,
+      "slug": "carrolls-minimalism",
+      "en": "Carroll's minimalism",
+      "zh": "卡罗尔极简主义（文档设计）",
+      "domain": "product-docs",
+      "kind": "principle",
+      "summary": "技术文档设计原则：让用户立刻动手做真实任务、大幅削减冗余理论铺垫，并专门针对高频报错提供快速排障路径。",
+      "promptExample": "按 Carroll's minimalism 重写快速上手指南：30 秒内让用户跑通第一个真实案例，并紧跟常见报错急救指南。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "极简文档",
+        "即做即学",
+        "卡罗尔法则"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "minimalism",
+        "steps": [
+          "删冗长前言",
+          "直奔真实操作",
+          "附报错恢复指引"
+        ],
+        "metric": "让用户 3 分钟上手",
+        "shape": "pyramid"
+      },
+      "agentSpec": {
+        "triggers": [
+          "极简文档",
+          "即做即学",
+          "卡罗尔法则",
+          "卡罗尔极简主义（文档设计）",
+          "Carroll's minimalism"
+        ],
+        "directive": "按 Carroll's minimalism 重写快速上手指南：30 秒内让用户跑通第一个真实案例，并紧跟常见报错急救指南。 参考基准：让用户 3 分钟上手。",
+        "check": "复盘最终方案，指出至少一处体现 Carroll's minimalism 的具体取舍或可观测证据。",
+        "metric": "让用户 3 分钟上手"
+      },
+      "enSpec": {
+        "triggers": [
+          "Minimalist Docs",
+          "Learn by Doing",
+          "Carroll's Law",
+          "Carroll's minimalism"
+        ],
+        "directive": "Rewrite the quickstart using Carroll's minimalism: help users complete one real task in 30 seconds, followed by a fast troubleshooting box. Target benchmark: Productive in 3 min.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Carroll's minimalism.",
+        "metric": "Productive in 3 min"
+      }
+    },
+    {
+      "id": 181,
+      "slug": "single-sourcing",
+      "en": "Single-sourcing",
+      "zh": "单一数据源复用",
+      "domain": "product-docs",
+      "kind": "pattern",
+      "summary": "将核心定义、参数表或规则只在一处权威位置维护，自动同步到文档、代码注释、提示词与帮助中心，杜绝版本漂移。",
+      "promptExample": "用 single-sourcing 思路管理 API 参数说明：以 OpenAPI Schema 为唯一真源，自动生成文档和校验类型。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "单一数据源",
+        "内容复用",
+        "零分叉"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "single-source",
+        "nodes": [
+          "权威 JSON 源",
+          "网站 UI",
+          "llms.txt",
+          "API 产物"
+        ],
+        "edgeLabel": "自动派生",
+        "metric": "一处改处处准"
+      },
+      "agentSpec": {
+        "triggers": [
+          "单一数据源",
+          "内容复用",
+          "零分叉",
+          "单一数据源复用",
+          "Single-sourcing"
+        ],
+        "directive": "用 single-sourcing 思路管理 API 参数说明：以 OpenAPI Schema 为唯一真源，自动生成文档和校验类型。 参考基准：一处改处处准。",
+        "check": "检查模块边界与状态流转是否符合 Single-sourcing，无平行状态或临时补丁。",
+        "metric": "一处改处处准"
+      },
+      "enSpec": {
+        "triggers": [
+          "Single-Sourcing",
+          "Content Reuse",
+          "Zero Drift"
+        ],
+        "directive": "Manage API parameter docs via single-sourcing: treat the OpenAPI schema as the single truth to generate both docs and validation types. Target benchmark: Edit once, sync all.",
+        "check": "Verify module boundaries and state flow follow Single-sourcing with no duplicate state.",
+        "metric": "Edit once, sync all"
+      }
+    },
+    {
+      "id": 182,
+      "slug": "topic-based-authoring",
+      "en": "Topic-based authoring",
+      "zh": "主题模块化写作",
+      "domain": "product-docs",
+      "kind": "pattern",
+      "summary": "将长篇大论拆成独立、自洽、可自由组合的小主题模块（概念/步骤/参考），方便检索、维护与 RAG 精准切片。",
+      "promptExample": "把这份 1 万字手册按 topic-based authoring 拆分为独立的「概念」「操作步骤」「API 参考」短文档。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "主题写作",
+        "模块化文档",
+        "按需检索"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "topic-authoring",
+        "steps": [
+          "概念解释",
+          "操作步骤",
+          "参考字段",
+          "排错指南"
+        ],
+        "metric": "每篇独立自足",
+        "shape": "matrix"
+      },
+      "agentSpec": {
+        "triggers": [
+          "主题写作",
+          "模块化文档",
+          "按需检索",
+          "主题模块化写作",
+          "Topic-based authoring"
+        ],
+        "directive": "把这份 1 万字手册按 topic-based authoring 拆分为独立的「概念」「操作步骤」「API 参考」短文档。 参考基准：每篇独立自足。",
+        "check": "检查模块边界与状态流转是否符合 Topic-based authoring，无平行状态或临时补丁。",
+        "metric": "每篇独立自足"
+      },
+      "enSpec": {
+        "triggers": [
+          "Topic Authoring",
+          "Modular Docs",
+          "RAG-Ready",
+          "Topic-based authoring"
+        ],
+        "directive": "Split this 10,000-word manual using topic-based authoring into standalone concept, how-to task, and API reference modules. Target benchmark: Self-contained units.",
+        "check": "Verify module boundaries and state flow follow Topic-based authoring with no duplicate state.",
+        "metric": "Self-contained units"
+      }
+    },
+    {
+      "id": 183,
+      "slug": "simplified-technical-english",
+      "en": "Simplified Technical English",
+      "zh": "简化技术英语规范",
+      "domain": "product-docs",
+      "kind": "principle",
+      "summary": "通过一词一义、主动语态和短句规则消除歧义，不仅降低全球用户阅读门槛，也让 AI 理解指令的准确率极高。",
+      "promptExample": "用 Simplified Technical English 原则润色这份操作手册和系统规则：短句、主动语态、同一概念全程只用一个词。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "简化英语",
+        "无歧义表达",
+        "一词一义"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "ste",
+        "steps": [
+          "剔除装饰副词",
+          "主动短句表达",
+          "统一固定术语"
+        ],
+        "metric": "可读性与翻译双升",
+        "shape": "curve"
+      },
+      "agentSpec": {
+        "triggers": [
+          "简化英语",
+          "无歧义表达",
+          "一词一义",
+          "简化技术英语规范",
+          "Simplified Technical English"
+        ],
+        "directive": "用 Simplified Technical English 原则润色这份操作手册和系统规则：短句、主动语态、同一概念全程只用一个词。 参考基准：可读性与翻译双升。",
+        "check": "复盘最终方案，指出至少一处体现 Simplified Technical English 的具体取舍或可观测证据。",
+        "metric": "可读性与翻译双升"
+      },
+      "enSpec": {
+        "triggers": [
+          "STE Standard",
+          "Clear Writing",
+          "Consistent Terms",
+          "Simplified Technical English"
+        ],
+        "directive": "Edit this runbook and system prompt using Simplified Technical English: short sentences, active voice, and one consistent term per concept. Target benchmark: Clearer & translatable.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Simplified Technical English.",
+        "metric": "Clearer & translatable"
+      }
+    },
+    {
+      "id": 184,
+      "slug": "onboarding-ftue",
+      "en": "Onboarding / FTUE",
+      "zh": "新手引导与首次使用体验",
+      "domain": "product-docs",
+      "kind": "pattern",
+      "summary": "用户注册进入产品前 3 分钟的完整旅程，目标是以最小阻力带其最快体验到核心价值时刻（Aha Moment）。",
+      "promptExample": "重新设计产品的 onboarding / FTUE：预置一份可交互示例项目，让新用户 60 秒内完成第一次成功产出。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "新手引导",
+        "首次体验",
+        "Aha时刻"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "onboarding",
+        "beforeTitle": "上来弹 8 步说明气泡",
+        "afterTitle": "10 秒内亲手体验核心交互",
+        "beforeDetail": "用户一路猛点跳过依然茫然",
+        "afterDetail": "打开即可筛选试玩并复制提示词",
+        "metric": "直达核心价值"
+      },
+      "agentSpec": {
+        "triggers": [
+          "新手引导",
+          "首次体验",
+          "Aha时刻",
+          "上来弹 8 步说明气泡: 用户一路猛点跳过依然茫然",
+          "新手引导与首次使用体验"
+        ],
+        "directive": "重新设计产品的 onboarding / FTUE：预置一份可交互示例项目，让新用户 60 秒内完成第一次成功产出。 避免：上来弹 8 步说明气泡: 用户一路猛点跳过依然茫然；改为：10 秒内亲手体验核心交互: 打开即可筛选试玩并复制提示词。 参考基准：直达核心价值。",
+        "check": "对照 diff 确认已消除「上来弹 8 步说明气泡: 用户一路猛点跳过依然茫然」，并落地「10 秒内亲手体验核心交互: 打开即可筛选试玩并复制提示词」。",
+        "metric": "直达核心价值",
+        "contrast": {
+          "avoid": "上来弹 8 步说明气泡: 用户一路猛点跳过依然茫然",
+          "prefer": "10 秒内亲手体验核心交互: 打开即可筛选试玩并复制提示词"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Onboarding",
+          "FTUE",
+          "Aha Moment",
+          "8-step tooltip tour on launch: Users spam Skip and stay lost",
+          "Onboarding / FTUE"
+        ],
+        "directive": "Redesign onboarding / FTUE with a preloaded interactive sample project so new users achieve a real output within 60 seconds. Avoid: 8-step tooltip tour on launch: Users spam Skip and stay lost. Prefer: Try core action in 10 seconds: Filter, play, and copy prompts right away. Target benchmark: Straight to core value.",
+        "check": "Check the diff removes \"8-step tooltip tour on launch: Users spam Skip and stay lost\" and implements \"Try core action in 10 seconds: Filter, play, and copy prompts right away\".",
+        "metric": "Straight to core value",
+        "contrast": {
+          "avoid": "8-step tooltip tour on launch: Users spam Skip and stay lost",
+          "prefer": "Try core action in 10 seconds: Filter, play, and copy prompts right away"
+        }
+      }
+    },
+    {
+      "id": 287,
+      "slug": "jobs-to-be-done-jtbd",
+      "en": "Jobs-to-be-done (JTBD)",
+      "zh": "待办任务框架",
+      "domain": "product-docs",
+      "kind": "pattern",
+      "summary": "用户买的不是功能本身，而是「雇佣」产品帮自己完成某项具体人生/工作任务；聚焦任务场景可避免陷入功能堆砌。",
+      "promptExample": "别按功能列表写 PRD，先用 Jobs-to-be-done 框架写出用户在什么触发情境下、想完成什么核心任务、最终要什么结果。",
+      "mentions": 1,
+      "authors": [
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+      "tags": [
+        "JTBD",
+        "待办任务",
+        "用户场景"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "jtbd",
+        "steps": [
+          "触发情境",
+          "核心待办任务",
+          "理想结果"
+        ],
+        "metric": "聚焦任务而非堆功能",
+        "shape": "loop"
+      },
+      "agentSpec": {
+        "triggers": [
+          "JTBD",
+          "待办任务",
+          "用户场景",
+          "待办任务框架",
+          "Jobs-to-be-done (JTBD)"
+        ],
+        "directive": "别按功能列表写 PRD，先用 Jobs-to-be-done 框架写出用户在什么触发情境下、想完成什么核心任务、最终要什么结果。 参考基准：聚焦任务而非堆功能。",
+        "check": "检查模块边界与状态流转是否符合 Jobs-to-be-done (JTBD)，无平行状态或临时补丁。",
+        "metric": "聚焦任务而非堆功能"
+      },
+      "enSpec": {
+        "triggers": [
+          "JTBD",
+          "User job",
+          "Context",
+          "Jobs-to-be-done (JTBD)"
+        ],
+        "directive": "Skip feature checklists in the PRD and draft a Jobs-to-be-done view covering trigger, core job, and desired outcome. Target benchmark: Outcomes over feature bloat.",
+        "check": "Verify module boundaries and state flow follow Jobs-to-be-done (JTBD) with no duplicate state.",
+        "metric": "Outcomes over feature bloat"
+      }
+    },
+    {
+      "id": 288,
+      "slug": "kano-model",
+      "en": "Kano model",
+      "zh": "卡诺模型（基本/期望/兴奋型需求）",
+      "domain": "product-docs",
+      "kind": "pattern",
+      "summary": "将需求分为「没有就骂的基本型、越多越好的期望型、出乎意料的兴奋型（Delighter）」，帮助团队科学排优先级。",
+      "promptExample": "用 Kano model 给这份 20 条需求清单分类：先 100% 补齐基本型底线，再挑 1-2 个低成本高惊喜的 delighter 做口碑爆点。",
+      "mentions": 1,
+      "authors": [
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+      "tags": [
+        "卡诺模型",
+        "需求分类",
+        "优先级"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "kano-model",
+        "steps": [
+          "基本型底线",
+          "期望型加分",
+          "兴奋型惊喜"
+        ],
+        "metric": "科学排定需求路线",
+        "shape": "curve"
+      },
+      "agentSpec": {
+        "triggers": [
+          "卡诺模型",
+          "需求分类",
+          "优先级",
+          "卡诺模型（基本/期望/兴奋型需求）",
+          "Kano model"
+        ],
+        "directive": "用 Kano model 给这份 20 条需求清单分类：先 100% 补齐基本型底线，再挑 1-2 个低成本高惊喜的 delighter 做口碑爆点。 参考基准：科学排定需求路线。",
+        "check": "检查模块边界与状态流转是否符合 Kano model，无平行状态或临时补丁。",
+        "metric": "科学排定需求路线"
+      },
+      "enSpec": {
+        "triggers": [
+          "Kano model",
+          "Backlog",
+          "Priority"
+        ],
+        "directive": "Classify these 20 backlog items with the Kano model: cover all Must-haves first, then pick two low-cost Delighters. Target benchmark: Balanced roadmap order.",
+        "check": "Verify module boundaries and state flow follow Kano model with no duplicate state.",
+        "metric": "Balanced roadmap order"
+      }
+    },
+    {
+      "id": 289,
+      "slug": "pit-of-success",
+      "en": "Pit of success",
+      "zh": "成功之坑设计",
+      "domain": "product-docs",
+      "kind": "principle",
+      "summary": "好的框架或产品设计应让用户「顺手默认走的路就是最佳实践」，想要用错反而需要刻意绕道费劲。",
+      "promptExample": "按 pit of success 原则设计这套 SDK API：默认参数自带安全重试、超时与幂等保护，新手闭眼调用也不会踩坑。",
+      "mentions": 1,
+      "authors": [
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+      "tags": [
+        "成功之坑",
+        "最佳实践",
+        "API 设计"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "pit-of-success",
+        "beforeTitle": "默认参数易漏超时与重试",
+        "afterTitle": "顺手默认即安全最佳实践",
+        "beforeDetail": "新手照搬示例立刻踩进生产坑",
+        "afterDetail": "想写错反而需要刻意绕道覆盖",
+        "metric": "默认引导正确路径"
+      },
+      "agentSpec": {
+        "triggers": [
+          "成功之坑",
+          "最佳实践",
+          "API 设计",
+          "默认参数易漏超时与重试: 新手照搬示例立刻踩进生产坑",
+          "成功之坑设计"
+        ],
+        "directive": "按 pit of success 原则设计这套 SDK API：默认参数自带安全重试、超时与幂等保护，新手闭眼调用也不会踩坑。 避免：默认参数易漏超时与重试: 新手照搬示例立刻踩进生产坑；改为：顺手默认即安全最佳实践: 想写错反而需要刻意绕道覆盖。 参考基准：默认引导正确路径。",
+        "check": "自检设计取舍：避免「默认参数易漏超时与重试: 新手照搬示例立刻踩进生产坑」，优先达成「顺手默认即安全最佳实践: 想写错反而需要刻意绕道覆盖」。",
+        "metric": "默认引导正确路径",
+        "contrast": {
+          "avoid": "默认参数易漏超时与重试: 新手照搬示例立刻踩进生产坑",
+          "prefer": "顺手默认即安全最佳实践: 想写错反而需要刻意绕道覆盖"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Pit of success",
+          "Safe default",
+          "API design",
+          "Defaults omit timeouts and retries: Copy-paste snippets fail in prod"
+        ],
+        "directive": "Shape this SDK around a pit of success: ship safe retries, timeouts, and idempotency enabled by default. Avoid: Defaults omit timeouts and retries: Copy-paste snippets fail in prod. Prefer: Default path is best practice: Misuse requires explicit override. Target benchmark: Default guides right way.",
+        "check": "Review tradeoffs: confirm \"Defaults omit timeouts and retries: Copy-paste snippets fail in prod\" is avoided in favor of \"Default path is best practice: Misuse requires explicit override\".",
+        "metric": "Default guides right way",
+        "contrast": {
+          "avoid": "Defaults omit timeouts and retries: Copy-paste snippets fail in prod",
+          "prefer": "Default path is best practice: Misuse requires explicit override"
+        }
+      }
+    },
+    {
+      "id": 290,
+      "slug": "escape-hatch",
+      "en": "Escape hatch",
+      "zh": "逃生舱口 / 高阶直通车",
+      "domain": "product-docs",
+      "kind": "pattern",
+      "summary": "在保持默认界面极简好用的同时，为专业用户留出直达底层代码、原始 JSON 或自定义配置的高级入口，避免卡死上限。",
+      "promptExample": "给可视化工作流编辑器留一个 escape hatch：新手拖拉拽就能用，高手点击可一键切到原始 YAML/代码精细微调。",
+      "mentions": 1,
+      "authors": [
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+      "tags": [
+        "逃生舱口",
+        "高阶直通",
+        "可扩展"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "escape-hatch",
+        "beforeTitle": "封死在可视化面板无法定制",
+        "afterTitle": "极简界面旁保留原始代码入口",
+        "beforeDetail": "高级需求卡在能力边界干瞪眼",
+        "afterDetail": "新手易上手且高手不封顶",
+        "metric": "兼顾极简与自由"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逃生舱口",
+          "高阶直通",
+          "可扩展",
+          "封死在可视化面板无法定制: 高级需求卡在能力边界干瞪眼",
+          "逃生舱口 / 高阶直通车"
+        ],
+        "directive": "给可视化工作流编辑器留一个 escape hatch：新手拖拉拽就能用，高手点击可一键切到原始 YAML/代码精细微调。 避免：封死在可视化面板无法定制: 高级需求卡在能力边界干瞪眼；改为：极简界面旁保留原始代码入口: 新手易上手且高手不封顶。 参考基准：兼顾极简与自由。",
+        "check": "对照 diff 确认已消除「封死在可视化面板无法定制: 高级需求卡在能力边界干瞪眼」，并落地「极简界面旁保留原始代码入口: 新手易上手且高手不封顶」。",
+        "metric": "兼顾极简与自由",
+        "contrast": {
+          "avoid": "封死在可视化面板无法定制: 高级需求卡在能力边界干瞪眼",
+          "prefer": "极简界面旁保留原始代码入口: 新手易上手且高手不封顶"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Escape hatch",
+          "Power users",
+          "Flexibility",
+          "Locked inside rigid visual panel: Power workflows hit a hard ceiling"
+        ],
+        "directive": "Give the visual flow builder an escape hatch so experts can drop directly into raw YAML for fine-grained edits. Avoid: Locked inside rigid visual panel: Power workflows hit a hard ceiling. Prefer: Clean UI + raw code doorway: Easy start without capping pros. Target benchmark: Simple yet open.",
+        "check": "Check the diff removes \"Locked inside rigid visual panel: Power workflows hit a hard ceiling\" and implements \"Clean UI + raw code doorway: Easy start without capping pros\".",
+        "metric": "Simple yet open",
+        "contrast": {
+          "avoid": "Locked inside rigid visual panel: Power workflows hit a hard ceiling",
+          "prefer": "Clean UI + raw code doorway: Easy start without capping pros"
+        }
+      }
+    },
+    {
+      "id": 291,
+      "slug": "low-floor-high-ceiling",
+      "en": "Low floor, high ceiling",
+      "zh": "低门槛、高上限",
+      "domain": "product-docs",
+      "kind": "principle",
+      "summary": "顶级创作工具与产品的黄金特质：小白 3 分钟就能做出像样作品（低门槛），大师用它也能雕琢出专业级复杂成品（高上限）。",
+      "promptExample": "按 low floor, high ceiling 评估产品设计：首屏一键模板 1 分钟出图，展开高级面板又能精细控制每个参数。",
+      "mentions": 1,
+      "authors": [
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+      "tags": [
+        "低门槛高上限",
+        "工具设计",
+        "成长曲线"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "low-floor-high-ceiling",
+        "steps": [
+          "3 分钟出作品",
+          "渐进解锁参数",
+          "专业级复杂成品"
+        ],
+        "metric": "小白与大师通吃",
+        "shape": "pyramid"
+      },
+      "agentSpec": {
+        "triggers": [
+          "低门槛高上限",
+          "工具设计",
+          "成长曲线",
+          "低门槛、高上限",
+          "Low floor, high ceiling"
+        ],
+        "directive": "按 low floor, high ceiling 评估产品设计：首屏一键模板 1 分钟出图，展开高级面板又能精细控制每个参数。 参考基准：小白与大师通吃。",
+        "check": "复盘最终方案，指出至少一处体现 Low floor, high ceiling 的具体取舍或可观测证据。",
+        "metric": "小白与大师通吃"
+      },
+      "enSpec": {
+        "triggers": [
+          "Low floor",
+          "High ceiling",
+          "Tool design",
+          "Low floor, high ceiling"
+        ],
+        "directive": "Evaluate the editor for low floor, high ceiling: one-click templates upfront, fine-grained controls when expanded. Target benchmark: Welcomes pros & novices.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Low floor, high ceiling.",
+        "metric": "Welcomes pros & novices"
+      }
+    },
+    {
+      "id": 292,
+      "slug": "paper-cuts",
+      "en": "Paper cuts",
+      "zh": "微小割手感 / 体验毛刺",
+      "domain": "product-docs",
+      "kind": "verification",
+      "summary": "单个看微不足道但天天遇到极其烦人的小瑕疵（如弹窗挡住输入框、复制不给提示、刷新丢滚动位置），清光它们最能赢口碑。",
+      "promptExample": "组织一次 paper cuts 专项大扫除：排查焦点丢失、重复弹窗、长文本截断与缺少成功提示等高频小毛刺。",
+      "mentions": 1,
+      "authors": [
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+      "tags": [
+        "微小割手感",
+        "体验毛刺",
+        "打磨清单"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "paper-cuts",
+        "beforeTitle": "12 处零碎弹窗遮挡与丢失焦点",
+        "afterTitle": "逐条清扫毛刺手感顺滑统一",
+        "beforeDetail": "单个无害但天天遇到极其磨人",
+        "afterDetail": "清光小瑕疵最能赢得真实口碑",
+        "metric": "零碎痛点专项清零"
+      },
+      "agentSpec": {
+        "triggers": [
+          "微小割手感",
+          "体验毛刺",
+          "打磨清单",
+          "12 处零碎弹窗遮挡与丢失焦点: 单个无害但天天遇到极其磨人",
+          "微小割手感 / 体验毛刺"
+        ],
+        "directive": "组织一次 paper cuts 专项大扫除：排查焦点丢失、重复弹窗、长文本截断与缺少成功提示等高频小毛刺。 避免：12 处零碎弹窗遮挡与丢失焦点: 单个无害但天天遇到极其磨人；改为：逐条清扫毛刺手感顺滑统一: 清光小瑕疵最能赢得真实口碑。 参考基准：零碎痛点专项清零。",
+        "check": "构造反例验证检查会拦住「12 处零碎弹窗遮挡与丢失焦点: 单个无害但天天遇到极其磨人」，且正常路径满足「逐条清扫毛刺手感顺滑统一: 清光小瑕疵最能赢得真实口碑」。",
+        "metric": "零碎痛点专项清零",
+        "contrast": {
+          "avoid": "12 处零碎弹窗遮挡与丢失焦点: 单个无害但天天遇到极其磨人",
+          "prefer": "逐条清扫毛刺手感顺滑统一: 清光小瑕疵最能赢得真实口碑"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Paper cuts",
+          "Daily friction",
+          "Polish",
+          "12 tiny focus & popup bugs: Harmless alone, grating every day"
+        ],
+        "directive": "Run a paper cuts sprint to eliminate lost focus, missing confirmations, awkward truncations, and flaky modals. Avoid: 12 tiny focus & popup bugs: Harmless alone, grating every day. Prefer: Zero nagging daily rough edges: Fixing small cuts earns real love. Target benchmark: Polish sprint sweep.",
+        "check": "Prove the check rejects \"12 tiny focus & popup bugs: Harmless alone, grating every day\" and passes on \"Zero nagging daily rough edges: Fixing small cuts earns real love\".",
+        "metric": "Polish sprint sweep",
+        "contrast": {
+          "avoid": "12 tiny focus & popup bugs: Harmless alone, grating every day",
+          "prefer": "Zero nagging daily rough edges: Fixing small cuts earns real love"
+        }
+      }
+    },
+    {
+      "id": 293,
+      "slug": "friction-log",
+      "en": "Friction log",
+      "zh": "摩擦日志",
+      "domain": "product-docs",
+      "kind": "verification",
+      "summary": "像全新小白一样从零跑完核心流程，逐条忠实记录每一个犹豫、卡顿、看不懂文案或意外报错的瞬间，是最高效的体验体检法。",
+      "promptExample": "请以首次使用的真实用户视角模拟走查全流程并输出一份 friction log，标出每处让人停顿疑惑的细节与修改建议。",
+      "mentions": 1,
+      "authors": [
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+      "tags": [
+        "摩擦日志",
+        "走查体检",
+        "新手视角"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "friction-log",
+        "stages": [
+          "零基础启动",
+          "记录犹豫卡点",
+          "定位并修平"
+        ],
+        "goodLabel": "真实还原每处卡顿",
+        "badLabel": "靠团队熟手脑补顺畅",
+        "metric": "最高效体验体检"
+      },
+      "agentSpec": {
+        "triggers": [
+          "摩擦日志",
+          "走查体检",
+          "新手视角",
+          "靠团队熟手脑补顺畅",
+          "Friction log"
+        ],
+        "directive": "请以首次使用的真实用户视角模拟走查全流程并输出一份 friction log，标出每处让人停顿疑惑的细节与修改建议。 避免：靠团队熟手脑补顺畅；改为：真实还原每处卡顿。 参考基准：最高效体验体检。",
+        "check": "构造反例验证检查会拦住「靠团队熟手脑补顺畅」，且正常路径满足「真实还原每处卡顿」。",
+        "metric": "最高效体验体检",
+        "contrast": {
+          "avoid": "靠团队熟手脑补顺畅",
+          "prefer": "真实还原每处卡顿"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Friction log",
+          "UX audit",
+          "Fresh eyes",
+          "Blind insider guesses"
+        ],
+        "directive": "Run the onboarding flow as a first-time user and write a friction log flagging every pause or unclear label. Avoid: Blind insider guesses. Prefer: Catches real stumbles. Target benchmark: Fastest UX checkup.",
+        "check": "Prove the check rejects \"Blind insider guesses\" and passes on \"Catches real stumbles\".",
+        "metric": "Fastest UX checkup",
+        "contrast": {
+          "avoid": "Blind insider guesses",
+          "prefer": "Catches real stumbles"
+        }
+      }
+    },
+    {
+      "id": 294,
+      "slug": "time-to-value-aha-moment",
+      "en": "Time to value (Aha moment)",
+      "zh": "首次价值到达时间",
+      "domain": "product-docs",
+      "kind": "principle",
+      "summary": "新用户从注册到第一次亲身感受到产品核心神奇价值（Aha Moment）所花的时间，越短留存转化越高。",
+      "promptExample": "砍掉注册后的 5 步调查问卷，全力压缩 time to value，让用户进入 30 秒内就用示例数据跑出第一个惊艳结果。",
+      "mentions": 1,
+      "authors": [
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+      "tags": [
+        "首次价值",
+        "Aha 时刻",
+        "留存激活"
+      ],
+      "demo": {
+        "engine": "narrative-funnel",
+        "variant": "time-to-value",
+        "steps": [
+          "去掉冗长问卷",
+          "内置示例数据",
+          "30 秒跑出高光"
+        ],
+        "metric": "极限压缩价值到达",
+        "shape": "curve"
+      },
+      "agentSpec": {
+        "triggers": [
+          "首次价值",
+          "Aha 时刻",
+          "留存激活",
+          "首次价值到达时间",
+          "Time to value (Aha moment)"
+        ],
+        "directive": "砍掉注册后的 5 步调查问卷，全力压缩 time to value，让用户进入 30 秒内就用示例数据跑出第一个惊艳结果。 参考基准：极限压缩价值到达。",
+        "check": "复盘最终方案，指出至少一处体现 Time to value (Aha moment) 的具体取舍或可观测证据。",
+        "metric": "极限压缩价值到达"
+      },
+      "enSpec": {
+        "triggers": [
+          "Time to value",
+          "Aha moment",
+          "Activation",
+          "Time to value (Aha moment)"
+        ],
+        "directive": "Cut the 5-step survey to shrink time to value so users hit a real interactive result in under 30 seconds. Target benchmark: Compress path to Aha.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Time to value (Aha moment).",
+        "metric": "Compress path to Aha"
+      }
+    },
+    {
+      "id": 295,
+      "slug": "microcopy-and-verb-first-labels",
+      "en": "Microcopy & verb-first labels",
+      "zh": "微文案与动词前置标签",
+      "domain": "product-docs",
+      "kind": "principle",
+      "summary": "按钮、空状态、报错与提示里的只言片语决定清晰度；按钮文案用「动词+宾语」（如「导出 PDF」）永远比含糊的「确定/好的」强十倍。",
+      "promptExample": "全站审计 microcopy：把所有模糊的「确定/提交/取消」改成明确的 verb-first labels（如「保存草稿」「放弃更改」）。",
+      "mentions": 2,
+      "authors": [
+        "@chris_bgp",
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "微文案",
+        "动词前置",
+        "按钮清晰"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "microcopy-verbs",
+        "beforeTitle": "含糊按钮“确定 / 好的”",
+        "afterTitle": "动词+宾语“导出 PDF”",
+        "beforeDetail": "用户不确定点完会发生什么",
+        "afterDetail": "一眼明确动作对象与预期结果",
+        "metric": "动词前置零歧义"
+      },
+      "agentSpec": {
+        "triggers": [
+          "微文案",
+          "动词前置",
+          "按钮清晰",
+          "含糊按钮“确定 / 好的”: 用户不确定点完会发生什么",
+          "微文案与动词前置标签"
+        ],
+        "directive": "全站审计 microcopy：把所有模糊的「确定/提交/取消」改成明确的 verb-first labels（如「保存草稿」「放弃更改」）。 避免：含糊按钮“确定 / 好的”: 用户不确定点完会发生什么；改为：动词+宾语“导出 PDF”: 一眼明确动作对象与预期结果。 参考基准：动词前置零歧义。",
+        "check": "自检设计取舍：避免「含糊按钮“确定 / 好的”: 用户不确定点完会发生什么」，优先达成「动词+宾语“导出 PDF”: 一眼明确动作对象与预期结果」。",
+        "metric": "动词前置零歧义",
+        "contrast": {
+          "avoid": "含糊按钮“确定 / 好的”: 用户不确定点完会发生什么",
+          "prefer": "动词+宾语“导出 PDF”: 一眼明确动作对象与预期结果"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Microcopy",
+          "Verb-first",
+          "Clear CTA",
+          "Vague button \"OK / Confirm\": Unclear what clicking will trigger",
+          "Microcopy & verb-first labels"
+        ],
+        "directive": "Audit microcopy across dialogs and replace vague OK/Submit buttons with verb-first labels like Save draft or Discard. Avoid: Vague button \"OK / Confirm\": Unclear what clicking will trigger. Prefer: Verb + noun \"Export PDF\": Exact action and outcome stated. Target benchmark: Verb-first clarity.",
+        "check": "Review tradeoffs: confirm \"Vague button \"OK / Confirm\": Unclear what clicking will trigger\" is avoided in favor of \"Verb + noun \"Export PDF\": Exact action and outcome stated\".",
+        "metric": "Verb-first clarity",
+        "contrast": {
+          "avoid": "Vague button \"OK / Confirm\": Unclear what clicking will trigger",
+          "prefer": "Verb + noun \"Export PDF\": Exact action and outcome stated"
+        }
+      }
+    },
+    {
+      "id": 296,
+      "slug": "sensible-defaults",
+      "en": "Sensible defaults",
+      "zh": "体贴的默认配置",
+      "domain": "product-docs",
+      "kind": "principle",
+      "summary": "90% 的用户不会去改默认设置；把最安全、最常用、最省心的选项预先配好，让用户开箱即用无需研究参数表。",
+      "promptExample": "给这套配置页设定 sensible defaults：自动识别用户时区、语言与常用视图，不填任何高级选项也能直接跑出高质量结果。",
+      "mentions": 2,
+      "authors": [
+        "@chris_bgp",
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "默认配置",
+        "开箱即用",
+        "减负设计"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "sensible-defaults",
+        "beforeTitle": "先弹 24 个开关让用户手调",
+        "afterTitle": "预配最安全常用默认直接可用",
+        "beforeDetail": "90% 用户根本不会去研究参数",
+        "afterDetail": "零配置跑出高质量首版结果",
+        "metric": "开箱即享最佳默认"
+      },
+      "agentSpec": {
+        "triggers": [
+          "默认配置",
+          "开箱即用",
+          "减负设计",
+          "先弹 24 个开关让用户手调: 90% 用户根本不会去研究参数",
+          "体贴的默认配置"
+        ],
+        "directive": "给这套配置页设定 sensible defaults：自动识别用户时区、语言与常用视图，不填任何高级选项也能直接跑出高质量结果。 避免：先弹 24 个开关让用户手调: 90% 用户根本不会去研究参数；改为：预配最安全常用默认直接可用: 零配置跑出高质量首版结果。 参考基准：开箱即享最佳默认。",
+        "check": "自检设计取舍：避免「先弹 24 个开关让用户手调: 90% 用户根本不会去研究参数」，优先达成「预配最安全常用默认直接可用: 零配置跑出高质量首版结果」。",
+        "metric": "开箱即享最佳默认",
+        "contrast": {
+          "avoid": "先弹 24 个开关让用户手调: 90% 用户根本不会去研究参数",
+          "prefer": "预配最安全常用默认直接可用: 零配置跑出高质量首版结果"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Defaults",
+          "Out of box",
+          "Less setup",
+          "24 switches before first run: Most users never study config flags",
+          "Sensible defaults"
+        ],
+        "directive": "Set sensible defaults for timezone, locale, and layout so zero configuration still produces great results. Avoid: 24 switches before first run: Most users never study config flags. Prefer: Safe presets ready immediately: Strong output with zero tuning. Target benchmark: Ready out of box.",
+        "check": "Review tradeoffs: confirm \"24 switches before first run: Most users never study config flags\" is avoided in favor of \"Safe presets ready immediately: Strong output with zero tuning\".",
+        "metric": "Ready out of box",
+        "contrast": {
+          "avoid": "24 switches before first run: Most users never study config flags",
+          "prefer": "Safe presets ready immediately: Strong output with zero tuning"
+        }
+      }
+    },
+    {
+      "id": 297,
+      "slug": "dogfooding",
+      "en": "Dogfooding",
+      "zh": "内部自用打磨（吃自己的狗粮）",
+      "domain": "product-docs",
+      "kind": "verification",
+      "summary": "团队在日常真实工作里高频重度使用自己做的产品，第一时间亲身痛感所有性能卡顿与体验毛刺并快速修复。",
+      "promptExample": "上线前先按 dogfooding 流程用真实高强度业务场景跑满三天，把自用过程中暴露的所有别扭交互一次性修平。",
+      "mentions": 1,
+      "authors": [
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+      "tags": [
+        "内部自用",
+        "吃狗粮",
+        "实战打磨"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "dogfooding",
+        "stages": [
+          "高频真实场景",
+          "亲身痛感毛刺",
+          "当日迭代修复"
+        ],
+        "goodLabel": "上线前暴露真别扭",
+        "badLabel": "只跑 Demo 演示路径",
+        "metric": "实战驱动体验打磨"
+      },
+      "agentSpec": {
+        "triggers": [
+          "内部自用",
+          "吃狗粮",
+          "实战打磨",
+          "只跑 Demo 演示路径",
+          "内部自用打磨（吃自己的狗粮）"
+        ],
+        "directive": "上线前先按 dogfooding 流程用真实高强度业务场景跑满三天，把自用过程中暴露的所有别扭交互一次性修平。 避免：只跑 Demo 演示路径；改为：上线前暴露真别扭。 参考基准：实战驱动体验打磨。",
+        "check": "构造反例验证检查会拦住「只跑 Demo 演示路径」，且正常路径满足「上线前暴露真别扭」。",
+        "metric": "实战驱动体验打磨",
+        "contrast": {
+          "avoid": "只跑 Demo 演示路径",
+          "prefer": "上线前暴露真别扭"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Dogfooding",
+          "Real usage",
+          "QA loop",
+          "Happy-path demo only"
+        ],
+        "directive": "Dogfood the release on live internal workflows for three days before launch and fix every rough edge exposed. Avoid: Happy-path demo only. Prefer: Exposes true friction. Target benchmark: Battle-tested craft.",
+        "check": "Prove the check rejects \"Happy-path demo only\" and passes on \"Exposes true friction\".",
+        "metric": "Battle-tested craft",
+        "contrast": {
+          "avoid": "Happy-path demo only",
+          "prefer": "Exposes true friction"
+        }
+      }
+    }
+  ]
+}

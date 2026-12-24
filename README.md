@@ -61,6 +61,40 @@ openwords/
         └── *.tsx             # 顶栏、双维筛选、卡片、详情弹窗与贡献构造器
 ```
 
+## 让 AI Agent 自动使用 OpenWords
+
+OpenWords 提供零后端的跨平台插件包、离线 CLI/MCP 检索器与分级 `llms.txt` 分片：
+
+### 1. 安装跨平台 Skill 插件
+
+```bash
+npx skills add JackEngineer/openwords
+```
+
+包含 3 个技能：
+- `openwords`（自动触发）：在写界面、游戏手感、系统架构、测试、Agent 链路与内容文档前，先通过离线脚本 `search` / `recipe` 精准匹配并拉取 2–4 个高杠杆机制词。
+- `/openwords-reframe`（显式调用）：用排名术语与跨邻域同构借词重塑模糊想法。
+- `/openwords-audit`（显式调用）：拉取目标领域 `verification` 与 `principle` 清单审查代码、界面或文稿。
+
+### 2. 离线 CLI 与 stdio MCP Server
+
+```bash
+node skills/openwords/scripts/openwords.mjs search "submenu closes when moving cursor diagonally"
+node skills/openwords/scripts/openwords.mjs retrieve "safe-triangle,hover-intent"
+node skills/openwords/scripts/openwords.mjs recipe "platformer jump feel"
+node skills/openwords/scripts/openwords.mjs audit software-engineering
+node skills/openwords/scripts/openwords.mjs --mcp
+```
+
+多宿主插件清单位于根目录 `plugin.json` 与 `mcp_config.json`。
+
+### 3. 分级静态索引（网页抓取与 Context7）
+
+- `/llms.txt`：轻量领域意图路由索引（< 8 KB）
+- `/llms/<domain>.md` 与 `/llms/en/<domain>.md`：11 大领域中英纯净 Markdown 分片（均 < 25 KB）
+- `/api/domains/<domain>.json` 与 `/api/recipes.json`：含 `agentSpec` 的结构化 JSON 分片
+- `/llms-full.txt` 与 `/terms.json`：完整离线全量备份
+
 ## 3 分钟贡献新词
 
 1. 点击网页右上角「贡献词条」，填写术语并选择动画引擎，实时预览效果与 JSON 结构。

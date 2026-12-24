@@ -50,6 +50,9 @@ export function Footer({ locale }: FooterProps) {
           <a href="./llms.txt" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink-primary)]">
             llms.txt
           </a>
+          <a href="./llms-full.txt" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink-primary)]">
+            llms-full.txt
+          </a>
           <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--ink-primary)]">
             GitHub
           </a>

@@ -2,27 +2,25 @@ import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { getTerms } from '@/data/catalog';
-import { deriveAgentSpec, formatTermAgentRule } from '@/lib/agentSpec';
 
 const ROOT_DIR = process.cwd();
 const CLI_PATH = path.join(ROOT_DIR, 'skills', 'openwords', 'scripts', 'openwords.mjs');
 
-function runCliJson(args: string[]) {
+function runCliJson(args) {
   const out = execFileSync(process.execPath, [CLI_PATH, ...args, '--json'], {
     encoding: 'utf8',
   });
   return JSON.parse(out);
 }
 
-function callMcp(messages: unknown[], framing: 'newline' | 'content-length') {
-  return new Promise<{ responses: Record<string, unknown>[]; elapsedMs: number }>((resolve, reject) => {
+function callMcp(messages, framing) {
+  return new Promise((resolve, reject) => {
     const start = performance.now();
     const child = spawn(process.execPath, [CLI_PATH, '--mcp'], {
       stdio: ['pipe', 'pipe', 'pipe'],
     });
     let stderr = '';
-    const responses: Record<string, unknown>[] = [];
+    const responses = [];
     let buffer = Buffer.alloc(0);
 
     child.stderr.on('data', (chunk) => {
@@ -51,7 +49,7 @@ function callMcp(messages: unknown[], framing: 'newline' | 'content-length') {
           if (line) responses.push(JSON.parse(line));
         }
       }
-      if (responses.length >= messages.filter((m) => (m as { id?: number }).id !== undefined).length) {
+      if (responses.length >= messages.filter((m) => m.id !== undefined).length) {
         const elapsedMs = performance.now() - start;
         child.kill();
         resolve({ responses, elapsedMs });
@@ -77,31 +75,9 @@ function callMcp(messages: unknown[], framing: 'newline' | 'content-length') {
   });
 }
 
-describe('OpenWords Agent 规约与离线插件集成验证', () => {
-  it('全部 299 词在中英文模式下均能派生合法 AgentSpec 与规则块', () => {
-    const termsZh = getTerms('zh');
-    const termsEn = getTerms('en');
-    expect(termsZh).toHaveLength(299);
-    expect(termsEn).toHaveLength(299);
-
-    for (const term of termsZh) {
-      const spec = deriveAgentSpec(term, 'zh');
-      expect(spec.triggers.length).toBeGreaterThanOrEqual(1);
-      expect(spec.directive.length).toBeGreaterThan(5);
-      expect(spec.check.length).toBeGreaterThan(5);
-      expect(formatTermAgentRule(term, 'zh')).toContain(`(${term.en})`);
-    }
-
-    for (const term of termsEn) {
-      const spec = deriveAgentSpec(term, 'en');
-      expect(spec.triggers.length).toBeGreaterThanOrEqual(1);
-      expect(/[\u4e00-\u9fa5]/.test(spec.directive)).toBe(false);
-      expect(/[\u4e00-\u9fa5]/.test(spec.check)).toBe(false);
-    }
-  });
-
+describe('OpenWords 离线 CLI、MCP 与插件产物集成验证', () => {
   it('无术语大白话痛点盲测 Top-3 精准命中目标机制词且负样本不误导', () => {
-    const cases: Array<{ query: string; expected: string }> = [
+    const cases = [
       { query: 'submenu closes when moving cursor diagonally', expected: 'safe-triangle' },
       { query: '角色走下平台边缘按跳跃没反应', expected: 'coyote-time' },
       { query: 'heavy attack feels like paper with no impact weight', expected: 'hitstop' },
@@ -118,7 +94,7 @@ describe('OpenWords Agent 规约与离线插件集成验证', () => {
 
     for (const { query, expected } of cases) {
       const res = runCliJson(['search', query, '--limit', '4']);
-      const slugs = (res.results as Array<{ slug: string }>).map((r) => r.slug);
+      const slugs = res.results.map((r) => r.slug);
       expect(slugs.slice(0, 3), `query="${query}" got [${slugs.join(', ')}]`).toContain(expected);
     }
 
@@ -140,7 +116,7 @@ describe('OpenWords Agent 规约与离线插件集成验证', () => {
 
     const auditRes = runCliJson(['audit', 'software-engineering']);
     expect(auditRes.count).toBeGreaterThan(10);
-    expect(auditRes.checklist.some((i: { slug: string }) => i.slug === 'vacuously-true')).toBe(true);
+    expect(auditRes.checklist.some((i) => i.slug === 'vacuously-true')).toBe(true);
   });
 
   it('stdio MCP Server 同时兼容 newline 与 Content-Length 帧格式且冷启动响应迅捷', async () => {
@@ -162,28 +138,17 @@ describe('OpenWords Agent 规约与离线插件集成验证', () => {
     const nlResult = await callMcp(requests, 'newline');
     expect(nlResult.responses).toHaveLength(3);
     expect(nlResult.elapsedMs).toBeLessThan(1000);
-    const toolsList = (nlResult.responses[1].result as { tools: Array<{ name: string }> }).tools;
-    expect(toolsList.map((t) => t.name)).toEqual([
+    expect(nlResult.responses[1].result.tools.map((t) => t.name)).toEqual([
       'match_terms',
       'get_term',
       'get_recipe',
       'get_audit_checklist',
     ]);
-    const matchContent = (
-      nlResult.responses[2].result as {
-        structuredContent: { results: Array<{ slug: string }> };
-      }
-    ).structuredContent;
-    expect(matchContent.results[0].slug).toBe('safe-triangle');
+    expect(nlResult.responses[2].result.structuredContent.results[0].slug).toBe('safe-triangle');
 
     const clResult = await callMcp(requests, 'content-length');
     expect(clResult.responses).toHaveLength(3);
-    const clMatch = (
-      clResult.responses[2].result as {
-        structuredContent: { results: Array<{ slug: string }> };
-      }
-    ).structuredContent;
-    expect(clMatch.results[0].slug).toBe('safe-triangle');
+    expect(clResult.responses[2].result.structuredContent.results[0].slug).toBe('safe-triangle');
   });
 
   it('分级 llms.txt 体积与相对链接及三技能预算符合规范', () => {

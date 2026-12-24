@@ -103,8 +103,33 @@ _No response_
     expect(out.meta.usedLlm).toBe(false);
     expect(out.termZh.demo.shape).toBe('orbit');
     expect(out.termZh.demo.variant).toBe('second-brain');
+    expect(out.termEn.demo.shape).toBe('orbit');
+    expect(out.termEn.demo.nodes).toHaveLength(out.termZh.demo.nodes.length);
     expect(hasCjkDeep(out.termEn)).toBe(false);
     expect(out.prompts).toHaveLength(5);
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('issue-to-term.mjs 对齐 3 节点 lens 组合引擎英文结构', () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ow-lens-'));
+    const issuePath = path.join(tmpDir, 'issue.json');
+    fs.writeFileSync(
+      issuePath,
+      JSON.stringify({
+        number: 1001,
+        body: `### 英文术语\n\nRegret lens test\n\n### 中文译名\n\n遗憾透镜\n\n### 所属领域\n\n思维模型与决策框架 (mental-models)\n\n### 概念类型\n\n法则、心理与叙事 (principle)\n\n### 通俗解释\n\n测试 3 节点透镜结构对齐。\n\n### AI 提问用法示例\n\n测试示例。\n\n### 通过网页贡献构造器生成的 JSON（可选）\n\n\`\`\`json\n{"demo":{"engine":"mental-model","variant":"test","shape":"lens","nodes":["噪音","视角","遗憾"],"formula":"min(遗憾)","metric":"剥离噪音"}}\n\`\`\`\n`,
+      }),
+      'utf8',
+    );
+    const stdout = execFileSync(
+      process.execPath,
+      ['scripts/issue-to-term.mjs', '--issue-file', issuePath, '--dry-run'],
+      { encoding: 'utf8', env: { ...process.env, OPENAI_API_KEY: '' } },
+    );
+    const out = JSON.parse(stdout);
+    expect(out.termEn.demo.shape).toBe('lens');
+    expect(out.termEn.demo.nodes).toHaveLength(3);
+    expect(hasCjkDeep(out.termEn)).toBe(false);
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 

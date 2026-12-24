@@ -189,12 +189,59 @@ export function buildFallbackPrompts(en, zh, maxPromptNum) {
   }));
 }
 
-export function buildFallbackEnEntry(en, domain, kind, engine, slug, zh) {
+export function alignEnDemo(demoZh, slug, en) {
+  if (!demoZh || typeof demoZh !== 'object') {
+    return buildDefaultDemo('mental-model', slug, en, en, true);
+  }
+  const safeWord = String(en || 'Core').split(/\s+/)[0].slice(0, 10) || 'Core';
+  if (demoZh.engine === 'bias-lens') {
+    const cuePool = ['Claim', 'Counter', 'Base rate', 'Context'];
+    const count = Math.max(2, Math.min(4, Array.isArray(demoZh.cues) ? demoZh.cues.length : 3));
+    return {
+      engine: 'bias-lens',
+      variant: slug,
+      pattern: demoZh.pattern ?? 'distortion',
+      claimLabel: 'Biased leap',
+      rebutLabel: 'Evidence check',
+      cues: cuePool.slice(0, count),
+      metric: 'Bias guard',
+    };
+  }
+  if (demoZh.engine === 'cmf-material') {
+    const labelPool = ['Grain', 'Edge', 'Sheen', 'Tone'];
+    const count = Math.max(2, Math.min(4, Array.isArray(demoZh.labels) ? demoZh.labels.length : 3));
+    return {
+      engine: 'cmf-material',
+      variant: slug,
+      category: demoZh.category ?? 'metal',
+      labels: labelPool.slice(0, count),
+      palette: Array.isArray(demoZh.palette) && demoZh.palette.length === 2
+        ? demoZh.palette
+        : ['#CBD5E1', '#475569'],
+      finishSpec: String(demoZh.finishSpec ?? 'Ra 0.4μm').replace(/[\u4e00-\u9fa5]+/g, 'Spec'),
+      metric: 'Surface finish',
+    };
+  }
+  const nodePool = ['Premise', safeWord, 'Check', 'Outcome', 'Loop'];
+  const count = Math.max(2, Math.min(5, Array.isArray(demoZh.nodes) ? demoZh.nodes.length : 4));
+  return {
+    engine: 'mental-model',
+    variant: slug,
+    shape: demoZh.shape ?? 'tree',
+    nodes: nodePool.slice(0, count),
+    formula: 'Input -> Check -> Output',
+    metric: 'Structured view',
+  };
+}
+
+export function buildFallbackEnEntry(en, domain, kind, engine, slug, zh, demoZh = null) {
   return {
     summary: `Core mechanism and practical usage of ${en}.`,
     promptExample: `Apply ${en} to analyze this problem and recommend concrete next steps.`,
     tags: [domain, kind],
-    demo: buildDefaultDemo(engine, slug, zh, en, true),
+    demo: demoZh
+      ? alignEnDemo(demoZh, slug, en)
+      : buildDefaultDemo(engine, slug, zh, en, true),
   };
 }
 

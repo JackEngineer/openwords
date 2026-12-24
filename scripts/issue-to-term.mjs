@@ -148,7 +148,15 @@ async function main() {
 
   const fallbackTagsZh = parsed.tags.length > 0 ? parsed.tags : [parsed.zh.slice(0, 6) || '新词条'];
   let tagsZh = fallbackTagsZh;
-  let termEn = buildFallbackEnEntry(parsed.en, parsed.domain, parsed.kind, preferredEngine, slug, parsed.zh);
+  let termEn = buildFallbackEnEntry(
+    parsed.en,
+    parsed.domain,
+    parsed.kind,
+    preferredEngine,
+    slug,
+    parsed.zh,
+    demoZh,
+  );
   let prompts = buildFallbackPrompts(parsed.en, parsed.zh, maxPromptNum);
   let usedLlm = false;
 

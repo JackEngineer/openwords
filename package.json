@@ -21,7 +21,8 @@
     "draft:issue": "node scripts/issue-to-term.mjs",
     "validate": "tsx scripts/validate-data.mjs",
     "audit:demos": "tsx scripts/audit-demos.mjs --strict",
-    "generate:llms": "node scripts/generate-llms.mjs"
+    "generate:llms": "tsx scripts/generate-llms.mjs && tsx scripts/build-agent-plugin.mjs",
+    "build:plugin": "tsx scripts/build-agent-plugin.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

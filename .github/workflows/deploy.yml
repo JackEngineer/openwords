@@ -27,6 +27,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm validate
       - run: pnpm generate:llms
+      - run: pnpm validate --check-public
       - run: pnpm build
       - uses: actions/configure-pages@v5
         with:

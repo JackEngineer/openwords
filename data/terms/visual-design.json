@@ -357,9 +357,10 @@
     "kind": "visual-style",
     "summary": "强调形式追随功能，运用圆/方/三角基础几何形与红黄蓝黑原色块构建极简而有力的视觉辨识度。",
     "promptExample": "图标和插画区块采用 Bauhaus 视觉语言：纯几何色块、清晰功能分区与克制的红蓝黄点缀色。",
-    "mentions": 1,
+    "mentions": 2,
     "authors": [
-      "@_saranshbarua"
+      "@_saranshbarua",
+      "@VaneAILab"
     ],
     "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
     "tags": [
@@ -997,6 +998,282 @@
       "palette": [
         "#334155",
         "#9A3412"
+      ]
+    }
+  },
+  {
+    "id": 450,
+    "slug": "data-ink-ratio",
+    "en": "Data-ink ratio",
+    "zh": "数据墨水比",
+    "domain": "visual-design",
+    "kind": "principle",
+    "summary": "信息图表宗师 Edward Tufte 核心准则：画面里真正用来表达数据的像素/墨水占总墨水的比例越高越好，坚决删掉多余边框、粗网格与装饰底纹。",
+    "promptExample": "按 data-ink ratio 原则重构这张仪表盘折线图：去掉外边框、厚重背景色和多余水平网格线，把所有视觉权重留给数据趋势与关键标注。",
+    "mentions": 1,
+    "authors": [
+      "@VaneAILab"
+    ],
+    "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+    "tags": [
+      "数据墨水比",
+      "图表极简",
+      "信息密度"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "data-ink-ratio",
+      "labels": [
+        "去外边框",
+        "减网格线",
+        "突出数据"
+      ],
+      "metric": "有效墨水占比最大化",
+      "palette": [
+        "#0f172a",
+        "#0d9488"
+      ]
+    }
+  },
+  {
+    "id": 451,
+    "slug": "chartjunk",
+    "en": "Chartjunk",
+    "zh": "图表垃圾",
+    "domain": "visual-design",
+    "kind": "principle",
+    "summary": "数据可视化中一切无助于理解数据甚至误导读数的花哨装饰（如伪 3D 立体柱状图、渐变荧光阴影、密密麻麻的斑马网格与冗余图例）。",
+    "promptExample": "彻底清理这个 BI 报表里的 chartjunk：禁用 3D 透视和炫彩渐变，改用克制的单色灰阶加 1 个高亮强调色突出异常拐点。",
+    "mentions": 1,
+    "authors": [
+      "@VaneAILab"
+    ],
+    "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+    "tags": [
+      "图表垃圾",
+      "可视化除噪",
+      "避免误导"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "chartjunk",
+      "labels": [
+        "删 3D 透视",
+        "去荧光渐变",
+        "留单色灰阶",
+        "高亮拐点"
+      ],
+      "metric": "零多余装饰干扰读数",
+      "palette": [
+        "#64748b",
+        "#ef4444"
+      ]
+    }
+  },
+  {
+    "id": 452,
+    "slug": "small-multiples",
+    "en": "Small multiples",
+    "zh": "小多图矩阵",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "把多组同维度数据放在统一坐标标尺下并排展示成一组迷你图表矩阵，比把 10 条折线挤成一团「意大利面图」清晰十倍。",
+    "promptExample": "不要把 8 个大区的营收曲线全叠在一张图里，改用 small multiples 小多图矩阵统一 Y 轴刻度并排对比，一眼看穿区域分化。",
+    "mentions": 1,
+    "authors": [
+      "@VaneAILab"
+    ],
+    "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+    "tags": [
+      "小多图",
+      "统一标尺",
+      "并行对比"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "small-multiples",
+      "labels": [
+        "拆分曲线",
+        "锁统一轴",
+        "矩阵并排"
+      ],
+      "metric": "一眼看穿区域分化",
+      "palette": [
+        "#2563eb",
+        "#0ea5e9"
+      ]
+    }
+  },
+  {
+    "id": 453,
+    "slug": "sparkline",
+    "en": "Sparkline",
+    "zh": "微型火花线",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "嵌在文字段落或 KPI 数字卡片旁的极简无坐标轴迷你趋势折线，用极小空间提供丰富的历史走势上下文。",
+    "promptExample": "在表格每一行的日活数字右侧嵌入一个 48×16px 的 sparkline 微型火花线，不占列宽却能一眼看出近 14 天走势。",
+    "mentions": 1,
+    "authors": [
+      "@VaneAILab"
+    ],
+    "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+    "tags": [
+      "火花线",
+      "内联趋势",
+      "高密度KPI"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "sparkline",
+      "labels": [
+        "隐去坐标",
+        "嵌行内旁",
+        "极简走势"
+      ],
+      "metric": "48×16px 承载趋势",
+      "palette": [
+        "#10b981",
+        "#334155"
+      ]
+    }
+  },
+  {
+    "id": 454,
+    "slug": "sankey-diagram",
+    "en": "Sankey diagram",
+    "zh": "桑基流向图",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "用流动线条的宽度精确映射流量、资金、能量或用户漏斗在多节点间的分流与损耗比例，极适合展示转化路径与预算去向。",
+    "promptExample": "把我们从广告渠道到注册、激活、付费与流失的全链路转化改画成 Sankey diagram 桑基流向图，直观暴露最大流失分叉口。",
+    "mentions": 1,
+    "authors": [
+      "@VaneAILab"
+    ],
+    "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+    "tags": [
+      "桑基图",
+      "流量分流",
+      "转化漏斗"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "sankey-diagram",
+      "labels": [
+        "渠道汇入",
+        "线宽表量",
+        "流失分叉",
+        "付费沉淀"
+      ],
+      "metric": "宽度精准映射损耗",
+      "palette": [
+        "#6366f1",
+        "#f59e0b"
+      ]
+    }
+  },
+  {
+    "id": 455,
+    "slug": "hue-shifting",
+    "en": "Hue shifting",
+    "zh": "色相偏移（亮暖暗冷）",
+    "domain": "visual-design",
+    "kind": "principle",
+    "summary": "色彩科学秘诀：调制阴影和高光时不单靠加黑加白（会发灰发脏），而是让亮部色相微偏暖黄、暗部色相微偏冷蓝紫，瞬间获得高级通透感。",
+    "promptExample": "设计这套图标与插画色阶时使用 hue shifting：阴影不要纯叠黑色，而是把色相向冷蓝偏移 10° 同时微提饱和度，让色彩通透有呼吸感。",
+    "mentions": 1,
+    "authors": [
+      "@VaneAILab"
+    ],
+    "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+    "tags": [
+      "色相偏移",
+      "亮暖暗冷",
+      "色彩科学"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "hue-shifting",
+      "labels": [
+        "高光偏暖",
+        "固有色锚",
+        "阴影偏冷"
+      ],
+      "metric": "暗部冷偏 10° 更通透",
+      "palette": [
+        "#fbbf24",
+        "#3b82f6"
+      ]
+    }
+  },
+  {
+    "id": 456,
+    "slug": "teal-and-orange-grading",
+    "en": "Teal and orange grading",
+    "zh": "电影青橙分离调色",
+    "domain": "visual-design",
+    "kind": "visual-style",
+    "summary": "好莱坞经典互补色调色法：将暗部与阴影偏向冷青蓝（Teal），将肤色与高光偏向暖橙金（Orange），最大化画面立体分离度与电影感。",
+    "promptExample": "给这组产品夜景大片加上克制的 teal and orange grading 青橙分离调色：暗部环境偏冷青，主体金属高光与人物肤色保持温润暖调。",
+    "mentions": 1,
+    "authors": [
+      "@VaneAILab"
+    ],
+    "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+    "tags": [
+      "青橙调色",
+      "互补色阶",
+      "电影感"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "teal-and-orange-grading",
+      "labels": [
+        "暗部冷青",
+        "肤色暖橙",
+        "金属高光",
+        "立体分离"
+      ],
+      "metric": "冷暖互补拉满分离度",
+      "palette": [
+        "#0e7490",
+        "#f97316"
+      ]
+    }
+  },
+  {
+    "id": 457,
+    "slug": "dark-mode-elevation",
+    "en": "Dark mode elevation",
+    "zh": "暗黑模式海拔提亮",
+    "domain": "visual-design",
+    "kind": "principle",
+    "summary": "深色模式下投影几乎看不见，因此必须靠「层级越高、表面明度越亮」的阶梯灰阶（配合极细 1px 顶部微亮边）来清晰区分浮层、弹窗与卡片前后关系。",
+    "promptExample": "优化暗黑模式层级：遵循 dark mode elevation 原则，用 #0B0D10 → #14181F → #1E242E 三级明度阶梯加 1px 顶部微光边区分底板、卡片与弹窗。",
+    "mentions": 1,
+    "authors": [
+      "@VaneAILab"
+    ],
+    "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+    "tags": [
+      "暗黑层级",
+      "海拔提亮",
+      "微光描边"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "dark-mode-elevation",
+      "labels": [
+        "底板 #0B",
+        "卡片 #14",
+        "弹窗 #1E",
+        "1px 微亮边"
+      ],
+      "metric": "越靠前表面明度越高",
+      "palette": [
+        "#0b0d10",
+        "#1e242e"
       ]
     }
   }

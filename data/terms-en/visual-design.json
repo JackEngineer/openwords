@@ -651,5 +651,193 @@
         "#9A3412"
       ]
     }
+  },
+  "data-ink-ratio": {
+    "summary": "Edward Tufte's core visualization rule: maximize the share of ink (or pixels) dedicated to actual data by ruthlessly removing redundant borders, heavy gridlines, and decorative fills.",
+    "promptExample": "Redesign this dashboard line chart for a higher data-ink ratio: strip the outer box, tinted background, and excess horizontal gridlines so all visual weight stays on the trend and key annotations.",
+    "tags": [
+      "Data-ink ratio",
+      "Minimal charts",
+      "Clarity"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "data-ink-ratio",
+      "labels": [
+        "Drop borders",
+        "Trim grids",
+        "Elevate data"
+      ],
+      "metric": "Max signal per pixel",
+      "palette": [
+        "#0f172a",
+        "#0d9488"
+      ]
+    }
+  },
+  "chartjunk": {
+    "summary": "Non-essential visual clutter in charts that adds no insight or distorts perception—such as faux-3D bars, glowing gradients, dense zebra grids, and redundant legends.",
+    "promptExample": "Eliminate all chartjunk from this BI report: remove 3D perspective and flashy gradients, and switch to muted grayscale plus one accent color for the anomaly spike.",
+    "tags": [
+      "Chartjunk",
+      "Declutter",
+      "Data integrity"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "chartjunk",
+      "labels": [
+        "Cut 3D tilt",
+        "Drop glows",
+        "Muted grays",
+        "Spot anomaly"
+      ],
+      "metric": "Zero visual noise",
+      "palette": [
+        "#64748b",
+        "#ef4444"
+      ]
+    }
+  },
+  "small-multiples": {
+    "summary": "Displaying multiple data series side by side as a grid of compact charts sharing the same scale—far clearer than tangling ten lines inside a single spaghetti chart.",
+    "promptExample": "Stop stacking all 8 regional revenue curves on one chart; split them into small multiples with a locked Y-axis so regional divergence stands out immediately.",
+    "tags": [
+      "Small multiples",
+      "Shared scale",
+      "Comparison"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "small-multiples",
+      "labels": [
+        "Split series",
+        "Lock Y-axis",
+        "Align grid"
+      ],
+      "metric": "Instant pattern scan",
+      "palette": [
+        "#2563eb",
+        "#0ea5e9"
+      ]
+    }
+  },
+  "sparkline": {
+    "summary": "A minimalist, axis-free inline trend chart tucked beside prose or KPI figures, adding rich historical context within a tiny footprint.",
+    "promptExample": "Embed a 48x16px sparkline next to each row's DAU figure so viewers can read the 14-day trajectory without widening the table.",
+    "tags": [
+      "Sparkline",
+      "Inline trend",
+      "Compact KPI"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "sparkline",
+      "labels": [
+        "Hide axes",
+        "Sit inline",
+        "Pure trend"
+      ],
+      "metric": "Trend in 48x16px",
+      "palette": [
+        "#10b981",
+        "#334155"
+      ]
+    }
+  },
+  "sankey-diagram": {
+    "summary": "A flow diagram where ribbon widths strictly encode the volume of traffic, budget, energy, or user progression splitting and dropping off across nodes.",
+    "promptExample": "Convert our full conversion funnel from ad channels through signup, activation, paid, and churn into a Sankey diagram to expose the biggest drop-off fork.",
+    "tags": [
+      "Sankey diagram",
+      "Flow allocation",
+      "Funnel loss"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "sankey-diagram",
+      "labels": [
+        "Inflow",
+        "Width=vol",
+        "Drop fork",
+        "Converted"
+      ],
+      "metric": "Width maps exact flow",
+      "palette": [
+        "#6366f1",
+        "#f59e0b"
+      ]
+    }
+  },
+  "hue-shifting": {
+    "summary": "A color craft technique that avoids muddy tints and shades from pure black or white by nudging highlight hues warmer toward yellow and shadow hues cooler toward blue-violet.",
+    "promptExample": "Build this icon and illustration ramp using hue shifting: instead of overlaying black for shadows, shift hue 10 degrees toward cool blue and slightly boost saturation for luminous depth.",
+    "tags": [
+      "Hue shifting",
+      "Color ramps",
+      "Warm-cool"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "hue-shifting",
+      "labels": [
+        "Warm lights",
+        "Base hue",
+        "Cool shades"
+      ],
+      "metric": "10 deg cool shadow shift",
+      "palette": [
+        "#fbbf24",
+        "#3b82f6"
+      ]
+    }
+  },
+  "teal-and-orange-grading": {
+    "summary": "Hollywood's signature complementary color grade: pushing shadows toward cool teal and skin tones or highlights toward warm orange to maximize figure-ground separation and cinematic depth.",
+    "promptExample": "Apply restrained teal and orange grading to this night product shoot: cool teal in the ambient shadows while keeping metallic highlights and skin tones warmly golden.",
+    "tags": [
+      "Teal and orange",
+      "Color grading",
+      "Complementary"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "teal-and-orange-grading",
+      "labels": [
+        "Teal darks",
+        "Warm skin",
+        "Amber spec",
+        "Crisp pop"
+      ],
+      "metric": "Complementary separation",
+      "palette": [
+        "#0e7490",
+        "#f97316"
+      ]
+    }
+  },
+  "dark-mode-elevation": {
+    "summary": "Because drop shadows barely register on dark backgrounds, depth is expressed by stepping surfaces lighter as elevation rises, paired with a crisp 1px top highlight border.",
+    "promptExample": "Refine dark-mode layering with dark mode elevation: step canvas, cards, and modals across #0B0D10 -> #14181F -> #1E242E with a subtle 1px top highlight.",
+    "tags": [
+      "Dark elevation",
+      "Surface ladder",
+      "UI depth"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "dark-mode-elevation",
+      "labels": [
+        "Base #0B",
+        "Card #14",
+        "Modal #1E",
+        "1px sheen"
+      ],
+      "metric": "Higher plane = lighter",
+      "palette": [
+        "#0b0d10",
+        "#1e242e"
+      ]
+    }
   }
 }

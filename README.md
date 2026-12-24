@@ -4,12 +4,12 @@
 
 在线访问：[https://jackengineer.github.io/openwords/](https://jackengineer.github.io/openwords/)
 
-开源专业词汇活体图鉴，当前已汇总 **299** 个跨领域专业术语、**11** 大领域与 **5** 种概念类型，欢迎收录来自文档、论文、书籍、博客或社区讨论的新词。
+开源专业词汇活体图鉴，当前已汇总 **463** 个跨领域专业术语、**14** 大领域、**5** 种概念类型与 **2,315** 条实战提示词（每词 5 个业务场景），欢迎收录来自文档、论文、书籍、博客或社区讨论的新词。
 
 每个词条均包含：
 - 中英文对照术语与双维度分类（领域 + 概念类型）
 - 简明通俗解释与可直接复制使用的 AI 提问示例
-- 动态演示或专属交互实验室（26 个高频词定制实验室 + 12 类领域参数化动画引擎）
+- 动态演示或专属交互实验室（26 个高频词定制实验室 + 15 类领域参数化动画引擎）
 - 可选参考链接
 
 OpenWords is an open-source, interactive visual lexicon across nine disciplines. Every entry pairs a plain explanation, a copy-ready AI prompt example, and a live animation demo.
@@ -31,7 +31,7 @@ pnpm dev
 | `pnpm validate` | 用 Zod 严格校验 `data/` 下全部词条与元数据 |
 | `pnpm generate:llms` | 重新生成 `public/terms.json` 与 `public/llms.txt` |
 | `pnpm typecheck` | 运行 TypeScript 严格类型检查 |
-| `pnpm test` | 运行 Vitest 全量单测（含 299 词双模式渲染校验） |
+| `pnpm test` | 运行 Vitest 全量单测（含 463 词双模式渲染校验） |
 | `pnpm build` | 构建生产静态产物至 `dist/` |
 
 ## 目录结构
@@ -39,9 +39,11 @@ pnpm dev
 ```text
 openwords/
 ├── data/
-│   ├── domains.json          # 11 大领域元数据
+│   ├── domains.json          # 14 大领域元数据
 │   ├── kinds.json            # 5 种概念类型元数据
-│   └── terms/*.json          # 按领域拆分的 299 条词条数据
+│   ├── terms/*.json          # 按领域拆分的 463 条词条数据
+│   ├── terms-en/*.json       # 英文词条覆盖包（零汉字）
+│   └── prompts/*.json        # 按领域分片的 2,315 条实战提示词（懒加载）
 ├── public/
 │   ├── terms.json            # 自动生成的完整开放 JSON 词库
 │   └── llms.txt              # 自动生成的 AI 友好站点索引

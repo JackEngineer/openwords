@@ -33,7 +33,7 @@ const TOP_DOMAIN_IDS: readonly DomainId[] = [
   'graphics-cinema',
 ];
 
-/** 展开面板按 3 大语义簇分组（每组 3–4 项），消除平铺长列表扫描负担 */
+/** 展开面板按 4 大语义簇分组（覆盖全部 14 个领域），消除平铺长列表扫描负担 */
 const DOMAIN_GROUPS: readonly {
   id: string;
   labelZh: string;
@@ -54,9 +54,15 @@ const DOMAIN_GROUPS: readonly {
   },
   {
     id: 'media',
-    labelZh: '视听与产品',
-    labelEn: 'Media & Product',
-    ids: ['graphics-cinema', 'product-docs', 'content-growth', 'audio-design'],
+    labelZh: '视听与空间',
+    labelEn: 'Media & Space',
+    ids: ['graphics-cinema', 'cmf-architecture', 'audio-design', 'product-docs', 'content-growth'],
+  },
+  {
+    id: 'thinking',
+    labelZh: '思维与认知',
+    labelEn: 'Thinking & Cognition',
+    ids: ['mental-models', 'cognitive-biases'],
   },
 ];
 

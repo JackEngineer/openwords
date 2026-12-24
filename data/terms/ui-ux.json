@@ -448,9 +448,10 @@
     "kind": "principle",
     "summary": "选项越多，用户做决定的时间越长；应通过分组、推荐默认项和精简菜单来降低选择瘫痪。",
     "promptExample": "按 Hick's law 精简顶部导航，把 11 个平铺入口归类成 4 个主导航项并标注推荐选项。",
-    "mentions": 1,
+    "mentions": 2,
     "authors": [
-      "@ziwenxu_"
+      "@ziwenxu_",
+      "@sam_stoffel"
     ],
     "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
     "tags": [
@@ -1096,10 +1097,11 @@
     "kind": "principle",
     "summary": "用户对一段体验的整体记忆，主要由「情绪最高峰的瞬间」和「结束那一刻」决定，而非全程平均值。",
     "promptExample": "按 peak-end rule 打磨交付收尾体验：任务完成瞬间给出精致的微庆祝动效与清晰下一步建议，而不是冷冰冰消失。",
-    "mentions": 2,
+    "mentions": 3,
     "authors": [
       "@chris_bgp",
-      "@chenchengpro"
+      "@chenchengpro",
+      "@jnlng18198"
     ],
     "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
     "tags": [

@@ -53,6 +53,9 @@ import {
   NarrativeFunnelEngine,
   TestProbeEngine,
 } from './engines/VerificationAndMediaEngines';
+import { MentalModelEngine } from './engines/MentalModelEngine';
+import { BiasLensEngine } from './engines/BiasLensEngine';
+import { CmfMaterialEngine } from './engines/CmfMaterialEngine';
 
 /** 26 个专属互动实验室集中注册表 */
 export const CUSTOM_LABS: Record<CustomLabId, ComponentType<DemoRenderProps>> = {
@@ -135,6 +138,12 @@ export function TermDemo({ term, accent, mode, locale, stageHeight }: TermDemoPr
             return <AudioWaveEngine {...stageProps} spec={demo} />;
           case 'narrative-funnel':
             return <NarrativeFunnelEngine {...stageProps} spec={demo} />;
+          case 'mental-model':
+            return <MentalModelEngine {...stageProps} spec={demo} />;
+          case 'bias-lens':
+            return <BiasLensEngine {...stageProps} spec={demo} />;
+          case 'cmf-material':
+            return <CmfMaterialEngine {...stageProps} spec={demo} />;
         }
       }}
     </DemoStage>

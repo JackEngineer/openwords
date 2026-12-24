@@ -3,6 +3,7 @@ import path from 'node:path';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const TERMS_DIR = path.join(DATA_DIR, 'terms');
+const PROMPTS_DIR = path.join(DATA_DIR, 'prompts');
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
 
 function readJson(filePath) {
@@ -16,9 +17,17 @@ function main() {
   const kinds = readJson(path.join(DATA_DIR, 'kinds.json'));
 
   const terms = [];
+  let promptCount = 0;
   for (const d of domains) {
     const list = readJson(path.join(TERMS_DIR, `${d.id}.json`));
     terms.push(...list);
+    const promptPath = path.join(PROMPTS_DIR, `${d.id}.json`);
+    if (fs.existsSync(promptPath)) {
+      const pObj = readJson(promptPath);
+      for (const items of Object.values(pObj)) {
+        if (Array.isArray(items)) promptCount += items.length;
+      }
+    }
   }
   terms.sort((a, b) => a.id - b.id);
 
@@ -33,6 +42,7 @@ function main() {
       terms: terms.length,
       domains: domains.length,
       kinds: kinds.length,
+      prompts: promptCount,
     },
     domains,
     kinds,

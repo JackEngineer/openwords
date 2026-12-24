@@ -377,9 +377,10 @@
     "kind": "principle",
     "summary": "60% 主背景中性色、30% 辅助表面/文字色、10% 高饱和点缀色用于主操作，让界面克制、聚焦且不杂乱。",
     "promptExample": "按 60-30-10 color rule 重构页面配色：60% 暖白底色、30% 深灰层级、仅 10% 品牌主色留给核心 CTA。",
-    "mentions": 1,
+    "mentions": 2,
     "authors": [
-      "@chris_bgp"
+      "@chris_bgp",
+      "@VaneAILab"
     ],
     "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
     "tags": [

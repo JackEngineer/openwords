@@ -76,9 +76,10 @@
     "kind": "visual-style",
     "summary": "模拟墙角、缝隙和物体接触处因光线被遮挡形成的柔和暗影，瞬间让 3D 物体「稳稳落在地面上」不再飘浮。",
     "promptExample": "给场景开启 GTAO ambient occlusion，增强物体接缝与脚底接触阴影，消除模型悬浮塑料感。",
-    "mentions": 1,
+    "mentions": 2,
     "authors": [
-      "@ziwenxu_"
+      "@ziwenxu_",
+      "@VaneAILab"
     ],
     "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
     "tags": [
@@ -513,10 +514,11 @@
     "kind": "visual-style",
     "summary": "源自文艺复兴油画与黑色电影的强烈高反差明暗布光，用深邃阴影衬托极亮主体，瞬间赋予画面戏剧张力与电影史诗感。",
     "promptExample": "人物特写采用 chiaroscuro 明暗对照布光：一侧脸颊被暖光精准照亮，另一侧没入深邃阴影，充满戏剧张力。",
-    "mentions": 2,
+    "mentions": 3,
     "authors": [
       "@dustinhollywood",
-      "@dilli_builds"
+      "@dilli_builds",
+      "@VaneAILab"
     ],
     "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
     "tags": [
@@ -547,9 +549,10 @@
     "kind": "visual-style",
     "summary": "经典人像布光法：45 度高侧主光在人物暗侧脸颊下方投射出一个标志性的倒三角亮区，兼具立体雕塑感与自然情绪。",
     "promptExample": "人像生成与 3D 角色展示采用 Rembrandt lighting，在暗侧脸颊保留自然柔和的三角光斑，突出面部立体轮廓。",
-    "mentions": 1,
+    "mentions": 2,
     "authors": [
-      "@dustinhollywood"
+      "@dustinhollywood",
+      "@VaneAILab"
     ],
     "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
     "tags": [
@@ -680,10 +683,11 @@
     "kind": "visual-style",
     "summary": "摄影机一边向前推（或后拉）一边反向变焦，前景主体大小不变但背景急剧拉伸压缩，制造震撼的心理眩晕与压迫感。",
     "promptExample": "在主角意识到真相的瞬间使用缓慢 dolly zoom（Vertigo shot）：人物居中大小不变，身后走廊急剧向远方拉伸。",
-    "mentions": 2,
+    "mentions": 3,
     "authors": [
       "@dustinhollywood",
-      "@dilli_builds"
+      "@dilli_builds",
+      "@VaneAILab"
     ],
     "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
     "tags": [

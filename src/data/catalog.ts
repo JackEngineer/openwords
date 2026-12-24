@@ -11,6 +11,9 @@ import productDocsTerms from '../../data/terms/product-docs.json';
 import audioDesignTerms from '../../data/terms/audio-design.json';
 import typographyGraphicTerms from '../../data/terms/typography-graphic.json';
 import securityPrivacyTerms from '../../data/terms/security-privacy.json';
+import mentalModelsTerms from '../../data/terms/mental-models.json';
+import cognitiveBiasesTerms from '../../data/terms/cognitive-biases.json';
+import cmfArchitectureTerms from '../../data/terms/cmf-architecture.json';
 import gameFeelTermsEn from '../../data/terms-en/game-feel.json';
 import softwareTermsEn from '../../data/terms-en/software-engineering.json';
 import aiAgentTermsEn from '../../data/terms-en/ai-agent.json';
@@ -22,6 +25,9 @@ import productDocsTermsEn from '../../data/terms-en/product-docs.json';
 import audioDesignTermsEn from '../../data/terms-en/audio-design.json';
 import typographyGraphicTermsEn from '../../data/terms-en/typography-graphic.json';
 import securityPrivacyTermsEn from '../../data/terms-en/security-privacy.json';
+import mentalModelsTermsEn from '../../data/terms-en/mental-models.json';
+import cognitiveBiasesTermsEn from '../../data/terms-en/cognitive-biases.json';
+import cmfArchitectureTermsEn from '../../data/terms-en/cmf-architecture.json';
 import {
   DomainSchema,
   KindSchema,
@@ -53,6 +59,9 @@ const rawTerms = [
   ...audioDesignTerms,
   ...typographyGraphicTerms,
   ...securityPrivacyTerms,
+  ...mentalModelsTerms,
+  ...cognitiveBiasesTerms,
+  ...cmfArchitectureTerms,
 ];
 
 /** 经边界解析后的全部专业术语（按 id 升序，中文原文） */
@@ -72,6 +81,9 @@ const rawTermsEn: Record<string, unknown> = {
   ...audioDesignTermsEn,
   ...typographyGraphicTermsEn,
   ...securityPrivacyTermsEn,
+  ...mentalModelsTermsEn,
+  ...cognitiveBiasesTermsEn,
+  ...cmfArchitectureTermsEn,
 };
 
 /** 按 slug 索引的英文词条翻译包 */

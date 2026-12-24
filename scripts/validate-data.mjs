@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  DomainIdSchema,
+  DomainPromptFileSchema,
   DomainSchema,
   KindSchema,
   TermEnTranslationSchema,
@@ -10,6 +12,7 @@ import {
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const TERMS_DIR = path.join(DATA_DIR, 'terms');
 const TERMS_EN_DIR = path.join(DATA_DIR, 'terms-en');
+const PROMPTS_DIR = path.join(DATA_DIR, 'prompts');
 const CJK_RE = /[\u4e00-\u9fa5]/;
 
 function readJson(filePath) {
@@ -47,7 +50,9 @@ function main() {
   const domains = domainsRaw.map((d) => DomainSchema.parse(d));
   const kinds = kindsRaw.map((k) => KindSchema.parse(k));
 
-  if (domains.length !== 11) throw new Error(`领域数量应为 11，实际 ${domains.length}`);
+  if (domains.length !== DomainIdSchema.options.length) {
+    throw new Error(`领域数量应为 ${DomainIdSchema.options.length}，实际 ${domains.length}`);
+  }
   if (kinds.length !== 5) throw new Error(`类型数量应为 5，实际 ${kinds.length}`);
 
   const allTerms = [];
@@ -55,6 +60,7 @@ function main() {
   const seenIds = new Set();
   const seenSlugs = new Set();
   let enValidatedCount = 0;
+  let promptValidatedCount = 0;
 
   for (const d of domains) {
     const filePath = path.join(TERMS_DIR, `${d.id}.json`);
@@ -65,6 +71,10 @@ function main() {
     if (!fs.existsSync(enFilePath)) {
       throw new Error(`缺少英文翻译文件: ${enFilePath}`);
     }
+    const promptFilePath = path.join(PROMPTS_DIR, `${d.id}.json`);
+    if (!fs.existsSync(promptFilePath)) {
+      throw new Error(`缺少实战提示词文件: ${promptFilePath}`);
+    }
 
     const listRaw = readJson(filePath);
     if (!Array.isArray(listRaw)) {
@@ -74,6 +84,7 @@ function main() {
     if (!enMapRaw || typeof enMapRaw !== 'object' || Array.isArray(enMapRaw)) {
       throw new Error(`${enFilePath} 必须是按 slug 映射的 JSON 对象`);
     }
+    const promptMap = DomainPromptFileSchema.parse(readJson(promptFilePath));
     countsByDomain.set(d.id, listRaw.length);
 
     const domainSlugs = new Set();
@@ -114,6 +125,11 @@ function main() {
       }
       enValidatedCount += 1;
 
+      if (!(term.slug in promptMap)) {
+        throw new Error(`提示词文件 ${d.id}.json 缺少词条: ${term.slug}`);
+      }
+      promptValidatedCount += promptMap[term.slug].length;
+
       seenIds.add(term.id);
       seenSlugs.add(term.slug);
       domainSlugs.add(term.slug);
@@ -123,6 +139,11 @@ function main() {
     for (const slug of Object.keys(enMapRaw)) {
       if (!domainSlugs.has(slug)) {
         throw new Error(`英文文件 ${d.id}.json 含多余词条键: ${slug}`);
+      }
+    }
+    for (const slug of Object.keys(promptMap)) {
+      if (!domainSlugs.has(slug)) {
+        throw new Error(`提示词文件 ${d.id}.json 含多余词条键: ${slug}`);
       }
     }
 
@@ -157,7 +178,7 @@ function main() {
 
   const customCount = allTerms.filter((t) => t.demo.engine === 'custom').length;
   console.log(
-    `校验通过：${allTerms.length} 条术语（英文包 ${enValidatedCount} 条零汉字，专属互动实验室 ${customCount} 条）、${domains.length} 个领域、${kinds.length} 种类型。`,
+    `校验通过：${allTerms.length} 条术语（英文包 ${enValidatedCount} 条零汉字，实战提示词 ${promptValidatedCount} 条，专属互动实验室 ${customCount} 条）、${domains.length} 个领域、${kinds.length} 种类型。`,
   );
 }
 

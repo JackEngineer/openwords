@@ -4,7 +4,7 @@
 
 ## 一、新增或修改词条
 
-词条按领域拆分为 11 个文件，位于 `data/terms/`：
+词条按领域拆分为 14 个文件，位于 `data/terms/`：
 
 - `game-feel.json`（游戏开发与手感）
 - `software-engineering.json`（软件工程与分布式系统）
@@ -17,6 +17,9 @@
 - `audio-design.json`（音频与声音设计）
 - `typography-graphic.json`（字体排版与平面设计）
 - `security-privacy.json`（安全与隐私工程）
+- `mental-models.json`（思维模型与决策框架）
+- `cognitive-biases.json`（逻辑谬误与认知偏误）
+- `cmf-architecture.json`（建筑空间与工业设计 CMF）
 
 ### 字段要求
 
@@ -25,7 +28,7 @@
 - `id`：全局唯一且连续的正整数编号
 - `slug`：小写字母、数字和连字符组成的唯一标识
 - `en` / `zh`：英文原词与简洁中文译名
-- `domain`：对应文件名所属的 11 大领域之一
+- `domain`：对应文件名所属的 14 大领域之一
 - `kind`：`mechanism` / `pattern` / `visual-style` / `principle` / `verification`
 - `summary`：一句话说清机制或作用，避免空话
 - `promptExample`：用户可直接复制发给 AI 的具体句式
@@ -40,7 +43,7 @@
 
 ## 二、选择动画引擎
 
-你可以直接使用 12 类参数化引擎之一，无需写 React 代码：
+你可以直接使用 15 类参数化引擎之一，无需写 React 代码：
 
 - `motion-physics`：轨迹对比、延迟补偿、动量、边缘修正
 - `game-loop`：循环节点、概率曲线、保底阶梯、经济回收

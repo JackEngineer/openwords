@@ -42,7 +42,7 @@
     "accent": "#9A3412",
     "descriptionZh": "告别模板味，精准召唤版式网格、材质肌理与克制动效。",
     "descriptionEn": "Replace generic templates with grid typography, texture, and purposeful motion.",
-    "expectedCount": 31
+    "expectedCount": 39
   },
   {
     "id": "graphics-cinema",
@@ -60,7 +60,7 @@
     "accent": "#B45309",
     "descriptionZh": "精准控制脚本钩子、留存叙事、转化漏斗与 AI 搜索引用。",
     "descriptionEn": "Shape hooks, narrative retention, conversion funnels, and AI search citations.",
-    "expectedCount": 20
+    "expectedCount": 28
   },
   {
     "id": "product-docs",
@@ -78,7 +78,7 @@
     "accent": "#0F766E",
     "descriptionZh": "通过空间音频、遮挡、闪避与动态配乐补齐听觉沉浸感。",
     "descriptionEn": "Add spatial depth, occlusion, ducking, and adaptive music for audio clarity.",
-    "expectedCount": 9
+    "expectedCount": 15
   },
   {
     "id": "typography-graphic",
@@ -97,5 +97,32 @@
     "descriptionZh": "用零信任、纵深防御、威胁建模与 OWASP 防护体系堵死安全漏洞。",
     "descriptionEn": "Harden systems with zero trust, defense in depth, threat modeling, and OWASP guards.",
     "expectedCount": 10
+  },
+  {
+    "id": "mental-models",
+    "nameZh": "思维模型与决策框架",
+    "nameEn": "Mental Models & Decision Frameworks",
+    "accent": "#4338CA",
+    "descriptionZh": "用跨学科思维模型、哲学剃刀、博弈论、谈判与商业战略框架直接武装 AI 推理深度。",
+    "descriptionEn": "Sharpen AI reasoning with cross-disciplinary models, philosophical razors, game theory, and strategy frameworks.",
+    "expectedCount": 85
+  },
+  {
+    "id": "cognitive-biases",
+    "nameZh": "逻辑谬误与认知偏误",
+    "nameEn": "Logical Fallacies & Cognitive Biases",
+    "accent": "#A21CAF",
+    "descriptionZh": "识别逻辑谬误与认知偏误，武装 AI 批判性审稿、辩论防坑与决策排雷。",
+    "descriptionEn": "Spot logical fallacies and cognitive biases for sharper critical review, debate rigor, and decision hygiene.",
+    "expectedCount": 35
+  },
+  {
+    "id": "cmf-architecture",
+    "nameZh": "建筑空间与工业设计 CMF",
+    "nameEn": "Architecture & Industrial CMF",
+    "accent": "#57534E",
+    "descriptionZh": "用阳极氧化铝、CNC 倒角、长虹玻璃、悬挑与亲生物设计精准控制工业与空间质感。",
+    "descriptionEn": "Direct industrial finishes and spatial geometry with anodized metal, chamfers, fluted glass, and cantilevers.",
+    "expectedCount": 22
   }
 ]

@@ -409,5 +409,172 @@
       "metric": "Quantify cost of inaction",
       "shape": "curve"
     }
+  },
+  "anaphora": {
+    "summary": "Deliberately repeating the same opening phrase across consecutive clauses or paragraphs (e.g., \"We see... We believe... We act...\") to build escalating oratorical rhythm and emotional momentum.",
+    "promptExample": "Rewrite this keynote closing manifesto using anaphora: start three consecutive sentences with the same phrase to drive rhythm and conviction to a climax.",
+    "tags": [
+      "Anaphora",
+      "Rhetorical rhythm",
+      "Emotional build"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "anaphora",
+      "steps": [
+        "Open anchor",
+        "Repeat to build",
+        "Triple cadence",
+        "Peak payoff"
+      ],
+      "metric": "Momentum climbs per line",
+      "shape": "pyramid"
+    }
+  },
+  "epistrophe": {
+    "summary": "Repeating the same word or phrase at the end of successive clauses (e.g., \"of the people, by the people, for the people\") to deliver an emphatic sonic hammer and lasting recall.",
+    "promptExample": "Refactor this brand slogan into tight clauses using epistrophe so the core value word strikes the reader at the end of every beat.",
+    "tags": [
+      "Epistrophe",
+      "Memory hook",
+      "Brand copy"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "epistrophe",
+      "steps": [
+        "Setup clauses",
+        "Shared ending",
+        "Sonic gavel",
+        "Locked recall"
+      ],
+      "metric": "End echoes cement memory",
+      "shape": "funnel"
+    }
+  },
+  "chiasmus": {
+    "summary": "An AB-BA mirror inversion of concepts or grammatical structures across two clauses, creating sharp aphoristic symmetry and quotable punch.",
+    "promptExample": "Polish this core thesis into a single quotable line using chiasmus so readers remember it instantly and want to share it.",
+    "tags": [
+      "Chiasmus",
+      "Mirror structure",
+      "Aphorism"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "chiasmus",
+      "steps": [
+        "Set A-B frame",
+        "Pivot meaning",
+        "Mirror B'-A'",
+        "Symmetry lands"
+      ],
+      "metric": "Mirror flip sparks insight",
+      "shape": "matrix"
+    }
+  },
+  "antimetabole": {
+    "summary": "A stricter form of chiasmus that repeats the exact same words in reversed order (e.g., \"Ask not what your country can do for you; ask what you can do for your country\"), commanding authority and shareability.",
+    "promptExample": "Use antimetabole to sharpen \"Good tools serve people, rather than people serving tools\" into a punchier opening hook.",
+    "tags": [
+      "Antimetabole",
+      "Exact reversal",
+      "Viral hook"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "antimetabole",
+      "steps": [
+        "State A to B",
+        "Lock exact words",
+        "Reverse order",
+        "Flip B to A"
+      ],
+      "metric": "Exact flip doubles punch",
+      "shape": "loop"
+    }
+  },
+  "anadiplosis": {
+    "summary": "Starting each new clause with the final word or phrase of the previous one (e.g., \"Anger leads to hate; hate leads to suffering\") to create interlocking, unstoppable causal momentum.",
+    "promptExample": "Chain our four-step product value flow (Data -> Insight -> Decision -> Growth) with anadiplosis to sharpen forward reading momentum.",
+    "tags": [
+      "Anadiplosis",
+      "Causal chain",
+      "Forward flow"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "anadiplosis",
+      "steps": [
+        "End-word anchor",
+        "Next line echoes",
+        "Chain cascade",
+        "Inevitable end"
+      ],
+      "metric": "Tail-to-head causal pull",
+      "shape": "loop"
+    }
+  },
+  "tricolon": {
+    "summary": "A rhythmic unit of three parallel clauses or words of similar length (e.g., \"I came, I saw, I conquered\"). Classic and memorable, yet easily overused into formulaic AI prose if not rationed.",
+    "promptExample": "Keep only one crisp tricolon in the pivotal conclusion and cut all repetitive rule-of-three padding elsewhere so the draft stops sounding AI-generated.",
+    "tags": [
+      "Tricolon",
+      "Rule of three",
+      "Restraint"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "tricolon",
+      "steps": [
+        "Establish beat",
+        "Intensify beat",
+        "Resolve beat"
+      ],
+      "metric": "Limit to 1 per piece",
+      "shape": "pyramid"
+    }
+  },
+  "hypophora": {
+    "summary": "Raising a sharp question that voices the reader's exact skepticism and immediately answering it, keeping tight control over pacing while disarming objections upfront.",
+    "promptExample": "Use hypophora at the hook and pivot of this thread: ask \"Why did output quality drop after upgrading to a pricier model?\" then deliver the core insight right away.",
+    "tags": [
+      "Hypophora",
+      "Objection handling",
+      "Pacing"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "hypophora",
+      "steps": [
+        "Voice doubt",
+        "Brief tension",
+        "Instant answer",
+        "Steer narrative"
+      ],
+      "metric": "Disarms doubt in one beat",
+      "shape": "curve"
+    }
+  },
+  "structural-de-ai-ification": {
+    "summary": "Removing AI fingerprints at the narrative skeleton level rather than just swapping words: stop narrators from spelling out the moral, loosen overly tidy cause-effect chains, and break symmetrical intro-body-conclusion templates.",
+    "promptExample": "Apply structural de-AI-ification to this essay: drop the preachy wrap-up, break overly symmetrical parallels and formulaic transitions, and let the prose breathe naturally.",
+    "tags": [
+      "De-AI-ification",
+      "Narrative structure",
+      "Human voice"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "structural-de-ai-ification",
+      "steps": [
+        "Cut moralizing",
+        "Break symmetry",
+        "Loosen causality",
+        "Leave subtext"
+      ],
+      "metric": "Breaks template voice",
+      "shape": "matrix"
+    }
   }
 }

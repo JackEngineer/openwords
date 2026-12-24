@@ -272,5 +272,193 @@
       "metric": "声源来自画面内部",
       "note": "声音附着于场景内的真实发声体，随镜头距离实时变化音量与质感"
     }
+  },
+  {
+    "id": 458,
+    "slug": "sidechain-compression",
+    "en": "Sidechain compression",
+    "zh": "侧链压缩",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "用一个音轨（如底鼓或人声旁白）的音量信号去自动触发另一音轨（如贝斯或背景音乐）的瞬间压低，既让出清晰频段又营造律动呼吸感。",
+    "promptExample": "混音方案里对背景音乐加上对人声旁白的 sidechain compression：人声一响背景乐自动平滑压低 6dB，停顿时自然回升。",
+    "mentions": 1,
+    "authors": [
+      "@Esky33junglist"
+    ],
+    "sourceUrl": "https://x.com/Esky33junglist/status/2057696153802510768",
+    "tags": [
+      "侧链压缩",
+      "动态闪避",
+      "频段让位"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "sidechain-compression",
+      "channels": [
+        "触发轨 人声",
+        "被压轨 配乐",
+        "阈值回升"
+      ],
+      "metric": "自动平滑压低 6dB",
+      "note": "人声起时压低配乐，停顿后自然回升"
+    }
+  },
+  {
+    "id": 459,
+    "slug": "reverb-pre-delay",
+    "en": "Reverb pre-delay",
+    "zh": "混响预延迟",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "干声响起后到第一波空间混响反射声到达之间的极短时间间隔（通常 15–60ms）；恰当的预延迟既保留宏大空间感，又不会让主唱或台词被混响糊掉。",
+    "promptExample": "给人声大厅混响设置 35ms 的 reverb pre-delay，既保留空旷空间尾音，又确保每个字的唇齿音清晰贴耳不发浑。",
+    "mentions": 1,
+    "authors": [
+      "@Esky33junglist"
+    ],
+    "sourceUrl": "https://x.com/Esky33junglist/status/2057696153802510768",
+    "tags": [
+      "混响预延迟",
+      "干湿分离",
+      "人声清晰"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "reverb-pre-delay",
+      "channels": [
+        "干声直达",
+        "预延迟 35ms",
+        "早期反射",
+        "大厅尾音"
+      ],
+      "metric": "15–60ms 黄金区间",
+      "note": "先听清唇齿咬字，再展开宏大空间尾音"
+    }
+  },
+  {
+    "id": 460,
+    "slug": "frequency-masking",
+    "en": "Frequency masking",
+    "zh": "频率掩蔽效应",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "两个乐器或声源在同一频段能量重叠时，响度更大或更浑浊的那个会彻底「盖住」另一个的清晰度；混音的核心就是用 EQ 错峰让位。",
+    "promptExample": "排查这段配乐和旁白的 frequency masking 问题：在背景吉他 300Hz–2kHz 人声核心区用 EQ 温和衰减 3dB，让旁白立刻透出来。",
+    "mentions": 1,
+    "authors": [
+      "@soundverse_ai"
+    ],
+    "sourceUrl": "https://x.com/soundverse_ai/status/2133430784598172087",
+    "tags": [
+      "频率掩蔽",
+      "EQ让位",
+      "混音清晰"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "frequency-masking",
+      "channels": [
+        "人声核心区",
+        "冲突频段",
+        "EQ 衰减 3dB"
+      ],
+      "metric": "300Hz–2kHz 错峰",
+      "note": "削弱伴奏重叠频段，把清晰度还给人声"
+    }
+  },
+  {
+    "id": 461,
+    "slug": "lfo-low-frequency-oscillator",
+    "en": "LFO (Low-Frequency Oscillator)",
+    "zh": "低频振荡器调制",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "低于人耳听觉下限（通常 0.1–20Hz）的周期波形信号，不直接发声，而是用来持续自动调制音量、滤波器截止频率或声像，赋予电子音效有机呼吸与律动感。",
+    "promptExample": "给这段合成器铺底音色加上 0.25Hz 正弦波 LFO 调制低通滤波器，制造缓慢深邃的呼吸起伏感，消除死板静态感。",
+    "mentions": 1,
+    "authors": [
+      "@Esky33junglist"
+    ],
+    "sourceUrl": "https://x.com/Esky33junglist/status/2057696153802510768",
+    "tags": [
+      "低频振荡器",
+      "自动调制",
+      "声音律动"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "lfo-low-frequency-oscillator",
+      "channels": [
+        "LFO 正弦波",
+        "滤波截止",
+        "声像摇摆"
+      ],
+      "metric": "0.1–20Hz 次声调制",
+      "note": "不直接发声，用慢波形赋予音色呼吸感"
+    }
+  },
+  {
+    "id": 462,
+    "slug": "reference-track-mixing",
+    "en": "Reference track mixing",
+    "zh": "参考音轨混音校准",
+    "domain": "audio-design",
+    "kind": "pattern",
+    "summary": "在混音与母带阶段反复与同风格商业标杆音轨做等响度 A/B 对比，防止人耳听觉疲劳导致的低频过轰或高频刺耳。",
+    "promptExample": "请按 reference track mixing 工作流帮我检查这段播客/配乐的频谱平衡、响度（LUFS）与立体声宽度，对照商业级标准指出偏差。",
+    "mentions": 1,
+    "authors": [
+      "@natemixing"
+    ],
+    "sourceUrl": "https://x.com/natemixing/status/1958529711065194802",
+    "tags": [
+      "参考音轨",
+      "等响度AB",
+      "母带校准"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "reference-track-mixing",
+      "channels": [
+        "当前混音轨",
+        "标杆参考轨",
+        "频谱与响度"
+      ],
+      "metric": "等响度 A/B 校准",
+      "note": "消除听觉疲劳误判，对齐商业级响度与频谱"
+    }
+  },
+  {
+    "id": 463,
+    "slug": "pitch-shifting",
+    "en": "Pitch shifting",
+    "zh": "变调处理",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "在不改变音频播放时长的前提下精确升降音高，是影视与游戏音效师把日常录音（如关门声、水滴声）变成巨兽咆哮或科幻 UI 提示音的核心武器。",
+    "promptExample": "把录制的金属碰撞干声做 -8 半音 pitch shifting 变调处理并叠加短混响，合成厚重低沉的科幻重型闸门闭合音效。",
+    "mentions": 1,
+    "authors": [
+      "@tvnxty"
+    ],
+    "sourceUrl": "https://x.com/tvnxty/status/2009978502611665279",
+    "tags": [
+      "变调处理",
+      "保时升降",
+      "音效合成"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "pitch-shifting",
+      "channels": [
+        "日常干声",
+        "时长锁定",
+        "降 8 半音",
+        "短混响叠"
+      ],
+      "metric": "时长不变精确变调",
+      "note": "保持原始节奏不变，把日常录音塑造成重型音效"
+    }
   }
 ]

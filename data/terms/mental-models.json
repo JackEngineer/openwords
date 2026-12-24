@@ -1,0 +1,2932 @@
+[
+  {
+    "id": 300,
+    "slug": "first-principles-thinking",
+    "en": "First principles thinking",
+    "zh": "第一性原理",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "剥掉一切行业惯例与隐形默认前提，将问题拆解到不可再分的物理/人性基本事实与原子成本，再站在当下新工具上从零重构最优解。",
+    "promptExample": "不要用行业类比套模板，请用 first principles thinking 把这个业务拆到不可再分的底层事实与原子成本，列出我们默认了但其实已经过时的 5 个隐形假设。",
+    "mentions": 11,
+    "authors": [
+      "@Stanleysobest",
+      "@readswithravi",
+      "@pronounced_kyle",
+      "@Humanoholic",
+      "@ShenyuanNext",
+      "@BetterYouSkills",
+      "@smratitiwa86867",
+      "@_elenajoseph_",
+      "@0xcryptowizard",
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "底层拆解",
+      "重构思维",
+      "破除惯例"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "first-principles-thinking",
+      "shape": "tree",
+      "nodes": [
+        "行业惯例",
+        "剥离假设",
+        "原子事实",
+        "从零重构"
+      ],
+      "formula": "事实 → 重构 ≠ 类比",
+      "metric": "隐形假设清零"
+    }
+  },
+  {
+    "id": 301,
+    "slug": "second-order-thinking",
+    "en": "Second-order thinking",
+    "zh": "二阶思维",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "不只看眼前立竿见影的一阶好处，而是多追问两次「然后呢？」，提前预判连锁反应、激励反噬与长期跨期代价，避开「当下极爽、长期有毒」的选项。",
+    "promptExample": "请用 second-order thinking 推演这项策略：除了立竿见影的一阶效果外，3 个月和 1 年后会引发哪些二阶/三阶连锁反应与隐性代价？",
+    "mentions": 7,
+    "authors": [
+      "@Stanleysobest",
+      "@Humanoholic",
+      "@ShenyuanNext",
+      "@BetterYouSkills",
+      "@_elenajoseph_",
+      "@Ayde_Sol_Jedi",
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "连锁反应",
+      "跨期决策",
+      "长期主义"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "second-order-thinking",
+      "shape": "tree",
+      "nodes": [
+        "当前动作",
+        "一阶收益",
+        "二阶反应",
+        "三阶终局"
+      ],
+      "formula": "总效用 = 当下 + 连锁代价",
+      "metric": "远期反噬率"
+    }
+  },
+  {
+    "id": 302,
+    "slug": "cobra-effect",
+    "en": "Cobra effect",
+    "zh": "眼镜蛇效应",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "激励设计失当导致「好心办坏事」的二阶反噬（如悬赏抓眼镜蛇反而诱发民众养殖领赏），用来预警短期 KPI 或补贴机制引发的反向套利。",
+    "promptExample": "审查我们这套激励和补贴规则是否存在 cobra effect 风险：用户或团队有没有可能为了拿奖励而做出反向伤害系统目标的行为？",
+    "mentions": 2,
+    "authors": [
+      "@Stanleysobest",
+      "@pronounced_kyle"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "激励失灵",
+      "反向套利",
+      "二阶反噬"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "cobra-effect",
+      "shape": "loop",
+      "nodes": [
+        "设奖指标",
+        "投机套利",
+        "漏洞放大",
+        "问题恶化"
+      ],
+      "formula": "错激励 → 逆向放大",
+      "metric": "反向套利缺口"
+    }
+  },
+  {
+    "id": 303,
+    "slug": "10-10-10-rule",
+    "en": "10-10-10 rule",
+    "zh": "10-10-10 时间轴法则",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "面临纠结决策时，强制把时间轴拉长到「10 分钟后、10 个月后、10 年后」三层视角扫描后果，瞬间剥离当下情绪干扰。",
+    "promptExample": "用 10-10-10 rule 帮我评估这个职业选择：分别列出 10 分钟后、10 个月后和 10 年后的情绪、能力复利与机会代价。",
+    "mentions": 1,
+    "authors": [
+      "@Stanleysobest"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "时间维度",
+      "情绪剥离",
+      "长期视角"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "10-10-10-rule",
+      "shape": "stair",
+      "nodes": [
+        "当下决策",
+        "10分钟后",
+        "10个月后",
+        "10年后"
+      ],
+      "formula": "T = {10m, 10mo, 10y}",
+      "metric": "跨期后悔度"
+    }
+  },
+  {
+    "id": 304,
+    "slug": "inversion",
+    "en": "Inversion",
+    "zh": "逆向思维",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "查理·芒格最推崇的工具：与其苦想「怎么才能成功」，不如反过来问「做什么一定会让我彻底完蛋」，列出避蠢黑名单并坚决绕开所有死路。",
+    "promptExample": "请用 inversion 逆向思维分析这个项目：列出 8 个最有可能导致它彻底失败的动作，然后逐条反推出必须守住的底线红线。",
+    "mentions": 7,
+    "authors": [
+      "@Stanleysobest",
+      "@readswithravi",
+      "@Humanoholic",
+      "@ShenyuanNext",
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "逆向思考",
+      "避蠢清单",
+      "底线思维"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "inversion",
+      "shape": "lens",
+      "nodes": [
+        "目标定义",
+        "假设必败",
+        "死因清单",
+        "绕开雷区"
+      ],
+      "formula": "求胜 = 反向去死因",
+      "metric": "致命雷区数"
+    }
+  },
+  {
+    "id": 305,
+    "slug": "pre-mortem-analysis",
+    "en": "Pre-mortem analysis",
+    "zh": "事前验尸",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "项目开工前先假设「一年后它已经彻底失败破产」，团队坐下来倒推 5–10 个最可能的死因，趁还没花钱提前把雷逐一拆掉。",
+    "promptExample": "开工前先做一次 pre-mortem analysis：假设 6 个月后这次产品发布惨败，写出最可能的 7 个死因，并为每个死因给出前置防控动作。",
+    "mentions": 4,
+    "authors": [
+      "@Stanleysobest",
+      "@BetterYouSkills",
+      "@smratitiwa86867",
+      "@_elenajoseph_"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "事前复盘",
+      "风险排查",
+      "团队校验"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "pre-mortem-analysis",
+      "shape": "funnel",
+      "nodes": [
+        "假定惨败",
+        "倒推死因",
+        "排序风险",
+        "前置拆雷"
+      ],
+      "formula": "开工排雷 > 事后救火",
+      "metric": "前置防控覆盖"
+    }
+  },
+  {
+    "id": 306,
+    "slug": "compounding",
+    "en": "Compounding",
+    "zh": "复利效应",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "不仅指钱生钱，知识、信任、口碑、代码与习惯都遵循前期平缓「冰块期」、跨过拐点后指数爆发的曲线；第一铁律是绝不中断、绝不乘以 0。",
+    "promptExample": "帮我用 compounding 视角盘点当前每周投入：哪些任务属于可叠加的复利资产（stackable work），哪些是每天清零的纯消耗杂活？",
+    "mentions": 4,
+    "authors": [
+      "@Stanleysobest",
+      "@Humanoholic",
+      "@ShenyuanNext",
+      "@0xcryptowizard"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "指数增长",
+      "长期积累",
+      "复利资产"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "compounding",
+      "shape": "curve",
+      "nodes": [
+        "微利投入",
+        "潜伏平缓期",
+        "临界拐点",
+        "指数爆发"
+      ],
+      "formula": "V = P × (1 + r)^t",
+      "metric": "绝不乘零中断"
+    }
+  },
+  {
+    "id": 307,
+    "slug": "rule-of-72",
+    "en": "Rule of 72",
+    "zh": "72 法则",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "心算复利翻倍时间的速算模型：用 72 除以年化增长率即得资产或能力翻倍所需年数，用来直观感受微小增长率差距在长期拉开的巨大鸿沟。",
+    "promptExample": "结合 Rule of 72 帮我对比这两种增长策略在 5 年和 10 年维度下的复利差距与关键拐点。",
+    "mentions": 1,
+    "authors": [
+      "@Stanleysobest"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "速算模型",
+      "复利直觉",
+      "翻倍周期"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "rule-of-72",
+      "shape": "bars",
+      "nodes": [
+        "年率 6%",
+        "年率 9%",
+        "年率 12%",
+        "年率 24%"
+      ],
+      "formula": "翻倍年数 ≈ 72 ÷ r%",
+      "metric": "翻倍时间差"
+    }
+  },
+  {
+    "id": 308,
+    "slug": "antifragility",
+    "en": "Antifragility",
+    "zh": "反脆弱",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "塔勒布提出的三态演进：脆弱怕冲击、强韧抗冲击，而反脆弱像肌肉和免疫系统一样，能在适度压力、波动与小成本试错中越折腾越强壮。",
+    "promptExample": "请用 antifragility 视角重构我们的产品与营收结构：如何把外部波动和用户吐槽转化为让系统自动变强的养分？",
+    "mentions": 2,
+    "authors": [
+      "@Stanleysobest",
+      "@readswithravi"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "波动受益",
+      "韧性演进",
+      "小错迭代"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "antifragility",
+      "shape": "curve",
+      "nodes": [
+        "脆弱易折",
+        "强韧抗压",
+        "适度冲击",
+        "越挫越强"
+      ],
+      "formula": "适度波动 → 越变越强",
+      "metric": "冲击后增益"
+    }
+  },
+  {
+    "id": 309,
+    "slug": "barbell-strategy",
+    "en": "Barbell strategy",
+    "zh": "杠铃策略",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "拒绝似稳非稳的中间风险选项：把 85% 资源放在绝对安全的保底盘，15% 放手博取十倍级高赔率非对称机会，进退自如。",
+    "promptExample": "请按 barbell strategy 为我设计明年时间与资金分配：85% 极稳基本盘如何守牢，15% 高赔率探索下注在哪些具体方向？",
+    "mentions": 1,
+    "authors": [
+      "@Stanleysobest"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "风险对冲",
+      "非对称配置",
+      "进退自如"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "barbell-strategy",
+      "shape": "balance",
+      "nodes": [
+        "85% 保底盘",
+        "拒绝中间区",
+        "15% 高赔率"
+      ],
+      "formula": "85%极稳 + 15%十倍赔率",
+      "metric": "下行锁死上行敞开"
+    }
+  },
+  {
+    "id": 310,
+    "slug": "convexity-asymmetric-payoff",
+    "en": "Convexity (Asymmetric payoff)",
+    "zh": "非对称凸性收益",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "寻找「向下损失有限可控、向上收益无上限」的凸性局（如写公开作品、做开源工具），坚决避开「赚小钱亏大命」的凹性局。",
+    "promptExample": "用 convexity / asymmetric risk 评估这 4 个候选项目：标注各自的最大下行损失与潜在上行空间，筛出凸性最高的选项。",
+    "mentions": 3,
+    "authors": [
+      "@Stanleysobest",
+      "@Humanoholic",
+      "@ShenyuanNext"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "凸性收益",
+      "风险不对称",
+      "上行敞开"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "convexity-asymmetric-payoff",
+      "shape": "curve",
+      "nodes": [
+        "有限投入",
+        "锁死底线",
+        "小概率爆发",
+        "无限上行"
+      ],
+      "formula": "下行有限 ≪ 上行敞开",
+      "metric": "盈亏凸性比"
+    }
+  },
+  {
+    "id": 311,
+    "slug": "margin-of-safety",
+    "en": "Margin of safety",
+    "zh": "安全边际 / 安全冗余",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "假设自己的估算和前提大概率有误差，在资金、产能、工期与现金流上刻意预留 20% 缓冲冗余，确保黑天鹅来临时不下牌桌。",
+    "promptExample": "审查这份上线排期和预算方案，指出哪里把资源绷到了 100%，并按 margin of safety 原则补上关键节点的缓冲冗余。",
+    "mentions": 2,
+    "authors": [
+      "@Stanleysobest",
+      "@0xCheshire"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "安全冗余",
+      "容错缓冲",
+      "风控底线"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "margin-of-safety",
+      "shape": "balance",
+      "nodes": [
+        "核心估算",
+        "误差假设",
+        "20% 缓冲",
+        "稳过波动"
+      ],
+      "formula": "安全边际 = 冗余 − 误差",
+      "metric": "抗误差余量"
+    }
+  },
+  {
+    "id": 312,
+    "slug": "via-negativa",
+    "en": "Via negativa",
+    "zh": "减法思维（减法抗衰）",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "比起不断堆叠新招数、新功能、新补药，通过主动删减有害习惯、高息负债、低效流程与脆弱依赖来消除风险，往往收益更大且零副作用。",
+    "promptExample": "请用 via negativa 减法思维审视我们的产品与工作流：先不加任何新功能，列出最该立刻砍掉的 5 个制造摩擦和脆弱性的环节。",
+    "mentions": 1,
+    "authors": [
+      "@Stanleysobest"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "做减法",
+      "消除脆弱",
+      "极简策略"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "via-negativa",
+      "shape": "funnel",
+      "nodes": [
+        "识别冗余",
+        "剔除毒素",
+        "切断脆弱",
+        "系统健壮"
+      ],
+      "formula": "系统增益 = 删有害项",
+      "metric": "摩擦力降幅"
+    }
+  },
+  {
+    "id": 313,
+    "slug": "occams-razor",
+    "en": "Occam's razor",
+    "zh": "奥卡姆剃刀",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "「如无必要，勿增实体」：在多个都能解释现象或解决问题的方案里，优先选择假设最少、结构最简、环节最少的那个，避免过度设计与脑补阴谋论。",
+    "promptExample": "用 Occam's razor 审视这份技术方案和故障归因：剔除多余假设与非必要中间件，给出环节最少、最可靠的极简解法。",
+    "mentions": 10,
+    "authors": [
+      "@Stanleysobest",
+      "@readswithravi",
+      "@pronounced_kyle",
+      "@Humanoholic",
+      "@ShenyuanNext",
+      "@farnamstreet",
+      "@sam_stoffel",
+      "@OGCrimsonJester",
+      "@Ayde_Sol_Jedi",
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "极简归因",
+      "去繁就简",
+      "模型选择"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "occams-razor",
+      "shape": "funnel",
+      "nodes": [
+        "多重假设",
+        "剔除脑补",
+        "保留必需",
+        "极简最优"
+      ],
+      "formula": "最优解 = 最少假设",
+      "metric": "多余假设数"
+    }
+  },
+  {
+    "id": 314,
+    "slug": "hanlons-razor",
+    "en": "Hanlon's razor",
+    "zh": "汉隆剃刀",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "能用粗心、疏忽、信息差或能力不足解释的失误，就不要轻易归因于恶意或阴谋；用来克制职场与协作中的过度脑补和无谓内耗。",
+    "promptExample": "用 Hanlon's razor 重新复盘这次跨部门协作事故：抛开「对方故意针对」的臆测，找出流程、沟通与信息同步上的客观疏漏。",
+    "mentions": 8,
+    "authors": [
+      "@Stanleysobest",
+      "@readswithravi",
+      "@Humanoholic",
+      "@ShenyuanNext",
+      "@sam_stoffel",
+      "@OGCrimsonJester",
+      "@Ayde_Sol_Jedi"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "理性归因",
+      "减少内耗",
+      "协作沟通"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "hanlons-razor",
+      "shape": "lens",
+      "nodes": [
+        "协作失误",
+        "暂停臆测",
+        "排查疏漏",
+        "修复流程"
+      ],
+      "formula": "疏忽 > 阴谋（优先）",
+      "metric": "无谓内耗降幅"
+    }
+  },
+  {
+    "id": 315,
+    "slug": "opportunity-cost",
+    "en": "Opportunity cost",
+    "zh": "机会成本",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "选择 A 的真实代价不是账面花了多少钱，而是把同样的时间、注意力与资金投入次优选项 B 本可获得的价值；警惕「免费但极耗时间」与「70 分鸡肋陷阱」。",
+    "promptExample": "请用 opportunity cost 框架评估这个新需求：如果团队把这 3 周投入进去，我们实际放弃了哪项更高价值的次优机会？",
+    "mentions": 5,
+    "authors": [
+      "@Stanleysobest",
+      "@Humanoholic",
+      "@ShenyuanNext",
+      "@0xcryptowizard",
+      "@0xCheshire"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "真实代价",
+      "取舍权衡",
+      "注意力管理"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "opportunity-cost",
+      "shape": "balance",
+      "nodes": [
+        "选择 A",
+        "占用资源",
+        "放弃最优 B"
+      ],
+      "formula": "真实代价 = 放弃的 B",
+      "metric": "次优替代损失"
+    }
+  },
+  {
+    "id": 316,
+    "slug": "bayesian-updating",
+    "en": "Bayesian updating",
+    "zh": "贝叶斯更新",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "不死守非黑即白的立场，而是先看大盘先验概率（基础概率），给判断标上置信度（如 65%），一旦出现新证据尤其是反面证据，立刻客观动态修正胜率。",
+    "promptExample": "请用 Bayesian updating 帮我评估这个商业判断：先给出行业基础概率（prior），再根据我提供的 3 条新用户数据动态更新胜率，并告诉我最值得花小成本去测的证伪实验。",
+    "mentions": 3,
+    "authors": [
+      "@Stanleysobest",
+      "@_elenajoseph_",
+      "@alexchou_x"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "概率思维",
+      "动态修正",
+      "证据驱动"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "bayesian-updating",
+      "shape": "loop",
+      "nodes": [
+        "先验概率",
+        "引入证据",
+        "置信修正",
+        "后验胜率"
+      ],
+      "formula": "P(H|E) ∝ P(E|H)·P(H)",
+      "metric": "置信校准误差"
+    }
+  },
+  {
+    "id": 317,
+    "slug": "base-rate-neglect-base-rate-fallacy",
+    "en": "Base rate neglect (Base rate fallacy)",
+    "zh": "基率忽视（基础概率谬误）",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "判断成功率时被生动的个案故事带偏，忽略了大盘统计上的基础存活率/发生率（如餐厅首年存活率），导致严重高估胜算。",
+    "promptExample": "检查我的商业计划书是否犯了 base rate neglect：先拉出同赛道的行业大盘基础成功率，再客观审视我自认的差异化优势是否真能跑赢基率。",
+    "mentions": 4,
+    "authors": [
+      "@Stanleysobest",
+      "@Humanoholic",
+      "@ShenyuanNext",
+      "@Ayde_Sol_Jedi"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "统计基率",
+      "反个案偏误",
+      "胜率校准"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "base-rate-neglect-base-rate-fallacy",
+      "shape": "bars",
+      "nodes": [
+        "大盘基率",
+        "个案光环",
+        "纠偏锚定",
+        "真实胜算"
+      ],
+      "formula": "真实胜率 = 基率 × 修正",
+      "metric": "高估偏差值"
+    }
+  },
+  {
+    "id": 318,
+    "slug": "confirmation-bias",
+    "en": "Confirmation bias",
+    "zh": "确认偏误",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "大脑天生偏爱搜集、记住并放大支持自己既有观点的证据，而自动过滤反面证据；破解之道是刻意读空头报告、找差评与主动寻求证伪。",
+    "promptExample": "帮我对抗 confirmation bias：站在最严厉的反对者立场，列出 5 条最有可能推翻我当前核心判断的反面证据和反例。",
+    "mentions": 4,
+    "authors": [
+      "@Stanleysobest",
+      "@0xcryptowizard",
+      "@theprasad_",
+      "@GeniusGTX"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "认知偏差",
+      "主动证伪",
+      "反面证据"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "confirmation-bias",
+      "shape": "lens",
+      "nodes": [
+        "既有观点",
+        "过滤异见",
+        "搜寻反证",
+        "纠偏定论"
+      ],
+      "formula": "可信度 = 经反证考验",
+      "metric": "反例采纳率"
+    }
+  },
+  {
+    "id": 319,
+    "slug": "permissionless-leverage",
+    "en": "Permissionless leverage",
+    "zh": "无许可杠杆（代码与内容杠杆）",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "相较需要别人批准的人力与资本杠杆，代码、媒体内容与 AI 智能体是零边际复制成本、人人可用的无许可杠杆，让产出彻底与出勤时间脱钩。",
+    "promptExample": "按 permissionless leverage 思路帮我把这份人工咨询服务产品化：哪些环节可以沉淀为代码工具、公开内容或 AI 工作流实现一次创造、无限复用？",
+    "mentions": 2,
+    "authors": [
+      "@Stanleysobest",
+      "@0xCheshire"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "零边际成本",
+      "代码内容",
+      "规模复制"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "permissionless-leverage",
+      "shape": "stair",
+      "nodes": [
+        "人工时薪",
+        "代码工具",
+        "内容媒体",
+        "AI 智能体"
+      ],
+      "formula": "产出 = 创造 × 无限复制",
+      "metric": "时间脱钩倍数"
+    }
+  },
+  {
+    "id": 320,
+    "slug": "feedback-loops-reinforcing-and-balancing",
+    "en": "Feedback loops (Reinforcing & Balancing)",
+    "zh": "系统反馈环（增强回路与调节回路）",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "复杂系统由「越滚越大的增强回路（飞轮/黑洞）」与「维持稳态的调节回路（自动刹车）」共同驱动，并伴随「时间延迟」；高阶解法是改系统规则与杠杆点，而非局部止痛。",
+    "promptExample": "请画出我们这个增长系统的 feedback loops：标出核心增强回路（飞轮）、隐性调节回路（增长天花板）、时间延迟节点以及四两拨千斤的系统杠杆点。",
+    "mentions": 2,
+    "authors": [
+      "@Stanleysobest",
+      "@0xcryptowizard"
+    ],
+    "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
+    "tags": [
+      "系统动力学",
+      "增强回路",
+      "调节刹车"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "feedback-loops-reinforcing-and-balancing",
+      "shape": "loop",
+      "nodes": [
+        "增强飞轮",
+        "时间延迟",
+        "调节刹车",
+        "系统杠杆"
+      ],
+      "formula": "净动态 = R(+) − B(−)",
+      "metric": "杠杆点响应率"
+    }
+  },
+  {
+    "id": 321,
+    "slug": "latticework-of-mental-models",
+    "en": "Latticework of mental models",
+    "zh": "多元思维模型格栅",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "查理·芒格核心理念：把数学、物理、生物、经济、心理等多学科核心原理编织成相互关联的格栅网络，遇到复杂问题时交叉调用，避免单一视角盲区。",
+    "promptExample": "请用 latticework of mental models 从经济学、心理学、工程学和系统论四个不同学科视角交叉诊断我们当前的业务瓶颈。",
+    "mentions": 4,
+    "authors": [
+      "@TheiaResearch",
+      "@0xcryptowizard",
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/TheiaResearch/status/2010377513676230774",
+    "tags": [
+      "跨学科",
+      "格栅网络",
+      "去盲区"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "latticework-of-mental-models",
+      "shape": "matrix",
+      "nodes": [
+        "经济学",
+        "心理学",
+        "工程学",
+        "系统论"
+      ],
+      "formula": "洞察 = 多学科模型交集",
+      "metric": "盲区覆盖维度"
+    }
+  },
+  {
+    "id": 322,
+    "slug": "circle-of-competence",
+    "en": "Circle of competence",
+    "zh": "能力圈",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "清楚识别自己真正懂与不懂的边界；关键不在于能力圈有多大，而在于诚实守住边界，不在认知盲区里凭运气下重注。",
+    "promptExample": "用 circle of competence 框架帮我审视这份扩张计划：哪些环节落在我已验证的能力圈内，哪些已经跨出边界需要找外脑或小步试错？",
+    "mentions": 3,
+    "authors": [
+      "@readswithravi",
+      "@Humanoholic",
+      "@ShenyuanNext"
+    ],
+    "sourceUrl": "https://x.com/readswithravi/status/1965973878422831127",
+    "tags": [
+      "边界意识",
+      "诚实认知",
+      "稳健下注"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "circle-of-competence",
+      "shape": "orbit",
+      "nodes": [
+        "已验证内核",
+        "清晰边界",
+        "未知盲区"
+      ],
+      "formula": "胜率 ∝ 边界诚实度",
+      "metric": "越界下注次数"
+    }
+  },
+  {
+    "id": 323,
+    "slug": "pareto-principle-80-20-rule",
+    "en": "Pareto principle (80/20 rule)",
+    "zh": "帕累托法则（二八定律）",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "约 80% 的核心结果往往由 20% 的关键少数因素驱动；资源有限时应果断识别并重仓那 20% 的高杠杆动作，砍掉 80% 的琐碎消耗。",
+    "promptExample": "请用 Pareto principle (80/20 rule) 帮我筛查这份 15 项待办清单：挑出最能撬动 80% 核心目标的 3 件事，其余标出可延后或删除项。",
+    "mentions": 6,
+    "authors": [
+      "@readswithravi",
+      "@BetterYouSkills",
+      "@sam_stoffel",
+      "@Ayde_Sol_Jedi",
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/readswithravi/status/1965973878422831127",
+    "tags": [
+      "关键少数",
+      "高杠杆",
+      "聚焦取舍"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "pareto-principle-80-20-rule",
+      "shape": "bars",
+      "nodes": [
+        "核心 20%",
+        "产出 80%",
+        "次要 80%",
+        "产出 20%"
+      ],
+      "formula": "80% 产出 ← 20% 关键",
+      "metric": "关键事项占比"
+    }
+  },
+  {
+    "id": 324,
+    "slug": "dunning-kruger-effect",
+    "en": "Dunning-Kruger effect",
+    "zh": "达克效应（愚昧之山）",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "在某一领域懂得越少的人，往往越缺乏评估自身无知的能力，从而盲目高估自己；警惕初学乍练时的过度自信。",
+    "promptExample": "结合 Dunning-Kruger effect 提醒我在这个陌生新领域最容易低估的 5 个隐性门槛与真实复杂度。",
+    "mentions": 4,
+    "authors": [
+      "@readswithravi",
+      "@sam_stoffel",
+      "@theprasad_",
+      "@GeniusGTX"
+    ],
+    "sourceUrl": "https://x.com/readswithravi/status/1965973878422831127",
+    "tags": [
+      "认知曲线",
+      "盲目自信",
+      "谦逊进阶"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "dunning-kruger-effect",
+      "shape": "curve",
+      "nodes": [
+        "愚昧之山",
+        "绝望之谷",
+        "开悟之坡",
+        "平稳高原"
+      ],
+      "formula": "自评 ≠ 真实能力",
+      "metric": "认知校准落差"
+    }
+  },
+  {
+    "id": 325,
+    "slug": "sunk-cost-fallacy",
+    "en": "Sunk cost fallacy",
+    "zh": "沉没成本谬误",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "因为舍不得过去已经投入且无法收回的时间、金钱或面子，而继续向注定失败的项目或关系追加投入；理性决策只应看未来边际收益。",
+    "promptExample": "帮我用 sunk cost fallacy 视角剥离历史投入情绪：假设今天是第一天，从零开始看，我还会选择继续投入这个项目吗？",
+    "mentions": 5,
+    "authors": [
+      "@readswithravi",
+      "@Humanoholic",
+      "@ShenyuanNext",
+      "@theprasad_",
+      "@maverickli_me"
+    ],
+    "sourceUrl": "https://x.com/readswithravi/status/1965973878422831127",
+    "tags": [
+      "及时止损",
+      "前瞻决策",
+      "沉没成本"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "sunk-cost-fallacy",
+      "shape": "balance",
+      "nodes": [
+        "已付成本",
+        "情绪绑架",
+        "未来收益"
+      ],
+      "formula": "决策 = f(未来边际收益)",
+      "metric": "止损挽回损失"
+    }
+  },
+  {
+    "id": 326,
+    "slug": "map-vs-territory",
+    "en": "Map vs. territory",
+    "zh": "地图非疆域",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "任何模型、报表、指标和文档都只是对真实世界的简化「地图」，永远不等同于复杂动态的真实「疆域」；当数据和一线现实冲突时，相信现实。",
+    "promptExample": "用 map vs. territory 原则审查我们这份数据仪表盘：哪些关键一线用户体验和隐性流失是报表指标「地图」根本没反映出来的？",
+    "mentions": 2,
+    "authors": [
+      "@Humanoholic",
+      "@ShenyuanNext"
+    ],
+    "sourceUrl": "https://x.com/Humanoholic/status/2133917707686826361",
+    "tags": [
+      "模型局限",
+      "一线真相",
+      "去教条"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "map-vs-territory",
+      "shape": "lens",
+      "nodes": [
+        "简化报表",
+        "隐性盲点",
+        "一线现场",
+        "真实疆域"
+      ],
+      "formula": "地图 ≠ 真实疆域",
+      "metric": "模型失真度"
+    }
+  },
+  {
+    "id": 327,
+    "slug": "skin-in-the-game",
+    "en": "Skin in the game",
+    "zh": "利益攸关（切身担责）",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "塔勒布原则：决策者必须亲自承担自己建议或决策的真实下行后果；永远警惕只享收益不担风险的「纸上谈兵顾问」。",
+    "promptExample": "用 skin in the game 视角审查这套合作与外包协议：各方在成功和失败时的收益/损失是否对称？如何调整条款让关键决策者真正共担风险？",
+    "mentions": 3,
+    "authors": [
+      "@Humanoholic",
+      "@ShenyuanNext",
+      "@Ayde_Sol_Jedi"
+    ],
+    "sourceUrl": "https://x.com/Humanoholic/status/2133917707686826361",
+    "tags": [
+      "风险共担",
+      "权责对等",
+      "真实约束"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "skin-in-the-game",
+      "shape": "balance",
+      "nodes": [
+        "决策权力",
+        "下行担责",
+        "结果对齐"
+      ],
+      "formula": "收益权 ⇔ 亏损责",
+      "metric": "风险对称系数"
+    }
+  },
+  {
+    "id": 328,
+    "slug": "revealed-preferences",
+    "en": "Revealed preferences",
+    "zh": "显示性偏好",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "不要听用户嘴上说「我很需要/我一定会买」（口头偏好），而要看他们真实愿意掏钱、花时间和点击行动的选择（显示性偏好）。",
+    "promptExample": "用 revealed preferences 重新解读这批用户访谈记录：把用户「嘴上客套」和「真实付费/行为数据」分开，指出真正的需求信号。",
+    "mentions": 2,
+    "authors": [
+      "@Humanoholic",
+      "@ShenyuanNext"
+    ],
+    "sourceUrl": "https://x.com/Humanoholic/status/2133917707686826361",
+    "tags": [
+      "行为真相",
+      "需求验证",
+      "去客套"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "revealed-preferences",
+      "shape": "funnel",
+      "nodes": [
+        "口头点赞",
+        "真实点击",
+        "时间投入",
+        "掏钱付费"
+      ],
+      "formula": "真相 = 行为 > 承诺",
+      "metric": "付费转化信号"
+    }
+  },
+  {
+    "id": 329,
+    "slug": "survivorship-bias",
+    "en": "Survivorship bias",
+    "zh": "幸存者偏差",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "只看到经过筛选后活下来的成功样本，却忽略了大量沉默的失败样本，从而把运气误判为必然规律。",
+    "promptExample": "帮我检查这篇竞品成功复盘里的 survivorship bias：哪些看似高明的动作，其实在无数倒闭的同行身上也做过？",
+    "mentions": 4,
+    "authors": [
+      "@pronounced_kyle",
+      "@Humanoholic",
+      "@ShenyuanNext",
+      "@theprasad_"
+    ],
+    "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
+    "tags": [
+      "样本偏差",
+      "沉默坟墓",
+      "统计纠偏"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "survivorship-bias",
+      "shape": "funnel",
+      "nodes": [
+        "全量样本",
+        "大量失败",
+        "沉默淘汰",
+        "可见幸存"
+      ],
+      "formula": "胜算 = 幸存 ÷ 全量",
+      "metric": "漏算失败样本"
+    }
+  },
+  {
+    "id": 330,
+    "slug": "mental-accounting",
+    "en": "Mental accounting",
+    "zh": "心理账户",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "人们会不理性地把同等价值的钱划进不同心理抽屉（如「工资」vs「奖金/意外之财」），导致对不同来源的钱采取截然不同的消费与风险标准。",
+    "promptExample": "用 mental accounting 视角分析我们的定价页和套餐设计，为什么用户愿意按月付小额订阅却抗拒一次性年付，该如何优化心智归类？",
+    "mentions": 2,
+    "authors": [
+      "@Humanoholic",
+      "@ShenyuanNext"
+    ],
+    "sourceUrl": "https://x.com/Humanoholic/status/2133917707686826361",
+    "tags": [
+      "心智分类",
+      "定价心理",
+      "非理性消费"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "mental-accounting",
+      "shape": "matrix",
+      "nodes": [
+        "工资账户",
+        "奖金账户",
+        "月付心智",
+        "年付心智"
+      ],
+      "formula": "心智价值 ≠ 面值",
+      "metric": "定价接受度"
+    }
+  },
+  {
+    "id": 331,
+    "slug": "incentive-structures",
+    "en": "Incentive structures",
+    "zh": "激励机制结构",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "「告诉我激励是什么，我就告诉你结果是什么」：人的长期行为由底层的显性与隐性奖惩结构决定，而非靠口号与道德呼吁。",
+    "promptExample": "用 incentive structures 分析这个组织内耗问题：当前考核机制究竟在暗中奖励什么行为、惩罚什么行为？",
+    "mentions": 3,
+    "authors": [
+      "@Humanoholic",
+      "@ShenyuanNext",
+      "@0xcryptowizard"
+    ],
+    "sourceUrl": "https://x.com/Humanoholic/status/2133917707686826361",
+    "tags": [
+      "奖惩结构",
+      "底层驱动",
+      "组织设计"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "incentive-structures",
+      "shape": "orbit",
+      "nodes": [
+        "奖惩规则",
+        "行为倾向",
+        "长期产出"
+      ],
+      "formula": "结果 = 激励规则映射",
+      "metric": "目标对齐度"
+    }
+  },
+  {
+    "id": 332,
+    "slug": "maslows-hammer-law-of-the-instrument",
+    "en": "Maslow's hammer (Law of the instrument)",
+    "zh": "铁锤人倾向（马斯洛之锤）",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "「手里只有一把锤子的人，看什么都像钉子」：过度依赖自己最熟悉的单一工具或专业框架，强行套用在不匹配的问题上。",
+    "promptExample": "帮我做一次 Maslow's hammer 自检：我们执着于用 AI / 技术方案解决这个问题，是不是犯了拿着锤子找钉子的毛病？有没有非技术的更简解法？",
+    "mentions": 2,
+    "authors": [
+      "@Ayde_Sol_Jedi",
+      "@0xcryptowizard"
+    ],
+    "sourceUrl": "https://x.com/0xcryptowizard/status/1892806435794538593",
+    "tags": [
+      "工具偏执",
+      "框架局限",
+      "对症下药"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "maslows-hammer-law-of-the-instrument",
+      "shape": "lens",
+      "nodes": [
+        "单一工具",
+        "强套问题",
+        "需求错配",
+        "换维求解"
+      ],
+      "formula": "工具应服务于问题",
+      "metric": "方案错配率"
+    }
+  },
+  {
+    "id": 333,
+    "slug": "goodharts-law",
+    "en": "Goodhart's law",
+    "zh": "古德哈特定律",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "「当一个衡量指标变成考核目标时，它就不再是一个好指标」：一旦把单一数字（如代码行数、点击率、工单数）当 KPI，人们就会刷数据扭曲真实目标。",
+    "promptExample": "用 Goodhart's law 审查我们这套团队 OKR 指标：列出最容易被「刷分变形」的 3 个 KPI，并设计对应的制衡护栏指标（guardrail metrics）。",
+    "mentions": 5,
+    "authors": [
+      "@pronounced_kyle",
+      "@Humanoholic",
+      "@ShenyuanNext",
+      "@sam_stoffel",
+      "@OGCrimsonJester"
+    ],
+    "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
+    "tags": [
+      "KPI失真",
+      "刷分博弈",
+      "护栏指标"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "goodharts-law",
+      "shape": "loop",
+      "nodes": [
+        "代理指标",
+        "变成KPI",
+        "刷分变形",
+        "偏离目标"
+      ],
+      "formula": "指标 = 目标 → 失效",
+      "metric": "护栏指标偏离"
+    }
+  },
+  {
+    "id": 334,
+    "slug": "chestertons-fence",
+    "en": "Chesterton's fence",
+    "zh": "切斯特顿栅栏",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "在你彻底搞清楚「当初为什么在这里立起这道栅栏」之前，绝不要贸然把它拆掉；适用于重构祖传代码、改革旧制度与废除历史规则。",
+    "promptExample": "按 Chesterton's fence 原则，在动手删掉这段看似冗余的历史校验逻辑/审批流程前，先帮我推演它当初可能是为了防什么极端边界事故而建的。",
+    "mentions": 4,
+    "authors": [
+      "@pronounced_kyle",
+      "@sam_stoffel",
+      "@OGCrimsonJester",
+      "@Ayde_Sol_Jedi"
+    ],
+    "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
+    "tags": [
+      "历史语境",
+      "谨慎重构",
+      "边界敬畏"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "chestertons-fence",
+      "shape": "lens",
+      "nodes": [
+        "旧规则栏",
+        "溯源初衷",
+        "核验边界",
+        "安全变更"
+      ],
+      "formula": "懂为何建 → 才可拆",
+      "metric": "回滚事故风险"
+    }
+  },
+  {
+    "id": 335,
+    "slug": "jevons-paradox",
+    "en": "Jevons paradox",
+    "zh": "杰文斯悖论",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "技术进步大幅提高某项资源的使用效率并降低单位成本后，总消耗量往往不降反升（如 AI 降低写代码和算力成本后，软件与算力总需求反而爆发）。",
+    "promptExample": "用 Jevons paradox 分析 AI 降本对我们所在行业的影响：当单次交付成本降到原来的 1/10 时，哪些原本被压抑的新增需求会被彻底引爆？",
+    "mentions": 1,
+    "authors": [
+      "@pronounced_kyle"
+    ],
+    "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
+    "tags": [
+      "效率悖论",
+      "成本崩塌",
+      "需求爆发"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "jevons-paradox",
+      "shape": "curve",
+      "nodes": [
+        "效率提升",
+        "单价骤降",
+        "门槛打开",
+        "总量激增"
+      ],
+      "formula": "单价↓ → 总需求↑↑",
+      "metric": "总消耗弹性"
+    }
+  },
+  {
+    "id": 336,
+    "slug": "baumols-cost-disease",
+    "en": "Baumol's cost disease",
+    "zh": "鲍莫尔成本病",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "生产率难以大幅提升的劳动密集型行业（如教育、医疗、现场演出），为了留住人才不得不跟随高生产率行业涨薪，导致其相对价格长期飙升。",
+    "promptExample": "用 Baumol's cost disease 视角分析我们服务业务的毛利挤压问题：哪些高人力成本环节必须靠 AI 自动化重构，哪些应转为高溢价稀缺体验？",
+    "mentions": 1,
+    "authors": [
+      "@pronounced_kyle"
+    ],
+    "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
+    "tags": [
+      "成本通胀",
+      "生产率差",
+      "服务定价"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "baumols-cost-disease",
+      "shape": "bars",
+      "nodes": [
+        "高效率行业",
+        "薪资基准线",
+        "密集型服务",
+        "相对价飙升"
+      ],
+      "formula": "相对价 ∝ 生产率剪刀差",
+      "metric": "人力毛利挤压"
+    }
+  },
+  {
+    "id": 337,
+    "slug": "metcalfes-law",
+    "en": "Metcalfe's law",
+    "zh": "梅特卡夫定律",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "网络价值与用户节点数的平方成正比（V ∝ n²），解释了社交、通信与双边平台一旦跨过临界规模后为何拥有极强护城河。",
+    "promptExample": "结合 Metcalfe's law 评估我们产品是否具备真实网络效应：新增一个用户究竟能否让存量用户获得更高价值，还是仅仅增加了服务器成本？",
+    "mentions": 1,
+    "authors": [
+      "@pronounced_kyle"
+    ],
+    "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
+    "tags": [
+      "网络效应",
+      "规模护城河",
+      "连接价值"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "metcalfes-law",
+      "shape": "orbit",
+      "nodes": [
+        "单点冷启动",
+        "临界密度",
+        "指数连接"
+      ],
+      "formula": "V ∝ n²（节点平方）",
+      "metric": "边际连接价值"
+    }
+  },
+  {
+    "id": 338,
+    "slug": "wrights-law",
+    "en": "Wright's law",
+    "zh": "赖特定律（经验曲线）",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "某项技术的累计产量每翻一番，其单位生产成本就会按一个相对固定的百分比下降（比摩尔定律更普适于电池、光伏、算力等制造与规模化曲线）。",
+    "promptExample": "用 Wright's law 推演我们这项硬件/AI 推理服务的成本曲线：累计规模每翻倍一次，核心成本组件分别能下降多少，何时跨过大众价格甜点？",
+    "mentions": 1,
+    "authors": [
+      "@pronounced_kyle"
+    ],
+    "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
+    "tags": [
+      "经验曲线",
+      "规模降本",
+      "成本预测"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "wrights-law",
+      "shape": "curve",
+      "nodes": [
+        "初始试产",
+        "销量翻倍",
+        "工艺熟化",
+        "成本甜点"
+      ],
+      "formula": "累计×2 → 单价降 b%",
+      "metric": "学习率斜率"
+    }
+  },
+  {
+    "id": 339,
+    "slug": "principal-agent-problem",
+    "en": "Principal-agent problem",
+    "zh": "委托-代理问题",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "当代理人（员工、管理层、外包方、中介）替委托人（老板、股东、客户）做决策但双方利益不完全一致且信息不对称时，代理人会优先最大化自身利益。",
+    "promptExample": "用 principal-agent problem 审视我们的渠道代理和外包管理机制：哪里存在利益错位，该如何通过透明验收与分润机制对齐利益？",
+    "mentions": 1,
+    "authors": [
+      "@pronounced_kyle"
+    ],
+    "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
+    "tags": [
+      "代理错位",
+      "信息不对称",
+      "利益对齐"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "principal-agent-problem",
+      "shape": "balance",
+      "nodes": [
+        "委托方目标",
+        "信息不对称",
+        "代理方私利"
+      ],
+      "formula": "错位 = 利益差 + 黑盒",
+      "metric": "代理摩擦成本"
+    }
+  },
+  {
+    "id": 340,
+    "slug": "narrative-fallacy",
+    "en": "Narrative fallacy",
+    "zh": "叙事谬误",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "人类大脑酷爱事后给充满随机性的历史事件编织严丝合缝的因果故事，从而高估自己的解释力和对未来的预测能力。",
+    "promptExample": "帮我剔除这份商业案例分析里的 narrative fallacy：把可验证的因果证据和事后诸葛亮的「好听故事」明确拆开。",
+    "mentions": 1,
+    "authors": [
+      "@pronounced_kyle"
+    ],
+    "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
+    "tags": [
+      "事后归因",
+      "随机性盲区",
+      "证伪故事"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "narrative-fallacy",
+      "shape": "lens",
+      "nodes": [
+        "随机事件",
+        "事后串链",
+        "平滑故事",
+        "剥离幻觉"
+      ],
+      "formula": "因果证据 ≠ 好听故事",
+      "metric": "可验证事实比"
+    }
+  },
+  {
+    "id": 341,
+    "slug": "galls-law",
+    "en": "Gall's law",
+    "zh": "盖尔定律",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "「所有运转良好的复杂系统，无一例外都是从运转良好的简单系统演化而来的；从零直接设计的复杂系统永远跑不通。」",
+    "promptExample": "按 Gall's law 重构我们的架构路线图：先不要直接设计大而全的复杂系统，帮我定义能立刻跑通闭环的最小简单系统（V1）及演进路径。",
+    "mentions": 1,
+    "authors": [
+      "@pronounced_kyle"
+    ],
+    "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
+    "tags": [
+      "系统演化",
+      "最小闭环",
+      "渐进架构"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "galls-law",
+      "shape": "stair",
+      "nodes": [
+        "最小可用",
+        "跑通闭环",
+        "按需演进",
+        "稳健复杂"
+      ],
+      "formula": "复杂系统 ← 简单演化",
+      "metric": "首版闭环周期"
+    }
+  },
+  {
+    "id": 342,
+    "slug": "lindy-effect",
+    "en": "Lindy effect",
+    "zh": "林迪效应",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "对于非易逝事物（思想、书籍、技术协议、经典商业模式），它已经存在的时间越长，未来的预期剩余寿命通常也越长。",
+    "promptExample": "用 Lindy effect 帮我筛选技术栈与学习书单：哪些是经过数十年验证、未来十年依然稳固的底层知识，哪些只是昙花一现的短期潮流？",
+    "mentions": 1,
+    "authors": [
+      "@pronounced_kyle"
+    ],
+    "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
+    "tags": [
+      "时间筛选",
+      "耐久判断",
+      "经典复利"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "lindy-effect",
+      "shape": "stair",
+      "nodes": [
+        "短期潮流",
+        "年度验证",
+        "十年留存",
+        "百年经典"
+      ],
+      "formula": "预期余寿 ≈ 已存时间",
+      "metric": "时间抗衰评分"
+    }
+  },
+  {
+    "id": 343,
+    "slug": "black-swan-and-fat-tails",
+    "en": "Black swan & Fat tails",
+    "zh": "黑天鹅与肥尾分布",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "现实世界（金融、创业、安全、爆款）往往不服从正态分布，而是由极小概率但影响巨大的极端事件（黑天鹅/肥尾）主导全局结果。",
+    "promptExample": "用 black swan & fat tails 视角做压力测试：不要只按平均场景算账，推演 1% 极端尾部事件发生时我们的系统会不会瞬间崩溃。",
+    "mentions": 1,
+    "authors": [
+      "@pronounced_kyle"
+    ],
+    "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
+    "tags": [
+      "极端风险",
+      "尾部事件",
+      "压力测试"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "black-swan-and-fat-tails",
+      "shape": "curve",
+      "nodes": [
+        "正态幻觉",
+        "常态均值",
+        "尾部断点",
+        "极端黑天鹅"
+      ],
+      "formula": "全局 ≈ 1% 极端尾部",
+      "metric": "极端存活阈值"
+    }
+  },
+  {
+    "id": 344,
+    "slug": "comparative-advantage",
+    "en": "Comparative advantage",
+    "zh": "比较优势",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "即使一方在所有领域都更强，双方仍应各自专注自己「机会成本最低、相对优势最大」的环节并交换协作，从而让总产出最大化。",
+    "promptExample": "用 comparative advantage 重新分配我们团队成员与 AI Agent 的分工：各自专注相对优势最大的环节，把低效交叉消耗降到最低。",
+    "mentions": 1,
+    "authors": [
+      "@pronounced_kyle"
+    ],
+    "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
+    "tags": [
+      "高效分工",
+      "协同交换",
+      "机会成本"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "comparative-advantage",
+      "shape": "matrix",
+      "nodes": [
+        "盘点强项",
+        "计算代价",
+        "专注相对优",
+        "协作共赢"
+      ],
+      "formula": "总产出↑ ← 低机会成本",
+      "metric": "协同总增益"
+    }
+  },
+  {
+    "id": 345,
+    "slug": "parkinsons-law",
+    "en": "Parkinson's law",
+    "zh": "帕金森定律",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "「工作会自动膨胀，直到占满所有分配给它的时间」：宽裕的截止期往往不会带来更高质量，只会滋生拖延与无意义的细枝末节。",
+    "promptExample": "用 Parkinson's law 重新压缩这份两周开发计划：如果强制缩短到 3 天交付核心版本，哪些伪需求和低价值打磨会被立刻挤掉？",
+    "mentions": 3,
+    "authors": [
+      "@sam_stoffel",
+      "@OGCrimsonJester",
+      "@danushman"
+    ],
+    "sourceUrl": "https://x.com/sam_stoffel/status/2104602037518578030",
+    "tags": [
+      "时间管理",
+      "范围收敛",
+      "效率"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "parkinsons-law",
+      "shape": "curve",
+      "nodes": [
+        "宽裕周期",
+        "细节膨胀",
+        "拖延填充",
+        "倒逼核心"
+      ],
+      "formula": "工作耗时 → 填满可用时间",
+      "metric": "压缩工期去伪需求"
+    }
+  },
+  {
+    "id": 346,
+    "slug": "hofstadters-law",
+    "en": "Hofstadter's law",
+    "zh": "侯世达定律",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "「复杂任务实际花费的时间总是比你预期的更长，哪怕你已经在估算里考虑了侯世达定律」：用于校准软件研发与复杂项目的乐观估算偏差。",
+    "promptExample": "按 Hofstadter's law 复核我们这份研发工期排期，识别隐藏在集成、联调、边界 bug 与评审里的递归耗时风险。",
+    "mentions": 2,
+    "authors": [
+      "@sam_stoffel",
+      "@OGCrimsonJester"
+    ],
+    "sourceUrl": "https://x.com/sam_stoffel/status/2104602037518578030",
+    "tags": [
+      "工期估算",
+      "项目管理",
+      "递归偏差"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "hofstadters-law",
+      "shape": "loop",
+      "nodes": [
+        "乐观估算",
+        "隐性联调",
+        "边界返工",
+        "二次延期"
+      ],
+      "formula": "实际耗时 > 含定律估算",
+      "metric": "校准递归耗时偏差"
+    }
+  },
+  {
+    "id": 347,
+    "slug": "peter-principle",
+    "en": "Peter principle",
+    "zh": "彼得原理",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "在层级组织中，员工往往会因为当前岗位表现出色而不断晋升，直到被提拔到一个自己不再胜任的岗位并停滞在那里。",
+    "promptExample": "结合 Peter principle 优化我们的工程师晋升与分工体系：如何为顶尖 IC 设计专业双通道，避免把最强的技术骨干硬逼成不胜任的管理者？",
+    "mentions": 1,
+    "authors": [
+      "@sam_stoffel"
+    ],
+    "sourceUrl": "https://x.com/sam_stoffel/status/2104602037518578030",
+    "tags": [
+      "组织设计",
+      "晋升机制",
+      "人才管理"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "peter-principle",
+      "shape": "stair",
+      "nodes": [
+        "绩优骨干",
+        "跨层晋升",
+        "能力失配",
+        "绩效停滞"
+      ],
+      "formula": "胜任岗位 → 晋升至失配",
+      "metric": "双通道防管理错配"
+    }
+  },
+  {
+    "id": 348,
+    "slug": "brookss-law",
+    "en": "Brooks's law",
+    "zh": "布鲁克斯定律",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "「给一个已经延期的软件项目增加人手，只会让它更加延期」，因为新人的上手培训与指数级增长的沟通协调成本会拖垮原团队。",
+    "promptExample": "面对当前延期的版本发布，遵循 Brooks's law，不要盲目加人，帮我给出砍范围（descope）和解耦依赖的止血方案。",
+    "mentions": 1,
+    "authors": [
+      "@sam_stoffel"
+    ],
+    "sourceUrl": "https://x.com/sam_stoffel/status/2104602037518578030",
+    "tags": [
+      "软件工程",
+      "团队协作",
+      "项目管理"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "brookss-law",
+      "shape": "curve",
+      "nodes": [
+        "项目延期",
+        "临时加人",
+        "沟通骤增",
+        "交付更晚"
+      ],
+      "formula": "沟通边数 = n(n-1)/2",
+      "metric": "砍范围优于盲加人"
+    }
+  },
+  {
+    "id": 349,
+    "slug": "hitchenss-razor",
+    "en": "Hitchens's razor",
+    "zh": "希钦斯剃刀",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "「没有证据的断言，同样可以不需证据地驳回」：举证责任永远在提出主张的一方，用来快速过滤无根据的拍脑袋结论与营销吹嘘。",
+    "promptExample": "用 Hitchens's razor 审读这份市场报告：标出所有缺乏一手数据或来源支撑的空洞断言，要求补充可核验证据。",
+    "mentions": 2,
+    "authors": [
+      "@OGCrimsonJester",
+      "@danushman"
+    ],
+    "sourceUrl": "https://x.com/OGCrimsonJester/status/1995656842668618216",
+    "tags": [
+      "批判思维",
+      "举证责任",
+      "事实核查"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "hitchenss-razor",
+      "shape": "balance",
+      "nodes": [
+        "提出断言",
+        "索要证据",
+        "无据驳回",
+        "保留可证"
+      ],
+      "formula": "无据断言 = 无据驳回",
+      "metric": "举证责任归提出方"
+    }
+  },
+  {
+    "id": 350,
+    "slug": "alders-razor-newtons-flaming-laser-sword",
+    "en": "Alder's razor (Newton's flaming laser sword)",
+    "zh": "奥尔德剃刀（牛顿烈焰激光剑）",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "「凡是无法通过实验或观测来验证解决的争论，就不值得花时间辩论」：把无休止的观点拉锯强行拉回可测试的最小实验。",
+    "promptExample": "团队在这个产品方案上争执不下，请用 Alder's razor 把双方分歧转化为 1 个本周就能跑完的最小 A/B 实验，用真实数据裁决。",
+    "mentions": 2,
+    "authors": [
+      "@OGCrimsonJester",
+      "@danushman"
+    ],
+    "sourceUrl": "https://x.com/OGCrimsonJester/status/1995656842668618216",
+    "tags": [
+      "实验验证",
+      "科学方法",
+      "决策效率"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "alders-razor-newtons-flaming-laser-sword",
+      "shape": "lens",
+      "nodes": [
+        "观点拉锯",
+        "剥离不可测",
+        "最小实验",
+        "数据裁决"
+      ],
+      "formula": "不可证伪 → 不予争辩",
+      "metric": "用实验终结空辩"
+    }
+  },
+  {
+    "id": 351,
+    "slug": "sturgeons-law",
+    "en": "Sturgeon's law",
+    "zh": "斯特金定律",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "「任何领域的 90% 都是平庸垃圾」：用来建立健康的筛选预期，把精力放在建立高信噪比过滤器，而非惊叹于平庸内容之多。",
+    "promptExample": "按 Sturgeon's law 为我设计一套高信噪比的信息/候选人筛选漏斗，用 3 个硬指标快速过滤掉底部 90% 的噪音。",
+    "mentions": 1,
+    "authors": [
+      "@OGCrimsonJester"
+    ],
+    "sourceUrl": "https://x.com/OGCrimsonJester/status/1995656842668618216",
+    "tags": [
+      "信息筛选",
+      "信噪比",
+      "质量控制"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "sturgeons-law",
+      "shape": "funnel",
+      "nodes": [
+        "全量输入",
+        "硬性筛除",
+        "噪音淘汰",
+        "保留头部"
+      ],
+      "formula": "90% 噪音 + 10% 精华",
+      "metric": "建高信噪比过滤器"
+    }
+  },
+  {
+    "id": 352,
+    "slug": "ooda-loop",
+    "en": "OODA loop",
+    "zh": "OODA 循环（观察-调整-决策-行动）",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "美国空军博伊德上校提出的动态决策闭环（Observe → Orient → Decide → Act）：在高速变化的竞争中，谁的迭代闭环转得更快更准，谁就掌控节奏。",
+    "promptExample": "用 OODA loop 框架为我设计一套竞品快速响应机制：明确观察哪些先行指标、如何校准认知偏差、如何缩短决策到上线的周期。",
+    "mentions": 4,
+    "authors": [
+      "@farnamstreet",
+      "@BetterYouSkills",
+      "@smratitiwa86867",
+      "@_elenajoseph_"
+    ],
+    "sourceUrl": "https://x.com/farnamstreet/status/1987914738286686664",
+    "tags": [
+      "动态决策",
+      "快速迭代",
+      "竞争策略"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "ooda-loop",
+      "shape": "loop",
+      "nodes": [
+        "观察",
+        "调整",
+        "决策",
+        "行动"
+      ],
+      "formula": "快且准的闭环碾压对手",
+      "metric": "缩短决策到行动周期"
+    }
+  },
+  {
+    "id": 353,
+    "slug": "reversibility-test-one-way-vs-two-way-doors",
+    "en": "Reversibility test (One-way vs. Two-way doors)",
+    "zh": "可逆性决策检验（单向门 vs 双向门）",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "区分「不可逆的高风险单向门决策（慢决策、重论证）」与「可随时回滚的双向门决策（快决策、速试错）」，避免把双向门当单向门拖死效率。",
+    "promptExample": "把我们本周待拍板的 6 项决策按 reversibility test 分为单向门和双向门：双向门立刻给最小试错动作，单向门列出必须补齐的风险论证。",
+    "mentions": 2,
+    "authors": [
+      "@BetterYouSkills",
+      "@_elenajoseph_"
+    ],
+    "sourceUrl": "https://x.com/BetterYouSkills/status/2110742224191336453",
+    "tags": [
+      "决策分类",
+      "风险控制",
+      "执行速度"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "reversibility-test-one-way-vs-two-way-doors",
+      "shape": "balance",
+      "nodes": [
+        "单向门",
+        "审慎论证",
+        "双向门",
+        "快速回滚"
+      ],
+      "formula": "可逆求快 · 不可逆求稳",
+      "metric": "分级配置决策严谨度"
+    }
+  },
+  {
+    "id": 354,
+    "slug": "decision-matrix",
+    "en": "Decision matrix",
+    "zh": "加权决策矩阵",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "把多个候选方案放在同一套明确维度与权重下量化打分，消除「最后听到的意见占上风」或情绪偏好，让复杂权衡透明可复盘。",
+    "promptExample": "请用 weighted decision matrix 对比这 3 个技术选型：按性能、开发成本、可维护性和生态成熟度设定权重并给出量化评分表。",
+    "mentions": 3,
+    "authors": [
+      "@BetterYouSkills",
+      "@smratitiwa86867",
+      "@natan_mohart"
+    ],
+    "sourceUrl": "https://x.com/BetterYouSkills/status/2110742224191336453",
+    "tags": [
+      "量化评估",
+      "多维权衡",
+      "结构决策"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "decision-matrix",
+      "shape": "matrix",
+      "nodes": [
+        "候选方案",
+        "评估维度",
+        "设定权重",
+        "加权总分"
+      ],
+      "formula": "总分 = Σ(权重 × 得分)",
+      "metric": "消除偏好透明复盘"
+    }
+  },
+  {
+    "id": 355,
+    "slug": "mece-principle",
+    "en": "MECE principle",
+    "zh": "MECE 原则（相互独立、完全穷尽）",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "麦肯锡结构化拆解金标准（Mutually Exclusive, Collectively Exhaustive）：拆解问题或市场维度时做到不重不漏，避免逻辑重叠与盲区遗漏。",
+    "promptExample": "请严格按 MECE principle 把我们当前客户流失的所有可能原因拆成 2 层结构树，确保各分支相互独立且完全穷尽。",
+    "mentions": 4,
+    "authors": [
+      "@smratitiwa86867",
+      "@natan_mohart",
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/smratitiwa86867/status/2025890203458589088",
+    "tags": [
+      "结构化思考",
+      "问题拆解",
+      "麦肯锡"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "mece-principle",
+      "shape": "tree",
+      "nodes": [
+        "核心议题",
+        "相互独立",
+        "完全穷尽",
+        "无重无漏"
+      ],
+      "formula": "互斥 ∩=∅ · 穷尽 ∪=全集",
+      "metric": "零重叠零盲区拆解"
+    }
+  },
+  {
+    "id": 356,
+    "slug": "5-whys-root-cause-analysis",
+    "en": "5 Whys (Root cause analysis)",
+    "zh": "5 Why 根因分析法",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "面对表层故障或业务异常时，连续追问五次「为什么」，层层剥离表面症状直到挖出真正可修复的系统性根因。",
+    "promptExample": "针对这次线上 P1 故障，用 5 Whys 连续追问五层，不要停在「某人手滑」，一直挖到流程和工具层面的系统根因。",
+    "mentions": 3,
+    "authors": [
+      "@smratitiwa86867",
+      "@natan_mohart",
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/smratitiwa86867/status/2025890203458589088",
+    "tags": [
+      "根因分析",
+      "故障复盘",
+      "流程改进"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "5-whys-root-cause-analysis",
+      "shape": "stair",
+      "nodes": [
+        "表面现象",
+        "直接原因",
+        "机制漏洞",
+        "系统根因"
+      ],
+      "formula": "追问 Why × 5 → 系统修复",
+      "metric": "治本不治标"
+    }
+  },
+  {
+    "id": 357,
+    "slug": "theory-of-constraints-toc",
+    "en": "Theory of constraints (TOC)",
+    "zh": "约束理论（瓶颈理论）",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "任何复杂系统的整体吞吐量，完全由最窄的那一个瓶颈环节决定；优化非瓶颈环节纯属浪费，必须先集中火力识别并拓宽核心瓶颈。",
+    "promptExample": "用 Theory of Constraints 诊断我们从获客到成交的全链路：哪一个单一环节是当前的绝对瓶颈？列出集中突破该瓶颈的 3 个动作。",
+    "mentions": 1,
+    "authors": [
+      "@_elenajoseph_"
+    ],
+    "sourceUrl": "https://x.com/_elenajoseph_/status/2106135635668959412",
+    "tags": [
+      "系统优化",
+      "瓶颈识别",
+      "吞吐量"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "theory-of-constraints-toc",
+      "shape": "funnel",
+      "nodes": [
+        "上游流入",
+        "最窄瓶颈",
+        "集中突破",
+        "整体提速"
+      ],
+      "formula": "系统产出 = 瓶颈吞吐",
+      "metric": "优先拓宽唯一瓶颈"
+    }
+  },
+  {
+    "id": 358,
+    "slug": "red-teaming",
+    "en": "Red teaming",
+    "zh": "红队对抗演练",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "专门组建或让 AI 扮演「敌对红队」，站在最狡猾的对手/黑客/竞争者视角全力攻击自己的方案、产品或论证，提前暴露致命弱点。",
+    "promptExample": "请对我的商业计划书/系统架构执行一次严格的 red teaming：扮演资源充足的头号竞争对手，设计一套最致命的打击策略来瓦解我们的护城河。",
+    "mentions": 1,
+    "authors": [
+      "@_elenajoseph_"
+    ],
+    "sourceUrl": "https://x.com/_elenajoseph_/status/2106135635668959412",
+    "tags": [
+      "对抗测试",
+      "风险暴露",
+      "安全推演"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "red-teaming",
+      "shape": "lens",
+      "nodes": [
+        "既有方案",
+        "敌对视角",
+        "极限攻击",
+        "补强弱点"
+      ],
+      "formula": "主动攻击 → 提前防卫",
+      "metric": "上线前暴露致命盲区"
+    }
+  },
+  {
+    "id": 359,
+    "slug": "triz",
+    "en": "TRIZ",
+    "zh": "发明问题解决理论（TRIZ）",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "基于海量专利提炼的系统化创新方法论：不靠拍脑袋头脑风暴，而是先明确技术/物理矛盾，再套用 40 条发明原理定向破局。",
+    "promptExample": "我们卡在「既要响应极快又要成本极低」的矛盾里，请用 TRIZ 矛盾化解思路给出 5 个打破折中妥协的创新解法。",
+    "mentions": 1,
+    "authors": [
+      "@_elenajoseph_"
+    ],
+    "sourceUrl": "https://x.com/_elenajoseph_/status/2106135635668959412",
+    "tags": [
+      "系统创新",
+      "矛盾化解",
+      "工程思维"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "triz",
+      "shape": "matrix",
+      "nodes": [
+        "界定矛盾",
+        "抽象参数",
+        "匹配原理",
+        "破局方案"
+      ],
+      "formula": "物理矛盾 → 40 条原理",
+      "metric": "打破折中实现双赢"
+    }
+  },
+  {
+    "id": 360,
+    "slug": "scamper",
+    "en": "SCAMPER",
+    "zh": "SCAMPER 创意奔依法",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "七维度产品与创意重构清单：替代（Substitute）、合并（Combine）、改造（Adapt）、修改（Modify）、挪作他用（Put to other uses）、消除（Eliminate）、逆转（Reverse）。",
+    "promptExample": "请用 SCAMPER 七个维度逐一重构我们这款老产品，每个维度给出 1 个可落地的差异化创新点子。",
+    "mentions": 1,
+    "authors": [
+      "@smratitiwa86867"
+    ],
+    "sourceUrl": "https://x.com/smratitiwa86867/status/2025890203458589088",
+    "tags": [
+      "创意发散",
+      "产品重构",
+      "头脑风暴"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "scamper",
+      "shape": "orbit",
+      "nodes": [
+        "替代合并",
+        "改造修改",
+        "挪用消除",
+        "逆转重组"
+      ],
+      "formula": "S·C·A·M·P·E·R 七问",
+      "metric": "系统化产出差异创意"
+    }
+  },
+  {
+    "id": 361,
+    "slug": "blue-ocean-strategy",
+    "en": "Blue ocean strategy",
+    "zh": "蓝海战略",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "跳出同质化血拼的「红海」存量竞争，通过「剔除-减少-增加-创造」四步重构价值曲线，开创没有直接对手的新需求空间。",
+    "promptExample": "用 Blue Ocean Strategy 的 ERRC 四步框架（剔除/减少/增加/创造）帮我们在拥挤的 SaaS 赛道里画出一条错位竞争的价值曲线。",
+    "mentions": 1,
+    "authors": [
+      "@smratitiwa86867"
+    ],
+    "sourceUrl": "https://x.com/smratitiwa86867/status/2025890203458589088",
+    "tags": [
+      "商业战略",
+      "错位竞争",
+      "价值重构"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "blue-ocean-strategy",
+      "shape": "curve",
+      "nodes": [
+        "剔除冗余",
+        "减少标配",
+        "增加亮点",
+        "创造新需"
+      ],
+      "formula": "ERRC 四步重构价值曲线",
+      "metric": "避开红海开创增量"
+    }
+  },
+  {
+    "id": 362,
+    "slug": "nash-equilibrium-and-prisoners-dilemma",
+    "en": "Nash equilibrium & Prisoner's dilemma",
+    "zh": "纳什均衡与囚徒困境",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "博弈论核心模型：当每个参与者都选择对自己局部最有利的策略，最终可能锁死在集体次优的僵局（如恶性价格战）；破局需改变博弈规则或引入重复博弈。",
+    "promptExample": "用 Nash equilibrium 和 Prisoner's dilemma 分析我们行业当前的价格战：为什么大家都不敢先涨价？如何改变规则跳出双输均衡？",
+    "mentions": 2,
+    "authors": [
+      "@pronounced_kyle",
+      "@Ayde_Sol_Jedi"
+    ],
+    "sourceUrl": "https://x.com/Ayde_Sol_Jedi/status/1986367833534554566",
+    "tags": [
+      "博弈论",
+      "激励均衡",
+      "竞争策略"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "nash-equilibrium-and-prisoners-dilemma",
+      "shape": "matrix",
+      "nodes": [
+        "双方合作",
+        "单方背叛",
+        "恶性内卷",
+        "重构规则"
+      ],
+      "formula": "局部最优 ≠ 集体最优",
+      "metric": "跳出双输价格战僵局"
+    }
+  },
+  {
+    "id": 363,
+    "slug": "schelling-point-focal-point",
+    "en": "Schelling point (Focal point)",
+    "zh": "谢林点（聚点效应）",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "博弈双方无法沟通时，会不约而同默契汇合的天然默认选项（如约定在纽约碰面默认选中央车站、定价默认 99）；在协议、标准与品牌心智占位中极有威力。",
+    "promptExample": "用 Schelling point 思路帮我们设计这款开源协议/社区规范的默认约定，让用户在无需沟通的情况下自然形成统一共识。",
+    "mentions": 1,
+    "authors": [
+      "@Ayde_Sol_Jedi"
+    ],
+    "sourceUrl": "https://x.com/Ayde_Sol_Jedi/status/1986367833534554566",
+    "tags": [
+      "博弈论",
+      "默认共识",
+      "协调机制"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "schelling-point-focal-point",
+      "shape": "orbit",
+      "nodes": [
+        "无沟通态",
+        "显著锚点",
+        "默契收敛",
+        "形成标准"
+      ],
+      "formula": "天然显眼选项 → 默认共识",
+      "metric": "降低多方协作成本"
+    }
+  },
+  {
+    "id": 364,
+    "slug": "tragedy-of-the-commons",
+    "en": "Tragedy of the commons",
+    "zh": "公地悲剧",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "当共享资源（公共带宽、社区流量、公海渔业、共享文档库）缺乏明确产权或配额约束时，每个个体理性过度索取最终导致公共资源枯竭崩溃。",
+    "promptExample": "用 tragedy of the commons 诊断我们社区内容灌水/共享集群过载的问题，设计合理的配额、声誉或激励治理规则。",
+    "mentions": 1,
+    "authors": [
+      "@Ayde_Sol_Jedi"
+    ],
+    "sourceUrl": "https://x.com/Ayde_Sol_Jedi/status/1986367833534554566",
+    "tags": [
+      "博弈论",
+      "资源治理",
+      "制度设计"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "tragedy-of-the-commons",
+      "shape": "curve",
+      "nodes": [
+        "共享资源",
+        "自由索取",
+        "过度消耗",
+        "生态崩溃"
+      ],
+      "formula": "私有收益 > 公有成本",
+      "metric": "配额与声誉防枯竭"
+    }
+  },
+  {
+    "id": 365,
+    "slug": "information-asymmetry",
+    "en": "Information asymmetry",
+    "zh": "信息不对称",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "交易或谈判一方比另一方掌握更多关键信息，容易引发逆向选择（劣币驱逐良币）与道德风险；高信任产品通过透明机制和信号担保打破不对称。",
+    "promptExample": "用 information asymmetry 分析我们产品在成交前的信任阻碍：买家最担心哪些不透明风险？如何设计可验证的信任信号来消除顾虑？",
+    "mentions": 1,
+    "authors": [
+      "@Ayde_Sol_Jedi"
+    ],
+    "sourceUrl": "https://x.com/Ayde_Sol_Jedi/status/1986367833534554566",
+    "tags": [
+      "经济学",
+      "信任机制",
+      "风险定价"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "information-asymmetry",
+      "shape": "balance",
+      "nodes": [
+        "隐秘信息",
+        "逆向选择",
+        "信任信号",
+        "透明成交"
+      ],
+      "formula": "信息差 → 信任折价",
+      "metric": "用可验证信号破局"
+    }
+  },
+  {
+    "id": 366,
+    "slug": "law-of-diminishing-returns",
+    "en": "Law of diminishing returns",
+    "zh": "边际收益递减定律",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "在固定条件下持续追加单一要素投入，跨过拐点后每多投入一单位带来的新增产出越来越少，甚至变为负收益；提醒我们及时切换杠杆而非死磕内卷。",
+    "promptExample": "用 law of diminishing returns 审视我们当前在这条投放渠道/功能优化上的投入：是否已经越过收益拐点？下一步该把增量预算切去哪里？",
+    "mentions": 2,
+    "authors": [
+      "@Ayde_Sol_Jedi",
+      "@0xCheshire"
+    ],
+    "sourceUrl": "https://x.com/Ayde_Sol_Jedi/status/1986367833534554566",
+    "tags": [
+      "经济学",
+      "资源配置",
+      "投入产出"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "law-of-diminishing-returns",
+      "shape": "curve",
+      "nodes": [
+        "高斜率期",
+        "效率拐点",
+        "增速放缓",
+        "切换杠杆"
+      ],
+      "formula": "d(产出)/d(投入) 递减",
+      "metric": "越过拐点及时换轨"
+    }
+  },
+  {
+    "id": 367,
+    "slug": "socratic-questioning",
+    "en": "Socratic questioning",
+    "zh": "苏格拉底提问法",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "不直接灌输答案，而是通过层层追问定义、前提、证据、反例与推论，逼出隐藏假设与逻辑漏洞，引导深度独立思考。",
+    "promptExample": "不要直接给我答案，请用 Socratic questioning 扮演导师，每次只提 1 个直击本质的问题，引导我自己把这套商业逻辑想透。",
+    "mentions": 1,
+    "authors": [
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/yzn_apple/status/2128099289683628323",
+    "tags": [
+      "批判思维",
+      "引导提问",
+      "认知澄清"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "socratic-questioning",
+      "shape": "loop",
+      "nodes": [
+        "追问定义",
+        "检验前提",
+        "寻找反例",
+        "重构认知"
+      ],
+      "formula": "好问题 > 直接给答案",
+      "metric": "逼出隐含逻辑漏洞"
+    }
+  },
+  {
+    "id": 368,
+    "slug": "six-thinking-hats",
+    "en": "Six thinking hats",
+    "zh": "六顶思考帽",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "爱德华·德博诺提出的多视角平行思考法：白（事实数据）、红（情绪直觉）、黑（风险批判）、黄（乐观价值）、绿（创意替代）、蓝（流程统筹），避免会议吵成一锅粥。",
+    "promptExample": "请用 Six Thinking Hats 六种视角分别评估这个新产品提案，把客观事实、潜在风险、乐观收益与替代创意彻底分开呈现。",
+    "mentions": 1,
+    "authors": [
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/yzn_apple/status/2128099289683628323",
+    "tags": [
+      "平行思考",
+      "会议协作",
+      "多维评估"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "six-thinking-hats",
+      "shape": "orbit",
+      "nodes": [
+        "白事实",
+        "红直觉",
+        "黑黄风险值",
+        "绿蓝创意控"
+      ],
+      "formula": "六色分流 · 平行思考",
+      "metric": "避免争吵高效共识"
+    }
+  },
+  {
+    "id": 369,
+    "slug": "pyramid-principle",
+    "en": "Pyramid principle",
+    "zh": "金字塔原理",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "芭芭拉·明托提出的表达与写作结构：结论先行、以上统下、归类分组、逻辑递进，让听众或决策者在 10 秒内抓住核心主张与支撑骨架。",
+    "promptExample": "请按 Pyramid Principle 重写这份项目汇报：第一句直接给核心结论，下面用 3 个平行一级论点加数据论据自上而下展开。",
+    "mentions": 1,
+    "authors": [
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/yzn_apple/status/2128099289683628323",
+    "tags": [
+      "结构化表达",
+      "写作框架",
+      "汇报沟通"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "pyramid-principle",
+      "shape": "tree",
+      "nodes": [
+        "核心结论",
+        "一级论点",
+        "归类分组",
+        "数据支撑"
+      ],
+      "formula": "结论先行 · 以上统下",
+      "metric": "十秒看懂核心主张"
+    }
+  },
+  {
+    "id": 370,
+    "slug": "eisenhower-matrix",
+    "en": "Eisenhower matrix",
+    "zh": "艾森豪威尔矩阵（四象限法则）",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "按「重要」与「紧急」两个维度将任务划分为四象限：立即做、规划做、委派做、直接删，防止被「紧急但不重要」的杂事绑架一整天。",
+    "promptExample": "请用 Eisenhower Matrix 把我本周这 20 项待办分进四个象限，明确标出哪些该立刻委派或干脆拒绝。",
+    "mentions": 1,
+    "authors": [
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/yzn_apple/status/2128099289683628323",
+    "tags": [
+      "时间管理",
+      "优先级",
+      "精力分配"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "eisenhower-matrix",
+      "shape": "matrix",
+      "nodes": [
+        "立即做",
+        "规划做",
+        "委派做",
+        "直接删"
+      ],
+      "formula": "重要度 × 紧迫度",
+      "metric": "告别救火聚焦要事"
+    }
+  },
+  {
+    "id": 371,
+    "slug": "feynman-technique",
+    "en": "Feynman technique",
+    "zh": "费曼学习法",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "用最简单的大白话把复杂概念讲给完全外行的新手听；凡是讲卡壳、被迫搬出黑话的地方，就是自己还没真懂的知识漏洞，立刻回炉补齐。",
+    "promptExample": "请用 Feynman Technique 帮我彻底吃透这个复杂概念：先用中学生都能听懂的生活类比讲一遍，再指出初学者最容易卡壳的 3 个误区。",
+    "mentions": 1,
+    "authors": [
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/yzn_apple/status/2128099289683628323",
+    "tags": [
+      "深度学习",
+      "知识内化",
+      "简化表达"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "feynman-technique",
+      "shape": "loop",
+      "nodes": [
+        "选定概念",
+        "大白话讲",
+        "定位卡壳",
+        "回炉简化"
+      ],
+      "formula": "能讲给外行 = 真懂",
+      "metric": "暴露并补齐理解盲点"
+    }
+  },
+  {
+    "id": 372,
+    "slug": "hegelian-dialectic-thesis-antithesis-synthesis",
+    "en": "Hegelian dialectic (Thesis-Antithesis-Synthesis)",
+    "zh": "黑格尔辩证法（正反合三段论）",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "先立正面主张（正），再构造最强有力的对立命题（反），最终在更高维度提炼融合二者精华、超越二元对立的新方案（合）。",
+    "promptExample": "请用 Hegelian dialectic（正-反-合）剖析「开源 vs 闭源」策略：先分别把正反两派最强论点讲透，再提炼出一个超越二元对立的更高维解法。",
+    "mentions": 1,
+    "authors": [
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/yzn_apple/status/2128099289683628323",
+    "tags": [
+      "辩证思维",
+      "概念综合",
+      "策略演进"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "hegelian-dialectic-thesis-antithesis-synthesis",
+      "shape": "stair",
+      "nodes": [
+        "立正命题",
+        "构反命题",
+        "碰撞融合",
+        "高维合题"
+      ],
+      "formula": "正 + 反 → 升维为合",
+      "metric": "超越非黑即白对立"
+    }
+  },
+  {
+    "id": 373,
+    "slug": "golden-circle-why-how-what",
+    "en": "Golden circle (Why-How-What)",
+    "zh": "黄金圈法则（Why-How-What）",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "西蒙·斯涅克提出的说服与品牌框架：平庸表达从外向内讲 What（做什么），顶尖叙事从内向外先讲 Why（为什么存在/信念），再讲 How 与 What。",
+    "promptExample": "按 Golden Circle (Why → How → What) 重构我们的产品发布会演讲稿，先打动用户的核心信念，再自然引出产品机制与功能。",
+    "mentions": 1,
+    "authors": [
+      "@yzn_apple"
+    ],
+    "sourceUrl": "https://x.com/yzn_apple/status/2128099289683628323",
+    "tags": [
+      "品牌叙事",
+      "说服力",
+      "使命驱动"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "golden-circle-why-how-what",
+      "shape": "orbit",
+      "nodes": [
+        "核心信念",
+        "实现机制",
+        "具体产品",
+        "由内向外"
+      ],
+      "formula": "Why → How → What",
+      "metric": "先共鸣信念再推功能"
+    }
+  },
+  {
+    "id": 374,
+    "slug": "cognitive-dissonance",
+    "en": "Cognitive dissonance",
+    "zh": "认知失调",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "当人的新行为或新事实与原有信念冲突时产生的心理不适感；人们往往会下意识扭曲事实来自圆其说，而非诚实修正错误信念。",
+    "promptExample": "用 cognitive dissonance 视角分析为什么这批老用户对新版本强烈抵触，以及我们该如何降低他们切换心智时的心理不适感。",
+    "mentions": 1,
+    "authors": [
+      "@ThePreserverofU"
+    ],
+    "sourceUrl": "https://x.com/ThePreserverofU/status/2112567369885463033",
+    "tags": [
+      "心理学",
+      "信念冲突",
+      "用户阻力"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "cognitive-dissonance",
+      "shape": "balance",
+      "nodes": [
+        "旧有信念",
+        "冲突新事实",
+        "心理不适",
+        "扭曲或修正"
+      ],
+      "formula": "行为 ≠ 信念 → 内耗",
+      "metric": "降低心智切换阻力"
+    }
+  },
+  {
+    "id": 375,
+    "slug": "attribution-theory",
+    "en": "Attribution theory",
+    "zh": "归因理论",
+    "domain": "mental-models",
+    "kind": "mechanism",
+    "summary": "解释人们如何给行为找原因（内部性格归因 vs 外部环境归因）；常见陷阱是「基本归因错误」——把别人失误归咎于人品差，把自己失误归咎于环境不好。",
+    "promptExample": "用 attribution theory 复盘这次团队失误：区分哪些是外部流程与工具环境造成的，哪些才是个人能力问题，避免陷入基本归因错误。",
+    "mentions": 1,
+    "authors": [
+      "@ThePreserverofU"
+    ],
+    "sourceUrl": "https://x.com/ThePreserverofU/status/2112567369885463033",
+    "tags": [
+      "心理学",
+      "归因偏差",
+      "团队复盘"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "attribution-theory",
+      "shape": "lens",
+      "nodes": [
+        "观察失误",
+        "内部性格",
+        "外部环境",
+        "客观校偏"
+      ],
+      "formula": "人品归因 vs 系统归因",
+      "metric": "避免基本归因错误"
+    }
+  },
+  {
+    "id": 441,
+    "slug": "batna-best-alternative-to-a-negotiated-agreement",
+    "en": "BATNA (Best Alternative to a Negotiated Agreement)",
+    "zh": "最佳替代方案（谈判底牌）",
+    "domain": "mental-models",
+    "kind": "principle",
+    "summary": "哈佛谈判学核心概念：如果当前这场谈判谈崩了，你手里立刻可执行的最好备选方案；你的真正议价筹码取决于 BATNA 有多硬，而非嗓门有多大。",
+    "promptExample": "明天要谈大客户续约和薪资，请帮我用 BATNA 框架梳理我的真实底牌，并给出提升我方 BATNA 筹码的 3 个会前准备动作。",
+    "mentions": 4,
+    "authors": [
+      "@natan_mohart",
+      "@RealWorldOphth",
+      "@vishalk15",
+      "@Saurabhxsinha"
+    ],
+    "sourceUrl": "https://x.com/natan_mohart/status/2079638233852616986",
+    "tags": [
+      "谈判策略",
+      "底牌筹码",
+      "博弈决策"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "batna-best-alternative-to-a-negotiated-agreement",
+      "shape": "balance",
+      "nodes": [
+        "当前谈判",
+        "谈崩退路",
+        "最优备选",
+        "议价筹码"
+      ],
+      "formula": "筹码硬度 = BATNA 质量",
+      "metric": "底牌越强越能定调"
+    }
+  },
+  {
+    "id": 442,
+    "slug": "zopa-zone-of-possible-agreement",
+    "en": "ZOPA (Zone of Possible Agreement)",
+    "zh": "可能达成协议区",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "买方最高愿付价与卖方最低可接受底线之间的重叠区间；谈判前先测算 ZOPA，无重叠区则果断止损离场或重构交易条件。",
+    "promptExample": "结合我方底线与对方公开预算信息，帮我估算这场商业合作的 ZOPA 区间，并设计 2 套能把蛋糕做大的非价格交换筹码。",
+    "mentions": 4,
+    "authors": [
+      "@natan_mohart",
+      "@RealWorldOphth",
+      "@vishalk15",
+      "@estrategiaminer"
+    ],
+    "sourceUrl": "https://x.com/natan_mohart/status/2079638233852616986",
+    "tags": [
+      "谈判策略",
+      "定价区间",
+      "交易结构"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "zopa-zone-of-possible-agreement",
+      "shape": "bars",
+      "nodes": [
+        "卖方底线",
+        "重叠区间",
+        "买方上限",
+        "价值扩盘"
+      ],
+      "formula": "ZOPA = [卖底, 买顶]",
+      "metric": "无重叠区果断止损"
+    }
+  },
+  {
+    "id": 443,
+    "slug": "tactical-empathy",
+    "en": "Tactical empathy",
+    "zh": "战术同理心",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "前 FBI 首席人质谈判专家克里斯·沃斯提出：不是盲目赞同对方，而是精准识别并大声说出对方的情绪、顾虑与视角（标注/镜像），瞬间瓦解防御心理。",
+    "promptExample": "用 Chris Voss 的 tactical empathy 帮我写一封给愤怒大客户的沟通邮件：先精准标注对方的担忧与压力，再引导对方说出真实诉求。",
+    "mentions": 1,
+    "authors": [
+      "@natan_mohart"
+    ],
+    "sourceUrl": "https://x.com/natan_mohart/status/2079638233852616986",
+    "tags": [
+      "谈判沟通",
+      "情绪标注",
+      "信任破冰"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "tactical-empathy",
+      "shape": "lens",
+      "nodes": [
+        "倾听情绪",
+        "精准标注",
+        "镜像复述",
+        "卸下防御"
+      ],
+      "formula": "识别情绪 ≠ 盲目赞同",
+      "metric": "快速化解对方抵触"
+    }
+  },
+  {
+    "id": 444,
+    "slug": "porters-five-forces",
+    "en": "Porter's Five Forces",
+    "zh": "波特五力模型",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "迈克尔·波特提出的行业结构与盈利能力分析框架：从现有竞争者、新进入者威胁、替代品威胁、买方议价力与供应商议价力五个维度穿透行业护城河。",
+    "promptExample": "请用 Porter's Five Forces 深度拆解 AI 编程工具赛道的盈利结构，指出哪两股力量正在最剧烈地挤压利润率。",
+    "mentions": 6,
+    "authors": [
+      "@mikewilson",
+      "@ProductFaculty",
+      "@Hariharan_K_R",
+      "@A27Studio",
+      "@PrometheanCx",
+      "@aiia_ro"
+    ],
+    "sourceUrl": "https://x.com/mikewilson/status/1949313837313687922",
+    "tags": [
+      "行业分析",
+      "竞争格局",
+      "护城河"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "porters-five-forces",
+      "shape": "orbit",
+      "nodes": [
+        "同业竞争",
+        "新进入者",
+        "替代威胁",
+        "上下游议价"
+      ],
+      "formula": "五力合力决定盈利上限",
+      "metric": "透视赛道真实壁垒"
+    }
+  },
+  {
+    "id": 445,
+    "slug": "ansoff-matrix",
+    "en": "Ansoff matrix",
+    "zh": "安索夫增长矩阵",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "按「现有/新产品」×「现有/新市场」将企业增长路径分为四象限：市场渗透、市场开发、产品开发与多元化，帮助清晰评估风险递增阶梯。",
+    "promptExample": "请用 Ansoff Matrix 把我们明年的 4 个增长提案归类到四个象限，并按风险与资源匹配度排出推进优先级。",
+    "mentions": 6,
+    "authors": [
+      "@mikewilson",
+      "@ProductFaculty",
+      "@Hariharan_K_R",
+      "@A27Studio",
+      "@PrometheanCx",
+      "@mslbusiness_sch"
+    ],
+    "sourceUrl": "https://x.com/mikewilson/status/1949313837313687922",
+    "tags": [
+      "增长战略",
+      "产品矩阵",
+      "风险评估"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "ansoff-matrix",
+      "shape": "matrix",
+      "nodes": [
+        "市场渗透",
+        "市场开发",
+        "产品开发",
+        "多元化"
+      ],
+      "formula": "产品 × 市场 四象限",
+      "metric": "评估增长风险阶梯"
+    }
+  },
+  {
+    "id": 446,
+    "slug": "pestel-analysis",
+    "en": "PESTEL analysis",
+    "zh": "PESTEL 宏观环境分析",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "从政治（Political）、经济（Economic）、社会（Social）、技术（Technological）、环境（Environmental）与法律（Legal）六维度系统扫描宏观风口与政策红线。",
+    "promptExample": "出海拓展欧洲市场前，请用 PESTEL analysis 帮我全面扫描当地 AI 合规、数据隐私法律、宏观消费与技术生态的关键变量。",
+    "mentions": 5,
+    "authors": [
+      "@ProductFaculty",
+      "@Hariharan_K_R",
+      "@pksms078",
+      "@mslbusiness_sch",
+      "@aiia_ro"
+    ],
+    "sourceUrl": "https://x.com/ProductFaculty/status/2031911292618096814",
+    "tags": [
+      "宏观扫描",
+      "出海战略",
+      "政策合规"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "pestel-analysis",
+      "shape": "bars",
+      "nodes": [
+        "政治经济",
+        "社会文化",
+        "技术演进",
+        "环境法律"
+      ],
+      "formula": "P·E·S·T·E·L 六维扫描",
+      "metric": "识别外部风口与红线"
+    }
+  },
+  {
+    "id": 447,
+    "slug": "vrio-framework",
+    "en": "VRIO framework",
+    "zh": "VRIO 竞争优势框架",
+    "domain": "mental-models",
+    "kind": "verification",
+    "summary": "逐层检验一项核心资源能否构成持久护城河：有价值（Valuable）、稀缺（Rare）、难以模仿（Inimitable）且组织可落地变现（Organized）。",
+    "promptExample": "用 VRIO framework 逐项拷问我们自认为的 4 项核心壁垒，老实告诉我哪几项其实只是竞争门槛（Parity），哪一项才算真护城河。",
+    "mentions": 2,
+    "authors": [
+      "@aiia_ro",
+      "@hw_acetutors"
+    ],
+    "sourceUrl": "https://x.com/aiia_ro/status/1912571078779838901",
+    "tags": [
+      "护城河",
+      "核心能力",
+      "战略诊断"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "vrio-framework",
+      "shape": "stair",
+      "nodes": [
+        "有价值",
+        "够稀缺",
+        "难模仿",
+        "组织变现"
+      ],
+      "formula": "V → R → I → O 四关",
+      "metric": "区分门槛与真壁垒"
+    }
+  },
+  {
+    "id": 448,
+    "slug": "mckinsey-7-s-model",
+    "en": "McKinsey 7-S model",
+    "zh": "麦肯锡 7S 组织模型",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "从硬件 3S（战略 Strategy、结构 Structure、制度 Systems）与软件 4S（共同价值观、风格、人员、技能）七维度诊断组织战略落地为何卡壳。",
+    "promptExample": "我们新战略推行半年毫无起色，请用 McKinsey 7-S model 诊断战略、考核制度与团队技能之间究竟是哪几个要素互相打架。",
+    "mentions": 4,
+    "authors": [
+      "@mikewilson",
+      "@Hariharan_K_R",
+      "@mslbusiness_sch",
+      "@aiia_ro"
+    ],
+    "sourceUrl": "https://x.com/mikewilson/status/1949313837313687922",
+    "tags": [
+      "组织诊断",
+      "战略落地",
+      "管理框架"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "mckinsey-7-s-model",
+      "shape": "orbit",
+      "nodes": [
+        "战略结构",
+        "制度流程",
+        "共同价值",
+        "人员技能"
+      ],
+      "formula": "硬件 3S ⇄ 软件 4S",
+      "metric": "排查要素对齐冲突"
+    }
+  },
+  {
+    "id": 449,
+    "slug": "opportunity-solution-tree",
+    "en": "Opportunity solution tree",
+    "zh": "机会解决方案树",
+    "domain": "mental-models",
+    "kind": "pattern",
+    "summary": "产品探索大师 Teresa Torres 提出的可视化决策树：顶层锚定单一业务结果，向下拆解真实用户痛点（机会），再平行发散多个候选方案与最小实验，避免拍脑袋做功能。",
+    "promptExample": "请按 Opportunity Solution Tree 把「提升次月留存 5%」拆解为 3 个核心用户机会分支，每个机会下给出 2 个低成本验证实验。",
+    "mentions": 1,
+    "authors": [
+      "@ProductFaculty"
+    ],
+    "sourceUrl": "https://x.com/ProductFaculty/status/2031911292618096814",
+    "tags": [
+      "产品探索",
+      "实验验证",
+      "用户痛点"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "opportunity-solution-tree",
+      "shape": "tree",
+      "nodes": [
+        "业务结果",
+        "用户机会",
+        "候选方案",
+        "最小实验"
+      ],
+      "formula": "结果 → 机会 → 方案 → 实验",
+      "metric": "防止拍脑袋堆功能"
+    }
+  }
+]

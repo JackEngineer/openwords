@@ -1,0 +1,552 @@
+{
+  "anodized-aluminum": {
+    "summary": "An electrochemical oxide layer on aluminum delivering the cool, fine-grain matte metallic finish, durability, and restrained sheen iconic to precision hardware.",
+    "promptExample": "Set the enclosure material to bead-blasted anodized aluminum with a cool silver-gray matte metallic reflection, eliminating any cheap plastic sheen.",
+    "tags": [
+      "Metal Finish",
+      "Industrial Design",
+      "Matte Sheen"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "anodized-aluminum",
+      "category": "metal",
+      "labels": [
+        "Oxide layer",
+        "Cool silver",
+        "Bead-matte"
+      ],
+      "palette": [
+        "#CBD5E1",
+        "#475569"
+      ],
+      "finishSpec": "Ra 0.6μm · 6061-T6",
+      "metric": "Coat: 10-25um anodized"
+    }
+  },
+  "anisotropic-brushed-metal": {
+    "summary": "Directional micron-scale brushed grooves that stretch highlights into silky fan-shaped bands rotating with viewing angle—signature to pro audio dials and instruments.",
+    "promptExample": "Give the dial top cap an anisotropic brushed steel finish so the upper-left key light casts a smooth radial metallic highlight that shifts with angle.",
+    "tags": [
+      "Brushed Metal",
+      "Anisotropy",
+      "Optical Finish"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "anisotropic-brushed-metal",
+      "category": "metal",
+      "labels": [
+        "Micro grain",
+        "Radial sheen",
+        "Directional"
+      ],
+      "palette": [
+        "#94A3B8",
+        "#1E293B"
+      ],
+      "finishSpec": "Hairline · Ra 0.4μm",
+      "metric": "Optics: Sweeping spec"
+    }
+  },
+  "cnc-chamfer": {
+    "summary": "A precision CNC-milled 45-degree micro-bevel along a metallic edge that catches ambient light as a crisp, razor-thin rim line—instantly signaling machined craft.",
+    "promptExample": "Add a 0.5mm bright CNC chamfer along the chassis perimeter to catch a sharp rim highlight contrasting against the broad matte body.",
+    "tags": [
+      "CNC Machining",
+      "Edge Highlight",
+      "Detail Craft"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "cnc-chamfer",
+      "category": "metal",
+      "labels": [
+        "45 deg bevel",
+        "Rim gleam",
+        "Contrast"
+      ],
+      "palette": [
+        "#E2E8F0",
+        "#334155"
+      ],
+      "finishSpec": "0.5mm × 45° CNC",
+      "metric": "Edge: Razor catchlight"
+    }
+  },
+  "fillet": {
+    "summary": "A smooth curved blend joining two intersecting faces in CAD and industrial design, reducing mechanical stress while giving products a comfortable, palm-friendly feel.",
+    "promptExample": "Replace sharp enclosure corners with a generous continuous fillet radius to eliminate harsh grip edges and create soft gradient diffuse highlights.",
+    "tags": [
+      "CAD Modeling",
+      "Curvature",
+      "Ergonomics"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "fillet",
+      "category": "structure",
+      "labels": [
+        "Smooth arc",
+        "Stress spread",
+        "Soft grip"
+      ],
+      "palette": [
+        "#D6D3D1",
+        "#57534E"
+      ],
+      "finishSpec": "G2 Continuity · R4.0",
+      "metric": "Curve: Soft transition"
+    }
+  },
+  "bead-blasted-matte": {
+    "summary": "A fine, uniform matte texture formed by high-speed glass or alumina micro-bead blasting, offering a dry, tactile feel with even diffuse scattering and zero harsh glare.",
+    "promptExample": "Render the rear metal plate in a fine bead-blasted matte finish so light diffuses evenly without distracting mirror reflections.",
+    "tags": [
+      "Surface Finish",
+      "Fine Matte",
+      "Diffuse Light"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "bead-blasted-matte",
+      "category": "matte",
+      "labels": [
+        "Micro-blast",
+        "Even scatter",
+        "Zero glare"
+      ],
+      "palette": [
+        "#C7CDD4",
+        "#525866"
+      ],
+      "finishSpec": "ZrO2 #180 · GU 8–12",
+      "metric": "Gloss: 8-12 GU matte"
+    }
+  },
+  "pvd-coating": {
+    "summary": "Physical vapor deposition that bonds an ultra-thin, scratch-resistant metallic mirror coat—like smoked titanium or champagne gold—common on watches and flagship frames.",
+    "promptExample": "Finish the mid-frame in smoked titanium PVD coating so dark studio lighting reveals a deep, restrained specular metallic sheen.",
+    "tags": [
+      "Vacuum Coat",
+      "Mirror Metal",
+      "Flagship CMF"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "pvd-coating",
+      "category": "metal",
+      "labels": [
+        "Vapor coat",
+        "Deep mirror",
+        "Scratch-hard"
+      ],
+      "palette": [
+        "#52525B",
+        "#18181B"
+      ],
+      "finishSpec": "PVD TiN · 2–4μm · 2000HV",
+      "metric": "Spec: Ultra-hard tint"
+    }
+  },
+  "fluted-glass": {
+    "summary": "Semi-translucent glass patterned with rhythmic vertical flutes that refract silhouettes and backlights into soft, orderly vertical streaks for partitions and motion UI.",
+    "promptExample": "Use fluted glass for the background divider so warm lamp glows refract through vertical ribs into calm, rhythmic bands of soft light.",
+    "tags": [
+      "Optical Glass",
+      "Vertical Ribs",
+      "Refraction"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "fluted-glass",
+      "category": "glass",
+      "labels": [
+        "Vertical rib",
+        "Soft streak",
+        "Translucent"
+      ],
+      "palette": [
+        "#E0F2FE",
+        "#64748B"
+      ],
+      "finishSpec": "Reeded Pitch 12mm · 8mm",
+      "metric": "Optics: Linear blur"
+    }
+  },
+  "ceramic-celadon-glaze": {
+    "summary": "A jade-smooth light glaze finish such as celadon ceramic with gently rolling specular edges, uniting warm artisanal tactility with serene modern minimalism.",
+    "promptExample": "Give the shell a celadon ceramic glaze with a softly semi-gloss surface, revealing subtle subsurface depth under diffused daylight.",
+    "tags": [
+      "Ceramic Glaze",
+      "Warm Craft",
+      "Semi-Gloss"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "ceramic-celadon-glaze",
+      "category": "ceramic",
+      "labels": [
+        "Jade sheen",
+        "Subsurface",
+        "Soft rim"
+      ],
+      "palette": [
+        "#7CA59A",
+        "#E6EFEA"
+      ],
+      "finishSpec": "Celadon · GU 38 · SSS",
+      "metric": "Feel: Warm semi-gloss"
+    }
+  },
+  "liquid-metal-finish": {
+    "summary": "An ultra-reflective, mercury-like curved metallic surface that wraps and bends surrounding light smoothly across organic forms for sleek futuristic visuals.",
+    "promptExample": "Render the hero sculpture in a liquid metal finish whose fluid curvature warps deep obsidian and crisp white softbox strips with minimalist precision.",
+    "tags": [
+      "Liquid Metal",
+      "High Reflect",
+      "Future Form"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "liquid-metal-finish",
+      "category": "metal",
+      "labels": [
+        "Fluid chrome",
+        "Curved warp",
+        "Mirror wrap"
+      ],
+      "palette": [
+        "#F8FAFC",
+        "#0F172A"
+      ],
+      "finishSpec": "Metal 1.0 · Rough 0.03",
+      "metric": "Reflect: 0.03 rough"
+    }
+  },
+  "soft-touch-matte-coating": {
+    "summary": "A velvety, damped, fingerprint-resistant polymer coating widely applied to pro headphones, camera grips, and desk hardware for warm tactile contrast.",
+    "promptExample": "Coat the grip zone in charcoal soft-touch matte polymer to create a warm, damped tactile contrast against the cool machined metal buttons.",
+    "tags": [
+      "Soft-Touch",
+      "Anti-Smudge",
+      "Tactile Matte"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "soft-touch-matte-coating",
+      "category": "matte",
+      "labels": [
+        "Velvet grip",
+        "Anti-print",
+        "Damped feel"
+      ],
+      "palette": [
+        "#3F3F46",
+        "#18181B"
+      ],
+      "finishSpec": "PU Elastomer · GU 3–5",
+      "metric": "Gloss: 3-5 GU velvet"
+    }
+  },
+  "architectural-massing": {
+    "summary": "The primary sculptural skeleton of architecture: establishing overall 3D volume, proportion, interlock, and solid-to-void balance before detailing windows or ornament.",
+    "promptExample": "Start with architectural massing: compose three interlocking minimal volumes so silhouette and proportion carry the presence rather than facade ornament.",
+    "tags": [
+      "Massing",
+      "Proportion",
+      "Form Study"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "architectural-massing",
+      "category": "structure",
+      "labels": [
+        "Interlock",
+        "Solid/void",
+        "Silhouette"
+      ],
+      "palette": [
+        "#A8A29E",
+        "#292524"
+      ],
+      "finishSpec": "3-Volume Interlock",
+      "metric": "Order: Mass over trim"
+    }
+  },
+  "cantilever": {
+    "summary": "A structural form anchored at one end and extending freely without columns at the other, delivering weightless tension and dramatic sheltered threshold space.",
+    "promptExample": "Design a minimal residence featuring a bold board-formed concrete cantilever projecting 6 meters over water, pairing mass with floating tension.",
+    "tags": [
+      "Cantilever",
+      "Structural",
+      "Tension"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "cantilever",
+      "category": "structure",
+      "labels": [
+        "One anchor",
+        "Column-free",
+        "Hover mass"
+      ],
+      "palette": [
+        "#B5B0A8",
+        "#3B3734"
+      ],
+      "finishSpec": "Cantilever 1:3 · 6m",
+      "metric": "Span: 6m free overhang"
+    }
+  },
+  "biophilic-design": {
+    "summary": "Integrating daylight, airflow, timber, stone, water, and living greenery into the spatial bones—beyond surface planters—to restore focus and well-being.",
+    "promptExample": "Design an office atrium under biophilic design principles: diffused skylight above, an indoor-outdoor planted courtyard, and warm honest timber.",
+    "tags": [
+      "Biophilic",
+      "Daylighting",
+      "Spatial Health"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "biophilic-design",
+      "category": "space",
+      "labels": [
+        "Skylight",
+        "Raw timber",
+        "Live flora"
+      ],
+      "palette": [
+        "#65A30D",
+        "#A16207"
+      ],
+      "finishSpec": "Daylight · Oak · Flora",
+      "metric": "Effect: Restorative calm"
+    }
+  },
+  "fenestration": {
+    "summary": "The proportion, placement, sizing, and rhythmic arrangement of windows, curtain walls, and facade openings governing architectural cadence, daylight, and energy use.",
+    "promptExample": "Refine the facade fenestration with ultra-slim aluminum mullions and asymmetric window rhythm that frames distant ridges while keeping elevations restrained.",
+    "tags": [
+      "Fenestration",
+      "Facade Rhythm",
+      "Openings"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "fenestration",
+      "category": "structure",
+      "labels": [
+        "Aperture",
+        "Cadence",
+        "Daylight"
+      ],
+      "palette": [
+        "#93C5FD",
+        "#334155"
+      ],
+      "finishSpec": "WWR 38% · Mullion 28mm",
+      "metric": "Style: Slim frame rhythm"
+    }
+  },
+  "clerestory": {
+    "summary": "A continuous narrow window band positioned high near the ceiling to wash interiors with soft, glare-free daylight while preserving privacy and full wall space.",
+    "promptExample": "Run a continuous clerestory ribbon along the top of the gallery wall so soft daylight washes down the raw concrete without glare.",
+    "tags": [
+      "Clerestory",
+      "Soft Daylight",
+      "Privacy Light"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "clerestory",
+      "category": "light",
+      "labels": [
+        "High ribbon",
+        "Wall wash",
+        "Glare-free"
+      ],
+      "palette": [
+        "#FEF3C7",
+        "#64748B"
+      ],
+      "finishSpec": "Sill H+3.6m · Diffuse",
+      "metric": "Optics: Soft wall wash"
+    }
+  },
+  "spatial-threshold": {
+    "summary": "A transitional buffer linking contrasting zones—noisy street to quiet interior, public to private—using lowered ceilings, dim-to-bright light shifts, and material cues.",
+    "promptExample": "Add a low-ceilinged, softly lit spatial threshold corridor at the entrance that opens abruptly into a soaring daylight hall for emotional cadence.",
+    "tags": [
+      "Threshold",
+      "Spatial Sequence",
+      "Light Shift"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "spatial-threshold",
+      "category": "space",
+      "labels": [
+        "Compressed",
+        "Light shift",
+        "Release"
+      ],
+      "palette": [
+        "#78716C",
+        "#1C1917"
+      ],
+      "finishSpec": "Compress 2.4m → 6.8m",
+      "metric": "Arc: Compress to open"
+    }
+  },
+  "material-honesty-exposed-concrete": {
+    "summary": "Exposing the authentic grain and construction traces of concrete, raw timber, brick, or steel without faux veneers or concealing ornament—honoring how a building is made.",
+    "promptExample": "Follow material honesty throughout the interior: preserve raw board-formed concrete marks and natural oak grain with zero faux stone veneers or trim.",
+    "tags": [
+      "Material Honesty",
+      "Exposed Concrete",
+      "Tectonics"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "material-honesty-exposed-concrete",
+      "category": "matte",
+      "labels": [
+        "Raw grain",
+        "Tie-rod grid",
+        "No veneer"
+      ],
+      "palette": [
+        "#A8A29E",
+        "#44403C"
+      ],
+      "finishSpec": "Fair-Faced · 1200×2400",
+      "metric": "Ethos: Structure exposed"
+    }
+  },
+  "parametric-design": {
+    "summary": "Driving architectural skins and product forms with mathematical rules and live variables to produce fluid double-curved shells and solar-responsive perforations.",
+    "promptExample": "Crown the pavilion with a parametric aluminum skin whose perforation density gradients smoothly with solar altitude, uniting shading and sculpture.",
+    "tags": [
+      "Parametric",
+      "Algorithmic Skin",
+      "Curved Form"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "parametric-design",
+      "category": "structure",
+      "labels": [
+        "Rule-driven",
+        "Gradual pore",
+        "Fluid shell"
+      ],
+      "palette": [
+        "#CBD5E1",
+        "#0EA5E9"
+      ],
+      "finishSpec": "Attractor Mesh · 8–64mm",
+      "metric": "Logic: Solar-driven grid"
+    }
+  },
+  "human-scale": {
+    "summary": "Calibrating buildings, furniture, and visual frames comfortably against human height, eye level, and arm reach; human silhouettes make grand volumes feel tangibly real.",
+    "promptExample": "Ground the render in human scale: lower the camera to a 1.6m eye line and place two natural walking figures mid-ground to anchor the hall’s volume.",
+    "tags": [
+      "Human Scale",
+      "Eye Level",
+      "Proportion"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "human-scale",
+      "category": "space",
+      "labels": [
+        "1.6m eye line",
+        "Figure ref",
+        "Real volume"
+      ],
+      "palette": [
+        "#D6D3D1",
+        "#57534E"
+      ],
+      "finishSpec": "Eye Level 1.6m · 1:1",
+      "metric": "Anchor: Human proportion"
+    }
+  },
+  "wabi-sabi-minimalism": {
+    "summary": "Rooted in Japanese aesthetics: generous negative space, muted earth tones, and honest imperfections across raw clay, linen, microcement, and weathered wood.",
+    "promptExample": "Style the interior in wabi-sabi minimalism: warm gray microcement walls, stoneware vessels, raw linen drapes, wide negative space, and angled afternoon light.",
+    "tags": [
+      "Wabi-Sabi",
+      "Earth Palette",
+      "Imperfection"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "wabi-sabi-minimalism",
+      "category": "ceramic",
+      "labels": [
+        "Microcement",
+        "Raw clay",
+        "Quiet void"
+      ],
+      "palette": [
+        "#D4C5B0",
+        "#6E5E4F"
+      ],
+      "finishSpec": "Lime Plaster · Raw Linen",
+      "metric": "Mood: Muted calm space"
+    }
+  },
+  "braun-dieter-rams-functionalism": {
+    "summary": "Dieter Rams’ \"less, but better\" industrial canon: light warm-gray matte bodies, crisp calibrated dials, perforated speaker grids, and one vivid orange/red action button.",
+    "promptExample": "Design this desktop audio console in Braun / Dieter Rams functionalism: warm-gray matte deck, crisp monospaced ticks, and one bold orange physical key.",
+    "tags": [
+      "Braun Style",
+      "Functionalism",
+      "Accent Key"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "braun-dieter-rams-functionalism",
+      "category": "matte",
+      "labels": [
+        "Warm matte",
+        "Mono ticks",
+        "Single dot"
+      ],
+      "palette": [
+        "#E5E5E0",
+        "#EA580C"
+      ],
+      "finishSpec": "Grid 1.5mm · Accent #EA580C",
+      "metric": "Canon: Less but better"
+    }
+  },
+  "louver-lattice-shadow": {
+    "summary": "Sunlight slicing through rhythmic timber louvers or lattices to project crisp alternating light-and-shadow stripes across walls and floors, conveying architectural pace and time.",
+    "promptExample": "Cast warm afternoon louver shadows across the right wall through vertical timber slats to add crisp rhythmic light-and-dark stripes over clean plaster.",
+    "tags": [
+      "Louver Shadow",
+      "Time Rhythm",
+      "Light Stripes"
+    ],
+    "demo": {
+      "engine": "cmf-material",
+      "variant": "louver-lattice-shadow",
+      "category": "light",
+      "labels": [
+        "Wood slats",
+        "Light bars",
+        "Sun angle"
+      ],
+      "palette": [
+        "#F5DEB3",
+        "#451A03"
+      ],
+      "finishSpec": "Slat 40mm · Pitch 80mm",
+      "metric": "Mood: Slatted sun rhythm"
+    }
+  }
+}

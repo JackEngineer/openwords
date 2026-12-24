@@ -6,6 +6,10 @@ import {
   ExtendedNarrativeVisual,
   ExtendedProbeInstrument,
 } from './SecurityAndGrowthDemos';
+import {
+  ExtendedMixingAudioCanvas,
+  ExtendedRhetoricVisual,
+} from './ExtendedDomainVisuals';
 
 type TestProbeSpec = Extract<DemoSpec, { engine: 'test-probe' }>;
 type ContextWindowSpec = Extract<DemoSpec, { engine: 'context-window' }>;
@@ -317,6 +321,25 @@ export function AudioWaveEngine({
     );
   }
 
+  if (
+    spec.variant === 'sidechain-compression' ||
+    spec.variant === 'reverb-pre-delay' ||
+    spec.variant === 'frequency-masking' ||
+    spec.variant === 'lfo-low-frequency-oscillator' ||
+    spec.variant === 'reference-track-mixing' ||
+    spec.variant === 'pitch-shifting'
+  ) {
+    return (
+      <ExtendedMixingAudioCanvas
+        spec={spec}
+        accent={accent}
+        playing={playing}
+        cycle={cycle}
+        isDetail={isDetail}
+      />
+    );
+  }
+
   if (spec.variant === 'hrtf') {
     const ang = progress * Math.PI * 2;
     const sx = 120 + Math.cos(ang) * 44;
@@ -432,6 +455,23 @@ export function NarrativeFunnelEngine({
             isDetail={isDetail}
           />
         </div>
+      );
+    case 'anaphora':
+    case 'epistrophe':
+    case 'chiasmus':
+    case 'antimetabole':
+    case 'anadiplosis':
+    case 'tricolon':
+    case 'hypophora':
+    case 'structural-de-ai-ification':
+      return (
+        <ExtendedRhetoricVisual
+          spec={spec}
+          accent={accent}
+          playing={playing}
+          cycle={cycle}
+          isDetail={isDetail}
+        />
       );
     default:
       break;

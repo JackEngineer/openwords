@@ -4,6 +4,7 @@ import type { DemoRenderProps } from '../DemoStage';
 import { pingPong, useDemoProgress, useDemoStep } from '../useDemoClock';
 import { TypographyColorCanvas } from './TypographyAndColorDemos';
 import { VisualCinemaExtendedCanvas } from './VisualCinemaExtendedDemos';
+import { ExtendedDataVizCanvas } from './ExtendedDomainVisuals';
 
 export type VisualShaderSpec = Extract<DemoSpec, { engine: 'visual-shader' }>;
 
@@ -544,6 +545,16 @@ export function VisualShaderEngine({
       case 'anamorphic-lens':
       case 'tilt-shift':
         return <VisualCinemaExtendedCanvas spec={spec} playing={playing} cycle={cycle} isDetail={isDetail} />;
+
+      case 'data-ink-ratio':
+      case 'chartjunk':
+      case 'small-multiples':
+      case 'sparkline':
+      case 'sankey-diagram':
+      case 'hue-shifting':
+      case 'teal-and-orange-grading':
+      case 'dark-mode-elevation':
+        return <ExtendedDataVizCanvas spec={spec} playing={playing} cycle={cycle} isDetail={isDetail} />;
 
       case 'lut':
       default: {

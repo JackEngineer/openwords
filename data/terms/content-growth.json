@@ -577,9 +577,11 @@
     "kind": "principle",
     "summary": "人们做价值判断时高度依赖最先看到的第一个参考数字（锚）；先展示高价值基准或年省金额能让后续定价显得极其划算。",
     "promptExample": "在报价页应用 anchoring bias：先量化对比传统人工外包成本或旗舰定制档，再呈现标准 SaaS 订阅价。",
-    "mentions": 1,
+    "mentions": 3,
     "authors": [
-      "@pxrkvr_"
+      "@pxrkvr_",
+      "@theprasad_",
+      "@GeniusGTX"
     ],
     "sourceUrl": "https://x.com/pxrkvr_/status/1897755198442946867",
     "tags": [
@@ -628,6 +630,274 @@
       ],
       "metric": "量化不行动代价",
       "shape": "curve"
+    }
+  },
+  {
+    "id": 433,
+    "slug": "anaphora",
+    "en": "Anaphora",
+    "zh": "首语重复法",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "在连续多个分句或段落的开头刻意重复相同词组（如「我们看见……我们相信……我们行动……」），制造层层递进的演说节奏与情绪推力。",
+    "promptExample": "请用 anaphora 首语重复法重写这段发布会结尾宣言，连续三句以同一短语起势，把节奏与感染力推向高潮。",
+    "mentions": 5,
+    "authors": [
+      "@javier_otieno1",
+      "@atrei8es",
+      "@GuureGeedi",
+      "@EmailProff",
+      "@5ug4rfly"
+    ],
+    "sourceUrl": "https://x.com/javier_otieno1/status/2071452501182759402",
+    "tags": [
+      "首语重复",
+      "修辞节奏",
+      "情绪递进"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "anaphora",
+      "steps": [
+        "首句起势",
+        "重复蓄力",
+        "三句成势",
+        "高潮落点"
+      ],
+      "metric": "情绪推力逐句递进",
+      "shape": "pyramid"
+    }
+  },
+  {
+    "id": 434,
+    "slug": "epistrophe",
+    "en": "Epistrophe",
+    "zh": "结语重复法",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "在连续多个分句的末尾重复相同词组（如「民有、民治、民享」），在听觉上形成强力落槌与洗脑记忆点。",
+    "promptExample": "把这句品牌 Slogan 改写成带 epistrophe 结语重复的短句结构，让核心价值词在每个分句结尾反复敲击读者心智。",
+    "mentions": 4,
+    "authors": [
+      "@atrei8es",
+      "@EmailProff",
+      "@eightspringdays",
+      "@starniite"
+    ],
+    "sourceUrl": "https://x.com/atrei8es/status/2062061358569693622",
+    "tags": [
+      "结语重复",
+      "记忆锤点",
+      "品牌金句"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "epistrophe",
+      "steps": [
+        "多句展开",
+        "句尾同词",
+        "听觉落槌",
+        "心智钉牢"
+      ],
+      "metric": "结尾复现强化记忆",
+      "shape": "funnel"
+    }
+  },
+  {
+    "id": 435,
+    "slug": "chiasmus",
+    "en": "Chiasmus",
+    "zh": "交叉对偶（交错排比）",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "前后两个分句在概念或语义结构上呈 AB-BA 镜像反转，制造出极强的哲理金句感与对称美。",
+    "promptExample": "帮我把这条核心观点打磨成一句使用 chiasmus 交叉对偶的 15 字金句，让读者一眼记住且忍不住转发。",
+    "mentions": 2,
+    "authors": [
+      "@javier_otieno1",
+      "@atrei8es"
+    ],
+    "sourceUrl": "https://x.com/javier_otieno1/status/2071452501182759402",
+    "tags": [
+      "交叉对偶",
+      "镜像结构",
+      "金句修辞"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "chiasmus",
+      "steps": [
+        "先立 A—B",
+        "语义折返",
+        "倒置 B'—A'",
+        "对称成句"
+      ],
+      "metric": "镜像反转增强哲理感",
+      "shape": "matrix"
+    }
+  },
+  {
+    "id": 436,
+    "slug": "antimetabole",
+    "en": "Antimetabole",
+    "zh": "回文倒装修辞",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "交叉对偶的严格升级版：原封不动复用完全相同的词语，将其顺序彻底颠倒反转（如「不要问国家能为你做什么，要问你能为国家做什么」），极具权威与传播力。",
+    "promptExample": "请用 antimetabole 回文倒装修辞把「好工具服务于人，而不是人迁就工具」精炼成一句更有传播力的开篇钩子。",
+    "mentions": 1,
+    "authors": [
+      "@javier_otieno1"
+    ],
+    "sourceUrl": "https://x.com/javier_otieno1/status/2071452501182759402",
+    "tags": [
+      "回文倒装",
+      "原词反转",
+      "传播钩子"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "antimetabole",
+      "steps": [
+        "原句 A→B",
+        "锁定原词",
+        "顺序反转",
+        "反转 B→A"
+      ],
+      "metric": "原词倒序双倍冲击",
+      "shape": "loop"
+    }
+  },
+  {
+    "id": 437,
+    "slug": "anadiplosis",
+    "en": "Anadiplosis",
+    "zh": "顶针修辞",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "用上一个分句的结尾词作为下一个分句的开头词（如「愤怒滋生怨恨，怨恨催生仇恨」），营造环环相扣、不可阻挡的因果推进动势。",
+    "promptExample": "用 anadiplosis 顶针修辞串起我们产品从「数据 → 洞察 → 决策 → 增长」的四步价值链，增强阅读推进感。",
+    "mentions": 2,
+    "authors": [
+      "@javier_otieno1",
+      "@atrei8es"
+    ],
+    "sourceUrl": "https://x.com/javier_otieno1/status/2071452501182759402",
+    "tags": [
+      "顶针修辞",
+      "因果咬合",
+      "叙事推进"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "anadiplosis",
+      "steps": [
+        "句尾定锚",
+        "次句承接",
+        "链式传导",
+        "直达结论"
+      ],
+      "metric": "首尾咬合推进因果",
+      "shape": "loop"
+    }
+  },
+  {
+    "id": 438,
+    "slug": "tricolon",
+    "en": "Tricolon",
+    "zh": "三段式排比（三法则）",
+    "domain": "content-growth",
+    "kind": "principle",
+    "summary": "用三个长度和结构相近的并列成分组成节奏单元（如「我来，我见，我征服」），是人类大脑最易记、最具韵律感的古典修辞，但在 AI 写作中需克制使用以免显套路。",
+    "promptExample": "全篇只在最关键的结论段保留 1 处精炼的 tricolon 三段式排比，删掉其余段落里机械泛滥的三连排比以消除 AI 味。",
+    "mentions": 3,
+    "authors": [
+      "@AnnaStaver",
+      "@ulteriority1",
+      "@nightwashs"
+    ],
+    "sourceUrl": "https://x.com/AnnaStaver/status/2028846837646369172",
+    "tags": [
+      "三段排比",
+      "节奏单元",
+      "去套路"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "tricolon",
+      "steps": [
+        "铺垫意象",
+        "强化递进",
+        "收束落点"
+      ],
+      "metric": "全篇克制保留 1 处",
+      "shape": "pyramid"
+    }
+  },
+  {
+    "id": 439,
+    "slug": "hypophora",
+    "en": "Hypophora",
+    "zh": "自问自答修辞",
+    "domain": "content-growth",
+    "kind": "pattern",
+    "summary": "作者先抛出一个精准戳中读者疑虑的问题，紧接着自己立刻给出犀利解答，用来牢牢掌控叙事节奏并提前化解反对意见。",
+    "promptExample": "在推文开头和转折处运用 hypophora 自问自答：先替读者问出「为什么换了更贵模型效果还是差？」，再直接甩出核心洞见。",
+    "mentions": 1,
+    "authors": [
+      "@atrei8es"
+    ],
+    "sourceUrl": "https://x.com/atrei8es/status/2062061358569693622",
+    "tags": [
+      "自问自答",
+      "异议化解",
+      "叙事控场"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "hypophora",
+      "steps": [
+        "抛准痛点",
+        "制造停顿",
+        "即刻破题",
+        "掌控节奏"
+      ],
+      "metric": "先问后答化解疑虑",
+      "shape": "curve"
+    }
+  },
+  {
+    "id": 440,
+    "slug": "structural-de-ai-ification",
+    "en": "Structural de-AI-ification",
+    "zh": "叙事骨架去 AI 味",
+    "domain": "content-growth",
+    "kind": "principle",
+    "summary": "去 AI 味不能只在表面替换词汇，必须从叙事结构层动刀：不让叙述者直接说破主题、适当放松过于工整的因果链、打破对称总分总模板。",
+    "promptExample": "请从 structural de-AI-ification 叙事结构层重构这篇文章：不要在结尾强行升华说教，把过于工整的排比和对称过渡句拆散成自然人话。",
+    "mentions": 3,
+    "authors": [
+      "@Jolyne_AI",
+      "@GitHub_Daily",
+      "@Chenfacai0"
+    ],
+    "sourceUrl": "https://x.com/Jolyne_AI/status/2095904478713328112",
+    "tags": [
+      "去AI味",
+      "叙事骨架",
+      "自然写作"
+    ],
+    "demo": {
+      "engine": "narrative-funnel",
+      "variant": "structural-de-ai-ification",
+      "steps": [
+        "删尾升华",
+        "打散对称",
+        "松弛因果",
+        "留白言意"
+      ],
+      "metric": "骨架去模板更像人话",
+      "shape": "matrix"
     }
   }
 ]

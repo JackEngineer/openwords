@@ -168,5 +168,127 @@
       "metric": "Born inside the scene",
       "note": "Ties audio to visible world sources with natural distance attenuation"
     }
+  },
+  "sidechain-compression": {
+    "summary": "Using the level of one track (such as a kick drum or voiceover) to automatically duck another (such as bass or background music), clearing sonic space while adding pumping groove.",
+    "promptExample": "Add sidechain compression from the voiceover to the background score so the music smoothly dips 6dB during speech and swells back naturally in pauses.",
+    "tags": [
+      "Sidechain",
+      "Dynamic ducking",
+      "Mixing"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "sidechain-compression",
+      "channels": [
+        "Key: Vocal",
+        "Target: BGM",
+        "Release swell"
+      ],
+      "metric": "Smooth 6dB auto-duck",
+      "note": "Voice triggers dip; pauses restore"
+    }
+  },
+  "reverb-pre-delay": {
+    "summary": "The brief gap (typically 15-60ms) between the dry direct sound and the onset of reverb reflections, preserving spacious depth without washing out vocal intelligibility.",
+    "promptExample": "Set a 35ms reverb pre-delay on the vocal hall reverb so every consonant stays crisp and upfront while the wide tail blooms behind it.",
+    "tags": [
+      "Pre-delay",
+      "Reverb depth",
+      "Vocal clarity"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "reverb-pre-delay",
+      "channels": [
+        "Dry vocal",
+        "35ms gap",
+        "Early refl.",
+        "Hall tail"
+      ],
+      "metric": "15-60ms sweet spot",
+      "note": "Clear transients first, then lush tail"
+    }
+  },
+  "frequency-masking": {
+    "summary": "When two sounds compete in the same frequency band, the louder or muddier element hides the clarity of the other; clean mixing resolves it with surgical EQ carving.",
+    "promptExample": "Fix frequency masking between the guitar bed and narration by gently cutting 3dB in the 300Hz-2kHz vocal band so the voice steps forward clearly.",
+    "tags": [
+      "Masking",
+      "EQ carving",
+      "Separation"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "frequency-masking",
+      "channels": [
+        "Vocal core",
+        "Clash band",
+        "EQ -3dB cut"
+      ],
+      "metric": "Carve 300Hz-2kHz",
+      "note": "Tame overlap so lead cuts through"
+    }
+  },
+  "lfo-low-frequency-oscillator": {
+    "summary": "A sub-audible cyclic control signal (typically 0.1-20Hz) that shapes parameters like volume, filter cutoff, or panning over time, giving static synths organic movement and pulse.",
+    "promptExample": "Route a 0.25Hz sine-wave LFO to this synth pad's low-pass filter cutoff to create a slow, deep breathing sweep instead of a flat drone.",
+    "tags": [
+      "LFO",
+      "Modulation",
+      "Sound design"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "lfo-low-frequency-oscillator",
+      "channels": [
+        "LFO sine",
+        "Filter cutoff",
+        "Stereo pan"
+      ],
+      "metric": "0.1-20Hz control wave",
+      "note": "Silent wave drives organic motion"
+    }
+  },
+  "reference-track-mixing": {
+    "summary": "Repeatedly A/B-checking your mix at matched loudness against a commercial benchmark track in the same genre to guard against ear fatigue, boomy lows, or harsh highs.",
+    "promptExample": "Review this podcast mix using a reference track mixing workflow: compare spectral balance, LUFS loudness, and stereo width against commercial standards and flag any drift.",
+    "tags": [
+      "Reference track",
+      "A/B check",
+      "Mastering"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "reference-track-mixing",
+      "channels": [
+        "Current mix",
+        "Benchmark",
+        "LUFS & curve"
+      ],
+      "metric": "Matched-level A/B check",
+      "note": "Prevents fatigue from skewing balance"
+    }
+  },
+  "pitch-shifting": {
+    "summary": "Raising or lowering audio pitch without altering playback duration—a staple technique for turning everyday foley (doors, water drops) into creature roars or sci-fi UI cues.",
+    "promptExample": "Apply -8 semitone pitch shifting and a short reverb tail to this dry metal clang recording to craft a heavy sci-fi blast-door seal.",
+    "tags": [
+      "Pitch shifting",
+      "Time-preserving",
+      "Foley SFX"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "pitch-shifting",
+      "channels": [
+        "Dry foley",
+        "Length locked",
+        "-8 semitones",
+        "Short verb"
+      ],
+      "metric": "Shift pitch, keep timing",
+      "note": "Turns everyday recordings into heavy SFX"
+    }
   }
 }

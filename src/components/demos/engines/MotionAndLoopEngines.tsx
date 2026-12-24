@@ -1035,7 +1035,7 @@ export function UiCompareEngine({
       case 'scent':
         return isAfter ? (
           <div className="inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[10px] font-medium" style={{ borderColor: accent, color: accent }}>
-            <span>↓ JSON · 299</span>
+            <span>↓ JSON · 463</span>
           </div>
         ) : (
           <div className="inline-flex items-center rounded-md border border-[var(--border-subtle)] px-2 py-0.5 text-[10px] text-[var(--ink-muted)]">

@@ -6,9 +6,9 @@ describe('OpenWords 主界面行为验证', () => {
   beforeEach(() => {
     window.history.replaceState(null, '', '/');
   });
-  it('初始加载展示全部 299 条术语与领域筛选栏', () => {
+  it('初始加载展示全部 463 条术语与领域筛选栏', () => {
     render(<App />);
-    expect(screen.getByText('299 条结果')).toBeInTheDocument();
+    expect(screen.getByText('463 条结果')).toBeInTheDocument();
     expect(screen.getByText(/Learn new words/)).toBeInTheDocument();
   });
 
@@ -23,12 +23,14 @@ describe('OpenWords 主界面行为验证', () => {
     expect(screen.getByRole('heading', { name: '土狼时间' })).toBeInTheDocument();
   });
 
-  it('点击词条打开原生详情弹窗并展示解释与 AI 问法', () => {
+  it('点击词条打开原生详情弹窗并展示解释与 AI 问法及 5 场景实战提示词库', async () => {
     render(<App />);
     const titleBtn = screen.getByRole('heading', { name: '乐观 UI / 乐观更新' });
     fireEvent.click(titleBtn);
     expect(screen.getByText('直接这样问 AI')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '关闭详情' })).toBeInTheDocument();
+    expect(await screen.findByText('实战提示词库')).toBeInTheDocument();
+    expect(screen.getByText('5 个业务场景')).toBeInTheDocument();
   });
 
   it('页脚保留唯一一处轻量致谢且不展示来源帖导航', () => {
@@ -88,8 +90,8 @@ describe('OpenWords 主界面行为验证', () => {
     // 默认不直接渲染低频领域按钮
     expect(screen.queryByRole('button', { name: /安全与隐私工程/ })).not.toBeInTheDocument();
 
-    // 点击「更多 (+7)」展开分组筛选面板
-    fireEvent.click(screen.getByRole('button', { name: /更多 \(\+7\)/ }));
+    // 点击「更多 (+10)」展开分组筛选面板
+    fireEvent.click(screen.getByRole('button', { name: /更多 \(\+10\)/ }));
     fireEvent.click(screen.getByRole('button', { name: /安全与隐私工程/ }));
     expect(screen.getByText('10 条结果')).toBeInTheDocument();
 
@@ -97,7 +99,7 @@ describe('OpenWords 主界面行为验证', () => {
     fireEvent.click(screen.getByRole('button', { name: '查看 10 条' }));
     expect(screen.getByRole('button', { name: /筛选 · 1/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: '重置' }));
-    expect(screen.getByText('299 条结果')).toBeInTheDocument();
+    expect(screen.getByText('463 条结果')).toBeInTheDocument();
   });
 
   it('全站仅保留筛选栏一个搜索入口，并支持清空搜索与分段排序切换', () => {
@@ -110,7 +112,7 @@ describe('OpenWords 主界面行为验证', () => {
     fireEvent.change(search, { target: { value: 'coyote' } });
     expect(screen.getByText('1 条结果')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: '清空搜索' }));
-    expect(screen.getByText('299 条结果')).toBeInTheDocument();
+    expect(screen.getByText('463 条结果')).toBeInTheDocument();
 
     const defaultSort = screen.getByRole('button', { name: '默认' });
     const alphaSort = screen.getByRole('button', { name: 'A–Z' });

@@ -9,8 +9,9 @@ import {
   X,
 } from 'lucide-react';
 import { DOMAIN_MAP, getRelatedTerms, KIND_MAP, REPO_URL } from '@/data/catalog';
+import { loadTermPrompts } from '@/data/prompts';
 import { attachDialogLightDismissFallback } from '@/lib/dialog';
-import type { Term } from '@/schema/term';
+import type { Term, TermPromptItem } from '@/schema/term';
 import { TermDemo } from './demos/registry';
 
 interface TermDialogProps {
@@ -33,6 +34,27 @@ export function TermDialog({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [promptItems, setPromptItems] = useState<TermPromptItem[]>([]);
+  const [activePromptSeq, setActivePromptSeq] = useState<number>(1);
+  const [showAllPrompts, setShowAllPrompts] = useState(false);
+  const [copiedScenarioId, setCopiedScenarioId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!term || locale !== 'zh') {
+      setPromptItems([]);
+      return;
+    }
+    let cancelled = false;
+    setActivePromptSeq(1);
+    setShowAllPrompts(false);
+    setCopiedScenarioId(null);
+    loadTermPrompts(term.domain, term.slug).then((items) => {
+      if (!cancelled) setPromptItems(items);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [term, locale]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -97,6 +119,19 @@ export function TermDialog({
       // 忽略异常
     }
   };
+
+  const copyScenarioPrompt = async (item: TermPromptItem) => {
+    try {
+      await navigator.clipboard.writeText(item.prompt);
+      setCopiedScenarioId(item.id);
+      window.setTimeout(() => setCopiedScenarioId((prev) => (prev === item.id ? null : prev)), 1600);
+    } catch {
+      // 忽略剪贴板受限环境
+    }
+  };
+
+  const activePromptItem =
+    promptItems.find((item) => item.seq === activePromptSeq) ?? promptItems[0] ?? null;
 
   return (
     <dialog
@@ -238,6 +273,104 @@ export function TermDialog({
                 </div>
               </div>
             </div>
+
+            {/* 实战提示词库（中文 5 个业务场景懒加载；英文严守零汉字） */}
+            {locale === 'zh' && promptItems.length > 0 ? (
+              <section
+                aria-label="实战提示词库"
+                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 p-4.5"
+              >
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                      实战提示词库
+                    </h2>
+                    <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-code text-[10px] text-[var(--ink-secondary)]">
+                      {promptItems.length} 个业务场景
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowAllPrompts((prev) => !prev)}
+                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+                  >
+                    {showAllPrompts ? '收起为切换视图' : '展开全部'}
+                  </button>
+                </div>
+
+                {!showAllPrompts && (
+                  <div className="mb-3 flex flex-wrap gap-1.5">
+                    {promptItems.map((item) => {
+                      const active = item.seq === activePromptItem?.seq;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setActivePromptSeq(item.seq)}
+                          className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs transition-colors cursor-pointer"
+                          style={{
+                            borderColor: active ? accent : 'var(--border-subtle)',
+                            backgroundColor: active
+                              ? `color-mix(in srgb, ${accent} 12%, var(--bg-surface))`
+                              : 'var(--bg-surface)',
+                            color: active ? 'var(--ink-primary)' : 'var(--ink-secondary)',
+                          }}
+                        >
+                          <span className="font-code text-[10px]" style={{ color: active ? accent : 'var(--ink-muted)' }}>
+                            0{item.seq}
+                          </span>
+                          <span className="max-w-[180px] truncate font-medium">{item.scenario}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <div className="space-y-2.5">
+                  {(showAllPrompts ? promptItems : activePromptItem ? [activePromptItem] : []).map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3.5"
+                    >
+                      <div className="mb-2 flex items-center justify-between gap-2">
+                        <div className="flex min-w-0 items-center gap-2">
+                          <span className="shrink-0 font-code text-[10px] text-[var(--ink-muted)]">
+                            {item.id}
+                          </span>
+                          <span className="truncate text-xs font-semibold text-[var(--ink-primary)]">
+                            {item.scenario}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => copyScenarioPrompt(item)}
+                          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95 transition-all cursor-pointer"
+                        >
+                          {copiedScenarioId === item.id ? (
+                            <>
+                              <Check className="h-3 w-3 text-[var(--accent-ok)]" aria-hidden="true" />
+                              <span className="text-[var(--accent-ok)]">已复制</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3 w-3" aria-hidden="true" />
+                              <span>复制</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                      <p className="text-[13px] leading-relaxed text-[var(--ink-secondary)]">
+                        {item.prompt}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ) : locale === 'en' ? (
+              <p className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/50 px-3.5 py-2.5 text-xs text-[var(--ink-muted)]">
+                5 scenario-based prompt templates are currently available in Chinese mode.
+              </p>
+            ) : null}
 
             {/* 参考与编辑 */}
             <div className="flex flex-wrap items-center justify-end gap-4 border-t border-[var(--border-subtle)] pt-4 text-xs">

@@ -1,0 +1,1864 @@
+{
+  "first-principles-thinking": {
+    "summary": "Strip away industry conventions and hidden defaults to break a problem down to irreducible physical or human truths and base costs, then rebuild the optimal solution from scratch using modern tools.",
+    "promptExample": "Do not rely on industry analogies or templates. Apply first principles thinking to break this business down to irreducible facts and atomic costs, then list 5 hidden assumptions we take for granted that are already outdated.",
+    "tags": [
+      "Fundamentals",
+      "Deconstruction",
+      "Rethinking"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "first-principles-thinking",
+      "shape": "tree",
+      "nodes": [
+        "Conventions",
+        "Strip myths",
+        "Core truths",
+        "Rebuild"
+      ],
+      "formula": "Truths -> Rebuild",
+      "metric": "Zero stale myths"
+    }
+  },
+  "second-order-thinking": {
+    "summary": "Look past immediate first-order gains by asking \"and then what?\" at least twice. Anticipate knock-on effects, incentive backlash, and long-term costs to avoid choices that feel good now but poison the future.",
+    "promptExample": "Use second-order thinking to evaluate this strategy: beyond the immediate first-order upside, what second- and third-order ripple effects and hidden costs will emerge after 3 months and 1 year?",
+    "tags": [
+      "Ripple effects",
+      "Long horizon",
+      "Foresight"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "second-order-thinking",
+      "shape": "tree",
+      "nodes": [
+        "Action",
+        "1st order",
+        "2nd order",
+        "Long-term"
+      ],
+      "formula": "Gain + Future Costs",
+      "metric": "Spillover risk"
+    }
+  },
+  "cobra-effect": {
+    "summary": "A perverse second-order backlash where a poorly designed incentive makes the problem worse, like paying a bounty on cobras only to spark cobra breeding. Use it to catch gaming risks in short-term KPIs or subsidies.",
+    "promptExample": "Audit our incentive and subsidy rules for cobra effect risks: how could users or teammates game the reward in a way that actively harms the system goal?",
+    "tags": [
+      "Bad incentive",
+      "Perverse loop",
+      "Backfire"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "cobra-effect",
+      "shape": "loop",
+      "nodes": [
+        "Naive bonus",
+        "Game system",
+        "Loop grows",
+        "Worse harm"
+      ],
+      "formula": "Bad KPI -> Backfire",
+      "metric": "Gaming risk index"
+    }
+  },
+  "10-10-10-rule": {
+    "summary": "When facing a tough choice, force yourself to scan its consequences across three horizons: 10 minutes, 10 months, and 10 years out. That instantly strips away immediate emotional noise.",
+    "promptExample": "Use the 10-10-10 rule to evaluate this career move: list the emotional impact, compounding skill value, and opportunity cost at 10 minutes, 10 months, and 10 years.",
+    "tags": [
+      "Time horizon",
+      "Calm choice",
+      "Perspective"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "10-10-10-rule",
+      "shape": "stair",
+      "nodes": [
+        "Decision",
+        "10 minutes",
+        "10 months",
+        "10 years"
+      ],
+      "formula": "T = 10m | 10mo | 10y",
+      "metric": "Regret delta"
+    }
+  },
+  "inversion": {
+    "summary": "Charlie Munger's favorite lens: instead of agonizing over how to succeed, ask what would guarantee total failure. Build an explicit anti-goal blacklist and systematically avoid every dead end.",
+    "promptExample": "Apply inversion to analyze this project: list the 8 actions most likely to guarantee complete failure, then invert each one into a non-negotiable guardrail.",
+    "tags": [
+      "Reverse view",
+      "Avoid ruin",
+      "Guardrails"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "inversion",
+      "shape": "lens",
+      "nodes": [
+        "Goal",
+        "Force fail",
+        "Failure list",
+        "Avoid traps"
+      ],
+      "formula": "Win = Avoid Losing",
+      "metric": "Fatal traps cut"
+    }
+  },
+  "pre-mortem-analysis": {
+    "summary": "Before a project starts, assume it has already failed catastrophically a year from now. Have the team trace back 5 to 10 plausible causes of death so you can defuse hidden mines before spending resources.",
+    "promptExample": "Run a pre-mortem analysis before kickoff: assume this product launch flopped badly 6 months from now, write the 7 most likely causes of failure, and assign a preventive action to each.",
+    "tags": [
+      "Risk check",
+      "Pre-launch",
+      "Red teaming"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "pre-mortem-analysis",
+      "shape": "funnel",
+      "nodes": [
+        "Assume fail",
+        "Trace causes",
+        "Rank risks",
+        "Defuse early"
+      ],
+      "formula": "Defuse < Post-mortem",
+      "metric": "Risk coverage rate"
+    }
+  },
+  "compounding": {
+    "summary": "Beyond money, knowledge, trust, reputation, code, and habits all follow a curve that looks flat during the early plateau before exploding exponentially past an inflection point. The first rule is never to interrupt it or multiply by zero.",
+    "promptExample": "Audit my weekly effort through compounding: which tasks build stackable assets that grow over time, and which are disposable chores that reset to zero every day?",
+    "tags": [
+      "Exponential",
+      "Long game",
+      "Stackable"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "compounding",
+      "shape": "curve",
+      "nodes": [
+        "Small daily",
+        "Flat zone",
+        "Inflection",
+        "Explode up"
+      ],
+      "formula": "V = P * (1 + r)^t",
+      "metric": "Zero-break streak"
+    }
+  },
+  "rule-of-72": {
+    "summary": "A quick mental-math shortcut for compounding: divide 72 by the annual growth rate to estimate how many years it takes an asset or skill to double. It makes tiny rate gaps viscerally obvious over long timelines.",
+    "promptExample": "Use the Rule of 72 to compare the compounding gap and key inflection points of these two growth strategies over 5-year and 10-year horizons.",
+    "tags": [
+      "Mental math",
+      "Doubling",
+      "Growth rate"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "rule-of-72",
+      "shape": "bars",
+      "nodes": [
+        "6% rate",
+        "9% rate",
+        "12% rate",
+        "24% rate"
+      ],
+      "formula": "Years ~= 72 / r%",
+      "metric": "Doubling gap"
+    }
+  },
+  "antifragility": {
+    "summary": "Nassim Taleb's three-state spectrum: the fragile breaks under stress, the robust resists it, and the antifragile—like muscle or immunity—grows stronger from moderate volatility and small-cost experiments.",
+    "promptExample": "Rethink our product and revenue model using antifragility: how can we turn external volatility and harsh user feedback into fuel that automatically strengthens the system?",
+    "tags": [
+      "Volatility",
+      "Resilience",
+      "Upside load"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "antifragility",
+      "shape": "curve",
+      "nodes": [
+        "Fragile",
+        "Robust",
+        "Stress load",
+        "Antifragile"
+      ],
+      "formula": "Stress -> Stronger",
+      "metric": "Post-shock gain"
+    }
+  },
+  "barbell-strategy": {
+    "summary": "Skip deceptive medium-risk bets in the middle. Park 85% of your resources in rock-solid downside protection and deploy 15% into asymmetric, ten-bagger upside experiments so you stay resilient and exposed to breakthroughs.",
+    "promptExample": "Design next year's time and capital allocation with a barbell strategy: how should I lock down the 85% safe base, and which concrete high-upside bets belong in the 15% bucket?",
+    "tags": [
+      "Hedged risk",
+      "Asymmetry",
+      "Allocation"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "barbell-strategy",
+      "shape": "balance",
+      "nodes": [
+        "85% safe",
+        "Skip middle",
+        "15% upside"
+      ],
+      "formula": "85% Safe + 15% Moon",
+      "metric": "Capped loss, open up"
+    }
+  },
+  "convexity-asymmetric-payoff": {
+    "summary": "Hunt for convex payoffs where downside loss is capped and controllable while upside is uncapped, such as publishing in public or building open tools. Strictly avoid concave traps that trade small steady gains for ruinous loss.",
+    "promptExample": "Evaluate these 4 candidate projects using convexity and asymmetric payoff: specify each option's max downside and potential upside, then rank the most convex bets.",
+    "tags": [
+      "Convexity",
+      "Asymmetry",
+      "Open upside"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "convexity-asymmetric-payoff",
+      "shape": "curve",
+      "nodes": [
+        "Small cost",
+        "Hard floor",
+        "Tail hit",
+        "Open upside"
+      ],
+      "formula": "Max Loss << Max Gain",
+      "metric": "Payoff skew ratio"
+    }
+  },
+  "margin-of-safety": {
+    "summary": "Assume your estimates and premises probably contain errors. Deliberately reserve a 20% buffer across capital, capacity, timelines, and cash flow so unexpected shocks never knock you out of the game.",
+    "promptExample": "Audit this launch schedule and budget: highlight every resource stretched to 100%, then apply margin of safety to add buffers at critical bottlenecks.",
+    "tags": [
+      "Buffer room",
+      "Risk limit",
+      "Redundancy"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "margin-of-safety",
+      "shape": "balance",
+      "nodes": [
+        "Base plan",
+        "Error room",
+        "20% buffer",
+        "Survive hit"
+      ],
+      "formula": "Reserve >= Est Error",
+      "metric": "Safety buffer %"
+    }
+  },
+  "via-negativa": {
+    "summary": "Instead of constantly stacking new tactics, features, or supplements, removing harmful habits, high-interest debt, slow workflows, and fragile dependencies often yields greater upside with zero side effects.",
+    "promptExample": "Review our product and workflow with via negativa: without adding a single new feature, list the 5 friction- or fragility-inducing elements we should remove immediately.",
+    "tags": [
+      "Subtraction",
+      "Prune harm",
+      "Simplicity"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "via-negativa",
+      "shape": "funnel",
+      "nodes": [
+        "Spot drag",
+        "Cut toxins",
+        "Drop bloat",
+        "Cleaner flow"
+      ],
+      "formula": "Improve = Cut Harm",
+      "metric": "Friction removed"
+    }
+  },
+  "occams-razor": {
+    "summary": "Do not multiply entities unnecessarily. Among competing explanations or solutions that fit equally well, favor the one with the fewest assumptions, simplest structure, and fewest moving parts.",
+    "promptExample": "Apply Occam's razor to this technical design and incident root-cause note: strip unnecessary assumptions and middleware to propose the simplest reliable fix.",
+    "tags": [
+      "Parsimony",
+      "Simplicity",
+      "Root cause"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "occams-razor",
+      "shape": "funnel",
+      "nodes": [
+        "Hypotheses",
+        "Cut fluff",
+        "Keep core",
+        "Simplest fit"
+      ],
+      "formula": "Best = Fewest Terms",
+      "metric": "Assumption count"
+    }
+  },
+  "hanlons-razor": {
+    "summary": "Never attribute to malice what can be adequately explained by carelessness, oversight, missing context, or skill gaps. It keeps team collaboration free of paranoia and pointless emotional drain.",
+    "promptExample": "Re-examine this cross-team incident using Hanlon's razor: drop any assumption of sabotage and uncover the objective gaps in process, communication, and context sharing.",
+    "tags": [
+      "Fair blame",
+      "Low drama",
+      "Team trust"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "hanlons-razor",
+      "shape": "lens",
+      "nodes": [
+        "Mistake",
+        "Pause bias",
+        "Find gap",
+        "Fix process"
+      ],
+      "formula": "Error > Malice",
+      "metric": "Friction saved"
+    }
+  },
+  "opportunity-cost": {
+    "summary": "The true price of choosing A is not its cash invoice, but the value of the next-best option B you could have pursued with the same time, focus, and capital. Watch out for \"free\" tasks that eat hours.",
+    "promptExample": "Evaluate this new feature request through opportunity cost: if the team commits 3 weeks here, what higher-value alternative are we actually giving up?",
+    "tags": [
+      "Trade-offs",
+      "Real cost",
+      "Focus"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "opportunity-cost",
+      "shape": "balance",
+      "nodes": [
+        "Option A",
+        "Spent time",
+        "Best alt B"
+      ],
+      "formula": "Cost = Value of B",
+      "metric": "Foregone upside"
+    }
+  },
+  "bayesian-updating": {
+    "summary": "Replace rigid binary stances with calibrated probabilities. Anchor on the prior base rate, attach a confidence percentage, and update objectively the moment new—especially disconfirming—evidence arrives.",
+    "promptExample": "Use Bayesian updating to evaluate this business bet: state the industry prior, update the odds using the 3 new user data points I provide, and propose the cheapest falsifying test.",
+    "tags": [
+      "Probability",
+      "Live update",
+      "Evidence"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "bayesian-updating",
+      "shape": "loop",
+      "nodes": [
+        "Prior odds",
+        "New data",
+        "Reweight",
+        "Posterior"
+      ],
+      "formula": "Prior * Lik = Post",
+      "metric": "Calibration error"
+    }
+  },
+  "base-rate-neglect-base-rate-fallacy": {
+    "summary": "A common error where vivid stories override statistical base rates—such as first-year survival odds for restaurants—causing people to wildly overestimate their own chance of success.",
+    "promptExample": "Check my business plan for base rate neglect: start with the industry's actual historical success rate, then test whether my differentiation can genuinely beat the baseline.",
+    "tags": [
+      "Base rates",
+      "Stats check",
+      "Calibration"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "base-rate-neglect-base-rate-fallacy",
+      "shape": "bars",
+      "nodes": [
+        "Base rate",
+        "Vivid story",
+        "Re-anchor",
+        "True odds"
+      ],
+      "formula": "Anchor on Base Rate",
+      "metric": "Overconfidence gap"
+    }
+  },
+  "confirmation-bias": {
+    "summary": "Human brains instinctively gather, remember, and amplify evidence that validates existing beliefs while filtering out contradictions. Counter it by reading bear cases, studying negative reviews, and actively seeking falsification.",
+    "promptExample": "Help me counter confirmation bias: argue from the toughest critic's perspective and list the 5 strongest pieces of counter-evidence that could overturn my core thesis.",
+    "tags": [
+      "Bias check",
+      "Falsify",
+      "Devil test"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "confirmation-bias",
+      "shape": "lens",
+      "nodes": [
+        "Old belief",
+        "Echo filter",
+        "Seek refute",
+        "Balanced"
+      ],
+      "formula": "Test via Counterdata",
+      "metric": "Disconfirm count"
+    }
+  },
+  "permissionless-leverage": {
+    "summary": "Unlike labor or capital leverage that requires someone else's approval, code, media, and AI agents replicate at near-zero marginal cost and decouple your output from hours clocked.",
+    "promptExample": "Use permissionless leverage to productize this manual consulting service: which steps can become code tools, public content, or AI workflows built once and reused infinitely?",
+    "tags": [
+      "Zero marginal",
+      "Code & media",
+      "Scale"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "permissionless-leverage",
+      "shape": "stair",
+      "nodes": [
+        "Hourly work",
+        "Code tools",
+        "Media reach",
+        "AI agents"
+      ],
+      "formula": "Output = Build * Inf",
+      "metric": "Reuse multiplier"
+    }
+  },
+  "feedback-loops-reinforcing-and-balancing": {
+    "summary": "Complex systems are driven by reinforcing loops (flywheels or spirals) and balancing loops (automatic brakes), all shaped by time delays. High-leverage fixes reshape rules and feedback points rather than patching symptoms.",
+    "promptExample": "Map the feedback loops of our growth system: identify the core reinforcing flywheel, hidden balancing ceilings, time-delay nodes, and the highest-leverage intervention point.",
+    "tags": [
+      "Systems",
+      "Flywheel",
+      "Damping"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "feedback-loops-reinforcing-and-balancing",
+      "shape": "loop",
+      "nodes": [
+        "Reinforce",
+        "Time lag",
+        "Balance",
+        "Leverage"
+      ],
+      "formula": "Net = R(+) - B(-)",
+      "metric": "Loop leverage"
+    }
+  },
+  "latticework-of-mental-models": {
+    "summary": "Charlie Munger's core idea: weave fundamental principles from math, physics, biology, economics, and psychology into an interconnected grid. Cross-referencing multiple lenses prevents single-discipline blind spots.",
+    "promptExample": "Apply the latticework of mental models to cross-diagnose our current business bottleneck from four distinct disciplines: economics, psychology, engineering, and systems theory.",
+    "tags": [
+      "Cross-field",
+      "Latticework",
+      "Synthesis"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "latticework-of-mental-models",
+      "shape": "matrix",
+      "nodes": [
+        "Economics",
+        "Psychology",
+        "Engineering",
+        "Systems"
+      ],
+      "formula": "Insight = Cross-lens",
+      "metric": "Lens diversity"
+    }
+  },
+  "circle-of-competence": {
+    "summary": "Clearly distinguish what you truly understand from what you do not. What matters most is not the size of your circle, but honestly honoring its perimeter instead of gambling in blind spots.",
+    "promptExample": "Review this expansion plan using circle of competence: separate steps inside our proven domain from areas beyond the edge that need outside experts or tiny probes.",
+    "tags": [
+      "Boundaries",
+      "Self-audit",
+      "Smart bets"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "circle-of-competence",
+      "shape": "orbit",
+      "nodes": [
+        "Proven core",
+        "Clear edge",
+        "Unknowns"
+      ],
+      "formula": "Know Your Edge",
+      "metric": "Out-of-circle bets"
+    }
+  },
+  "pareto-principle-80-20-rule": {
+    "summary": "Roughly 80% of core results come from 20% of vital inputs. When resources are scarce, concentrate heavily on that high-leverage 20% and ruthlessly trim the trivial 80%.",
+    "promptExample": "Apply the Pareto principle (80/20 rule) to this 15-item to-do list: pick the 3 actions that drive 80% of our core goal, and mark the rest to defer or delete.",
+    "tags": [
+      "Vital few",
+      "High impact",
+      "Focus"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "pareto-principle-80-20-rule",
+      "shape": "bars",
+      "nodes": [
+        "Top 20%",
+        "80% impact",
+        "Rest 80%",
+        "20% impact"
+      ],
+      "formula": "20% Input -> 80% Out",
+      "metric": "Vital-few share"
+    }
+  },
+  "dunning-kruger-effect": {
+    "summary": "The less someone knows in a field, the worse they are at spotting their own ignorance, sparking inflated confidence. Stay humble when first stepping into an unfamiliar domain.",
+    "promptExample": "Using the Dunning-Kruger effect, warn me about the 5 hidden hurdles and real complexities I am most likely to underestimate in this unfamiliar domain.",
+    "tags": [
+      "Skill curve",
+      "Blind spot",
+      "Mastery"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "dunning-kruger-effect",
+      "shape": "curve",
+      "nodes": [
+        "Peak naive",
+        "Valley dip",
+        "Slope rise",
+        "Steady pro"
+      ],
+      "formula": "Ego != True Skill",
+      "metric": "Confidence gap"
+    }
+  },
+  "sunk-cost-fallacy": {
+    "summary": "Throwing more effort into a failing project or relationship just because past time, money, or ego cannot be recovered. Rational choices look solely at marginal future return.",
+    "promptExample": "Strip away historical emotion using the sunk cost fallacy: pretending today is day one starting from zero, would I still choose to invest in this project?",
+    "tags": [
+      "Cut losses",
+      "Forward look",
+      "Rational"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "sunk-cost-fallacy",
+      "shape": "balance",
+      "nodes": [
+        "Past spend",
+        "Regret trap",
+        "Next ROI"
+      ],
+      "formula": "Decide on Next ROI",
+      "metric": "Saved burn rate"
+    }
+  },
+  "map-vs-territory": {
+    "summary": "Every model, report, metric, and document is merely a simplified map—never the dynamic, messy territory itself. When dashboards contradict frontline reality, trust reality.",
+    "promptExample": "Audit this analytics dashboard with map vs. territory: which critical user experiences and silent churn drivers are completely invisible in our metric map?",
+    "tags": [
+      "Model limit",
+      "Field truth",
+      "Grounded"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "map-vs-territory",
+      "shape": "lens",
+      "nodes": [
+        "Dashboard",
+        "Hidden gaps",
+        "Frontline",
+        "Territory"
+      ],
+      "formula": "Map != Territory",
+      "metric": "Model drift"
+    }
+  },
+  "skin-in-the-game": {
+    "summary": "Taleb's mandate: decision-makers must personally bear the real downside of their advice or bets. Stay wary of armchair advisors who share in upside without risking loss.",
+    "promptExample": "Review this partnership and outsourcing agreement with skin in the game: are upside and downside symmetric for each party, and how do we tie decision-makers to real risk?",
+    "tags": [
+      "Shared risk",
+      "Symmetry",
+      "Ownership"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "skin-in-the-game",
+      "shape": "balance",
+      "nodes": [
+        "Decision",
+        "Real risk",
+        "Alignment"
+      ],
+      "formula": "Upside == Downside",
+      "metric": "Skin symmetry"
+    }
+  },
+  "revealed-preferences": {
+    "summary": "Ignore what users politely claim they would buy (stated preferences). Watch what they actually pay for, spend hours on, and click (revealed preferences) to find true demand.",
+    "promptExample": "Re-read these user interview notes through revealed preferences: separate polite verbal praise from real payment or behavioral proof to surface authentic demand signals.",
+    "tags": [
+      "Real action",
+      "Validation",
+      "Pay proof"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "revealed-preferences",
+      "shape": "funnel",
+      "nodes": [
+        "Said yes",
+        "Real click",
+        "Time spent",
+        "Paid cash"
+      ],
+      "formula": "Actions > Words",
+      "metric": "Paid signal rate"
+    }
+  },
+  "survivorship-bias": {
+    "summary": "Focusing only on winners that survived selection while ignoring the graveyard of silent failures tricks you into mistaking luck for a repeatable formula.",
+    "promptExample": "Audit this competitor success breakdown for survivorship bias: which supposedly brilliant moves were also made by dozens of peers that went bankrupt?",
+    "tags": [
+      "Sample bias",
+      "Hidden fail",
+      "Data rigor"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "survivorship-bias",
+      "shape": "funnel",
+      "nodes": [
+        "Full pool",
+        "Quiet fails",
+        "Dropped",
+        "Survivors"
+      ],
+      "formula": "Odds = Won / All",
+      "metric": "Silent fail count"
+    }
+  },
+  "mental-accounting": {
+    "summary": "People irrationally sort identical dollars into separate mental buckets—like salary versus windfall bonuses—applying wildly different spending and risk rules depending on how the money arrived.",
+    "promptExample": "Analyze our pricing page via mental accounting: why do users accept a small monthly plan yet resist an annual upfront fee, and how should we reframe the purchase bucket?",
+    "tags": [
+      "Framing",
+      "Pricing UX",
+      "Behavior"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "mental-accounting",
+      "shape": "matrix",
+      "nodes": [
+        "Salary box",
+        "Bonus box",
+        "Monthly",
+        "Annual"
+      ],
+      "formula": "Perceived != Face",
+      "metric": "Price acceptance"
+    }
+  },
+  "incentive-structures": {
+    "summary": "Show me the incentive and I will show you the outcome. Long-term behavior follows underlying explicit and implicit reward-and-penalty rules far more reliably than slogans or moral appeals.",
+    "promptExample": "Diagnose this internal org friction using incentive structures: what behaviors is our current review rubric quietly rewarding and punishing?",
+    "tags": [
+      "Rewards",
+      "Drivers",
+      "Org design"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "incentive-structures",
+      "shape": "orbit",
+      "nodes": [
+        "Pay rules",
+        "Habits",
+        "Long output"
+      ],
+      "formula": "Incentives -> Result",
+      "metric": "Goal alignment"
+    }
+  },
+  "maslows-hammer-law-of-the-instrument": {
+    "summary": "To a person holding only a hammer, everything looks like a nail. Relying obsessively on your favorite tool or discipline forces ill-fitting solutions onto mismatched problems.",
+    "promptExample": "Run a Maslow's hammer check: are we insisting on an AI or engineering fix just because it is our favorite hammer? Is there a simpler non-technical solution?",
+    "tags": [
+      "Tool bias",
+      "Blind spot",
+      "Fit check"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "maslows-hammer-law-of-the-instrument",
+      "shape": "lens",
+      "nodes": [
+        "One hammer",
+        "Force fit",
+        "Mismatch",
+        "Right tool"
+      ],
+      "formula": "Problem Picks Tool",
+      "metric": "Mismatch rate"
+    }
+  },
+  "goodharts-law": {
+    "summary": "When a measure becomes a target, it ceases to be a good measure. Turn any single number—lines of code, clicks, ticket count—into a KPI, and people will game the score at the expense of real goals.",
+    "promptExample": "Audit our team OKRs with Goodhart's law: name the 3 metrics easiest to game and pair each with a balancing guardrail metric.",
+    "tags": [
+      "KPI gaming",
+      "Guardrails",
+      "Metrics"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "goodharts-law",
+      "shape": "loop",
+      "nodes": [
+        "Metric",
+        "KPI target",
+        "Score game",
+        "Goal drift"
+      ],
+      "formula": "Target KPI -> Broken",
+      "metric": "Guardrail drift"
+    }
+  },
+  "chestertons-fence": {
+    "summary": "Never tear down a fence until you fully understand why someone put it up in the first place. Essential before refactoring legacy code, reforming old rules, or deleting historical checks.",
+    "promptExample": "Following Chesterton's fence, before deleting this seemingly redundant legacy check or approval step, reconstruct what extreme edge-case disaster it originally guarded against.",
+    "tags": [
+      "Legacy care",
+      "Context",
+      "Safe change"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "chestertons-fence",
+      "shape": "lens",
+      "nodes": [
+        "Old fence",
+        "Find why",
+        "Test edge",
+        "Safe edit"
+      ],
+      "formula": "Know Why -> Remove",
+      "metric": "Regression risk"
+    }
+  },
+  "jevons-paradox": {
+    "summary": "When efficiency gains slash the unit cost of a resource, total consumption often skyrockets instead of falling—just as cheaper AI coding and compute unleash vastly more software demand.",
+    "promptExample": "Analyze how Jevons paradox reshapes our industry with AI cost drops: when delivery cost falls 10x, which previously suppressed demands suddenly explode?",
+    "tags": [
+      "Efficiency",
+      "Cheap unit",
+      "Demand boom"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "jevons-paradox",
+      "shape": "curve",
+      "nodes": [
+        "Faster tech",
+        "Unit drops",
+        "New uses",
+        "Total booms"
+      ],
+      "formula": "Cost-- -> Volume++",
+      "metric": "Demand elasticity"
+    }
+  },
+  "baumols-cost-disease": {
+    "summary": "Labor-intensive sectors with hard-to-boost productivity—like education, healthcare, or live performances—must match wages set by fast-automating sectors, pushing their relative prices steadily upward.",
+    "promptExample": "Examine our service margin squeeze through Baumol's cost disease: which high-labor steps must be automated with AI, and which should become scarce premium experiences?",
+    "tags": [
+      "Cost creep",
+      "Labor drag",
+      "Margin"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "baumols-cost-disease",
+      "shape": "bars",
+      "nodes": [
+        "Tech sector",
+        "Wage floor",
+        "Hand labor",
+        "Price rises"
+      ],
+      "formula": "Price ~ Prod. Gap",
+      "metric": "Margin squeeze"
+    }
+  },
+  "metcalfes-law": {
+    "summary": "A network's value grows proportionally to the square of its connected nodes (V ∝ n²), explaining why social, messaging, and two-sided platforms build formidable moats once past critical mass.",
+    "promptExample": "Test whether our product truly benefits from Metcalfe's law: does each new user genuinely increase value for existing users, or merely add server cost?",
+    "tags": [
+      "Network",
+      "Moat",
+      "Density"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "metcalfes-law",
+      "shape": "orbit",
+      "nodes": [
+        "Cold start",
+        "Tip point",
+        "N^2 links"
+      ],
+      "formula": "Value ~ n^2",
+      "metric": "Per-node value"
+    }
+  },
+  "wrights-law": {
+    "summary": "Every doubling of cumulative production cuts unit cost by a roughly fixed percentage—a rule broader than Moore's Law that explains cost curves across batteries, solar, and AI compute.",
+    "promptExample": "Use Wright's law to project our hardware or AI inference cost curve: for each doubling of cumulative volume, how much does each cost component drop, and when do we hit mass-market pricing?",
+    "tags": [
+      "Scale curve",
+      "Unit drop",
+      "Forecast"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "wrights-law",
+      "shape": "curve",
+      "nodes": [
+        "Pilot run",
+        "2x volume",
+        "Learning",
+        "Sweet spot"
+      ],
+      "formula": "2x Units -> -b% Cost",
+      "metric": "Learning rate %"
+    }
+  },
+  "principal-agent-problem": {
+    "summary": "When an agent acts on behalf of a principal amid asymmetric information and diverging incentives, the agent naturally prioritizes personal gain over the principal's best interest.",
+    "promptExample": "Audit our channel partners and vendor management using the principal-agent problem: where are incentives misaligned, and how can transparent milestones and profit-sharing align them?",
+    "tags": [
+      "Misaligned",
+      "Info gap",
+      "Contracts"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "principal-agent-problem",
+      "shape": "balance",
+      "nodes": [
+        "Principal",
+        "Info gap",
+        "Agent goal"
+      ],
+      "formula": "Drift = Gap + Blind",
+      "metric": "Agency cost"
+    }
+  },
+  "narrative-fallacy": {
+    "summary": "Our brains crave tidy retroactive plots woven over random historical noise, inflating both our perceived understanding and our confidence in predicting the future.",
+    "promptExample": "Strip the narrative fallacy from this business case study: cleanly separate verifiable causal evidence from seductive hindsight storytelling.",
+    "tags": [
+      "Hindsight",
+      "Noise bias",
+      "Fact split"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "narrative-fallacy",
+      "shape": "lens",
+      "nodes": [
+        "Noise",
+        "Link dots",
+        "Tidy plot",
+        "Split facts"
+      ],
+      "formula": "Causal != Good Story",
+      "metric": "Fact-to-story %"
+    }
+  },
+  "galls-law": {
+    "summary": "Every complex system that works invariably evolved from a simple system that worked. A complex system designed from scratch never works as intended.",
+    "promptExample": "Reframe our architecture roadmap using Gall's law: skip the grand complex design and define the smallest working V1 loop plus its evolutionary path.",
+    "tags": [
+      "Evolution",
+      "Simple V1",
+      "Iteration"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "galls-law",
+      "shape": "stair",
+      "nodes": [
+        "Simple V1",
+        "Works live",
+        "Grow parts",
+        "Solid scale"
+      ],
+      "formula": "Complex <- Simple V1",
+      "metric": "V1 ship time"
+    }
+  },
+  "lindy-effect": {
+    "summary": "For non-perishable things—ideas, books, protocols, and timeless business models—each additional year survived increases expected remaining lifespan.",
+    "promptExample": "Filter this tech stack and reading list with the Lindy effect: separate foundational knowledge proven across decades from fleeting short-term hype.",
+    "tags": [
+      "Time test",
+      "Longevity",
+      "Durability"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "lindy-effect",
+      "shape": "stair",
+      "nodes": [
+        "Short hype",
+        "Year check",
+        "Decade fit",
+        "Timeless"
+      ],
+      "formula": "E(Life) ~ Age",
+      "metric": "Durability age"
+    }
+  },
+  "black-swan-and-fat-tails": {
+    "summary": "Real-world domains—finance, startups, security, viral hits—rarely obey bell curves. Rare, extreme tail events (black swans and fat tails) dominate overall outcomes.",
+    "promptExample": "Stress-test our plan with black swans and fat tails: stop modeling only average cases and simulate whether our system survives a 1% extreme tail event.",
+    "tags": [
+      "Tail risk",
+      "Extreme hit",
+      "Stress test"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "black-swan-and-fat-tails",
+      "shape": "curve",
+      "nodes": [
+        "Bell myth",
+        "Average",
+        "Fat tail",
+        "Black swan"
+      ],
+      "formula": "Outcome ~ Tail Hit",
+      "metric": "Tail survival"
+    }
+  },
+  "comparative-advantage": {
+    "summary": "Even when one party excels at everything, both maximize total output by focusing on the task with the lowest opportunity cost and greatest relative edge, then trading.",
+    "promptExample": "Reallocate tasks between our teammates and AI agents using comparative advantage so each focuses on its highest relative edge with minimal overlap.",
+    "tags": [
+      "Division",
+      "Trade gain",
+      "Leverage"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "comparative-advantage",
+      "shape": "matrix",
+      "nodes": [
+        "Map skills",
+        "Check cost",
+        "Focus best",
+        "Trade up"
+      ],
+      "formula": "Total++ via Trade",
+      "metric": "Joint output gain"
+    }
+  },
+  "parkinsons-law": {
+    "summary": "\"Work expands to fill the time available for its completion\": generous deadlines rarely raise quality; they mostly invite procrastination and low-value polish.",
+    "promptExample": "Apply Parkinson's law to compress this two-week build plan: if the core release had to ship in 3 days, which fake requirements and low-value tweaks would get cut immediately?",
+    "tags": [
+      "Time",
+      "Scoping",
+      "Efficiency"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "parkinsons-law",
+      "shape": "curve",
+      "nodes": [
+        "Long Time",
+        "Scope Bloat",
+        "Delay Fill",
+        "Core Focus"
+      ],
+      "formula": "Work Fills Time Given",
+      "metric": "Cut slack & bloat"
+    }
+  },
+  "hofstadters-law": {
+    "summary": "\"It always takes longer than you expect, even when you take Hofstadter's law into account\": a reminder to calibrate optimism bias in software and complex project schedules.",
+    "promptExample": "Review our engineering schedule using Hofstadter's law and flag the hidden recursive delays lurking in integration, debugging, edge cases, and code reviews.",
+    "tags": [
+      "Estimation",
+      "Planning",
+      "Bias"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "hofstadters-law",
+      "shape": "loop",
+      "nodes": [
+        "Optimism",
+        "Integration",
+        "Edge Bugs",
+        "Slip Again"
+      ],
+      "formula": "Actual > Est + Buffer",
+      "metric": "Fix optimism bias"
+    }
+  },
+  "peter-principle": {
+    "summary": "In a hierarchy, employees get promoted based on success in their current role until they reach a position where they are no longer competent and stall there.",
+    "promptExample": "Use the Peter principle to redesign our engineering ladder: how can we build a dual IC track so our strongest engineers aren't pushed into management roles that fit poorly?",
+    "tags": [
+      "Org Design",
+      "Promotion",
+      "Talent"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "peter-principle",
+      "shape": "stair",
+      "nodes": [
+        "Top IC",
+        "Promoted",
+        "Role Gap",
+        "Stalled"
+      ],
+      "formula": "Promote -> Incompetent",
+      "metric": "Dual-track growth"
+    }
+  },
+  "brookss-law": {
+    "summary": "\"Adding manpower to a late software project makes it later\": onboarding overhead and exploding coordination paths slow down the original team even further.",
+    "promptExample": "Facing a slipping release, follow Brooks's law: instead of adding headcount, propose a recovery plan focused on descoping and decoupling dependencies.",
+    "tags": [
+      "Software",
+      "Teamwork",
+      "Delivery"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "brookss-law",
+      "shape": "curve",
+      "nodes": [
+        "Late Plan",
+        "Add People",
+        "Sync Spike",
+        "Later Ship"
+      ],
+      "formula": "Paths = n(n-1)/2",
+      "metric": "Descope over hiring"
+    }
+  },
+  "hitchenss-razor": {
+    "summary": "\"What can be asserted without evidence can be dismissed without evidence\": the burden of proof stays on the claimant, filtering out baseless takes and hype.",
+    "promptExample": "Audit this market report with Hitchens's razor: flag every unsupported claim lacking primary data or credible sources and list the verifiable evidence required.",
+    "tags": [
+      "Logic",
+      "Evidence",
+      "Fact Check"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "hitchenss-razor",
+      "shape": "balance",
+      "nodes": [
+        "Bold Claim",
+        "Ask Proof",
+        "Dismiss",
+        "Keep Proven"
+      ],
+      "formula": "No Proof = No Claim",
+      "metric": "Burden on claimant"
+    }
+  },
+  "alders-razor-newtons-flaming-laser-sword": {
+    "summary": "\"What cannot be settled by experiment is not worth debating\": it turns endless opinion wars back into the smallest observable test.",
+    "promptExample": "Our team is deadlocked on this product proposal. Use Alder's razor to convert the disagreement into one minimal A/B test we can run this week so real data decides.",
+    "tags": [
+      "Experiment",
+      "Testing",
+      "Clarity"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "alders-razor-newtons-flaming-laser-sword",
+      "shape": "lens",
+      "nodes": [
+        "Debate",
+        "Drop Untest",
+        "Tiny Test",
+        "Data Rules"
+      ],
+      "formula": "Untestable -> Skip",
+      "metric": "Test ends debate"
+    }
+  },
+  "sturgeons-law": {
+    "summary": "\"Ninety percent of everything is crud\": set realistic filtering expectations and invest energy in high-signal filters rather than complaining about mediocrity.",
+    "promptExample": "Guided by Sturgeon's law, design a high-SNR screening funnel for information sources or candidates with 3 hard criteria that strip out the bottom 90% noise fast.",
+    "tags": [
+      "Filtering",
+      "Signal",
+      "Quality"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "sturgeons-law",
+      "shape": "funnel",
+      "nodes": [
+        "All Input",
+        "Hard Rules",
+        "90% Noise",
+        "Top 10%"
+      ],
+      "formula": "90% Noise : 10% Gold",
+      "metric": "High-SNR filters"
+    }
+  },
+  "ooda-loop": {
+    "summary": "Colonel John Boyd's dynamic decision cycle (Observe -> Orient -> Decide -> Act): in fast-moving competition, whoever completes accurate loops faster controls the tempo.",
+    "promptExample": "Design a rapid competitor-response playbook using the OODA loop: specify leading indicators to observe, how to orient against bias, and how to shorten time from decision to ship.",
+    "tags": [
+      "Agility",
+      "Iteration",
+      "Strategy"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "ooda-loop",
+      "shape": "loop",
+      "nodes": [
+        "Observe",
+        "Orient",
+        "Decide",
+        "Act"
+      ],
+      "formula": "Faster Loop Wins",
+      "metric": "Shorter loop time"
+    }
+  },
+  "reversibility-test-one-way-vs-two-way-doors": {
+    "summary": "Separate irreversible, high-stakes one-way doors (decide slowly with deep rigor) from reversible two-way doors (decide fast and iterate) so caution never stalls velocity.",
+    "promptExample": "Sort this week's 6 pending decisions into one-way and two-way doors using the reversibility test: give immediate small experiments for two-way doors and risk checks for one-way ones.",
+    "tags": [
+      "Decisions",
+      "Risk",
+      "Velocity"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "reversibility-test-one-way-vs-two-way-doors",
+      "shape": "balance",
+      "nodes": [
+        "One-Way",
+        "Slow Audit",
+        "Two-Way",
+        "Fast Trial"
+      ],
+      "formula": "Reversible = Fast",
+      "metric": "Match rigor to risk"
+    }
+  },
+  "decision-matrix": {
+    "summary": "Score competing options against the same weighted criteria to counter recency bias and gut preference, making complex trade-offs transparent and auditable.",
+    "promptExample": "Compare these 3 technical options with a weighted decision matrix: assign weights for performance, build cost, maintainability, and ecosystem maturity, then present the scored table.",
+    "tags": [
+      "Scoring",
+      "Trade-offs",
+      "Decision"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "decision-matrix",
+      "shape": "matrix",
+      "nodes": [
+        "Options",
+        "Criteria",
+        "Weights",
+        "Total Score"
+      ],
+      "formula": "Score = Sum(W x R)",
+      "metric": "Transparent choice"
+    }
+  },
+  "mece-principle": {
+    "summary": "McKinsey's gold standard for structured breakdown (Mutually Exclusive, Collectively Exhaustive): partition problems or markets with zero overlap and zero blind spots.",
+    "promptExample": "Break down every possible cause of our customer churn into a 2-level tree strictly following the MECE principle so branches never overlap or miss a category.",
+    "tags": [
+      "Structure",
+      "Breakdown",
+      "Logic"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "mece-principle",
+      "shape": "tree",
+      "nodes": [
+        "Root Issue",
+        "Exclusive",
+        "Exhaustive",
+        "No Gaps"
+      ],
+      "formula": "Disjoint & Complete",
+      "metric": "Zero overlap/gaps"
+    }
+  },
+  "5-whys-root-cause-analysis": {
+    "summary": "When facing a defect or anomaly, ask \"why\" five times in sequence to peel past surface symptoms and expose a fixable systemic root cause.",
+    "promptExample": "Run a 5 Whys analysis on this production P1 incident; don't stop at \"human error\"—drill all the way down to process and tooling root causes.",
+    "tags": [
+      "Root Cause",
+      "Postmortem",
+      "Process"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "5-whys-root-cause-analysis",
+      "shape": "stair",
+      "nodes": [
+        "Symptom",
+        "Trigger",
+        "Gap",
+        "Root Cause"
+      ],
+      "formula": "5x Why -> System Fix",
+      "metric": "Fix root, not blame"
+    }
+  },
+  "theory-of-constraints-toc": {
+    "summary": "A complex system's total throughput is capped by its single narrowest bottleneck; optimizing non-bottlenecks is waste until that constraint is widened.",
+    "promptExample": "Diagnose our acquisition-to-close funnel with the Theory of Constraints: identify the single binding bottleneck and list 3 focused actions to elevate it.",
+    "tags": [
+      "Systems",
+      "Bottleneck",
+      "Flow"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "theory-of-constraints-toc",
+      "shape": "funnel",
+      "nodes": [
+        "Upstream",
+        "Bottleneck",
+        "Focus Fix",
+        "Max Flow"
+      ],
+      "formula": "Output = Bottleneck",
+      "metric": "Fix core bottleneck"
+    }
+  },
+  "red-teaming": {
+    "summary": "Assign a dedicated team—or AI—to play a hostile adversary and relentlessly attack your plan, product, or argument to expose fatal blind spots before launch.",
+    "promptExample": "Run a rigorous red teaming exercise on my business plan or architecture: act as a well-funded rival and craft the sharpest attack to dismantle our moat.",
+    "tags": [
+      "Adversarial",
+      "Stress Test",
+      "Security"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "red-teaming",
+      "shape": "lens",
+      "nodes": [
+        "Our Plan",
+        "Rival Lens",
+        "Max Attack",
+        "Harden It"
+      ],
+      "formula": "Attack to Harden",
+      "metric": "Spot fatal flaws"
+    }
+  },
+  "triz": {
+    "summary": "A systematic innovation framework distilled from patents: instead of freeform brainstorming, define the core contradiction and apply 40 inventive principles to break through.",
+    "promptExample": "We're trapped between ultra-fast response and ultra-low cost. Apply TRIZ contradiction resolution to propose 5 creative solutions that avoid compromising either side.",
+    "tags": [
+      "Innovation",
+      "Trade-offs",
+      "Design"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "triz",
+      "shape": "matrix",
+      "nodes": [
+        "Conflict",
+        "Parameters",
+        "40 Rules",
+        "Breakthrough"
+      ],
+      "formula": "Conflict -> Principle",
+      "metric": "No-compromise fix"
+    }
+  },
+  "scamper": {
+    "summary": "A seven-prompt checklist for product and idea remixing: Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, and Reverse.",
+    "promptExample": "Walk our legacy product through all seven SCAMPER prompts and propose 1 practical differentiating innovation for each dimension.",
+    "tags": [
+      "Ideation",
+      "Reframing",
+      "Product"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "scamper",
+      "shape": "orbit",
+      "nodes": [
+        "Sub/Comb",
+        "Adapt/Mod",
+        "Use/Elim",
+        "Reverse"
+      ],
+      "formula": "7-Verb Remix List",
+      "metric": "Structured novelty"
+    }
+  },
+  "blue-ocean-strategy": {
+    "summary": "Escape brutal \"red ocean\" head-to-head rivalry by reshaping the value curve—Eliminate, Reduce, Raise, Create—to open uncontested market space.",
+    "promptExample": "Use the Blue Ocean Strategy ERRC grid (Eliminate, Reduce, Raise, Create) to sketch a differentiated value curve in our crowded SaaS category.",
+    "tags": [
+      "Strategy",
+      "Value",
+      "Growth"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "blue-ocean-strategy",
+      "shape": "curve",
+      "nodes": [
+        "Eliminate",
+        "Reduce",
+        "Raise",
+        "Create"
+      ],
+      "formula": "ERRC -> New Space",
+      "metric": "Uncontested market"
+    }
+  },
+  "nash-equilibrium-and-prisoners-dilemma": {
+    "summary": "Core game theory models: when every player picks what looks best individually, everyone can get locked into a collectively worse stalemate (like price wars) until the rules or repeat incentives change.",
+    "promptExample": "Analyze our industry's price war via Nash equilibrium and the Prisoner's dilemma: why won't anyone raise prices first, and what rule change breaks the lose-lose equilibrium?",
+    "tags": [
+      "Game Theory",
+      "Incentives",
+      "Rivalry"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "nash-equilibrium-and-prisoners-dilemma",
+      "shape": "matrix",
+      "nodes": [
+        "Cooperate",
+        "Defect",
+        "Lose-Lose",
+        "Reset Rules"
+      ],
+      "formula": "Local Best != Global",
+      "metric": "Exit lose-lose traps"
+    }
+  },
+  "schelling-point-focal-point": {
+    "summary": "The natural default people converge on without communicating—like meeting at Grand Central in NYC or pricing at 99. Powerful for protocols, standards, and brand positioning.",
+    "promptExample": "Apply Schelling point thinking to design default conventions for our open-source spec or community norm so users align naturally without extra coordination.",
+    "tags": [
+      "Game Theory",
+      "Defaults",
+      "Norms"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "schelling-point-focal-point",
+      "shape": "orbit",
+      "nodes": [
+        "No Comms",
+        "Salient Cue",
+        "Converge",
+        "New Norm"
+      ],
+      "formula": "Salience -> Consensus",
+      "metric": "Zero-sync alignment"
+    }
+  },
+  "tragedy-of-the-commons": {
+    "summary": "When a shared resource—bandwidth, community attention, fisheries, or shared docs—lacks clear ownership or quotas, rational overuse by each actor eventually depletes the pool for all.",
+    "promptExample": "Diagnose our community spam or shared-cluster overload through the tragedy of the commons, and propose fair quota, reputation, or incentive rules.",
+    "tags": [
+      "Commons",
+      "Governance",
+      "Incentives"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "tragedy-of-the-commons",
+      "shape": "curve",
+      "nodes": [
+        "Shared Pool",
+        "Free Use",
+        "Overuse",
+        "Collapse"
+      ],
+      "formula": "Gain Local, Cost All",
+      "metric": "Quotas prevent ruin"
+    }
+  },
+  "information-asymmetry": {
+    "summary": "When one side of a transaction holds more critical facts than the other, adverse selection and moral hazard follow; high-trust products overcome it with transparency and credible signals.",
+    "promptExample": "Analyze our pre-sale trust friction using information asymmetry: which opaque risks worry buyers most, and what verifiable signals can eliminate their hesitation?",
+    "tags": [
+      "Economics",
+      "Trust",
+      "Signaling"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "information-asymmetry",
+      "shape": "balance",
+      "nodes": [
+        "Hidden Info",
+        "Bad Picks",
+        "Trust Cue",
+        "Fair Deal"
+      ],
+      "formula": "Info Gap -> Distrust",
+      "metric": "Proof builds trust"
+    }
+  },
+  "law-of-diminishing-returns": {
+    "summary": "Adding more of one input while holding other factors fixed eventually yields smaller incremental output—and even negative returns—reminding teams to switch levers instead of grinding harder.",
+    "promptExample": "Audit our spend on this ad channel or feature polish using the law of diminishing returns: have we passed the inflection point, and where should the next dollar go?",
+    "tags": [
+      "Economics",
+      "Allocation",
+      "ROI"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "law-of-diminishing-returns",
+      "shape": "curve",
+      "nodes": [
+        "Fast Gain",
+        "Peak Slope",
+        "Flat Curve",
+        "New Lever"
+      ],
+      "formula": "dOutput/dInput Drops",
+      "metric": "Pivot past peak ROI"
+    }
+  },
+  "socratic-questioning": {
+    "summary": "Instead of handing out answers, probe definitions, assumptions, evidence, counterexamples, and implications step by step to surface hidden flaws and deepen independent thought.",
+    "promptExample": "Don't give me the answer directly. Act as a mentor using Socratic questioning, asking just one sharp question at a time to help me think this business logic through myself.",
+    "tags": [
+      "Inquiry",
+      "Dialogue",
+      "Clarity"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "socratic-questioning",
+      "shape": "loop",
+      "nodes": [
+        "Define",
+        "Assumptions",
+        "Counter",
+        "Rethink"
+      ],
+      "formula": "Questions > Answers",
+      "metric": "Expose hidden gaps"
+    }
+  },
+  "six-thinking-hats": {
+    "summary": "Edward de Bono's parallel thinking tool separating six perspectives: White (facts), Red (intuition), Black (risks), Yellow (value), Green (ideas), and Blue (process) so meetings stay focused.",
+    "promptExample": "Evaluate this new product proposal through all Six Thinking Hats so objective facts, risks, upside, and creative alternatives appear in separate, clear lanes.",
+    "tags": [
+      "Workshop",
+      "Teamwork",
+      "Angles"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "six-thinking-hats",
+      "shape": "orbit",
+      "nodes": [
+        "Facts",
+        "Emotion",
+        "Risk/Value",
+        "Ideas/Meta"
+      ],
+      "formula": "6 Modes, One Focus",
+      "metric": "Structured debate"
+    }
+  },
+  "pyramid-principle": {
+    "summary": "Barbara Minto's communication structure: lead with the answer, summarize upward, group cleanly, and order logically so executives grasp the thesis and evidence in 10 seconds.",
+    "promptExample": "Rewrite this project update using the Pyramid Principle: put the core conclusion in the very first sentence, backed by 3 parallel top-level points and supporting data.",
+    "tags": [
+      "Writing",
+      "Clarity",
+      "Briefing"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "pyramid-principle",
+      "shape": "tree",
+      "nodes": [
+        "Answer 1st",
+        "Key Points",
+        "Groupings",
+        "Evidence"
+      ],
+      "formula": "Top-Down Structure",
+      "metric": "10s grasp of thesis"
+    }
+  },
+  "eisenhower-matrix": {
+    "summary": "Sort tasks across two axes—importance and urgency—into four quadrants: Do, Schedule, Delegate, and Delete, stopping urgent trivia from hijacking your day.",
+    "promptExample": "Sort my 20 to-do items for this week into an Eisenhower Matrix and clearly flag which ones should be delegated immediately or dropped altogether.",
+    "tags": [
+      "Priorities",
+      "Focus",
+      "Triage"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "eisenhower-matrix",
+      "shape": "matrix",
+      "nodes": [
+        "Do Now",
+        "Schedule",
+        "Delegate",
+        "Delete"
+      ],
+      "formula": "Important x Urgent",
+      "metric": "Focus high-impact"
+    }
+  },
+  "feynman-technique": {
+    "summary": "Explain a complex idea in plain language to a total beginner; every stumble or retreat into jargon reveals a real gap in your understanding to go back and repair.",
+    "promptExample": "Help me master this complex concept via the Feynman Technique: start with an everyday analogy a middle schooler can follow, then list 3 common beginner traps.",
+    "tags": [
+      "Learning",
+      "Mastery",
+      "Simplicity"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "feynman-technique",
+      "shape": "loop",
+      "nodes": [
+        "Pick Topic",
+        "Plain Talk",
+        "Spot Gaps",
+        "Simplify"
+      ],
+      "formula": "Simple = Understood",
+      "metric": "Close mastery gaps"
+    }
+  },
+  "hegelian-dialectic-thesis-antithesis-synthesis": {
+    "summary": "State a thesis, build the strongest opposing antithesis, then fuse their best insights into a higher-order synthesis that moves past binary thinking.",
+    "promptExample": "Analyze open source vs. closed source using Hegelian dialectic (thesis-antithesis-synthesis): steelman both sides first, then craft a higher-level model uniting their strengths.",
+    "tags": [
+      "Dialectics",
+      "Synthesis",
+      "Strategy"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "hegelian-dialectic-thesis-antithesis-synthesis",
+      "shape": "stair",
+      "nodes": [
+        "Thesis",
+        "Antithesis",
+        "Tension",
+        "Synthesis"
+      ],
+      "formula": "T + A -> Higher S",
+      "metric": "Beyond binary traps"
+    }
+  },
+  "golden-circle-why-how-what": {
+    "summary": "Simon Sinek's persuasion and brand model: average pitches work outside-in from What, while compelling ones lead inside-out with Why (belief), then How, then What.",
+    "promptExample": "Restructure our product launch keynote using the Golden Circle (Why -> How -> What): inspire the audience with our core belief first, then reveal the approach and features.",
+    "tags": [
+      "Narrative",
+      "Branding",
+      "Purpose"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "golden-circle-why-how-what",
+      "shape": "orbit",
+      "nodes": [
+        "Why",
+        "How",
+        "What",
+        "Inside-Out"
+      ],
+      "formula": "Why -> How -> What",
+      "metric": "Belief wins trust"
+    }
+  },
+  "cognitive-dissonance": {
+    "summary": "The mental discomfort caused when new facts or actions clash with existing beliefs; people often rationalize or distort facts rather than calmly updating a wrong belief.",
+    "promptExample": "Analyze why veteran users strongly resist the new release through cognitive dissonance, and suggest ways to lower the mental friction of shifting their habits.",
+    "tags": [
+      "Psychology",
+      "Beliefs",
+      "Adoption"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "cognitive-dissonance",
+      "shape": "balance",
+      "nodes": [
+        "Old Belief",
+        "New Fact",
+        "Tension",
+        "Spin or Fix"
+      ],
+      "formula": "Act != Belief -> Pain",
+      "metric": "Ease mental shift"
+    }
+  },
+  "attribution-theory": {
+    "summary": "Explains how people assign causes to behavior (internal traits vs. external environment); the classic trap is blaming others' errors on character while excusing our own by context.",
+    "promptExample": "Debrief this team mistake using attribution theory: separate process and tooling failures from genuine individual skill gaps to avoid the fundamental attribution error.",
+    "tags": [
+      "Psychology",
+      "Attribution",
+      "Review"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "attribution-theory",
+      "shape": "lens",
+      "nodes": [
+        "See Error",
+        "Blame Trait",
+        "Env Factor",
+        "Fair View"
+      ],
+      "formula": "Trait vs Context",
+      "metric": "Avoid blame bias"
+    }
+  },
+  "batna-best-alternative-to-a-negotiated-agreement": {
+    "summary": "A cornerstone of Harvard negotiation theory: the best actionable fallback if talks collapse. Real bargaining power comes from the strength of your BATNA, not how loudly you argue.",
+    "promptExample": "I have an enterprise renewal and salary talk tomorrow. Map out my real fallback using BATNA and give me 3 prep actions to strengthen my leverage before the meeting.",
+    "tags": [
+      "Negotiation",
+      "Leverage",
+      "Options"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "batna-best-alternative-to-a-negotiated-agreement",
+      "shape": "balance",
+      "nodes": [
+        "Live Deal",
+        "Walk Away",
+        "Best Alt",
+        "Leverage"
+      ],
+      "formula": "Power = Best Backup",
+      "metric": "Stronger walk-away"
+    }
+  },
+  "zopa-zone-of-possible-agreement": {
+    "summary": "The overlap between a buyer's walk-away maximum and a seller's minimum acceptable floor; estimate ZOPA beforehand so you walk away—or restructure terms—when no overlap exists.",
+    "promptExample": "Using our floor and the buyer's public budget range, estimate the ZOPA for this deal and propose 2 non-price trade-offs that expand the pie.",
+    "tags": [
+      "Negotiation",
+      "Pricing",
+      "Deals"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "zopa-zone-of-possible-agreement",
+      "shape": "bars",
+      "nodes": [
+        "Sell Floor",
+        "Overlap",
+        "Buy Cap",
+        "Grow Pie"
+      ],
+      "formula": "[Floor, Cap] Overlap",
+      "metric": "Spot no-deal early"
+    }
+  },
+  "tactical-empathy": {
+    "summary": "Popularized by former FBI lead negotiator Chris Voss: not agreeing blindly, but accurately naming and mirroring the other side's emotions and fears to disarm defensiveness immediately.",
+    "promptExample": "Draft an email to an upset enterprise client using Chris Voss's tactical empathy: label their fears and pressures accurately first, then invite them to share their real need.",
+    "tags": [
+      "Negotiation",
+      "Empathy",
+      "Trust"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "tactical-empathy",
+      "shape": "lens",
+      "nodes": [
+        "Listen",
+        "Label It",
+        "Mirror",
+        "Lower Guard"
+      ],
+      "formula": "Empathy != Agree",
+      "metric": "Defuse resistance"
+    }
+  },
+  "porters-five-forces": {
+    "summary": "Michael Porter's industry profitability framework examining five pressures: rivalry, new entrants, substitutes, buyer power, and supplier power to test real economic moats.",
+    "promptExample": "Break down the profit structure of the AI coding-tools market using Porter's Five Forces, pinpointing which two forces are squeezing margins hardest right now.",
+    "tags": [
+      "Industry",
+      "Strategy",
+      "Moats"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "porters-five-forces",
+      "shape": "orbit",
+      "nodes": [
+        "Rivalry",
+        "New Entry",
+        "Substitutes",
+        "Buyer/Supp"
+      ],
+      "formula": "5 Forces -> Profit Cap",
+      "metric": "Map profit squeeze"
+    }
+  },
+  "ansoff-matrix": {
+    "summary": "Maps growth options across Existing/New Products by Existing/New Markets—penetration, market development, product development, and diversification—to gauge escalating risk.",
+    "promptExample": "Place our 4 growth proposals for next year into the Ansoff Matrix and rank their priority by risk level and resource fit.",
+    "tags": [
+      "Growth",
+      "Strategy",
+      "Risk"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "ansoff-matrix",
+      "shape": "matrix",
+      "nodes": [
+        "Penetrate",
+        "New Market",
+        "New Product",
+        "Diversify"
+      ],
+      "formula": "Product x Market",
+      "metric": "Rank growth risk"
+    }
+  },
+  "pestel-analysis": {
+    "summary": "A six-dimension macro scan—Political, Economic, Social, Technological, Environmental, and Legal—for spotting external tailwinds and regulatory red lines.",
+    "promptExample": "Before expanding into Europe, run a PESTEL analysis covering local AI compliance, data privacy laws, consumer demand, and tech-ecosystem factors.",
+    "tags": [
+      "Macro",
+      "Market",
+      "Compliance"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "pestel-analysis",
+      "shape": "bars",
+      "nodes": [
+        "Pol/Econ",
+        "Social",
+        "Tech",
+        "Env/Legal"
+      ],
+      "formula": "6-Factor Macro Scan",
+      "metric": "Flag macro risks"
+    }
+  },
+  "vrio-framework": {
+    "summary": "Stress-tests whether a resource creates a durable advantage by passing four gates: Valuable, Rare, Inimitable, and Organized to capture value.",
+    "promptExample": "Challenge the 4 advantages we think we have using the VRIO framework—be blunt about which ones are mere table stakes (parity) and which form a real moat.",
+    "tags": [
+      "Moats",
+      "Assets",
+      "Strategy"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "vrio-framework",
+      "shape": "stair",
+      "nodes": [
+        "Valuable",
+        "Rare",
+        "Inimitable",
+        "Organized"
+      ],
+      "formula": "V -> R -> I -> O",
+      "metric": "Parity vs real moat"
+    }
+  },
+  "mckinsey-7-s-model": {
+    "summary": "Diagnoses stalled strategy execution across 3 hard elements (Strategy, Structure, Systems) and 4 soft elements (Shared Values, Style, Staff, Skills).",
+    "promptExample": "Our new strategy has stalled for six months. Use the McKinsey 7-S model to pinpoint which elements among strategy, incentives, and team skills are pulling against each other.",
+    "tags": [
+      "Org Health",
+      "Alignment",
+      "Execution"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "mckinsey-7-s-model",
+      "shape": "orbit",
+      "nodes": [
+        "Strategy",
+        "Systems",
+        "Shared Val",
+        "Staff/Skill"
+      ],
+      "formula": "Hard 3S <-> Soft 4S",
+      "metric": "Align org elements"
+    }
+  },
+  "opportunity-solution-tree": {
+    "summary": "Teresa Torres's visual discovery tree: anchor one desired outcome at the top, map real user opportunities underneath, then branch into competing solutions and small tests instead of jumping straight to features.",
+    "promptExample": "Build an Opportunity Solution Tree for \"lift month-2 retention by 5%\": map 3 core user opportunity branches and list 2 low-cost validation experiments under each.",
+    "tags": [
+      "Discovery",
+      "Product",
+      "Testing"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "opportunity-solution-tree",
+      "shape": "tree",
+      "nodes": [
+        "Outcome",
+        "Opportunity",
+        "Solutions",
+        "Tests"
+      ],
+      "formula": "Goal -> Opp -> Test",
+      "metric": "Skip feature factory"
+    }
+  }
+}

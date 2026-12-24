@@ -73,6 +73,9 @@ function main() {
     'context-window': 'ContextWindowEngine',
     'audio-wave': 'AudioWaveEngine',
     'narrative-funnel': 'NarrativeFunnelEngine',
+    'mental-model': 'MentalModelEngine',
+    'bias-lens': 'BiasLensEngine',
+    'cmf-material': 'CmfMaterialEngine',
   };
 
   function extractFnBody(fnName) {
@@ -120,7 +123,7 @@ function main() {
 
   // 检查中英文 demo 结构与数组长度一致性
   const localeMismatches = [];
-  const ARRAY_KEYS = ['labels', 'nodes', 'tracks', 'stages', 'slots', 'channels', 'steps'];
+  const ARRAY_KEYS = ['labels', 'nodes', 'tracks', 'stages', 'slots', 'channels', 'steps', 'cues'];
   for (const t of terms) {
     const en = enBySlug.get(t.slug);
     if (!en) {

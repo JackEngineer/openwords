@@ -73,6 +73,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$BRANCH" || true
           git checkout -B "$BRANCH"
           git add data/
           git commit -m "$COMMIT_MSG"
@@ -81,7 +82,7 @@ jobs:
           BODY=$(printf "## 背景与目标\n\n基于 #%s 自动草拟词条 **%s**（%s）。\n\n## 主要变更\n\n- 编号：\`#%s\`\n- 领域：\`%s\`\n- LLM 自动补全英文与提示词：\`%s\`\n- 已写入 \`data/terms/%s.json\`、\`data/terms-en/%s.json\` 与 \`data/prompts/%s.json\`\n\n## 验证结果\n\n- 已通过 \`pnpm validate && pnpm audit:demos && pnpm typecheck && pnpm test && pnpm build\`\n\nCloses #%s\n" \
             "$ISSUE_NUMBER" "$TERM_ZH" "$TERM_EN" "$TERM_ID" "$TERM_DOMAIN" "$USED_LLM" "$TERM_DOMAIN" "$TERM_DOMAIN" "$TERM_DOMAIN" "$ISSUE_NUMBER")
 
-          PR_URL=$(gh pr create --base main --head "$BRANCH" --title "$COMMIT_MSG" --body "$BODY")
+          PR_URL=$(gh pr view "$BRANCH" --json url --jq '.url' 2>/dev/null || gh pr create --base main --head "$BRANCH" --title "$COMMIT_MSG" --body "$BODY")
           gh issue comment "$ISSUE_NUMBER" --body "已自动生成词条草稿 PR：$PR_URL（已通过全部数据、演示、类型、单测与构建校验）。"
 
       - name: 失败时回帖提示

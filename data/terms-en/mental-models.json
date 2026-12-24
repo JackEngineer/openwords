@@ -1860,5 +1860,25 @@
       "formula": "Goal -> Opp -> Test",
       "metric": "Skip feature factory"
     }
+  },
+  "regret-minimization-framework": {
+    "summary": "Core mechanism and practical usage of Regret minimization framework.",
+    "promptExample": "Apply Regret minimization framework to analyze this problem and recommend concrete next steps.",
+    "tags": [
+      "mental-models",
+      "principle"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "regret-minimization-framework",
+      "shape": "lens",
+      "nodes": [
+        "Premise",
+        "Regret",
+        "Check"
+      ],
+      "formula": "Input -> Check -> Output",
+      "metric": "Structured view"
+    }
   }
 }

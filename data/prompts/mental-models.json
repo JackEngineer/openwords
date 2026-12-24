@@ -2718,5 +2718,37 @@
       "scenario": "AI 新功能假设验证实验",
       "prompt": "我们在一个用户痛点 [描述痛点] 下构思了 3 个不同的 AI 解决方案：[A]、[B]、[C]，不确定哪个真的好用。请用 Opportunity solution tree 最底层的「假设拆解与微实验（Assumption Testing）」方法，把 3 个方案背后最脆弱的隐含假设（价值性、可用性、可行性）全部摊开，设计不用写完整代码就能在 48 小时内淘汰劣质方案的对照测试。"
     }
+  ],
+  "regret-minimization-framework": [
+    {
+      "id": "P2316",
+      "seq": 1,
+      "scenario": "遗憾最小化框架 · 快速诊断",
+      "prompt": "请基于 Regret minimization framework（遗憾最小化框架）完成「快速诊断」：[粘贴你的场景背景与约束]，给出结构化结论与可执行清单。"
+    },
+    {
+      "id": "P2317",
+      "seq": 2,
+      "scenario": "遗憾最小化框架 · 方案设计",
+      "prompt": "请基于 Regret minimization framework（遗憾最小化框架）完成「方案设计」：[粘贴你的场景背景与约束]，给出结构化结论与可执行清单。"
+    },
+    {
+      "id": "P2318",
+      "seq": 3,
+      "scenario": "遗憾最小化框架 · 评审排雷",
+      "prompt": "请基于 Regret minimization framework（遗憾最小化框架）完成「评审排雷」：[粘贴你的场景背景与约束]，给出结构化结论与可执行清单。"
+    },
+    {
+      "id": "P2319",
+      "seq": 4,
+      "scenario": "遗憾最小化框架 · 重构优化",
+      "prompt": "请基于 Regret minimization framework（遗憾最小化框架）完成「重构优化」：[粘贴你的场景背景与约束]，给出结构化结论与可执行清单。"
+    },
+    {
+      "id": "P2320",
+      "seq": 5,
+      "scenario": "遗憾最小化框架 · 教学拆解",
+      "prompt": "请基于 Regret minimization framework（遗憾最小化框架）完成「教学拆解」：[粘贴你的场景背景与约束]，给出结构化结论与可执行清单。"
+    }
   ]
 }

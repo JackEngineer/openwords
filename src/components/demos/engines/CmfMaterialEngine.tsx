@@ -6,7 +6,8 @@ import { pingPong, useDemoProgress } from '../useDemoClock';
 type CmfMaterialSpec = Extract<DemoSpec, { engine: 'cmf-material' }>;
 
 /**
- * 15. 建筑空间与工业设计 CMF 材质引擎：22 种真实表面工艺、光学折射与空间构造动态样片。
+ * 15. 建筑空间与工业设计 CMF 材质引擎（开放组合轨道）：
+ * 由 category + labels + palette + finishSpec + metric 驱动表面工艺与构造光影动画。
  */
 export function CmfMaterialEngine({
   spec,
@@ -22,34 +23,7 @@ export function CmfMaterialEngine({
   const cls = isDetail ? 'max-h-[190px] w-full' : 'h-[108px] w-full';
   const gradId = `${uid}-cmf-grad`;
   const sheenId = `${uid}-cmf-sheen`;
-
-  let cat = spec.category;
-  switch (spec.variant) {
-    case 'anodized-aluminum':
-    case 'anisotropic-brushed-metal':
-    case 'cnc-chamfer':
-    case 'fillet':
-    case 'bead-blasted-matte':
-    case 'pvd-coating':
-    case 'fluted-glass':
-    case 'ceramic-celadon-glaze':
-    case 'liquid-metal-finish':
-    case 'soft-touch-matte-coating':
-    case 'architectural-massing':
-    case 'cantilever':
-    case 'biophilic-design':
-    case 'fenestration':
-    case 'clerestory':
-    case 'spatial-threshold':
-    case 'material-honesty-exposed-concrete':
-    case 'parametric-design':
-    case 'human-scale':
-    case 'wabi-sabi-minimalism':
-    case 'braun-dieter-rams-functionalism':
-    case 'louver-lattice-shadow':
-      cat = spec.category;
-      break;
-  }
+  const cat = spec.category;
 
   const sweepX = -40 + progress * 280;
 

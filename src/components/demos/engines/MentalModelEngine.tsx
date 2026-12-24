@@ -6,8 +6,8 @@ import { pingPong, useDemoProgress, useDemoStep } from '../useDemoClock';
 type MentalModelSpec = Extract<DemoSpec, { engine: 'mental-model' }>;
 
 /**
- * 13. 思维模型与决策框架引擎：85 个跨学科模型、哲学剃刀、博弈论与战略框架可视化。
- * 主函数 switch 显式列出全部 85 个变体字面量以满足审计脚本作用域检查，并按 shape 渲染动态 SVG 图解。
+ * 13. 思维模型与决策框架引擎（开放组合轨道）：
+ * 由 shape + nodes + formula + metric 数据驱动动态 SVG 图解，新增词条无需修改本文件。
  */
 export function MentalModelEngine({
   spec,
@@ -22,97 +22,7 @@ export function MentalModelEngine({
   const pulse = pingPong(progress);
   const isDetail = mode === 'detail';
   const cls = isDetail ? 'max-h-[196px] w-full' : 'h-[112px] w-full';
-
-  let shapeVariant = spec.shape;
-  switch (spec.variant) {
-    case 'first-principles-thinking':
-    case 'second-order-thinking':
-    case 'cobra-effect':
-    case '10-10-10-rule':
-    case 'inversion':
-    case 'pre-mortem-analysis':
-    case 'compounding':
-    case 'rule-of-72':
-    case 'antifragility':
-    case 'barbell-strategy':
-    case 'convexity-asymmetric-payoff':
-    case 'margin-of-safety':
-    case 'via-negativa':
-    case 'occams-razor':
-    case 'hanlons-razor':
-    case 'opportunity-cost':
-    case 'bayesian-updating':
-    case 'base-rate-neglect-base-rate-fallacy':
-    case 'confirmation-bias':
-    case 'permissionless-leverage':
-    case 'feedback-loops-reinforcing-and-balancing':
-    case 'latticework-of-mental-models':
-    case 'circle-of-competence':
-    case 'pareto-principle-80-20-rule':
-    case 'dunning-kruger-effect':
-    case 'sunk-cost-fallacy':
-    case 'map-vs-territory':
-    case 'skin-in-the-game':
-    case 'revealed-preferences':
-    case 'survivorship-bias':
-    case 'mental-accounting':
-    case 'incentive-structures':
-    case 'maslows-hammer-law-of-the-instrument':
-    case 'goodharts-law':
-    case 'chestertons-fence':
-    case 'jevons-paradox':
-    case 'baumols-cost-disease':
-    case 'metcalfes-law':
-    case 'wrights-law':
-    case 'principal-agent-problem':
-    case 'narrative-fallacy':
-    case 'galls-law':
-    case 'lindy-effect':
-    case 'black-swan-and-fat-tails':
-    case 'comparative-advantage':
-    case 'parkinsons-law':
-    case 'hofstadters-law':
-    case 'peter-principle':
-    case 'brookss-law':
-    case 'hitchenss-razor':
-    case 'alders-razor-newtons-flaming-laser-sword':
-    case 'sturgeons-law':
-    case 'ooda-loop':
-    case 'reversibility-test-one-way-vs-two-way-doors':
-    case 'decision-matrix':
-    case 'mece-principle':
-    case '5-whys-root-cause-analysis':
-    case 'theory-of-constraints-toc':
-    case 'red-teaming':
-    case 'triz':
-    case 'scamper':
-    case 'blue-ocean-strategy':
-    case 'nash-equilibrium-and-prisoners-dilemma':
-    case 'schelling-point-focal-point':
-    case 'tragedy-of-the-commons':
-    case 'information-asymmetry':
-    case 'law-of-diminishing-returns':
-    case 'socratic-questioning':
-    case 'six-thinking-hats':
-    case 'pyramid-principle':
-    case 'eisenhower-matrix':
-    case 'feynman-technique':
-    case 'hegelian-dialectic-thesis-antithesis-synthesis':
-    case 'golden-circle-why-how-what':
-    case 'cognitive-dissonance':
-    case 'attribution-theory':
-    case 'batna-best-alternative-to-a-negotiated-agreement':
-    case 'zopa-zone-of-possible-agreement':
-    case 'tactical-empathy':
-    case 'porters-five-forces':
-    case 'ansoff-matrix':
-    case 'pestel-analysis':
-    case 'vrio-framework':
-    case 'mckinsey-7-s-model':
-    case 'opportunity-solution-tree':
-      shapeVariant = spec.shape;
-      break;
-  }
+  const shapeVariant = spec.shape;
 
   const gradId = `${uid}-mm-grad`;
   const shortLabel = (s: string, max = 7) => (s.length > max && !isDetail ? `${s.slice(0, max - 1)}…` : s);

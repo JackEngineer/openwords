@@ -2,13 +2,15 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from '../App';
 
+import { DOMAINS, TERMS } from '@/data/catalog';
+
 describe('OpenWords 主界面行为验证', () => {
   beforeEach(() => {
     window.history.replaceState(null, '', '/');
   });
-  it('初始加载展示全部 463 条术语与领域筛选栏', () => {
+  it('初始加载展示全部术语与领域筛选栏', () => {
     render(<App />);
-    expect(screen.getByText('463 条结果')).toBeInTheDocument();
+    expect(screen.getByText(`${TERMS.length} 条结果`)).toBeInTheDocument();
     expect(screen.getByText(/Learn new words/)).toBeInTheDocument();
   });
 
@@ -39,12 +41,17 @@ describe('OpenWords 主界面行为验证', () => {
     expect(screen.getAllByText(/@poteto/)).toHaveLength(1);
   });
 
-  it('支持打开贡献词条弹窗并在未填参考链接时通过结构校验', () => {
+  it('支持打开贡献词条弹窗并在未填参考链接时通过结构校验且全字段预填 Issue', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: '贡献词条' }));
     expect(screen.getByText('✓ 结构校验通过')).toBeInTheDocument();
     expect(screen.getByText('动画实时预览')).toBeInTheDocument();
     expect(screen.getByPlaceholderText(/文档、论文、博客或讨论链接/)).toHaveValue('');
+    const issueLink = screen.getByRole('link', { name: /带全字段跳转 GitHub 提交/ });
+    const href = issueLink.getAttribute('href') ?? '';
+    expect(href).toContain('en=');
+    expect(href).toContain('domain=');
+    expect(href).toContain('summary=');
   });
 
   it('首屏活体标本台支持切换标本、暂停轮换并打开完整实验室', () => {
@@ -90,8 +97,9 @@ describe('OpenWords 主界面行为验证', () => {
     // 默认不直接渲染低频领域按钮
     expect(screen.queryByRole('button', { name: /安全与隐私工程/ })).not.toBeInTheDocument();
 
-    // 点击「更多 (+10)」展开分组筛选面板
-    fireEvent.click(screen.getByRole('button', { name: /更多 \(\+10\)/ }));
+    // 点击「更多」展开分组筛选面板（数量动态跟随 DOMAINS - 4 个高频领域）
+    const hiddenCount = DOMAINS.length - 4;
+    fireEvent.click(screen.getByRole('button', { name: new RegExp(`更多 \\(\\+${hiddenCount}\\)`) }));
     fireEvent.click(screen.getByRole('button', { name: /安全与隐私工程/ }));
     expect(screen.getByText('10 条结果')).toBeInTheDocument();
 
@@ -99,7 +107,7 @@ describe('OpenWords 主界面行为验证', () => {
     fireEvent.click(screen.getByRole('button', { name: '查看 10 条' }));
     expect(screen.getByRole('button', { name: /筛选 · 1/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: '重置' }));
-    expect(screen.getByText('463 条结果')).toBeInTheDocument();
+    expect(screen.getByText(`${TERMS.length} 条结果`)).toBeInTheDocument();
   });
 
   it('全站仅保留筛选栏一个搜索入口，并支持清空搜索与分段排序切换', () => {
@@ -112,7 +120,7 @@ describe('OpenWords 主界面行为验证', () => {
     fireEvent.change(search, { target: { value: 'coyote' } });
     expect(screen.getByText('1 条结果')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: '清空搜索' }));
-    expect(screen.getByText('463 条结果')).toBeInTheDocument();
+    expect(screen.getByText(`${TERMS.length} 条结果`)).toBeInTheDocument();
 
     const defaultSort = screen.getByRole('button', { name: '默认' });
     const alphaSort = screen.getByRole('button', { name: 'A–Z' });

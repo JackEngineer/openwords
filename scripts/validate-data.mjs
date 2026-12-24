@@ -146,34 +146,20 @@ function main() {
         throw new Error(`提示词文件 ${d.id}.json 含多余词条键: ${slug}`);
       }
     }
+  }
 
-    if (listRaw.length !== d.expectedCount) {
-      throw new Error(
-        `领域 ${d.id} 词数不符：期望 ${d.expectedCount}，实际 ${listRaw.length}`,
-      );
+  // 默认不再强锁 expectedCount 与连续 id，消除并发 PR 冲突；
+  // 传 --check-public 时才强校验 public/terms.json 与源数据字节一致（供部署前校验）
+  if (process.argv.includes('--check-public')) {
+    const publicTermsPath = path.resolve(process.cwd(), 'public', 'terms.json');
+    if (!fs.existsSync(publicTermsPath)) {
+      throw new Error(`缺少开放产物文件: ${publicTermsPath}，请执行 pnpm generate:llms`);
     }
-  }
-
-  const expectedTotal = domains.reduce((acc, d) => acc + d.expectedCount, 0);
-  if (allTerms.length !== expectedTotal) {
-    throw new Error(`总词数应为 ${expectedTotal}，实际 ${allTerms.length}`);
-  }
-
-  for (let i = 1; i <= expectedTotal; i++) {
-    if (!seenIds.has(i)) {
-      throw new Error(`术语编号不连续，缺失 id=${i}`);
+    const publicPayload = readJson(publicTermsPath);
+    const sortedSource = [...allTerms].sort((a, b) => a.id - b.id);
+    if (JSON.stringify(publicPayload.terms) !== JSON.stringify(sortedSource)) {
+      throw new Error('public/terms.json 与 data/terms/*.json 不同步，请执行 pnpm generate:llms');
     }
-  }
-
-  // 校验开放产物 public/terms.json 与权威数据源同步无漂移
-  const publicTermsPath = path.resolve(process.cwd(), 'public', 'terms.json');
-  if (!fs.existsSync(publicTermsPath)) {
-    throw new Error(`缺少开放产物文件: ${publicTermsPath}，请执行 pnpm generate:llms`);
-  }
-  const publicPayload = readJson(publicTermsPath);
-  const sortedSource = [...allTerms].sort((a, b) => a.id - b.id);
-  if (JSON.stringify(publicPayload.terms) !== JSON.stringify(sortedSource)) {
-    throw new Error('public/terms.json 与 data/terms/*.json 不同步，请执行 pnpm generate:llms');
   }
 
   const customCount = allTerms.filter((t) => t.demo.engine === 'custom').length;

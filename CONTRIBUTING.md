@@ -43,20 +43,22 @@
 
 ## 二、选择动画引擎
 
-你可以直接使用 15 类参数化引擎之一，无需写 React 代码：
+动画引擎采用**双轨制**：
 
-- `motion-physics`：轨迹对比、延迟补偿、动量、边缘修正
-- `game-loop`：循环节点、概率曲线、保底阶梯、经济回收
-- `spatial-stage`：剪影、地标、视线规划、LOD、空气透视
-- `ui-compare`：改进前后双态对比卡片
-- `visual-shader`：排版、滤镜、渲染光影与风格演示
-- `timeline-tracks`：多轨时间轴、声画错位与工作流编排
-- `network-flow`：多节点拓扑、流转、缓存与仲裁
-- `state-guard`：输入经过门禁分为合法放行与异常拦截
-- `test-probe`：测试、评测与左移验证流程
-- `context-window`：Token 槽位、检索重排与文档索引
-- `audio-wave`：多声道波形与音频优先级
-- `narrative-funnel`：张力曲线、漏斗、金字塔与悬念环
+- **开放组合轨道（免改 TS/Zod/TSX）**：`mental-model`（思维模型）、`bias-lens`（偏误双轨）、`cmf-material`（材质与构造），直接用 JSON 参数驱动。
+- **精品定制轨道（严格 1:1 唯一）**：
+  - `motion-physics`：轨迹对比、延迟补偿、动量、边缘修正
+  - `game-loop`：循环节点、概率曲线、保底阶梯、经济回收
+  - `spatial-stage`：剪影、地标、视线规划、LOD、空气透视
+  - `ui-compare`：改进前后双态对比卡片
+  - `visual-shader`：排版、滤镜、渲染光影与风格演示
+  - `timeline-tracks`：多轨时间轴、声画错位与工作流编排
+  - `network-flow`：多节点拓扑、流转、缓存与仲裁
+  - `state-guard`：输入经过门禁分为合法放行与异常拦截
+  - `test-probe`：测试、评测与左移验证流程
+  - `context-window`：Token 槽位、检索重排与文档索引
+  - `audio-wave`：多声道波形与音频优先级
+  - `narrative-funnel`：张力曲线、漏斗、金字塔与悬念环
 
 如果某个高频词值得做可拖拽、可调节参数或可交互试玩的实验室：
 
@@ -64,14 +66,20 @@
 2. 在 `src/components/demos/labs/` 实现组件并遵循明暗主题令牌与 `prefers-reduced-motion`。
 3. 在 `src/components/demos/registry.tsx` 的 `CUSTOM_LABS` 注册。
 
-## 三、提交前自检
+## 三、30 秒投稿与一键脚手架
+
+1. **零环境投稿**：点击网页右上角「贡献词条」，填写术语并预览动画，点击「带全字段跳转 GitHub 提交」，全部字段自动预填到 `.github/ISSUE_TEMPLATE/new-term.yml`。
+2. **本地一键加词**：运行 `pnpm add:term --en "Second brain" --zh "第二大脑" --domain mental-models --kind pattern --engine mental-model`，自动查重 `slug`、分配 `id` 并生成中英词条与 5 条提示词骨架（加 `--dry-run` 可先预览）。
+3. **自动聚合**：`src/data/catalog.ts` 已改为 `import.meta.glob` 自动聚合分片，新增领域无需修改聚合入口。
+
+## 四、提交前自检
 
 ```bash
 pnpm validate
-pnpm generate:llms
+pnpm audit:demos
 pnpm typecheck
 pnpm test
 pnpm build
 ```
 
-若新增词条导致总数变化，请同步更新 `data/domains.json` 中的 `expectedCount`（新增领域时同时更新 `src/schema/term.ts`、`src/data/catalog.ts` 与 `scripts/validate-data.mjs` 中的领域数量检查）。
+`validate` 默认不再强锁 `expectedCount` 与连续 `id`；`public/terms.json` 与 `public/llms.txt` 由部署 CI 自动生成，无需在常规 PR 中手工同步（如需本地核对可运行 `pnpm generate:llms && pnpm validate -- --check-public`）。

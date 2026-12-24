@@ -17,6 +17,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "import:sheet": "node scripts/import-sheet.mjs",
+    "add:term": "node scripts/add-term.mjs",
     "validate": "tsx scripts/validate-data.mjs",
     "audit:demos": "tsx scripts/audit-demos.mjs --strict",
     "generate:llms": "node scripts/generate-llms.mjs"

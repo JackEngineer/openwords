@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, X } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Terminal, X } from 'lucide-react';
 import { DOMAINS, DOMAIN_MAP, KINDS, REPO_URL, TERMS } from '@/data/catalog';
 import { attachDialogLightDismissFallback } from '@/lib/dialog';
 import {
@@ -18,21 +18,37 @@ interface ContributeDialogProps {
 }
 
 type EngineOption =
+  | 'mental-model'
+  | 'bias-lens'
+  | 'cmf-material'
   | 'ui-compare'
   | 'motion-physics'
+  | 'game-loop'
+  | 'spatial-stage'
+  | 'visual-shader'
+  | 'timeline-tracks'
   | 'network-flow'
   | 'state-guard'
   | 'test-probe'
   | 'context-window'
+  | 'audio-wave'
   | 'narrative-funnel';
 
-const ENGINE_OPTIONS: { id: EngineOption; labelZh: string; labelEn: string }[] = [
+const ENGINE_OPTIONS: { id: EngineOption; labelZh: string; labelEn: string; composable?: boolean }[] = [
+  { id: 'mental-model', labelZh: '思维模型图解 (mental-model · 免改代码)', labelEn: 'Mental Model (mental-model · zero-code)', composable: true },
+  { id: 'bias-lens', labelZh: '偏误双轨校准 (bias-lens · 免改代码)', labelEn: 'Bias Lens (bias-lens · zero-code)', composable: true },
+  { id: 'cmf-material', labelZh: '材质与构造样片 (cmf-material · 免改代码)', labelEn: 'CMF Material (cmf-material · zero-code)', composable: true },
   { id: 'ui-compare', labelZh: '改进前后对照 (ui-compare)', labelEn: 'Before/After Compare (ui-compare)' },
   { id: 'motion-physics', labelZh: '运动与物理轨迹 (motion-physics)', labelEn: 'Motion & Physics (motion-physics)' },
+  { id: 'game-loop', labelZh: '循环与反馈回路 (game-loop)', labelEn: 'Game Loop (game-loop)' },
+  { id: 'spatial-stage', labelZh: '空间与视线舞台 (spatial-stage)', labelEn: 'Spatial Stage (spatial-stage)' },
+  { id: 'visual-shader', labelZh: '视觉与色彩画布 (visual-shader)', labelEn: 'Visual Shader (visual-shader)' },
+  { id: 'timeline-tracks', labelZh: '多轨时间轴 (timeline-tracks)', labelEn: 'Timeline Tracks (timeline-tracks)' },
   { id: 'network-flow', labelZh: '多节点网络拓扑 (network-flow)', labelEn: 'Network Flow (network-flow)' },
   { id: 'state-guard', labelZh: '状态与边界门禁 (state-guard)', labelEn: 'State Guard (state-guard)' },
   { id: 'test-probe', labelZh: '测试与评测探针 (test-probe)', labelEn: 'Test Probe (test-probe)' },
   { id: 'context-window', labelZh: '上下文槽位 (context-window)', labelEn: 'Context Window (context-window)' },
+  { id: 'audio-wave', labelZh: '音频波形与空间 (audio-wave)', labelEn: 'Audio Wave (audio-wave)' },
   { id: 'narrative-funnel', labelZh: '漏斗与叙事曲线 (narrative-funnel)', labelEn: 'Narrative Funnel (narrative-funnel)' },
 ];
 
@@ -49,10 +65,39 @@ const DEFAULT_SAMPLE = {
   },
 } as const;
 
-function buildPreviewDemo(engine: EngineOption, title: string, locale: 'zh' | 'en'): DemoSpec {
+function buildPreviewDemo(engine: EngineOption, slug: string, title: string, locale: 'zh' | 'en'): DemoSpec {
   const isZh = locale === 'zh';
   const safe = title.trim() || (isZh ? '新机制' : 'New concept');
   switch (engine) {
+    case 'mental-model':
+      return {
+        engine: 'mental-model',
+        variant: slug,
+        shape: 'tree',
+        nodes: isZh ? ['前提', '拆解', safe, '结论'] : ['Premise', 'Split', safe, 'Outcome'],
+        formula: isZh ? '假设 → 验证 → 重构' : 'Assume → Test → Rebuild',
+        metric: isZh ? '结构化推理' : 'Structured reasoning',
+      };
+    case 'bias-lens':
+      return {
+        engine: 'bias-lens',
+        variant: slug,
+        pattern: 'distortion',
+        claimLabel: isZh ? '直觉误判' : 'Biased leap',
+        rebutLabel: isZh ? '证据校准' : 'Evidence check',
+        cues: isZh ? ['假设', '反例', '基准'] : ['Claim', 'Counter', 'Base rate'],
+        metric: isZh ? '偏误拦截' : 'Bias guard',
+      };
+    case 'cmf-material':
+      return {
+        engine: 'cmf-material',
+        variant: slug,
+        category: 'metal',
+        labels: isZh ? ['肌理', '倒角', '光泽'] : ['Grain', 'Chamfer', 'Sheen'],
+        palette: ['#CBD5E1', '#475569'],
+        finishSpec: 'Ra 0.4μm · 6061-T6',
+        metric: isZh ? '表面工艺' : 'Surface finish',
+      };
     case 'ui-compare':
       return {
         engine: 'ui-compare',
@@ -71,6 +116,38 @@ function buildPreviewDemo(engine: EngineOption, title: string, locale: 'zh' | 'e
         metric: isZh ? '平滑过渡曲线' : 'Smooth curve',
         beforeLabel: isZh ? '生硬跳变' : 'Abrupt snap',
         afterLabel: isZh ? '物理阻尼衔接' : 'Damped motion',
+      };
+    case 'game-loop':
+      return {
+        engine: 'game-loop',
+        variant: 'cycle',
+        nodes: isZh ? ['触发', '反馈', safe, '奖赏'] : ['Trigger', 'Feedback', safe, 'Reward'],
+        metric: isZh ? '正反馈闭环' : 'Core loop',
+        highlightIndex: 2,
+      };
+    case 'spatial-stage':
+      return {
+        engine: 'spatial-stage',
+        variant: 'silhouette',
+        labels: isZh ? ['前景', safe, '背景'] : ['Fore', safe, 'Back'],
+        metric: isZh ? '空间层次' : 'Depth cue',
+        focusNote: isZh ? '主次清晰可辨' : 'Clear figure-ground',
+      };
+    case 'visual-shader':
+      return {
+        engine: 'visual-shader',
+        variant: 'mask-reveal',
+        labels: isZh ? ['输入', safe] : ['Input', safe],
+        metric: isZh ? '光学层次' : 'Optical pass',
+        palette: ['#0EA5E9', '#1E293B'],
+      };
+    case 'timeline-tracks':
+      return {
+        engine: 'timeline-tracks',
+        variant: 'workflow',
+        tracks: isZh ? ['输入', safe, '输出'] : ['Input', safe, 'Output'],
+        marker: 'SYNC',
+        metric: isZh ? '多轨编排' : 'Track sync',
       };
     case 'network-flow':
       return {
@@ -106,6 +183,14 @@ function buildPreviewDemo(engine: EngineOption, title: string, locale: 'zh' | 'e
         highlightSlot: 1,
         metric: isZh ? '信噪比优化' : 'Signal ratio',
       };
+    case 'audio-wave':
+      return {
+        engine: 'audio-wave',
+        variant: 'prioritize',
+        channels: isZh ? ['主声道', safe, '环境音'] : ['Main', safe, 'Ambience'],
+        metric: isZh ? '听觉层次' : 'Audio clarity',
+        note: isZh ? '清晰分离核心声源' : 'Clear foreground focus',
+      };
     case 'narrative-funnel':
       return {
         engine: 'narrative-funnel',
@@ -127,8 +212,9 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
   const [summary, setSummary] = useState<string>(DEFAULT_SAMPLE.zh.summary);
   const [promptExample, setPromptExample] = useState<string>(DEFAULT_SAMPLE.zh.promptExample);
   const [sourceUrl, setSourceUrl] = useState('');
-  const [engine, setEngine] = useState<EngineOption>('state-guard');
+  const [engine, setEngine] = useState<EngineOption>('mental-model');
   const [copied, setCopied] = useState(false);
+  const [copiedCmd, setCopiedCmd] = useState(false);
 
   // 未被用户改动过的示例文本随语言切换同步更新
   const prevLocaleRef = useRef(locale);
@@ -172,8 +258,9 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
     const trimmedUrl = sourceUrl.trim();
     const trimmedEn = en.trim();
     const trimmedZh = zh.trim();
+    const maxId = TERMS.reduce((acc, item) => (item.id > acc ? item.id : acc), 0);
     return {
-      id: TERMS.length + 1,
+      id: maxId + 1,
       slug,
       en: trimmedEn,
       zh: trimmedZh || trimmedEn,
@@ -183,13 +270,51 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
       promptExample: promptExample.trim(),
       ...(trimmedUrl ? { sourceUrl: trimmedUrl } : {}),
       tags: [isZh ? trimmedZh || '新词条' : trimmedEn || 'New term'],
-      demo: buildPreviewDemo(engine, isZh ? zh || en : en || zh, locale),
+      demo: buildPreviewDemo(engine, slug, isZh ? zh || en : en || zh, locale),
     };
   }, [slug, en, zh, domain, kind, summary, promptExample, sourceUrl, engine, isZh, locale]);
 
   const parsed = useMemo(() => TermSchema.safeParse(candidate), [candidate]);
   const jsonText = useMemo(() => JSON.stringify(candidate, null, 2), [candidate]);
   const accent = DOMAIN_MAP.get(domain)?.accent ?? '#161618';
+
+  const domainOptionText = useMemo(() => {
+    const d = DOMAIN_MAP.get(domain);
+    return d ? `${d.nameZh} (${d.id})` : domain;
+  }, [domain]);
+
+  const kindOptionText = useMemo(() => {
+    const k = KINDS.find((item) => item.id === kind);
+    return k ? `${k.nameZh} (${k.id})` : kind;
+  }, [kind]);
+
+  const issueTitle = isZh
+    ? `[新词] ${en.trim()} (${zh.trim()})`
+    : `[New term] ${en.trim()}`;
+
+  // 全字段预填 GitHub Issue Form，避免跳转后重填
+  const issueUrl = useMemo(() => {
+    const params = new URLSearchParams({
+      template: 'new-term.yml',
+      title: issueTitle,
+      en: en.trim(),
+      zh: zh.trim() || en.trim(),
+      domain: domainOptionText,
+      kind: kindOptionText,
+      summary: summary.trim(),
+      prompt_example: promptExample.trim(),
+      tags: candidate.tags.join(', '),
+    });
+    if (sourceUrl.trim()) params.set('source_url', sourceUrl.trim());
+    if (jsonText.length <= 2400) params.set('json_snippet', jsonText);
+    return `${REPO_URL}/issues/new?${params.toString()}`;
+  }, [issueTitle, en, zh, domainOptionText, kindOptionText, summary, promptExample, sourceUrl, candidate.tags, jsonText]);
+
+  const cliCommand = useMemo(() => {
+    const esc = (v: string) => v.replaceAll('"', '\\"');
+    const urlFlag = sourceUrl.trim() ? ` --url "${esc(sourceUrl.trim())}"` : '';
+    return `pnpm add:term --en "${esc(en.trim())}" --zh "${esc(zh.trim() || en.trim())}" --domain ${domain} --kind ${kind} --engine ${engine}${urlFlag}`;
+  }, [en, zh, domain, kind, engine, sourceUrl]);
 
   const handleCopy = async () => {
     try {
@@ -201,10 +326,15 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
     }
   };
 
-  const issueTitle = isZh
-    ? `[新词] ${en.trim()} (${zh.trim()})`
-    : `[New term] ${en.trim()}`;
-  const issueUrl = `${REPO_URL}/issues/new?template=new-term.yml&title=${encodeURIComponent(issueTitle)}`;
+  const handleCopyCli = async () => {
+    try {
+      await navigator.clipboard.writeText(cliCommand);
+      setCopiedCmd(true);
+      window.setTimeout(() => setCopiedCmd(false), 1600);
+    } catch {
+      // 忽略剪贴板受限异常
+    }
+  };
 
   return (
     <dialog
@@ -348,8 +478,8 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
             </label>
           </div>
 
-          {/* 右侧预览与 JSON 输出 */}
-          <div className="flex flex-col gap-4">
+          {/* 右侧预览与多通道导出 */}
+          <div className="flex flex-col gap-3.5">
             <div>
               <div className="mb-2 flex items-center justify-between text-xs">
                 <span className="font-medium text-[var(--ink-secondary)]">
@@ -395,21 +525,31 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
                   </span>
                 </button>
               </div>
-              <pre className="max-h-44 overflow-auto font-code text-[11px] leading-relaxed text-[var(--ink-secondary)]">
+              <pre className="max-h-40 overflow-auto font-code text-[11px] leading-relaxed text-[var(--ink-secondary)]">
                 {jsonText}
               </pre>
             </div>
 
-            <a
-              href={issueUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90"
-              style={{ backgroundColor: accent }}
-            >
-              <span>{isZh ? '去 GitHub 提交此词条' : 'Open GitHub Issue'}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto]">
+              <a
+                href={issueUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90"
+                style={{ backgroundColor: accent }}
+              >
+                <span>{isZh ? '带全字段跳转 GitHub 提交' : 'Open prefilled GitHub Issue'}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyCli}
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer"
+              >
+                {copiedCmd ? <Check className="h-3.5 w-3.5 text-[var(--accent-ok)]" aria-hidden="true" /> : <Terminal className="h-3.5 w-3.5" aria-hidden="true" />}
+                <span>{copiedCmd ? (isZh ? '已复制命令' : 'Copied CLI') : (isZh ? '复制 CLI' : 'Copy CLI')}</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

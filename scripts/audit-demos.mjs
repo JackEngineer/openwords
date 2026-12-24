@@ -11,13 +11,16 @@ function readJson(p) {
   return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
 
+/** 开放组合轨道引擎：由数据参数直接驱动，不强制注册 variant 枚举 */
+const COMPOSABLE_ENGINES = new Set(['mental-model', 'bias-lens', 'cmf-material']);
+
 function collectSchemaVariants() {
   const map = new Map();
   for (const opt of DemoSpecSchema.options) {
     const shape = opt.shape;
     const engineLit = shape.engine.value;
-    if (engineLit === 'custom') continue;
-    const variants = shape.variant ? [...shape.variant.options] : [];
+    if (engineLit === 'custom' || COMPOSABLE_ENGINES.has(engineLit)) continue;
+    const variants = shape.variant?.options ? [...shape.variant.options] : [];
     map.set(engineLit, variants);
   }
   return map;
@@ -204,6 +207,7 @@ function main() {
   const report = {
     totalTerms: terms.length,
     uniqueDemoMechanics: seenDemoKeys.size,
+    composableEngines: [...COMPOSABLE_ENGINES],
     totalSchemaVariants,
     handledVariants: totalSchemaVariants - unhandledVariants.length,
     unhandledVariantCount: unhandledVariants.length,

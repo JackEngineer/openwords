@@ -7,7 +7,8 @@ import { pingPong, useDemoProgress, useDemoStep } from '../useDemoClock';
 type BiasLensSpec = Extract<DemoSpec, { engine: 'bias-lens' }>;
 
 /**
- * 14. 逻辑谬误与认知偏误引擎：35 种偏误扭曲 vs 理性校准双轨对比可视化。
+ * 14. 逻辑谬误与认知偏误引擎（开放组合轨道）：
+ * 由 pattern + claimLabel + rebutLabel + cues + metric 驱动偏误扭曲与理性校准双轨动画。
  */
 export function BiasLensEngine({
   spec,
@@ -24,47 +25,7 @@ export function BiasLensEngine({
   const isDetail = mode === 'detail';
   const activeMode = isDetail ? view : tick === 0 ? 'bias' : 'calibrated';
   const isBias = activeMode === 'bias';
-
-  let pattern = spec.pattern;
-  switch (spec.variant) {
-    case 'strawman-fallacy':
-    case 'steelman-argument':
-    case 'ad-hominem':
-    case 'slippery-slope-fallacy':
-    case 'false-dichotomy-false-dilemma':
-    case 'appeal-to-authority':
-    case 'red-herring':
-    case 'circular-reasoning':
-    case 'post-hoc-ergo-propter-hoc':
-    case 'cherry-picking':
-    case 'whataboutism-tu-quoque':
-    case 'bandwagon-fallacy':
-    case 'hasty-generalization':
-    case 'equivocation':
-    case 'burden-of-proof-fallacy':
-    case 'genetic-fallacy':
-    case 'gamblers-fallacy':
-    case 'nirvana-fallacy':
-    case 'appeal-to-emotion':
-    case 'availability-heuristic':
-    case 'framing-effect':
-    case 'status-quo-bias':
-    case 'halo-effect':
-    case 'endowment-effect':
-    case 'hindsight-bias':
-    case 'negativity-bias':
-    case 'recency-bias':
-    case 'overconfidence-bias':
-    case 'false-consensus-effect':
-    case 'self-serving-bias':
-    case 'representative-heuristic':
-    case 'prospect-theory':
-    case 'fundamental-attribution-error':
-    case 'barnum-effect':
-    case 'disposition-effect':
-      pattern = spec.pattern;
-      break;
-  }
+  const pattern = spec.pattern;
 
   const tone = isBias ? 'var(--accent-danger)' : 'var(--accent-ok)';
   const skew = isBias ? 8 + pulse * 10 : 0;

@@ -30,8 +30,30 @@ body:
         - 内容创作与增长营销 (content-growth)
         - 产品设计与文档规范 (product-docs)
         - 音频与声音设计 (audio-design)
+        - 字体排版与平面设计 (typography-graphic)
+        - 安全与隐私工程 (security-privacy)
+        - 思维模型与决策框架 (mental-models)
+        - 逻辑谬误与认知偏误 (cognitive-biases)
+        - 建筑空间与工业设计 CMF (cmf-architecture)
     validations:
       required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 概念类型
+      options:
+        - 交互与物理机制 (mechanism)
+        - 架构与工程模式 (pattern)
+        - 视觉、光学与剪辑 (visual-style)
+        - 法则、心理与叙事 (principle)
+        - 测试、评测与护栏 (verification)
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: 标签（逗号分隔，可选）
+      placeholder: 例如：底层拆解, 决策框架
   - type: textarea
     id: summary
     attributes:

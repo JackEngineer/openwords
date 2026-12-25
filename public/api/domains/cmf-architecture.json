@@ -1,0 +1,1324 @@
+{
+  "domain": {
+    "id": "cmf-architecture",
+    "nameZh": "建筑空间与工业设计 CMF",
+    "nameEn": "Architecture & Industrial CMF",
+    "accent": "#57534E",
+    "descriptionZh": "用阳极氧化铝、CNC 倒角、长虹玻璃、悬挑与亲生物设计精准控制工业与空间质感。",
+    "descriptionEn": "Direct industrial finishes and spatial geometry with anodized metal, chamfers, fluted glass, and cantilevers.",
+    "expectedCount": 22
+  },
+  "count": 22,
+  "terms": [
+    {
+      "id": 411,
+      "slug": "anodized-aluminum",
+      "en": "Anodized aluminum",
+      "zh": "阳极氧化铝",
+      "domain": "cmf-architecture",
+      "kind": "visual-style",
+      "summary": "通过电化学在铝表面形成致密氧化膜，呈现苹果工业风特有的冷冽细腻哑光金属质感与高耐磨色泽。",
+      "promptExample": "将产品外壳材质锁定为 bead-blasted anodized aluminum（喷砂阳极氧化铝），呈现细腻冷冽的银灰哑光金属反射，杜绝廉价塑料感。",
+      "mentions": 2,
+      "authors": [
+        "@VaneAILab",
+        "@Bingjiez_"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "金属工艺",
+        "工业设计",
+        "哑光质感"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "anodized-aluminum",
+        "category": "metal",
+        "labels": [
+          "致密氧化膜",
+          "冷冽银灰",
+          "喷砂哑光"
+        ],
+        "palette": [
+          "#CBD5E1",
+          "#475569"
+        ],
+        "finishSpec": "Ra 0.6μm · 6061-T6",
+        "metric": "膜厚：10–25μm 阳极"
+      },
+      "agentSpec": {
+        "triggers": [
+          "金属工艺",
+          "工业设计",
+          "哑光质感",
+          "阳极氧化铝",
+          "Anodized aluminum"
+        ],
+        "directive": "将产品外壳材质锁定为 bead-blasted anodized aluminum（喷砂阳极氧化铝），呈现细腻冷冽的银灰哑光金属反射，杜绝廉价塑料感。 参考基准：膜厚：10–25μm 阳极。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「膜厚：10–25μm 阳极」。",
+        "metric": "膜厚：10–25μm 阳极"
+      },
+      "enSpec": {
+        "triggers": [
+          "Metal Finish",
+          "Industrial Design",
+          "Matte Sheen",
+          "Anodized aluminum"
+        ],
+        "directive": "Set the enclosure material to bead-blasted anodized aluminum with a cool silver-gray matte metallic reflection, eliminating any cheap plastic sheen. Target benchmark: Coat: 10-25um anodized.",
+        "check": "Inspect both themes or target viewports and confirm \"Coat: 10-25um anodized\" holds.",
+        "metric": "Coat: 10-25um anodized"
+      }
+    },
+    {
+      "id": 412,
+      "slug": "anisotropic-brushed-metal",
+      "en": "Anisotropic brushed metal",
+      "zh": "拉丝各向异性金属",
+      "domain": "cmf-architecture",
+      "kind": "visual-style",
+      "summary": "表面带有方向性微米级细密拉丝纹理，高光会随观察角度和光源方向呈扇形流动，是精密仪器与高端音频设备的标志性质感。",
+      "promptExample": "旋钮顶面采用 anisotropic brushed steel（拉丝各向异性精钢），在左上主光下呈现细腻流动的放射状金属高光。",
+      "mentions": 2,
+      "authors": [
+        "@VaneAILab",
+        "@Bingjiez_"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "金属拉丝",
+        "各向异性",
+        "光学质感"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "anisotropic-brushed-metal",
+        "category": "metal",
+        "labels": [
+          "微米拉丝",
+          "扇形流光",
+          "方向反射"
+        ],
+        "palette": [
+          "#94A3B8",
+          "#1E293B"
+        ],
+        "finishSpec": "Hairline · Ra 0.4μm",
+        "metric": "光学：角度流动高光"
+      },
+      "agentSpec": {
+        "triggers": [
+          "金属拉丝",
+          "各向异性",
+          "光学质感",
+          "拉丝各向异性金属",
+          "Anisotropic brushed metal"
+        ],
+        "directive": "旋钮顶面采用 anisotropic brushed steel（拉丝各向异性精钢），在左上主光下呈现细腻流动的放射状金属高光。 参考基准：光学：角度流动高光。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「光学：角度流动高光」。",
+        "metric": "光学：角度流动高光"
+      },
+      "enSpec": {
+        "triggers": [
+          "Brushed Metal",
+          "Anisotropy",
+          "Optical Finish",
+          "Anisotropic brushed metal"
+        ],
+        "directive": "Give the dial top cap an anisotropic brushed steel finish so the upper-left key light casts a smooth radial metallic highlight that shifts with angle. Target benchmark: Optics: Sweeping spec.",
+        "check": "Inspect both themes or target viewports and confirm \"Optics: Sweeping spec\" holds.",
+        "metric": "Optics: Sweeping spec"
+      }
+    },
+    {
+      "id": 413,
+      "slug": "cnc-chamfer",
+      "en": "CNC chamfer",
+      "zh": "CNC 倒角高光",
+      "domain": "cmf-architecture",
+      "kind": "pattern",
+      "summary": "用 CNC 精密铣削在金属边缘切出 45° 微斜边，精准捕捉环境光形成一条锋利克制的亮线，瞬间拉高工业产品的精密质感。",
+      "promptExample": "机身边缘加上 0.5mm 亮面 CNC chamfer 倒角，捕捉一缕锋利的边缘轮廓高光，与大面积哑光机身形成材质反差。",
+      "mentions": 3,
+      "authors": [
+        "@VaneAILab",
+        "@Bingjiez_",
+        "@19_front"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "机械加工",
+        "边缘高光",
+        "结构细节"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "cnc-chamfer",
+        "category": "metal",
+        "labels": [
+          "45°斜边",
+          "轮廓亮线",
+          "哑亮反差"
+        ],
+        "palette": [
+          "#E2E8F0",
+          "#334155"
+        ],
+        "finishSpec": "0.5mm × 45° CNC",
+        "metric": "倒角：锋利收边高光"
+      },
+      "agentSpec": {
+        "triggers": [
+          "机械加工",
+          "边缘高光",
+          "结构细节",
+          "CNC 倒角高光",
+          "CNC chamfer"
+        ],
+        "directive": "机身边缘加上 0.5mm 亮面 CNC chamfer 倒角，捕捉一缕锋利的边缘轮廓高光，与大面积哑光机身形成材质反差。 参考基准：倒角：锋利收边高光。",
+        "check": "检查模块边界与状态流转是否符合 CNC chamfer，无平行状态或临时补丁。",
+        "metric": "倒角：锋利收边高光"
+      },
+      "enSpec": {
+        "triggers": [
+          "CNC Machining",
+          "Edge Highlight",
+          "Detail Craft",
+          "CNC chamfer"
+        ],
+        "directive": "Add a 0.5mm bright CNC chamfer along the chassis perimeter to catch a sharp rim highlight contrasting against the broad matte body. Target benchmark: Edge: Razor catchlight.",
+        "check": "Verify module boundaries and state flow follow CNC chamfer with no duplicate state.",
+        "metric": "Edge: Razor catchlight"
+      }
+    },
+    {
+      "id": 414,
+      "slug": "fillet",
+      "en": "Fillet",
+      "zh": "圆角过渡（倒圆）",
+      "domain": "cmf-architecture",
+      "kind": "pattern",
+      "summary": "工业设计与 CAD 中在两个相交面之间创建的平滑弧面过渡，既分散结构应力，又带来温润贴合手掌的握持触感。",
+      "promptExample": "产品外壳转角改用大曲率连续 fillet 圆角过渡，消除锋利割手感，同时在边缘形成柔和渐变的漫反射高光。",
+      "mentions": 2,
+      "authors": [
+        "@19_front",
+        "@zoodotdev"
+      ],
+      "sourceUrl": "https://x.com/19_front/status/2044022926911885762",
+      "tags": [
+        "CAD建模",
+        "曲面过渡",
+        "人体工学"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "fillet",
+        "category": "structure",
+        "labels": [
+          "连续弧面",
+          "应力分散",
+          "温润握持"
+        ],
+        "palette": [
+          "#D6D3D1",
+          "#57534E"
+        ],
+        "finishSpec": "G2 Continuity · R4.0",
+        "metric": "曲率：平滑漫射过渡"
+      },
+      "agentSpec": {
+        "triggers": [
+          "CAD建模",
+          "曲面过渡",
+          "人体工学",
+          "圆角过渡（倒圆）",
+          "Fillet"
+        ],
+        "directive": "产品外壳转角改用大曲率连续 fillet 圆角过渡，消除锋利割手感，同时在边缘形成柔和渐变的漫反射高光。 参考基准：曲率：平滑漫射过渡。",
+        "check": "检查模块边界与状态流转是否符合 Fillet，无平行状态或临时补丁。",
+        "metric": "曲率：平滑漫射过渡"
+      },
+      "enSpec": {
+        "triggers": [
+          "CAD Modeling",
+          "Curvature",
+          "Ergonomics",
+          "Fillet"
+        ],
+        "directive": "Replace sharp enclosure corners with a generous continuous fillet radius to eliminate harsh grip edges and create soft gradient diffuse highlights. Target benchmark: Curve: Soft transition.",
+        "check": "Verify module boundaries and state flow follow Fillet with no duplicate state.",
+        "metric": "Curve: Soft transition"
+      }
+    },
+    {
+      "id": 415,
+      "slug": "bead-blasted-matte",
+      "en": "Bead-blasted matte",
+      "zh": "喷砂微哑表面",
+      "domain": "cmf-architecture",
+      "kind": "visual-style",
+      "summary": "通过高速微细玻璃珠/氧化铝喷砂处理形成的均匀细颗粒哑光面，触感干爽柔和、漫反射均匀且不刺眼。",
+      "promptExample": "金属背板采用细腻的 bead-blasted matte 喷砂微哑工艺，光线柔和散射，杜绝生硬的镜面杂乱反光。",
+      "mentions": 1,
+      "authors": [
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "表面处理",
+        "微粒哑光",
+        "漫反射"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "bead-blasted-matte",
+        "category": "matte",
+        "labels": [
+          "微珠喷砂",
+          "均匀漫射",
+          "干爽不炫光"
+        ],
+        "palette": [
+          "#C7CDD4",
+          "#525866"
+        ],
+        "finishSpec": "ZrO2 #180 · GU 8–12",
+        "metric": "光泽：低反光均匀雾面"
+      },
+      "agentSpec": {
+        "triggers": [
+          "表面处理",
+          "微粒哑光",
+          "漫反射",
+          "喷砂微哑表面",
+          "Bead-blasted matte"
+        ],
+        "directive": "金属背板采用细腻的 bead-blasted matte 喷砂微哑工艺，光线柔和散射，杜绝生硬的镜面杂乱反光。 参考基准：光泽：低反光均匀雾面。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「光泽：低反光均匀雾面」。",
+        "metric": "光泽：低反光均匀雾面"
+      },
+      "enSpec": {
+        "triggers": [
+          "Surface Finish",
+          "Fine Matte",
+          "Diffuse Light",
+          "Bead-blasted matte"
+        ],
+        "directive": "Render the rear metal plate in a fine bead-blasted matte finish so light diffuses evenly without distracting mirror reflections. Target benchmark: Gloss: 8-12 GU matte.",
+        "check": "Inspect both themes or target viewports and confirm \"Gloss: 8-12 GU matte\" holds.",
+        "metric": "Gloss: 8-12 GU matte"
+      }
+    },
+    {
+      "id": 416,
+      "slug": "pvd-coating",
+      "en": "PVD coating",
+      "zh": "PVD 真空镀膜",
+      "domain": "cmf-architecture",
+      "kind": "visual-style",
+      "summary": "物理气相沉积镀膜工艺，在金属表面镀出极薄、高硬度、高耐磨的镜面金属色泽（如深空黑、烟熏钛、香槟金），常用于高端腕表与旗舰手机中框。",
+      "promptExample": "中框采用 smoked titanium PVD coating（烟熏钛金真空镀膜），在暗调布光下呈现深邃克制的镜面金属光泽。",
+      "mentions": 2,
+      "authors": [
+        "@VaneAILab",
+        "@Bingjiez_"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "真空镀膜",
+        "金属光泽",
+        "旗舰工艺"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "pvd-coating",
+        "category": "metal",
+        "labels": [
+          "气相沉积",
+          "深邃镜面",
+          "高硬耐磨"
+        ],
+        "palette": [
+          "#52525B",
+          "#18181B"
+        ],
+        "finishSpec": "PVD TiN · 2–4μm · 2000HV",
+        "metric": "特性：深色高硬镀层"
+      },
+      "agentSpec": {
+        "triggers": [
+          "真空镀膜",
+          "金属光泽",
+          "旗舰工艺",
+          "PVD 真空镀膜",
+          "PVD coating"
+        ],
+        "directive": "中框采用 smoked titanium PVD coating（烟熏钛金真空镀膜），在暗调布光下呈现深邃克制的镜面金属光泽。 参考基准：特性：深色高硬镀层。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「特性：深色高硬镀层」。",
+        "metric": "特性：深色高硬镀层"
+      },
+      "enSpec": {
+        "triggers": [
+          "Vacuum Coat",
+          "Mirror Metal",
+          "Flagship CMF",
+          "PVD coating"
+        ],
+        "directive": "Finish the mid-frame in smoked titanium PVD coating so dark studio lighting reveals a deep, restrained specular metallic sheen. Target benchmark: Spec: Ultra-hard tint.",
+        "check": "Inspect both themes or target viewports and confirm \"Spec: Ultra-hard tint\" holds.",
+        "metric": "Spec: Ultra-hard tint"
+      }
+    },
+    {
+      "id": 417,
+      "slug": "fluted-glass",
+      "en": "Fluted glass",
+      "zh": "长虹玻璃（竖纹压花玻璃）",
+      "domain": "cmf-architecture",
+      "kind": "visual-style",
+      "summary": "表面带有规律竖向柱面棱纹的半透明玻璃，能将背后光影与轮廓折射成极具秩序感的柔和竖向抽象光斑，广泛用于现代建筑隔断与高质感 UI 动效。",
+      "promptExample": "背景隔断采用 fluted glass 长虹玻璃，让后方的暖色灯影透过竖向棱纹折射出克制柔和的朦胧光带。",
+      "mentions": 2,
+      "authors": [
+        "@VaneAILab",
+        "@Bingjiez_"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "光学玻璃",
+        "竖向棱纹",
+        "朦胧折射"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "fluted-glass",
+        "category": "glass",
+        "labels": [
+          "竖向棱纹",
+          "秩序折射",
+          "光影朦胧"
+        ],
+        "palette": [
+          "#E0F2FE",
+          "#64748B"
+        ],
+        "finishSpec": "Reeded Pitch 12mm · 8mm",
+        "metric": "光学：竖向拉丝光带"
+      },
+      "agentSpec": {
+        "triggers": [
+          "光学玻璃",
+          "竖向棱纹",
+          "朦胧折射",
+          "长虹玻璃（竖纹压花玻璃）",
+          "Fluted glass"
+        ],
+        "directive": "背景隔断采用 fluted glass 长虹玻璃，让后方的暖色灯影透过竖向棱纹折射出克制柔和的朦胧光带。 参考基准：光学：竖向拉丝光带。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「光学：竖向拉丝光带」。",
+        "metric": "光学：竖向拉丝光带"
+      },
+      "enSpec": {
+        "triggers": [
+          "Optical Glass",
+          "Vertical Ribs",
+          "Refraction",
+          "Fluted glass"
+        ],
+        "directive": "Use fluted glass for the background divider so warm lamp glows refract through vertical ribs into calm, rhythmic bands of soft light. Target benchmark: Optics: Linear blur.",
+        "check": "Inspect both themes or target viewports and confirm \"Optics: Linear blur\" holds.",
+        "metric": "Optics: Linear blur"
+      }
+    },
+    {
+      "id": 418,
+      "slug": "ceramic-celadon-glaze",
+      "en": "Ceramic / Celadon glaze",
+      "zh": "陶瓷釉面质感",
+      "domain": "cmf-architecture",
+      "kind": "visual-style",
+      "summary": "温润如玉、高光边缘柔和过渡的浅色釉面材质（如青瓷釉），兼具温润手工艺温度与极简高级感。",
+      "promptExample": "产品外壳采用 celadon ceramic glaze 青瓷釉面质感，表面呈微温润半光泽，在漫射天光下展现柔和的次表面层次。",
+      "mentions": 2,
+      "authors": [
+        "@VaneAILab",
+        "@Bingjiez_"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "陶瓷釉面",
+        "东方质感",
+        "温润半光"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "ceramic-celadon-glaze",
+        "category": "ceramic",
+        "labels": [
+          "温润如玉",
+          "次表面感",
+          "柔和高光"
+        ],
+        "palette": [
+          "#7CA59A",
+          "#E6EFEA"
+        ],
+        "finishSpec": "Celadon · GU 38 · SSS",
+        "metric": "质感：玉质柔润半光泽"
+      },
+      "agentSpec": {
+        "triggers": [
+          "陶瓷釉面",
+          "东方质感",
+          "温润半光",
+          "陶瓷釉面质感",
+          "Ceramic / Celadon glaze"
+        ],
+        "directive": "产品外壳采用 celadon ceramic glaze 青瓷釉面质感，表面呈微温润半光泽，在漫射天光下展现柔和的次表面层次。 参考基准：质感：玉质柔润半光泽。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「质感：玉质柔润半光泽」。",
+        "metric": "质感：玉质柔润半光泽"
+      },
+      "enSpec": {
+        "triggers": [
+          "Ceramic Glaze",
+          "Warm Craft",
+          "Semi-Gloss",
+          "Ceramic / Celadon glaze"
+        ],
+        "directive": "Give the shell a celadon ceramic glaze with a softly semi-gloss surface, revealing subtle subsurface depth under diffused daylight. Target benchmark: Feel: Warm semi-gloss.",
+        "check": "Inspect both themes or target viewports and confirm \"Feel: Warm semi-gloss\" holds.",
+        "metric": "Feel: Warm semi-gloss"
+      }
+    },
+    {
+      "id": 419,
+      "slug": "liquid-metal-finish",
+      "en": "Liquid metal finish",
+      "zh": "液态金属质感",
+      "domain": "cmf-architecture",
+      "kind": "visual-style",
+      "summary": "如同流动水银般的超高反射率曲面金属质感，能将环境光影丝滑扭曲包裹在有机流线形态上。",
+      "promptExample": "主视觉雕塑采用 liquid metal finish 液态金属材质，流畅曲面精准映射深空黑与冷白软箱光带，营造极简未来感。",
+      "mentions": 2,
+      "authors": [
+        "@VaneAILab",
+        "@Bingjiez_"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "液态金属",
+        "高反射率",
+        "未来雕塑"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "liquid-metal-finish",
+        "category": "metal",
+        "labels": [
+          "流动水银",
+          "曲面畸变",
+          "镜面映射"
+        ],
+        "palette": [
+          "#F8FAFC",
+          "#0F172A"
+        ],
+        "finishSpec": "Metal 1.0 · Rough 0.03",
+        "metric": "反射：超高镜面流光"
+      },
+      "agentSpec": {
+        "triggers": [
+          "液态金属",
+          "高反射率",
+          "未来雕塑",
+          "液态金属质感",
+          "Liquid metal finish"
+        ],
+        "directive": "主视觉雕塑采用 liquid metal finish 液态金属材质，流畅曲面精准映射深空黑与冷白软箱光带，营造极简未来感。 参考基准：反射：超高镜面流光。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「反射：超高镜面流光」。",
+        "metric": "反射：超高镜面流光"
+      },
+      "enSpec": {
+        "triggers": [
+          "Liquid Metal",
+          "High Reflect",
+          "Future Form",
+          "Liquid metal finish"
+        ],
+        "directive": "Render the hero sculpture in a liquid metal finish whose fluid curvature warps deep obsidian and crisp white softbox strips with minimalist precision. Target benchmark: Reflect: 0.03 rough.",
+        "check": "Inspect both themes or target viewports and confirm \"Reflect: 0.03 rough\" holds.",
+        "metric": "Reflect: 0.03 rough"
+      }
+    },
+    {
+      "id": 420,
+      "slug": "soft-touch-matte-coating",
+      "en": "Soft-touch matte coating",
+      "zh": "亲肤微磨砂涂层",
+      "domain": "cmf-architecture",
+      "kind": "visual-style",
+      "summary": "哑光细腻、温润阻尼且不易留指纹的软触感高分子表面涂层，常用于高端耳机、相机手柄与桌面硬件。",
+      "promptExample": "握持区改用深炭灰 soft-touch matte coating 亲肤微磨砂涂层，与金属按键形成温润与冰冷的触觉对撞。",
+      "mentions": 1,
+      "authors": [
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "亲肤涂层",
+        "防指纹",
+        "阻尼手感"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "soft-touch-matte-coating",
+        "category": "matte",
+        "labels": [
+          "丝滑阻尼",
+          "防指纹",
+          "温润冷暖"
+        ],
+        "palette": [
+          "#3F3F46",
+          "#18181B"
+        ],
+        "finishSpec": "PU Elastomer · GU 3–5",
+        "metric": "光泽：超哑柔肤涂层"
+      },
+      "agentSpec": {
+        "triggers": [
+          "亲肤涂层",
+          "防指纹",
+          "阻尼手感",
+          "亲肤微磨砂涂层",
+          "Soft-touch matte coating"
+        ],
+        "directive": "握持区改用深炭灰 soft-touch matte coating 亲肤微磨砂涂层，与金属按键形成温润与冰冷的触觉对撞。 参考基准：光泽：超哑柔肤涂层。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「光泽：超哑柔肤涂层」。",
+        "metric": "光泽：超哑柔肤涂层"
+      },
+      "enSpec": {
+        "triggers": [
+          "Soft-Touch",
+          "Anti-Smudge",
+          "Tactile Matte",
+          "Soft-touch matte coating"
+        ],
+        "directive": "Coat the grip zone in charcoal soft-touch matte polymer to create a warm, damped tactile contrast against the cool machined metal buttons. Target benchmark: Gloss: 3-5 GU velvet.",
+        "check": "Inspect both themes or target viewports and confirm \"Gloss: 3-5 GU velvet\" holds.",
+        "metric": "Gloss: 3-5 GU velvet"
+      }
+    },
+    {
+      "id": 421,
+      "slug": "architectural-massing",
+      "en": "Architectural massing",
+      "zh": "建筑体块组合",
+      "domain": "cmf-architecture",
+      "kind": "pattern",
+      "summary": "建筑设计的顶层骨架：在细化门窗装饰之前，先定义整体三维几何体块的体量、比例、穿插与虚实关系，决定建筑远观的雕塑感与气场。",
+      "promptExample": "先聚焦 architectural massing 建筑体块组合：用三个错落穿插的极简几何体块构成主体轮廓，靠体量比例而非立面装饰出彩。",
+      "mentions": 2,
+      "authors": [
+        "@hamit_hz",
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/hamit_hz/status/2126070523738099718",
+      "tags": [
+        "建筑体块",
+        "空间比例",
+        "轮廓雕塑"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "architectural-massing",
+        "category": "structure",
+        "labels": [
+          "体量穿插",
+          "虚实比例",
+          "远观气场"
+        ],
+        "palette": [
+          "#A8A29E",
+          "#292524"
+        ],
+        "finishSpec": "3-Volume Interlock",
+        "metric": "层级：先体块后立面"
+      },
+      "agentSpec": {
+        "triggers": [
+          "建筑体块",
+          "空间比例",
+          "轮廓雕塑",
+          "建筑体块组合",
+          "Architectural massing"
+        ],
+        "directive": "先聚焦 architectural massing 建筑体块组合：用三个错落穿插的极简几何体块构成主体轮廓，靠体量比例而非立面装饰出彩。 参考基准：层级：先体块后立面。",
+        "check": "检查模块边界与状态流转是否符合 Architectural massing，无平行状态或临时补丁。",
+        "metric": "层级：先体块后立面"
+      },
+      "enSpec": {
+        "triggers": [
+          "Massing",
+          "Proportion",
+          "Form Study",
+          "Architectural massing"
+        ],
+        "directive": "Start with architectural massing: compose three interlocking minimal volumes so silhouette and proportion carry the presence rather than facade ornament. Target benchmark: Order: Mass over trim.",
+        "check": "Verify module boundaries and state flow follow Architectural massing with no duplicate state.",
+        "metric": "Order: Mass over trim"
+      }
+    },
+    {
+      "id": 422,
+      "slug": "cantilever",
+      "en": "Cantilever",
+      "zh": "悬挑结构",
+      "domain": "cmf-architecture",
+      "kind": "pattern",
+      "summary": "一端固定、另一端完全无柱凌空伸出的建筑结构形态，制造违背重力直觉的轻盈悬浮体块张力与戏剧化灰空间。",
+      "promptExample": "现代极简住宅采用大胆的清水混凝土 cantilever 悬挑结构，二层体块凌空探出水面 6 米，强化轻盈与重量并存的视觉张力。",
+      "mentions": 3,
+      "authors": [
+        "@VaneAILab",
+        "@hamit_hz",
+        "@theAIDesignLab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "悬挑结构",
+        "轻盈张力",
+        "灰空间"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "cantilever",
+        "category": "structure",
+        "labels": [
+          "单端固支",
+          "无柱凌空",
+          "反重力感"
+        ],
+        "palette": [
+          "#B5B0A8",
+          "#3B3734"
+        ],
+        "finishSpec": "Cantilever 1:3 · 6m",
+        "metric": "结构：凌空悬挑灰空间"
+      },
+      "agentSpec": {
+        "triggers": [
+          "悬挑结构",
+          "轻盈张力",
+          "灰空间",
+          "Cantilever"
+        ],
+        "directive": "现代极简住宅采用大胆的清水混凝土 cantilever 悬挑结构，二层体块凌空探出水面 6 米，强化轻盈与重量并存的视觉张力。 参考基准：结构：凌空悬挑灰空间。",
+        "check": "检查模块边界与状态流转是否符合 Cantilever，无平行状态或临时补丁。",
+        "metric": "结构：凌空悬挑灰空间"
+      },
+      "enSpec": {
+        "triggers": [
+          "Cantilever",
+          "Structural",
+          "Tension"
+        ],
+        "directive": "Design a minimal residence featuring a bold board-formed concrete cantilever projecting 6 meters over water, pairing mass with floating tension. Target benchmark: Span: 6m free overhang.",
+        "check": "Verify module boundaries and state flow follow Cantilever with no duplicate state.",
+        "metric": "Span: 6m free overhang"
+      }
+    },
+    {
+      "id": 423,
+      "slug": "biophilic-design",
+      "en": "Biophilic design",
+      "zh": "亲生物设计",
+      "domain": "cmf-architecture",
+      "kind": "pattern",
+      "summary": "将自然采光、通风、原木石材、水景与原生绿植有机融入建筑与室内空间，从底层空间关系而非表面贴绿来提升人的专注力与身心舒适度。",
+      "promptExample": "按 biophilic design 原则设计办公中庭：引入顶部自然漫射天光、贯穿室内外的原生绿植庭院与温润原木材质。",
+      "mentions": 4,
+      "authors": [
+        "@hamit_hz",
+        "@ArchitectsDF",
+        "@stonecraftgroup",
+        "@aikey"
+      ],
+      "sourceUrl": "https://x.com/hamit_hz/status/2126070523738099718",
+      "tags": [
+        "亲生物",
+        "自然采光",
+        "空间健康"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "biophilic-design",
+        "category": "space",
+        "labels": [
+          "自然漫光",
+          "原木石材",
+          "原生绿植"
+        ],
+        "palette": [
+          "#65A30D",
+          "#A16207"
+        ],
+        "finishSpec": "Daylight · Oak · Flora",
+        "metric": "体验：自然共鸣舒适感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "亲生物",
+          "自然采光",
+          "空间健康",
+          "亲生物设计",
+          "Biophilic design"
+        ],
+        "directive": "按 biophilic design 原则设计办公中庭：引入顶部自然漫射天光、贯穿室内外的原生绿植庭院与温润原木材质。 参考基准：体验：自然共鸣舒适感。",
+        "check": "检查模块边界与状态流转是否符合 Biophilic design，无平行状态或临时补丁。",
+        "metric": "体验：自然共鸣舒适感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Biophilic",
+          "Daylighting",
+          "Spatial Health",
+          "Biophilic design"
+        ],
+        "directive": "Design an office atrium under biophilic design principles: diffused skylight above, an indoor-outdoor planted courtyard, and warm honest timber. Target benchmark: Effect: Restorative calm.",
+        "check": "Verify module boundaries and state flow follow Biophilic design with no duplicate state.",
+        "metric": "Effect: Restorative calm"
+      }
+    },
+    {
+      "id": 424,
+      "slug": "fenestration",
+      "en": "Fenestration",
+      "zh": "门窗立面布局",
+      "domain": "cmf-architecture",
+      "kind": "pattern",
+      "summary": "建筑外立面上窗户、幕墙与开口的尺寸、比例、节奏与排列设计，直接决定立面韵律感、采光品质与能耗表现。",
+      "promptExample": "优化建筑外立面的 fenestration 门窗布局：采用极窄铝合金框与非对称错落开窗节奏，既框住远山景致又保持立面克制。",
+      "mentions": 2,
+      "authors": [
+        "@ArchitectsDF",
+        "@GardenMinister"
+      ],
+      "sourceUrl": "https://x.com/ArchitectsDF/status/1966434229757055022",
+      "tags": [
+        "立面开窗",
+        "韵律比例",
+        "幕墙设计"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "fenestration",
+        "category": "structure",
+        "labels": [
+          "开窗尺寸",
+          "立面韵律",
+          "采光能耗"
+        ],
+        "palette": [
+          "#93C5FD",
+          "#334155"
+        ],
+        "finishSpec": "WWR 38% · Mullion 28mm",
+        "metric": "节奏：窄框错落框景"
+      },
+      "agentSpec": {
+        "triggers": [
+          "立面开窗",
+          "韵律比例",
+          "幕墙设计",
+          "门窗立面布局",
+          "Fenestration"
+        ],
+        "directive": "优化建筑外立面的 fenestration 门窗布局：采用极窄铝合金框与非对称错落开窗节奏，既框住远山景致又保持立面克制。 参考基准：节奏：窄框错落框景。",
+        "check": "检查模块边界与状态流转是否符合 Fenestration，无平行状态或临时补丁。",
+        "metric": "节奏：窄框错落框景"
+      },
+      "enSpec": {
+        "triggers": [
+          "Fenestration",
+          "Facade Rhythm",
+          "Openings"
+        ],
+        "directive": "Refine the facade fenestration with ultra-slim aluminum mullions and asymmetric window rhythm that frames distant ridges while keeping elevations restrained. Target benchmark: Style: Slim frame rhythm.",
+        "check": "Verify module boundaries and state flow follow Fenestration with no duplicate state.",
+        "metric": "Style: Slim frame rhythm"
+      }
+    },
+    {
+      "id": 425,
+      "slug": "clerestory",
+      "en": "Clerestory",
+      "zh": "高侧窗采光带",
+      "domain": "cmf-architecture",
+      "kind": "pattern",
+      "summary": "设在墙体高处近天花板位置的连续窄长窗带，能在保护私密性与完整展墙的前提下，把柔和均匀的自然天光引入室内深处。",
+      "promptExample": "美术馆展厅顶部沿墙设置连续 clerestory 高侧窗，让柔和自然天光顺着清水混凝土墙面倾泻而下，零眩光干扰。",
+      "mentions": 1,
+      "authors": [
+        "@GardenMinister"
+      ],
+      "sourceUrl": "https://x.com/GardenMinister/status/1981737153240650222",
+      "tags": [
+        "高侧窗",
+        "柔和天光",
+        "私密采光"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "clerestory",
+        "category": "light",
+        "labels": [
+          "高位窄带",
+          "洗墙漫射",
+          "私密零眩光"
+        ],
+        "palette": [
+          "#FEF3C7",
+          "#64748B"
+        ],
+        "finishSpec": "Sill H+3.6m · Diffuse",
+        "metric": "光学：均匀天光洗墙"
+      },
+      "agentSpec": {
+        "triggers": [
+          "高侧窗",
+          "柔和天光",
+          "私密采光",
+          "高侧窗采光带",
+          "Clerestory"
+        ],
+        "directive": "美术馆展厅顶部沿墙设置连续 clerestory 高侧窗，让柔和自然天光顺着清水混凝土墙面倾泻而下，零眩光干扰。 参考基准：光学：均匀天光洗墙。",
+        "check": "检查模块边界与状态流转是否符合 Clerestory，无平行状态或临时补丁。",
+        "metric": "光学：均匀天光洗墙"
+      },
+      "enSpec": {
+        "triggers": [
+          "Clerestory",
+          "Soft Daylight",
+          "Privacy Light"
+        ],
+        "directive": "Run a continuous clerestory ribbon along the top of the gallery wall so soft daylight washes down the raw concrete without glare. Target benchmark: Optics: Soft wall wash.",
+        "check": "Verify module boundaries and state flow follow Clerestory with no duplicate state.",
+        "metric": "Optics: Soft wall wash"
+      }
+    },
+    {
+      "id": 426,
+      "slug": "spatial-threshold",
+      "en": "Spatial threshold",
+      "zh": "空间过渡门槛",
+      "domain": "cmf-architecture",
+      "kind": "pattern",
+      "summary": "两个不同性质空间（如喧嚣街道与静谧室内、公区与私区）之间的过渡缓冲带，通过压低挑高、光影明暗转换与材质变化制造仪式感。",
+      "promptExample": "入口处设计一段压低挑高、光线微暗的 spatial threshold 过渡廊道，穿出后豁然开朗进入挑高天光大厅，强化空间情绪节奏。",
+      "mentions": 2,
+      "authors": [
+        "@hamit_hz",
+        "@theAIDesignLab"
+      ],
+      "sourceUrl": "https://x.com/hamit_hz/status/2126070523738099718",
+      "tags": [
+        "空间过渡",
+        "仪式序列",
+        "明暗转换"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "spatial-threshold",
+        "category": "space",
+        "labels": [
+          "压低挑高",
+          "明暗缓冲",
+          "豁然开朗"
+        ],
+        "palette": [
+          "#78716C",
+          "#1C1917"
+        ],
+        "finishSpec": "Compress 2.4m → 6.8m",
+        "metric": "节奏：抑扬空间序列"
+      },
+      "agentSpec": {
+        "triggers": [
+          "空间过渡",
+          "仪式序列",
+          "明暗转换",
+          "空间过渡门槛",
+          "Spatial threshold"
+        ],
+        "directive": "入口处设计一段压低挑高、光线微暗的 spatial threshold 过渡廊道，穿出后豁然开朗进入挑高天光大厅，强化空间情绪节奏。 参考基准：节奏：抑扬空间序列。",
+        "check": "检查模块边界与状态流转是否符合 Spatial threshold，无平行状态或临时补丁。",
+        "metric": "节奏：抑扬空间序列"
+      },
+      "enSpec": {
+        "triggers": [
+          "Threshold",
+          "Spatial Sequence",
+          "Light Shift",
+          "Spatial threshold"
+        ],
+        "directive": "Add a low-ceilinged, softly lit spatial threshold corridor at the entrance that opens abruptly into a soaring daylight hall for emotional cadence. Target benchmark: Arc: Compress to open.",
+        "check": "Verify module boundaries and state flow follow Spatial threshold with no duplicate state.",
+        "metric": "Arc: Compress to open"
+      }
+    },
+    {
+      "id": 427,
+      "slug": "material-honesty-exposed-concrete",
+      "en": "Material honesty (Exposed concrete)",
+      "zh": "材质真实性（清水混凝土）",
+      "domain": "cmf-architecture",
+      "kind": "visual-style",
+      "summary": "不靠虚假贴皮和多余装饰掩盖结构，直接坦诚展露混凝土、原木、红砖或钢材的原生肌理与建造痕迹（如安藤忠雄清水混凝土）。",
+      "promptExample": "室内空间遵循 material honesty 原则：保留原生清水混凝土模板印迹与天然橡木纹理，拒绝任何仿石材贴皮与冗余装饰线。",
+      "mentions": 2,
+      "authors": [
+        "@hamit_hz",
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/hamit_hz/status/2126070523738099718",
+      "tags": [
+        "材质真实",
+        "清水混凝土",
+        "建构美学"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "material-honesty-exposed-concrete",
+        "category": "matte",
+        "labels": [
+          "原生肌理",
+          "模板对拉孔",
+          "零虚假贴皮"
+        ],
+        "palette": [
+          "#A8A29E",
+          "#44403C"
+        ],
+        "finishSpec": "Fair-Faced · 1200×2400",
+        "metric": "理念：坦诚展露结构"
+      },
+      "agentSpec": {
+        "triggers": [
+          "材质真实",
+          "清水混凝土",
+          "建构美学",
+          "材质真实性（清水混凝土）",
+          "Material honesty (Exposed concrete)"
+        ],
+        "directive": "室内空间遵循 material honesty 原则：保留原生清水混凝土模板印迹与天然橡木纹理，拒绝任何仿石材贴皮与冗余装饰线。 参考基准：理念：坦诚展露结构。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「理念：坦诚展露结构」。",
+        "metric": "理念：坦诚展露结构"
+      },
+      "enSpec": {
+        "triggers": [
+          "Material Honesty",
+          "Exposed Concrete",
+          "Tectonics",
+          "Material honesty (Exposed concrete)"
+        ],
+        "directive": "Follow material honesty throughout the interior: preserve raw board-formed concrete marks and natural oak grain with zero faux stone veneers or trim. Target benchmark: Ethos: Structure exposed.",
+        "check": "Inspect both themes or target viewports and confirm \"Ethos: Structure exposed\" holds.",
+        "metric": "Ethos: Structure exposed"
+      }
+    },
+    {
+      "id": 428,
+      "slug": "parametric-design",
+      "en": "Parametric design",
+      "zh": "参数化设计",
+      "domain": "cmf-architecture",
+      "kind": "pattern",
+      "summary": "用数学算法与可变参数驱动建筑表皮或工业造型的生成，创造出传统手绘难以实现的流畅有机双曲面与梯度渐变镂空结构。",
+      "promptExample": "展馆屋顶采用 parametric design 参数化铝板表皮，孔洞密度随日照角度平滑渐变，兼具遮阳功能与雕塑韵律。",
+      "mentions": 1,
+      "authors": [
+        "@hamit_hz"
+      ],
+      "sourceUrl": "https://x.com/hamit_hz/status/2126070523738099718",
+      "tags": [
+        "参数化",
+        "算法表皮",
+        "双曲造型"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "parametric-design",
+        "category": "structure",
+        "labels": [
+          "算法驱动",
+          "孔径渐变",
+          "双曲表皮"
+        ],
+        "palette": [
+          "#CBD5E1",
+          "#0EA5E9"
+        ],
+        "finishSpec": "Attractor Mesh · 8–64mm",
+        "metric": "逻辑：日照参数化响应"
+      },
+      "agentSpec": {
+        "triggers": [
+          "参数化",
+          "算法表皮",
+          "双曲造型",
+          "参数化设计",
+          "Parametric design"
+        ],
+        "directive": "展馆屋顶采用 parametric design 参数化铝板表皮，孔洞密度随日照角度平滑渐变，兼具遮阳功能与雕塑韵律。 参考基准：逻辑：日照参数化响应。",
+        "check": "检查模块边界与状态流转是否符合 Parametric design，无平行状态或临时补丁。",
+        "metric": "逻辑：日照参数化响应"
+      },
+      "enSpec": {
+        "triggers": [
+          "Parametric",
+          "Algorithmic Skin",
+          "Curved Form",
+          "Parametric design"
+        ],
+        "directive": "Crown the pavilion with a parametric aluminum skin whose perforation density gradients smoothly with solar altitude, uniting shading and sculpture. Target benchmark: Logic: Solar-driven grid.",
+        "check": "Verify module boundaries and state flow follow Parametric design with no duplicate state.",
+        "metric": "Logic: Solar-driven grid"
+      }
+    },
+    {
+      "id": 429,
+      "slug": "human-scale",
+      "en": "Human scale",
+      "zh": "人体尺度感",
+      "domain": "cmf-architecture",
+      "kind": "pattern",
+      "summary": "建筑、家具或画面空间与真实人体身高、视平线和伸手距离之间的舒适比例关系；加入恰当人体参照物可瞬间让宏大空间显得真实可感。",
+      "promptExample": "渲染图严格把控 human scale 人体尺度感：压低镜头至 1.6m 人眼视平线，并在中景加入一两个自然行走的人物剪影确立空间体量。",
+      "mentions": 1,
+      "authors": [
+        "@hamit_hz"
+      ],
+      "sourceUrl": "https://x.com/hamit_hz/status/2126070523738099718",
+      "tags": [
+        "人体尺度",
+        "视平线",
+        "空间参照"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "human-scale",
+        "category": "space",
+        "labels": [
+          "人眼视高",
+          "人体参照",
+          "体量可感"
+        ],
+        "palette": [
+          "#D6D3D1",
+          "#57534E"
+        ],
+        "finishSpec": "Eye Level 1.6m · 1:1",
+        "metric": "锚点：真实比例参照物"
+      },
+      "agentSpec": {
+        "triggers": [
+          "人体尺度",
+          "视平线",
+          "空间参照",
+          "人体尺度感",
+          "Human scale"
+        ],
+        "directive": "渲染图严格把控 human scale 人体尺度感：压低镜头至 1.6m 人眼视平线，并在中景加入一两个自然行走的人物剪影确立空间体量。 参考基准：锚点：真实比例参照物。",
+        "check": "检查模块边界与状态流转是否符合 Human scale，无平行状态或临时补丁。",
+        "metric": "锚点：真实比例参照物"
+      },
+      "enSpec": {
+        "triggers": [
+          "Human Scale",
+          "Eye Level",
+          "Proportion"
+        ],
+        "directive": "Ground the render in human scale: lower the camera to a 1.6m eye line and place two natural walking figures mid-ground to anchor the hall’s volume. Target benchmark: Anchor: Human proportion.",
+        "check": "Verify module boundaries and state flow follow Human scale with no duplicate state.",
+        "metric": "Anchor: Human proportion"
+      }
+    },
+    {
+      "id": 430,
+      "slug": "wabi-sabi-minimalism",
+      "en": "Wabi-sabi minimalism",
+      "zh": "极简侘寂美学",
+      "domain": "cmf-architecture",
+      "kind": "visual-style",
+      "summary": "源于日本美学：克制留白、低饱和大地色系、拥抱微瑕与自然老化痕迹（粗陶、亚麻、微水泥、风化原木），营造宁静松弛的高级感。",
+      "promptExample": "整体室内与视觉采用 wabi-sabi minimalism 极简侘寂风：暖灰微水泥墙面配粗陶摆件与自然亚麻织物，大面积留白配斜射午后柔光。",
+      "mentions": 1,
+      "authors": [
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "侘寂美学",
+        "大地色系",
+        "自然微瑕"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "wabi-sabi-minimalism",
+        "category": "ceramic",
+        "labels": [
+          "微水泥墙",
+          "粗陶亚麻",
+          "斜光留白"
+        ],
+        "palette": [
+          "#D4C5B0",
+          "#6E5E4F"
+        ],
+        "finishSpec": "Lime Plaster · Raw Linen",
+        "metric": "基调：低饱和温润留白"
+      },
+      "agentSpec": {
+        "triggers": [
+          "侘寂美学",
+          "大地色系",
+          "自然微瑕",
+          "极简侘寂美学",
+          "Wabi-sabi minimalism"
+        ],
+        "directive": "整体室内与视觉采用 wabi-sabi minimalism 极简侘寂风：暖灰微水泥墙面配粗陶摆件与自然亚麻织物，大面积留白配斜射午后柔光。 参考基准：基调：低饱和温润留白。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「基调：低饱和温润留白」。",
+        "metric": "基调：低饱和温润留白"
+      },
+      "enSpec": {
+        "triggers": [
+          "Wabi-Sabi",
+          "Earth Palette",
+          "Imperfection",
+          "Wabi-sabi minimalism"
+        ],
+        "directive": "Style the interior in wabi-sabi minimalism: warm gray microcement walls, stoneware vessels, raw linen drapes, wide negative space, and angled afternoon light. Target benchmark: Mood: Muted calm space.",
+        "check": "Inspect both themes or target viewports and confirm \"Mood: Muted calm space\" holds.",
+        "metric": "Mood: Muted calm space"
+      }
+    },
+    {
+      "id": 431,
+      "slug": "braun-dieter-rams-functionalism",
+      "en": "Braun / Dieter Rams functionalism",
+      "zh": "博朗功能主义工业风",
+      "domain": "cmf-architecture",
+      "kind": "visual-style",
+      "summary": "工业设计大师迪特·拉姆斯「少即是多」美学：浅灰哑光机身、精密刻度盘、整齐穿孔扬声器网格，配唯一一颗高饱和橙/红/绿功能点缀键。",
+      "promptExample": "这款桌面音频控制台界面遵循 Braun / Dieter Rams functionalism 风格：暖灰磨砂底、精密等宽刻度与唯一一颗醒目橙色物理按键。",
+      "mentions": 1,
+      "authors": [
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "博朗设计",
+        "功能主义",
+        "点缀按键"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "braun-dieter-rams-functionalism",
+        "category": "matte",
+        "labels": [
+          "浅灰哑光",
+          "等宽刻度",
+          "橙色焦点键"
+        ],
+        "palette": [
+          "#E5E5E0",
+          "#EA580C"
+        ],
+        "finishSpec": "Grid 1.5mm · Accent #EA580C",
+        "metric": "原则：少即是多克制美"
+      },
+      "agentSpec": {
+        "triggers": [
+          "博朗设计",
+          "功能主义",
+          "点缀按键",
+          "博朗功能主义工业风",
+          "Braun / Dieter Rams functionalism"
+        ],
+        "directive": "这款桌面音频控制台界面遵循 Braun / Dieter Rams functionalism 风格：暖灰磨砂底、精密等宽刻度与唯一一颗醒目橙色物理按键。 参考基准：原则：少即是多克制美。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「原则：少即是多克制美」。",
+        "metric": "原则：少即是多克制美"
+      },
+      "enSpec": {
+        "triggers": [
+          "Braun Style",
+          "Functionalism",
+          "Accent Key",
+          "Braun / Dieter Rams functionalism"
+        ],
+        "directive": "Design this desktop audio console in Braun / Dieter Rams functionalism: warm-gray matte deck, crisp monospaced ticks, and one bold orange physical key. Target benchmark: Canon: Less but better.",
+        "check": "Inspect both themes or target viewports and confirm \"Canon: Less but better\" holds.",
+        "metric": "Canon: Less but better"
+      }
+    },
+    {
+      "id": 432,
+      "slug": "louver-lattice-shadow",
+      "en": "Louver / Lattice shadow",
+      "zh": "格栅光影",
+      "domain": "cmf-architecture",
+      "kind": "visual-style",
+      "summary": "阳光穿过规律排列的竖向木格栅或百叶后，在地面和墙面上切割出极富建筑节奏感与时间流动感的明暗条纹。",
+      "promptExample": "画面右侧引入午后斜阳穿过木质格栅形成的 louver shadow 格栅光影，在素净墙面上投射出利落有节奏的明暗条纹。",
+      "mentions": 1,
+      "authors": [
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "格栅光影",
+        "时间流动",
+        "明暗条纹"
+      ],
+      "demo": {
+        "engine": "cmf-material",
+        "variant": "louver-lattice-shadow",
+        "category": "light",
+        "labels": [
+          "竖向木栅",
+          "条纹切割",
+          "时间流逝"
+        ],
+        "palette": [
+          "#F5DEB3",
+          "#451A03"
+        ],
+        "finishSpec": "Slat 40mm · Pitch 80mm",
+        "metric": "节奏：午后斜阳条纹影"
+      },
+      "agentSpec": {
+        "triggers": [
+          "格栅光影",
+          "时间流动",
+          "明暗条纹",
+          "Louver / Lattice shadow"
+        ],
+        "directive": "画面右侧引入午后斜阳穿过木质格栅形成的 louver shadow 格栅光影，在素净墙面上投射出利落有节奏的明暗条纹。 参考基准：节奏：午后斜阳条纹影。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「节奏：午后斜阳条纹影」。",
+        "metric": "节奏：午后斜阳条纹影"
+      },
+      "enSpec": {
+        "triggers": [
+          "Louver Shadow",
+          "Time Rhythm",
+          "Light Stripes",
+          "Louver / Lattice shadow"
+        ],
+        "directive": "Cast warm afternoon louver shadows across the right wall through vertical timber slats to add crisp rhythmic light-and-dark stripes over clean plaster. Target benchmark: Mood: Slatted sun rhythm.",
+        "check": "Inspect both themes or target viewports and confirm \"Mood: Slatted sun rhythm\" holds.",
+        "metric": "Mood: Slatted sun rhythm"
+      }
+    }
+  ]
+}

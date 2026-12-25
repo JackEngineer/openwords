@@ -1,0 +1,18 @@
+{
+  "name": "openwords",
+  "displayName": "OpenWords",
+  "version": "0.2.0",
+  "description": "463 cross-domain engineering patterns, mental models, game feel mechanics, UI/UX laws, industrial CMF, and verification checklists with offline CLI and MCP retrieval.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "OpenWords Contributors",
+    "url": "https://github.com/JackEngineer/openwords"
+  },
+  "homepage": "https://jackengineer.github.io/openwords/",
+  "repository": "https://github.com/JackEngineer/openwords",
+  "suggestedPrompts": [
+    "用 OpenWords 匹配合适的交互机制，做一个斜着移动鼠标不会误关的多级悬停菜单",
+    "/openwords-reframe 帮我用跨领域专业术语重塑这个模糊的新产品想法",
+    "/openwords-audit 按软件工程与安全护栏清单审查我刚修改的代码"
+  ]
+}

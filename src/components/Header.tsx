@@ -1,4 +1,4 @@
-import { Github, Moon, Plus, Sun } from 'lucide-react';
+import { Github, Moon, Plus, Sun, Terminal } from 'lucide-react';
 import { BrandMark } from '@/components/BrandMark';
 import { REPO_URL } from '@/data/catalog';
 import { toggleColorScheme } from '@/lib/theme';
@@ -7,12 +7,14 @@ interface HeaderProps {
   locale: 'zh' | 'en';
   onLocaleToggle: () => void;
   onOpenContribute: () => void;
+  onOpenEquipAi: () => void;
 }
 
 export function Header({
   locale,
   onLocaleToggle,
   onOpenContribute,
+  onOpenEquipAi,
 }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-[0_1px_0_0_var(--ring-highlight)_inset]">
@@ -64,6 +66,16 @@ export function Header({
           >
             <Github className="h-4 w-4" aria-hidden="true" />
           </a>
+
+          <button
+            type="button"
+            onClick={onOpenEquipAi}
+            aria-label={locale === 'zh' ? '装备 AI' : 'Equip AI'}
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+          >
+            <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">{locale === 'zh' ? '装备 AI' : 'Equip AI'}</span>
+          </button>
 
           <button
             type="button"

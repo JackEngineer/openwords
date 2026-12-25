@@ -1,0 +1,2551 @@
+{
+  "domain": {
+    "id": "ui-ux",
+    "nameZh": "UI/UX 与交互",
+    "nameEn": "UI/UX & Interaction",
+    "accent": "#2D6A4F",
+    "descriptionZh": "降低感知延迟与认知负荷，补齐状态容错、无障碍与顺滑微交互。",
+    "descriptionEn": "Reduce perceived latency and cognitive load with resilient, accessible interactions.",
+    "expectedCount": 43
+  },
+  "count": 43,
+  "terms": [
+    {
+      "id": 41,
+      "slug": "perceived-latency",
+      "en": "Perceived latency",
+      "zh": "感知延迟",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "用户主观感受到的等待时间，往往比真实接口耗时更关键；可通过骨架屏、预加载与微反馈大幅降低体感卡顿。",
+      "promptExample": "后端已达瓶颈，请从 perceived latency 角度优化：加入骨架屏、悬停预加载和即时点击微动效。",
+      "mentions": 5,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@techwith_ram",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "感知延迟",
+        "响应速度",
+        "心理预期"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "latency",
+        "beforeTitle": "干等 800ms 空白",
+        "afterTitle": "100ms 内即时反馈",
+        "beforeDetail": "用户怀疑没点中，反复连击",
+        "afterDetail": "先呈现进度与骨架，感觉快 2 倍",
+        "metric": "100ms 瞬时阈值"
+      },
+      "agentSpec": {
+        "triggers": [
+          "感知延迟",
+          "响应速度",
+          "心理预期",
+          "干等 800ms 空白: 用户怀疑没点中，反复连击",
+          "Perceived latency"
+        ],
+        "directive": "后端已达瓶颈，请从 perceived latency 角度优化：加入骨架屏、悬停预加载和即时点击微动效。 避免：干等 800ms 空白: 用户怀疑没点中，反复连击；改为：100ms 内即时反馈: 先呈现进度与骨架，感觉快 2 倍。 参考基准：100ms 瞬时阈值。",
+        "check": "自检设计取舍：避免「干等 800ms 空白: 用户怀疑没点中，反复连击」，优先达成「100ms 内即时反馈: 先呈现进度与骨架，感觉快 2 倍」。",
+        "metric": "100ms 瞬时阈值",
+        "contrast": {
+          "avoid": "干等 800ms 空白: 用户怀疑没点中，反复连击",
+          "prefer": "100ms 内即时反馈: 先呈现进度与骨架，感觉快 2 倍"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Perceived Latency",
+          "Responsiveness",
+          "User Expectation",
+          "Blank wait for 800ms: Users assume it missed and double-click"
+        ],
+        "directive": "The backend has hit a bottleneck. Optimize for perceived latency: add skeleton screens, hover prefetching, and instant click micro-interactions. Avoid: Blank wait for 800ms: Users assume it missed and double-click. Prefer: Instant feedback in <100ms: Progress & skeleton make it feel 2x faster. Target benchmark: 100ms instant threshold.",
+        "check": "Review tradeoffs: confirm \"Blank wait for 800ms: Users assume it missed and double-click\" is avoided in favor of \"Instant feedback in <100ms: Progress & skeleton make it feel 2x faster\".",
+        "metric": "100ms instant threshold",
+        "contrast": {
+          "avoid": "Blank wait for 800ms: Users assume it missed and double-click",
+          "prefer": "Instant feedback in <100ms: Progress & skeleton make it feel 2x faster"
+        }
+      }
+    },
+    {
+      "id": 42,
+      "slug": "optimistic-ui",
+      "en": "Optimistic UI",
+      "zh": "乐观 UI / 乐观更新",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "用户点击点赞、发送或切换开关时立刻在界面显示成功，不等接口返回；若后端真失败再静默回滚并提示。",
+      "promptExample": "点赞、收藏和评论提交全部改为 optimistic UI，点击瞬间更新界面，接口失败时自动回滚并 Toast 提示。",
+      "mentions": 7,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@techwith_ram",
+        "@takuya_stmn",
+        "@peter_trost",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "乐观更新",
+        "点赞反馈",
+        "失败回滚"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "optimistic-ui",
+        "caption": "先改 UI 状态，失败时自动回滚并提示"
+      },
+      "agentSpec": {
+        "triggers": [
+          "乐观更新",
+          "点赞反馈",
+          "失败回滚",
+          "乐观 UI / 乐观更新",
+          "Optimistic UI"
+        ],
+        "directive": "点赞、收藏和评论提交全部改为 optimistic UI，点击瞬间更新界面，接口失败时自动回滚并 Toast 提示。",
+        "check": "检查模块边界与状态流转是否符合 Optimistic UI，无平行状态或临时补丁。"
+      },
+      "enSpec": {
+        "triggers": [
+          "Optimistic Update",
+          "Instant Feedback",
+          "Failure Rollback",
+          "Optimistic UI"
+        ],
+        "directive": "Convert likes, bookmarks, and comment submissions to optimistic UI: update immediately on click, then auto-rollback and show a toast if the API fails.",
+        "check": "Verify module boundaries and state flow follow Optimistic UI with no duplicate state."
+      }
+    },
+    {
+      "id": 43,
+      "slug": "graceful-degradation",
+      "en": "Graceful degradation",
+      "zh": "优雅降级",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "当断网、设备性能弱、权限受限或第三方接口超时时，不白屏崩溃，而是平滑退回到精简可用的基础体验。",
+      "promptExample": "给这个组件做好 graceful degradation：WebGL 不可用或接口超时时自动降级为静态卡片和缓存数据。",
+      "mentions": 5,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@techwith_ram",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "优雅降级",
+        "容错体验",
+        "离线可用"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "degradation",
+        "beforeTitle": "接口报错直接白屏",
+        "afterTitle": "降级为只读缓存与重试",
+        "beforeDetail": "单点故障导致整页不可用",
+        "afterDetail": "核心阅读保留，局部温和提示",
+        "metric": "核心链路可用率高"
+      },
+      "agentSpec": {
+        "triggers": [
+          "优雅降级",
+          "容错体验",
+          "离线可用",
+          "接口报错直接白屏: 单点故障导致整页不可用",
+          "Graceful degradation"
+        ],
+        "directive": "给这个组件做好 graceful degradation：WebGL 不可用或接口超时时自动降级为静态卡片和缓存数据。 避免：接口报错直接白屏: 单点故障导致整页不可用；改为：降级为只读缓存与重试: 核心阅读保留，局部温和提示。 参考基准：核心链路可用率高。",
+        "check": "对照 diff 确认已消除「接口报错直接白屏: 单点故障导致整页不可用」，并落地「降级为只读缓存与重试: 核心阅读保留，局部温和提示」。",
+        "metric": "核心链路可用率高",
+        "contrast": {
+          "avoid": "接口报错直接白屏: 单点故障导致整页不可用",
+          "prefer": "降级为只读缓存与重试: 核心阅读保留，局部温和提示"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Graceful Degradation",
+          "Fault Tolerance",
+          "Offline Ready",
+          "API error triggers blank screen: One failure breaks the entire page"
+        ],
+        "directive": "Add graceful degradation to this component: fall back to a static card and cached data whenever WebGL is unavailable or the API times out. Avoid: API error triggers blank screen: One failure breaks the entire page. Prefer: Degrade to cached read-only + retry: Core reading stays intact with gentle notice. Target benchmark: High core availability.",
+        "check": "Check the diff removes \"API error triggers blank screen: One failure breaks the entire page\" and implements \"Degrade to cached read-only + retry: Core reading stays intact with gentle notice\".",
+        "metric": "High core availability",
+        "contrast": {
+          "avoid": "API error triggers blank screen: One failure breaks the entire page",
+          "prefer": "Degrade to cached read-only + retry: Core reading stays intact with gentle notice"
+        }
+      }
+    },
+    {
+      "id": 44,
+      "slug": "progressive-disclosure",
+      "en": "Progressive disclosure",
+      "zh": "渐进式披露",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "首屏只展示最常用核心功能，将低频或复杂高级选项折叠按需展开，避免信息过载吓跑新手。",
+      "promptExample": "按 progressive disclosure 重构设置页：主面板只保留 3 个核心开关，高级参数收进可展开抽屉。",
+      "mentions": 6,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@imaddotmd",
+        "@techwith_ram",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "渐进式披露",
+        "降噪",
+        "信息分层"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "progressive-disclosure",
+        "caption": "高频选项置顶，进阶配置按需展开"
+      },
+      "agentSpec": {
+        "triggers": [
+          "渐进式披露",
+          "降噪",
+          "信息分层",
+          "Progressive disclosure"
+        ],
+        "directive": "按 progressive disclosure 重构设置页：主面板只保留 3 个核心开关，高级参数收进可展开抽屉。",
+        "check": "检查模块边界与状态流转是否符合 Progressive disclosure，无平行状态或临时补丁。"
+      },
+      "enSpec": {
+        "triggers": [
+          "Progressive Disclosure",
+          "Noise Reduction",
+          "Layering"
+        ],
+        "directive": "Refactor the settings page with progressive disclosure: keep only 3 core toggles on the main panel and move advanced parameters into an expandable drawer.",
+        "check": "Verify module boundaries and state flow follow Progressive disclosure with no duplicate state."
+      }
+    },
+    {
+      "id": 45,
+      "slug": "information-scent",
+      "en": "Information scent",
+      "zh": "信息气味",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "按钮文案、图标、面包屑和微预览给用户的线索清晰度，让用户不用点进去就能准确预判里面的内容。",
+      "promptExample": "优化导航栏和卡片的 information scent，用具体动词文案加状态数量徽标，让用户一眼知道点进去能做什么。",
+      "mentions": 5,
+      "authors": [
+        "@poteto",
+        "@ziwenxu_",
+        "@imaddotmd",
+        "@dotey",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "tags": [
+        "信息气味",
+        "导航线索",
+        "可点击感"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "scent",
+        "beforeTitle": "抽象标题“更多资源”",
+        "afterTitle": "具体预期“导出 JSON 词库”",
+        "beforeDetail": "用户需猜测点击后会看到什么",
+        "afterDetail": "标题、图标与数字提前预告内容",
+        "metric": "减少无效往返跳转"
+      },
+      "agentSpec": {
+        "triggers": [
+          "信息气味",
+          "导航线索",
+          "可点击感",
+          "抽象标题“更多资源”: 用户需猜测点击后会看到什么",
+          "Information scent"
+        ],
+        "directive": "优化导航栏和卡片的 information scent，用具体动词文案加状态数量徽标，让用户一眼知道点进去能做什么。 避免：抽象标题“更多资源”: 用户需猜测点击后会看到什么；改为：具体预期“导出 JSON 词库”: 标题、图标与数字提前预告内容。 参考基准：减少无效往返跳转。",
+        "check": "自检设计取舍：避免「抽象标题“更多资源”: 用户需猜测点击后会看到什么」，优先达成「具体预期“导出 JSON 词库”: 标题、图标与数字提前预告内容」。",
+        "metric": "减少无效往返跳转",
+        "contrast": {
+          "avoid": "抽象标题“更多资源”: 用户需猜测点击后会看到什么",
+          "prefer": "具体预期“导出 JSON 词库”: 标题、图标与数字提前预告内容"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Information Scent",
+          "Wayfinding",
+          "Predictable Links",
+          "Vague label \"More resources\": Users must guess what clicking reveals"
+        ],
+        "directive": "Improve information scent across the navbar and cards using specific verb labels and status count badges so users know what each click does. Avoid: Vague label \"More resources\": Users must guess what clicking reveals. Prefer: Specific \"Export JSON glossary\": Title, icon, and count preview the target. Target benchmark: Fewer wasted clicks.",
+        "check": "Review tradeoffs: confirm \"Vague label \"More resources\": Users must guess what clicking reveals\" is avoided in favor of \"Specific \"Export JSON glossary\": Title, icon, and count preview the target\".",
+        "metric": "Fewer wasted clicks",
+        "contrast": {
+          "avoid": "Vague label \"More resources\": Users must guess what clicking reveals",
+          "prefer": "Specific \"Export JSON glossary\": Title, icon, and count preview the target"
+        }
+      }
+    },
+    {
+      "id": 46,
+      "slug": "empty-state",
+      "en": "Empty state",
+      "zh": "空状态设计",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "列表尚无数据、搜索无结果或首次进入时的占位界面，应给出友好引导与首要行动按钮，而非一片空白。",
+      "promptExample": "给所有列表和搜索页补齐 empty state：无数据时展示简洁插画、一句说明和「新建第一条」主按钮。",
+      "mentions": 2,
+      "authors": [
+        "@MeowVibecoding0",
+        "@takuya_stmn"
+      ],
+      "sourceUrl": "https://x.com/MeowVibecoding0/status/2128540572688544005",
+      "tags": [
+        "空状态",
+        "引导行动",
+        "零数据"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "empty",
+        "beforeTitle": "冷冰冰一行“暂无数据”",
+        "afterTitle": "说明原因 + 一键清空/新建",
+        "beforeDetail": "新用户不知道下一步该做什么",
+        "afterDetail": "明确提供恢复路径与快捷入口",
+        "metric": "空态转化率提升"
+      },
+      "agentSpec": {
+        "triggers": [
+          "空状态",
+          "引导行动",
+          "零数据",
+          "冷冰冰一行“暂无数据”: 新用户不知道下一步该做什么",
+          "空状态设计"
+        ],
+        "directive": "给所有列表和搜索页补齐 empty state：无数据时展示简洁插画、一句说明和「新建第一条」主按钮。 避免：冷冰冰一行“暂无数据”: 新用户不知道下一步该做什么；改为：说明原因 + 一键清空/新建: 明确提供恢复路径与快捷入口。 参考基准：空态转化率提升。",
+        "check": "对照 diff 确认已消除「冷冰冰一行“暂无数据”: 新用户不知道下一步该做什么」，并落地「说明原因 + 一键清空/新建: 明确提供恢复路径与快捷入口」。",
+        "metric": "空态转化率提升",
+        "contrast": {
+          "avoid": "冷冰冰一行“暂无数据”: 新用户不知道下一步该做什么",
+          "prefer": "说明原因 + 一键清空/新建: 明确提供恢复路径与快捷入口"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Empty State",
+          "Call to Action",
+          "Zero Data",
+          "Cold \"No data\" text line: New users don't know what to do next"
+        ],
+        "directive": "Add empty states to all list and search views: display a clean illustration, one-line explanation, and a primary \"Create first item\" button. Avoid: Cold \"No data\" text line: New users don't know what to do next. Prefer: Explain why + Reset / Create CTA: Clear recovery path and quick entry point. Target benchmark: Higher empty-state conversion.",
+        "check": "Check the diff removes \"Cold \"No data\" text line: New users don't know what to do next\" and implements \"Explain why + Reset / Create CTA: Clear recovery path and quick entry point\".",
+        "metric": "Higher empty-state conversion",
+        "contrast": {
+          "avoid": "Cold \"No data\" text line: New users don't know what to do next",
+          "prefer": "Explain why + Reset / Create CTA: Clear recovery path and quick entry point"
+        }
+      }
+    },
+    {
+      "id": 47,
+      "slug": "skeleton-screen",
+      "en": "Skeleton screen",
+      "zh": "骨架屏",
+      "domain": "ui-ux",
+      "kind": "visual-style",
+      "summary": "数据加载时先展示与最终布局一致的灰色脉冲占位轮廓，比孤零零的转圈 loading 更显流畅且防布局抖动。",
+      "promptExample": "把全屏 loading 转圈替换成匹配卡片布局的 skeleton screen，降低等待焦虑并防止 CLS 抖动。",
+      "mentions": 2,
+      "authors": [
+        "@MeowVibecoding0",
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/MeowVibecoding0/status/2128540572688544005",
+      "tags": [
+        "骨架屏",
+        "加载体验",
+        "防布局跳动"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "skeleton-screen",
+        "caption": "先渲染结构轮廓，减少等待焦虑与 CLS"
+      },
+      "agentSpec": {
+        "triggers": [
+          "骨架屏",
+          "加载体验",
+          "防布局跳动",
+          "Skeleton screen"
+        ],
+        "directive": "把全屏 loading 转圈替换成匹配卡片布局的 skeleton screen，降低等待焦虑并防止 CLS 抖动。",
+        "check": "在目标视口下目视核对 Skeleton screen 的对比度、层次与留白，确认无粗糙模板感。"
+      },
+      "enSpec": {
+        "triggers": [
+          "Skeleton Screen",
+          "Loading UX",
+          "Zero CLS"
+        ],
+        "directive": "Replace the full-screen loading spinner with a skeleton screen matching the card layout to ease wait anxiety and prevent CLS.",
+        "check": "Inspect contrast, hierarchy, and spacing at target viewports to confirm Skeleton screen reads cleanly."
+      }
+    },
+    {
+      "id": 48,
+      "slug": "inline-validation",
+      "en": "Inline validation",
+      "zh": "行内实时校验",
+      "domain": "ui-ux",
+      "kind": "mechanism",
+      "summary": "用户填写表单失焦或输入时就在字段旁即时提示格式对错，避免全部填完点提交才弹出一堆报错。",
+      "promptExample": "表单改用 inline validation，在字段失焦后立即于输入框下方给出具体修正建议，不要等提交才报错。",
+      "mentions": 1,
+      "authors": [
+        "@MeowVibecoding0"
+      ],
+      "sourceUrl": "https://x.com/MeowVibecoding0/status/2128540572688544005",
+      "tags": [
+        "行内校验",
+        "表单体验",
+        "失焦提示"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "validation",
+        "beforeTitle": "提交整表后顶部报错",
+        "afterTitle": "失焦时字段旁实时提示",
+        "beforeDetail": "用户需来回翻找哪一行填错了",
+        "afterDetail": "错误紧挨输入框并给出修改建议",
+        "metric": "减少 60% 重提次数"
+      },
+      "agentSpec": {
+        "triggers": [
+          "行内校验",
+          "表单体验",
+          "失焦提示",
+          "提交整表后顶部报错: 用户需来回翻找哪一行填错了",
+          "行内实时校验"
+        ],
+        "directive": "表单改用 inline validation，在字段失焦后立即于输入框下方给出具体修正建议，不要等提交才报错。 避免：提交整表后顶部报错: 用户需来回翻找哪一行填错了；改为：失焦时字段旁实时提示: 错误紧挨输入框并给出修改建议。 参考基准：减少 60% 重提次数。",
+        "check": "验证关键参数或窗口已对齐「减少 60% 重提次数」，并在边界输入下实测 Inline validation 生效。",
+        "metric": "减少 60% 重提次数",
+        "contrast": {
+          "avoid": "提交整表后顶部报错: 用户需来回翻找哪一行填错了",
+          "prefer": "失焦时字段旁实时提示: 错误紧挨输入框并给出修改建议"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Inline Validation",
+          "Form UX",
+          "Blur Feedback",
+          "Top-level errors after submit: Users hunt back through every row"
+        ],
+        "directive": "Switch the form to inline validation: show concrete fix suggestions directly beneath each input on blur rather than waiting for submit. Avoid: Top-level errors after submit: Users hunt back through every row. Prefer: Real-time field hints on blur: Error sits next to input with fix hint. Target benchmark: 60% fewer resubmits.",
+        "check": "Verify key thresholds match \"60% fewer resubmits\" and confirm Inline validation activates under boundary inputs.",
+        "metric": "60% fewer resubmits",
+        "contrast": {
+          "avoid": "Top-level errors after submit: Users hunt back through every row",
+          "prefer": "Real-time field hints on blur: Error sits next to input with fix hint"
+        }
+      }
+    },
+    {
+      "id": 49,
+      "slug": "confirmation-dialog",
+      "en": "Confirmation dialog",
+      "zh": "二次确认弹窗",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "在删除、解绑、清空等高危不可逆操作前弹出明确说明后果的确认框，防止误触酿成事故。",
+      "promptExample": "删除和重置操作加上 confirmation dialog，明确写出受影响的条目数量并把危险按钮标红。",
+      "mentions": 1,
+      "authors": [
+        "@MeowVibecoding0"
+      ],
+      "sourceUrl": "https://x.com/MeowVibecoding0/status/2128540572688544005",
+      "tags": [
+        "二次确认",
+        "防误删",
+        "高危拦截"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "confirm",
+        "beforeTitle": "误点删除立即不可逆",
+        "afterTitle": "默认聚焦取消 + 明确后果",
+        "beforeDetail": "破坏性动作无缓冲极易误伤",
+        "afterDetail": "清楚写出影响对象，安全按钮置默认",
+        "metric": "杜绝误操作损失"
+      },
+      "agentSpec": {
+        "triggers": [
+          "二次确认",
+          "防误删",
+          "高危拦截",
+          "误点删除立即不可逆: 破坏性动作无缓冲极易误伤",
+          "二次确认弹窗"
+        ],
+        "directive": "删除和重置操作加上 confirmation dialog，明确写出受影响的条目数量并把危险按钮标红。 避免：误点删除立即不可逆: 破坏性动作无缓冲极易误伤；改为：默认聚焦取消 + 明确后果: 清楚写出影响对象，安全按钮置默认。 参考基准：杜绝误操作损失。",
+        "check": "对照 diff 确认已消除「误点删除立即不可逆: 破坏性动作无缓冲极易误伤」，并落地「默认聚焦取消 + 明确后果: 清楚写出影响对象，安全按钮置默认」。",
+        "metric": "杜绝误操作损失",
+        "contrast": {
+          "avoid": "误点删除立即不可逆: 破坏性动作无缓冲极易误伤",
+          "prefer": "默认聚焦取消 + 明确后果: 清楚写出影响对象，安全按钮置默认"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Confirmation",
+          "Misclick Guard",
+          "Destructive Action",
+          "One misclick deletes forever: Unbuffered destructive actions cause loss",
+          "Confirmation dialog"
+        ],
+        "directive": "Add a confirmation dialog for delete and reset actions, stating how many items are affected and styling the destructive button in red. Avoid: One misclick deletes forever: Unbuffered destructive actions cause loss. Prefer: Focus Cancel + clear impact: Name affected items; default safe option. Target benchmark: Prevents accidental loss.",
+        "check": "Check the diff removes \"One misclick deletes forever: Unbuffered destructive actions cause loss\" and implements \"Focus Cancel + clear impact: Name affected items; default safe option\".",
+        "metric": "Prevents accidental loss",
+        "contrast": {
+          "avoid": "One misclick deletes forever: Unbuffered destructive actions cause loss",
+          "prefer": "Focus Cancel + clear impact: Name affected items; default safe option"
+        }
+      }
+    },
+    {
+      "id": 50,
+      "slug": "safe-triangle",
+      "en": "Safe triangle",
+      "zh": "安全三角菜单容错",
+      "domain": "ui-ux",
+      "kind": "mechanism",
+      "summary": "鼠标从父菜单斜向滑向子菜单时，在两者之间构建一个不可见的三角容错区，避免途径其他选项时子菜单意外关闭。",
+      "promptExample": "给多级悬停下拉菜单实现 safe triangle 容错判断，鼠标斜向移入子菜单时不要误触关闭。",
+      "mentions": 1,
+      "authors": [
+        "@takuya_stmn"
+      ],
+      "sourceUrl": "https://x.com/takuya_stmn/status/2132429116746191009",
+      "tags": [
+        "安全三角",
+        "子菜单容错",
+        "悬停轨迹"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "safe-triangle",
+        "caption": "移向子菜单的斜向三角区内保持菜单展开"
+      },
+      "agentSpec": {
+        "triggers": [
+          "安全三角",
+          "子菜单容错",
+          "悬停轨迹",
+          "安全三角菜单容错",
+          "Safe triangle"
+        ],
+        "directive": "给多级悬停下拉菜单实现 safe triangle 容错判断，鼠标斜向移入子菜单时不要误触关闭。",
+        "check": "在真实交互或运行路径中实测触发 Safe triangle，确认边界条件不会回退为旧行为。"
+      },
+      "enSpec": {
+        "triggers": [
+          "Safe Triangle",
+          "Submenu Grace",
+          "Hover Path"
+        ],
+        "directive": "Implement safe triangle hit detection for the nested hover dropdown so moving diagonally toward the submenu never closes it prematurely.",
+        "check": "Exercise the real interaction or runtime path and confirm Safe triangle activates on edge cases."
+      }
+    },
+    {
+      "id": 51,
+      "slug": "feedforward",
+      "en": "Feedforward",
+      "zh": "前馈提示",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "在用户执行操作「之前」就预览结果或提示会发生什么（区别于操作后的 Feedback 反馈），消除操作不确定性。",
+      "promptExample": "拖拽排序和危险按钮加上 feedforward 预览：松手前先高亮落点占位并提示将影响的范围。",
+      "mentions": 1,
+      "authors": [
+        "@peter_trost"
+      ],
+      "sourceUrl": "https://x.com/peter_trost/status/2134713979859562787",
+      "tags": [
+        "前馈提示",
+        "结果预期",
+        "可预测性"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "feedforward",
+        "beforeTitle": "按钮只写“执行”",
+        "afterTitle": "预告“将生成 184 条词条 JSON”",
+        "beforeDetail": "用户点击前不清楚代价与结果",
+        "afterDetail": "操作前清楚呈现范围、耗时与影响",
+        "metric": "决策信心显著提升"
+      },
+      "agentSpec": {
+        "triggers": [
+          "前馈提示",
+          "结果预期",
+          "可预测性",
+          "按钮只写“执行”: 用户点击前不清楚代价与结果",
+          "Feedforward"
+        ],
+        "directive": "拖拽排序和危险按钮加上 feedforward 预览：松手前先高亮落点占位并提示将影响的范围。 避免：按钮只写“执行”: 用户点击前不清楚代价与结果；改为：预告“将生成 184 条词条 JSON”: 操作前清楚呈现范围、耗时与影响。 参考基准：决策信心显著提升。",
+        "check": "自检设计取舍：避免「按钮只写“执行”: 用户点击前不清楚代价与结果」，优先达成「预告“将生成 184 条词条 JSON”: 操作前清楚呈现范围、耗时与影响」。",
+        "metric": "决策信心显著提升",
+        "contrast": {
+          "avoid": "按钮只写“执行”: 用户点击前不清楚代价与结果",
+          "prefer": "预告“将生成 184 条词条 JSON”: 操作前清楚呈现范围、耗时与影响"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Feedforward",
+          "Outcome Preview",
+          "Predictability",
+          "Button simply says \"Run\": Users can't tell cost or outcome first"
+        ],
+        "directive": "Add feedforward previews to drag-and-drop sorting and risky buttons: highlight the drop slot and show affected scope before release. Avoid: Button simply says \"Run\": Users can't tell cost or outcome first. Prefer: Previews \"Exports 184 terms JSON\": Shows scope, time, and impact upfront. Target benchmark: Higher decision confidence.",
+        "check": "Review tradeoffs: confirm \"Button simply says \"Run\": Users can't tell cost or outcome first\" is avoided in favor of \"Previews \"Exports 184 terms JSON\": Shows scope, time, and impact upfront\".",
+        "metric": "Higher decision confidence",
+        "contrast": {
+          "avoid": "Button simply says \"Run\": Users can't tell cost or outcome first",
+          "prefer": "Previews \"Exports 184 terms JSON\": Shows scope, time, and impact upfront"
+        }
+      }
+    },
+    {
+      "id": 52,
+      "slug": "positive-friction",
+      "en": "Positive friction",
+      "zh": "正向摩擦",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "在删除、转账、群发等高风险节点刻意引入短暂停顿或输入确认，打断肌肉记忆误操作，提升安全感与信任度。",
+      "promptExample": "给删除工作区操作加入 positive friction，要求输入项目名称并延迟 2 秒启用确认按钮。",
+      "mentions": 1,
+      "authors": [
+        "@peter_trost"
+      ],
+      "sourceUrl": "https://x.com/peter_trost/status/2134713979859562787",
+      "tags": [
+        "正向摩擦",
+        "深思熟虑",
+        "防冲动"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "friction",
+        "beforeTitle": "一键误发无法撤回",
+        "afterTitle": "关键操作加轻度输入校验",
+        "beforeDetail": "过度顺滑反而放大不可逆失误",
+        "afterDetail": "只在真正重要节点增加合理确认",
+        "metric": "误操作大幅下降"
+      },
+      "agentSpec": {
+        "triggers": [
+          "正向摩擦",
+          "深思熟虑",
+          "防冲动",
+          "一键误发无法撤回: 过度顺滑反而放大不可逆失误",
+          "Positive friction"
+        ],
+        "directive": "给删除工作区操作加入 positive friction，要求输入项目名称并延迟 2 秒启用确认按钮。 避免：一键误发无法撤回: 过度顺滑反而放大不可逆失误；改为：关键操作加轻度输入校验: 只在真正重要节点增加合理确认。 参考基准：误操作大幅下降。",
+        "check": "自检设计取舍：避免「一键误发无法撤回: 过度顺滑反而放大不可逆失误」，优先达成「关键操作加轻度输入校验: 只在真正重要节点增加合理确认」。",
+        "metric": "误操作大幅下降",
+        "contrast": {
+          "avoid": "一键误发无法撤回: 过度顺滑反而放大不可逆失误",
+          "prefer": "关键操作加轻度输入校验: 只在真正重要节点增加合理确认"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Positive Friction",
+          "Deliberation",
+          "Impulse Guard",
+          "One-click irreversible send: Zero friction amplifies costly errors"
+        ],
+        "directive": "Add positive friction to workspace deletion: require typing the project name and delay enabling the confirm button by 2 seconds. Avoid: One-click irreversible send: Zero friction amplifies costly errors. Prefer: Light typed check on key steps: Add smart confirmation only where it counts. Target benchmark: Sharp drop in mistakes.",
+        "check": "Review tradeoffs: confirm \"One-click irreversible send: Zero friction amplifies costly errors\" is avoided in favor of \"Light typed check on key steps: Add smart confirmation only where it counts\".",
+        "metric": "Sharp drop in mistakes",
+        "contrast": {
+          "avoid": "One-click irreversible send: Zero friction amplifies costly errors",
+          "prefer": "Light typed check on key steps: Add smart confirmation only where it counts"
+        }
+      }
+    },
+    {
+      "id": 53,
+      "slug": "cognitive-load",
+      "en": "Cognitive load",
+      "zh": "认知负荷",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "用户在理解界面与做决策时消耗的心智带宽；减少无关装饰、合并选项、提供合理默认值可显著降低认知负荷。",
+      "promptExample": "审计这个表单的 cognitive load：删掉重复说明、提供智能默认值，把 12 个字段分组压缩为 3 步。",
+      "mentions": 1,
+      "authors": [
+        "@imaddotmd"
+      ],
+      "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
+      "tags": [
+        "认知负荷",
+        "信息密度",
+        "留白降噪"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "cognitive",
+        "beforeTitle": "14 个按钮和弹窗同屏竞争",
+        "afterTitle": "单一视觉主路径与清晰分组",
+        "beforeDetail": "工作记忆超载导致决策瘫痪",
+        "afterDetail": "删去冗余标签，靠留白和层级引导",
+        "metric": "阅读阻力显著降低"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知负荷",
+          "信息密度",
+          "留白降噪",
+          "14 个按钮和弹窗同屏竞争: 工作记忆超载导致决策瘫痪",
+          "Cognitive load"
+        ],
+        "directive": "审计这个表单的 cognitive load：删掉重复说明、提供智能默认值，把 12 个字段分组压缩为 3 步。 避免：14 个按钮和弹窗同屏竞争: 工作记忆超载导致决策瘫痪；改为：单一视觉主路径与清晰分组: 删去冗余标签，靠留白和层级引导。 参考基准：阅读阻力显著降低。",
+        "check": "自检设计取舍：避免「14 个按钮和弹窗同屏竞争: 工作记忆超载导致决策瘫痪」，优先达成「单一视觉主路径与清晰分组: 删去冗余标签，靠留白和层级引导」。",
+        "metric": "阅读阻力显著降低",
+        "contrast": {
+          "avoid": "14 个按钮和弹窗同屏竞争: 工作记忆超载导致决策瘫痪",
+          "prefer": "单一视觉主路径与清晰分组: 删去冗余标签，靠留白和层级引导"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Load",
+          "Density",
+          "Whitespace",
+          "14 buttons & popups competing: Working-memory overload stalls choices"
+        ],
+        "directive": "Audit this form's cognitive load: remove redundant helper text, apply smart defaults, and group 12 fields into 3 concise steps. Avoid: 14 buttons & popups competing: Working-memory overload stalls choices. Prefer: Single primary path & clear groups: Drop extra labels; rely on space & scale. Target benchmark: Lower reading resistance.",
+        "check": "Review tradeoffs: confirm \"14 buttons & popups competing: Working-memory overload stalls choices\" is avoided in favor of \"Single primary path & clear groups: Drop extra labels; rely on space & scale\".",
+        "metric": "Lower reading resistance",
+        "contrast": {
+          "avoid": "14 buttons & popups competing: Working-memory overload stalls choices",
+          "prefer": "Single primary path & clear groups: Drop extra labels; rely on space & scale"
+        }
+      }
+    },
+    {
+      "id": 54,
+      "slug": "visual-hierarchy",
+      "en": "Visual hierarchy",
+      "zh": "视觉层级",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "通过字号、字重、对比度、间距与色彩主次，让用户视线自然按「主标题→核心数据→次要操作」顺序流动。",
+      "promptExample": "重构仪表盘的 visual hierarchy：突出 1 个核心 KPI 大数字，弱化辅助标签与边框线条。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "视觉层级",
+        "字号对比",
+        "扫描路径"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "hierarchy",
+        "beforeTitle": "标题正文标签字号全一样",
+        "afterTitle": "主标题、释义、元数据三阶分明",
+        "beforeDetail": "扫一眼找不到核心重点",
+        "afterDetail": "F 型扫读 1 秒锁定核心术语",
+        "metric": "3 阶字重与明度"
+      },
+      "agentSpec": {
+        "triggers": [
+          "视觉层级",
+          "字号对比",
+          "扫描路径",
+          "标题正文标签字号全一样: 扫一眼找不到核心重点",
+          "Visual hierarchy"
+        ],
+        "directive": "重构仪表盘的 visual hierarchy：突出 1 个核心 KPI 大数字，弱化辅助标签与边框线条。 避免：标题正文标签字号全一样: 扫一眼找不到核心重点；改为：主标题、释义、元数据三阶分明: F 型扫读 1 秒锁定核心术语。 参考基准：3 阶字重与明度。",
+        "check": "自检设计取舍：避免「标题正文标签字号全一样: 扫一眼找不到核心重点」，优先达成「主标题、释义、元数据三阶分明: F 型扫读 1 秒锁定核心术语」。",
+        "metric": "3 阶字重与明度",
+        "contrast": {
+          "avoid": "标题正文标签字号全一样: 扫一眼找不到核心重点",
+          "prefer": "主标题、释义、元数据三阶分明: F 型扫读 1 秒锁定核心术语"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Visual Hierarchy",
+          "Type Scale",
+          "Scan Path",
+          "Title, body, label all same size: Hard to spot the key point at a glance"
+        ],
+        "directive": "Rebuild the dashboard's visual hierarchy: spotlight one large KPI figure and tone down secondary labels and card borders. Avoid: Title, body, label all same size: Hard to spot the key point at a glance. Prefer: 3 distinct tiers: title, def, meta: F-pattern scan locks on in 1 second. Target benchmark: 3 weight & tone tiers.",
+        "check": "Review tradeoffs: confirm \"Title, body, label all same size: Hard to spot the key point at a glance\" is avoided in favor of \"3 distinct tiers: title, def, meta: F-pattern scan locks on in 1 second\".",
+        "metric": "3 weight & tone tiers",
+        "contrast": {
+          "avoid": "Title, body, label all same size: Hard to spot the key point at a glance",
+          "prefer": "3 distinct tiers: title, def, meta: F-pattern scan locks on in 1 second"
+        }
+      }
+    },
+    {
+      "id": 55,
+      "slug": "fittss-law",
+      "en": "Fitts's law",
+      "zh": "菲茨定律",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "目标越大、离光标/拇指越近，点击越快越准；高频主操作应放在易触达边缘且具备足够热区尺寸。",
+      "promptExample": "按 Fitts's law 优化移动端操作区：将核心提交按钮放在底部拇指热区且高度不低于 48px。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "菲茨定律",
+        "点击目标",
+        "距离与尺寸"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "fitts-law",
+        "caption": "目标越大、距离越近，点击耗时越短"
+      },
+      "agentSpec": {
+        "triggers": [
+          "菲茨定律",
+          "点击目标",
+          "距离与尺寸",
+          "Fitts's law"
+        ],
+        "directive": "按 Fitts's law 优化移动端操作区：将核心提交按钮放在底部拇指热区且高度不低于 48px。",
+        "check": "复盘最终方案，指出至少一处体现 Fitts's law 的具体取舍或可观测证据。"
+      },
+      "enSpec": {
+        "triggers": [
+          "Fitts's Law",
+          "Hit Target",
+          "Size & Distance"
+        ],
+        "directive": "Optimize the mobile action bar using Fitts's law: put the primary submit button in the bottom thumb zone at least 48px tall.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Fitts's law."
+      }
+    },
+    {
+      "id": 56,
+      "slug": "hicks-law",
+      "en": "Hick's law",
+      "zh": "希克定律",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "选项越多，用户做决定的时间越长；应通过分组、推荐默认项和精简菜单来降低选择瘫痪。",
+      "promptExample": "按 Hick's law 精简顶部导航，把 11 个平铺入口归类成 4 个主导航项并标注推荐选项。",
+      "mentions": 2,
+      "authors": [
+        "@ziwenxu_",
+        "@sam_stoffel"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "希克定律",
+        "选项数量",
+        "决策时间"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "hicks-law",
+        "caption": "选项越多决策越慢，分组可加速定位"
+      },
+      "agentSpec": {
+        "triggers": [
+          "希克定律",
+          "选项数量",
+          "决策时间",
+          "Hick's law"
+        ],
+        "directive": "按 Hick's law 精简顶部导航，把 11 个平铺入口归类成 4 个主导航项并标注推荐选项。",
+        "check": "复盘最终方案，指出至少一处体现 Hick's law 的具体取舍或可观测证据。"
+      },
+      "enSpec": {
+        "triggers": [
+          "Hick's Law",
+          "Choice Count",
+          "Decision Time"
+        ],
+        "directive": "Simplify the top navigation using Hick's law: consolidate 11 flat links into 4 primary groups and highlight the recommended option.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Hick's law."
+      }
+    },
+    {
+      "id": 57,
+      "slug": "recognition-over-recall",
+      "en": "Recognition over recall",
+      "zh": "识别优于回忆",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "让界面直接呈现选项、历史记录和快捷键提示，而不是强迫用户凭记忆回想命令或上一步数据。",
+      "promptExample": "遵循 recognition over recall：在搜索框下展示最近搜索和常用筛选标签，不要让用户盲敲语法。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "识别优于回忆",
+        "易用性",
+        "可见提示"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "recognition",
+        "beforeTitle": "需背诵命令参数语法",
+        "afterTitle": "列出可选标签与快捷键提示",
+        "beforeDetail": "依赖记忆增加上手门槛",
+        "afterDetail": "界面直接展示选项与最近记录",
+        "metric": "降低学习曲线"
+      },
+      "agentSpec": {
+        "triggers": [
+          "识别优于回忆",
+          "易用性",
+          "可见提示",
+          "需背诵命令参数语法: 依赖记忆增加上手门槛",
+          "Recognition over recall"
+        ],
+        "directive": "遵循 recognition over recall：在搜索框下展示最近搜索和常用筛选标签，不要让用户盲敲语法。 避免：需背诵命令参数语法: 依赖记忆增加上手门槛；改为：列出可选标签与快捷键提示: 界面直接展示选项与最近记录。 参考基准：降低学习曲线。",
+        "check": "自检设计取舍：避免「需背诵命令参数语法: 依赖记忆增加上手门槛」，优先达成「列出可选标签与快捷键提示: 界面直接展示选项与最近记录」。",
+        "metric": "降低学习曲线",
+        "contrast": {
+          "avoid": "需背诵命令参数语法: 依赖记忆增加上手门槛",
+          "prefer": "列出可选标签与快捷键提示: 界面直接展示选项与最近记录"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Recognition",
+          "Usability",
+          "Visible Cues",
+          "Memorize command flag syntax: Recall burden raises onboarding friction",
+          "Recognition over recall"
+        ],
+        "directive": "Follow recognition over recall: show recent searches and common filter chips beneath the search box instead of expecting raw query syntax. Avoid: Memorize command flag syntax: Recall burden raises onboarding friction. Prefer: Show filter chips & key hints: UI surfaces choices and recent history. Target benchmark: Flatter learning curve.",
+        "check": "Review tradeoffs: confirm \"Memorize command flag syntax: Recall burden raises onboarding friction\" is avoided in favor of \"Show filter chips & key hints: UI surfaces choices and recent history\".",
+        "metric": "Flatter learning curve",
+        "contrast": {
+          "avoid": "Memorize command flag syntax: Recall burden raises onboarding friction",
+          "prefer": "Show filter chips & key hints: UI surfaces choices and recent history"
+        }
+      }
+    },
+    {
+      "id": 58,
+      "slug": "affordance-and-signifiers",
+      "en": "Affordance & Signifiers",
+      "zh": "可供性与能指线索",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "元素外观应直观暗示它能怎么被操作（可点击、可拖拽、可缩放），无需文字解释就能一眼看懂。",
+      "promptExample": "增强卡片拖拽手柄和可编辑字段的 affordance 与 signifiers，加上微弱阴影、抓手图标和悬停态。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "可供性",
+        "能指线索",
+        "直觉操作"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "affordance",
+        "beforeTitle": "扁平文字像静态段落",
+        "afterTitle": "描边、光标与悬停位移暗示可点",
+        "beforeDetail": "用户发现不了交互入口",
+        "afterDetail": "无需说明文字就知道哪里能拖拽点击",
+        "metric": "首见即会操作"
+      },
+      "agentSpec": {
+        "triggers": [
+          "可供性",
+          "能指线索",
+          "直觉操作",
+          "扁平文字像静态段落: 用户发现不了交互入口",
+          "可供性与能指线索"
+        ],
+        "directive": "增强卡片拖拽手柄和可编辑字段的 affordance 与 signifiers，加上微弱阴影、抓手图标和悬停态。 避免：扁平文字像静态段落: 用户发现不了交互入口；改为：描边、光标与悬停位移暗示可点: 无需说明文字就知道哪里能拖拽点击。 参考基准：首见即会操作。",
+        "check": "自检设计取舍：避免「扁平文字像静态段落: 用户发现不了交互入口」，优先达成「描边、光标与悬停位移暗示可点: 无需说明文字就知道哪里能拖拽点击」。",
+        "metric": "首见即会操作",
+        "contrast": {
+          "avoid": "扁平文字像静态段落: 用户发现不了交互入口",
+          "prefer": "描边、光标与悬停位移暗示可点: 无需说明文字就知道哪里能拖拽点击"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Affordance",
+          "Signifiers",
+          "Intuitive UI",
+          "Flat text reads like a paragraph: Users miss interactive controls",
+          "Affordance & Signifiers"
+        ],
+        "directive": "Strengthen affordance and signifiers on draggable cards and editable fields with subtle shadows, grip icons, and hover states. Avoid: Flat text reads like a paragraph: Users miss interactive controls. Prefer: Border, cursor & lift hint click: Drag and click cues work with zero text. Target benchmark: Obvious on first glance.",
+        "check": "Review tradeoffs: confirm \"Flat text reads like a paragraph: Users miss interactive controls\" is avoided in favor of \"Border, cursor & lift hint click: Drag and click cues work with zero text\".",
+        "metric": "Obvious on first glance",
+        "contrast": {
+          "avoid": "Flat text reads like a paragraph: Users miss interactive controls",
+          "prefer": "Border, cursor & lift hint click: Drag and click cues work with zero text"
+        }
+      }
+    },
+    {
+      "id": 59,
+      "slug": "debounce-throttle",
+      "en": "Debounce / throttle",
+      "zh": "防抖与节流",
+      "domain": "ui-ux",
+      "kind": "mechanism",
+      "summary": "对搜索输入做防抖（停敲后再请求）、对滚动/缩放做节流（固定间隔触发），防止高频事件卡死界面或打爆接口。",
+      "promptExample": "搜索框输入加 300ms debounce，滚动监听加 100ms throttle，避免频繁触发无意义的 API 请求。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "防抖节流",
+        "频率控制",
+        "性能优化"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "debounce-throttle",
+        "caption": "实时对比原始脉冲、防抖与节流输出"
+      },
+      "agentSpec": {
+        "triggers": [
+          "防抖节流",
+          "频率控制",
+          "性能优化",
+          "防抖与节流",
+          "Debounce / throttle"
+        ],
+        "directive": "搜索框输入加 300ms debounce，滚动监听加 100ms throttle，避免频繁触发无意义的 API 请求。",
+        "check": "在真实交互或运行路径中实测触发 Debounce / throttle，确认边界条件不会回退为旧行为。"
+      },
+      "enSpec": {
+        "triggers": [
+          "Debounce / Throttle",
+          "Rate Limiting",
+          "Performance"
+        ],
+        "directive": "Add a 300ms debounce to the search input and a 100ms throttle to scroll listeners to prevent redundant API calls.",
+        "check": "Exercise the real interaction or runtime path and confirm Debounce / throttle activates on edge cases."
+      }
+    },
+    {
+      "id": 60,
+      "slug": "progressive-enhancement",
+      "en": "Progressive enhancement",
+      "zh": "渐进增强",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "先确保核心内容与基础功能在任何浏览器/网络下都能正常工作，再为现代设备叠加动效与高级交互。",
+      "promptExample": "采用 progressive enhancement 实现评论表单：先保证原生语义提交可用，再增强无刷新与富文本。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "渐进增强",
+        "基础可用",
+        "能力探测"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "enhancement",
+        "beforeTitle": "缺新 API 直接页面崩溃",
+        "afterTitle": "语义 HTML 打底，新能力逐层增强",
+        "beforeDetail": "老浏览器无法浏览核心内容",
+        "afterDetail": "全环境可读可用，现代浏览器更顺滑",
+        "metric": "零单点兼容故障"
+      },
+      "agentSpec": {
+        "triggers": [
+          "渐进增强",
+          "基础可用",
+          "能力探测",
+          "缺新 API 直接页面崩溃: 老浏览器无法浏览核心内容",
+          "Progressive enhancement"
+        ],
+        "directive": "采用 progressive enhancement 实现评论表单：先保证原生语义提交可用，再增强无刷新与富文本。 避免：缺新 API 直接页面崩溃: 老浏览器无法浏览核心内容；改为：语义 HTML 打底，新能力逐层增强: 全环境可读可用，现代浏览器更顺滑。 参考基准：零单点兼容故障。",
+        "check": "对照 diff 确认已消除「缺新 API 直接页面崩溃: 老浏览器无法浏览核心内容」，并落地「语义 HTML 打底，新能力逐层增强: 全环境可读可用，现代浏览器更顺滑」。",
+        "metric": "零单点兼容故障",
+        "contrast": {
+          "avoid": "缺新 API 直接页面崩溃: 老浏览器无法浏览核心内容",
+          "prefer": "语义 HTML 打底，新能力逐层增强: 全环境可读可用，现代浏览器更顺滑"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Progressive Enhancement",
+          "Baseline UX",
+          "Feature Detect",
+          "Missing API crashes the page: Older browsers can't access core content"
+        ],
+        "directive": "Build the comment form with progressive enhancement: guarantee native semantic submission works first, then layer live updates and rich text. Avoid: Missing API crashes the page: Older browsers can't access core content. Prefer: Semantic HTML base, layered perks: Usable everywhere, smoother on modern. Target benchmark: Zero single-point failure.",
+        "check": "Check the diff removes \"Missing API crashes the page: Older browsers can't access core content\" and implements \"Semantic HTML base, layered perks: Usable everywhere, smoother on modern\".",
+        "metric": "Zero single-point failure",
+        "contrast": {
+          "avoid": "Missing API crashes the page: Older browsers can't access core content",
+          "prefer": "Semantic HTML base, layered perks: Usable everywhere, smoother on modern"
+        }
+      }
+    },
+    {
+      "id": 61,
+      "slug": "accessibility-a11y",
+      "en": "Accessibility (a11y)",
+      "zh": "无障碍可访问性",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "确保键盘导航、焦点状态、屏幕阅读器语义、色盲友好对比度与减少动态偏好都能良好支持。",
+      "promptExample": "全面补齐 accessibility：加上完整键盘焦点环、ARIA 标签、WCAG AA 对比度与 prefers-reduced-motion 支持。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "无障碍",
+        "键盘导航",
+        "对比度"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "a11y",
+        "beforeTitle": "div 模拟按钮且无焦点环",
+        "afterTitle": "原生语义元素、Esc 关闭、对比达标",
+        "beforeDetail": "键盘与读屏用户完全无法操作",
+        "afterDetail": "全链路键盘可达、文字对比度 ≥ 4.5:1",
+        "metric": "WCAG AA 达标"
+      },
+      "agentSpec": {
+        "triggers": [
+          "无障碍",
+          "键盘导航",
+          "对比度",
+          "div 模拟按钮且无焦点环: 键盘与读屏用户完全无法操作",
+          "无障碍可访问性"
+        ],
+        "directive": "全面补齐 accessibility：加上完整键盘焦点环、ARIA 标签、WCAG AA 对比度与 prefers-reduced-motion 支持。 避免：div 模拟按钮且无焦点环: 键盘与读屏用户完全无法操作；改为：原生语义元素、Esc 关闭、对比达标: 全链路键盘可达、文字对比度 ≥ 4.5:1。 参考基准：WCAG AA 达标。",
+        "check": "自检设计取舍：避免「div 模拟按钮且无焦点环: 键盘与读屏用户完全无法操作」，优先达成「原生语义元素、Esc 关闭、对比达标: 全链路键盘可达、文字对比度 ≥ 4.5:1」。",
+        "metric": "WCAG AA 达标",
+        "contrast": {
+          "avoid": "div 模拟按钮且无焦点环: 键盘与读屏用户完全无法操作",
+          "prefer": "原生语义元素、Esc 关闭、对比达标: 全链路键盘可达、文字对比度 ≥ 4.5:1"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Accessibility",
+          "Keyboard Nav",
+          "Contrast",
+          "div buttons with no focus ring: Keyboard & screen reader users blocked",
+          "Accessibility (a11y)"
+        ],
+        "directive": "Complete accessibility coverage: add full keyboard focus rings, ARIA labels, WCAG AA contrast, and prefers-reduced-motion support. Avoid: div buttons with no focus ring: Keyboard & screen reader users blocked. Prefer: Semantic tags, Esc close, AA contrast: Full keyboard reach, text contrast >= 4.5:1. Target benchmark: WCAG AA compliant.",
+        "check": "Review tradeoffs: confirm \"div buttons with no focus ring: Keyboard & screen reader users blocked\" is avoided in favor of \"Semantic tags, Esc close, AA contrast: Full keyboard reach, text contrast >= 4.5:1\".",
+        "metric": "WCAG AA compliant",
+        "contrast": {
+          "avoid": "div buttons with no focus ring: Keyboard & screen reader users blocked",
+          "prefer": "Semantic tags, Esc close, AA contrast: Full keyboard reach, text contrast >= 4.5:1"
+        }
+      }
+    },
+    {
+      "id": 199,
+      "slug": "concentric-radius",
+      "en": "Concentric radius",
+      "zh": "同心圆角",
+      "domain": "ui-ux",
+      "kind": "visual-style",
+      "summary": "嵌套圆角容器的外圆角应等于「内圆角 + 内边距」（R_out = R_in + padding），避免嵌套边缘出现不协调的月牙畸变。",
+      "promptExample": "按 concentric radius 修正所有嵌套卡片和按钮的圆角：外层 20px、内边距 8px 时内层元素圆角设为 12px。",
+      "mentions": 4,
+      "authors": [
+        "@chris_bgp",
+        "@chenchengpro",
+        "@EXM7777",
+        "@ZhengHaoQVQ"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "同心圆角",
+        "嵌套容器",
+        "几何细节"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "concentric-radius",
+        "beforeTitle": "内外同半径产生月牙畸变",
+        "afterTitle": "R_out = R_in + padding",
+        "beforeDetail": "边角缝隙厚薄不均显廉价",
+        "afterDetail": "内外圆弧平行贴合如硬件精工",
+        "metric": "嵌套圆角对齐公式"
+      },
+      "agentSpec": {
+        "triggers": [
+          "同心圆角",
+          "嵌套容器",
+          "几何细节",
+          "内外同半径产生月牙畸变: 边角缝隙厚薄不均显廉价",
+          "Concentric radius"
+        ],
+        "directive": "按 concentric radius 修正所有嵌套卡片和按钮的圆角：外层 20px、内边距 8px 时内层元素圆角设为 12px。 避免：内外同半径产生月牙畸变: 边角缝隙厚薄不均显廉价；改为：R_out = R_in + padding: 内外圆弧平行贴合如硬件精工。 参考基准：嵌套圆角对齐公式。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「嵌套圆角对齐公式」。",
+        "metric": "嵌套圆角对齐公式",
+        "contrast": {
+          "avoid": "内外同半径产生月牙畸变: 边角缝隙厚薄不均显廉价",
+          "prefer": "R_out = R_in + padding: 内外圆弧平行贴合如硬件精工"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Concentric radius",
+          "Nested box",
+          "Geometry",
+          "Same radius creates crescent pinch: Uneven corner gaps feel slapped together"
+        ],
+        "directive": "Fix nested cards with concentric radius: when outer radius is 20px and padding is 8px, set the inner element radius to 12px. Avoid: Same radius creates crescent pinch: Uneven corner gaps feel slapped together. Prefer: R_out = R_in + padding: Parallel curves echo machined hardware. Target benchmark: Nested radius formula.",
+        "check": "Inspect both themes or target viewports and confirm \"Nested radius formula\" holds.",
+        "metric": "Nested radius formula",
+        "contrast": {
+          "avoid": "Same radius creates crescent pinch: Uneven corner gaps feel slapped together",
+          "prefer": "R_out = R_in + padding: Parallel curves echo machined hardware"
+        }
+      }
+    },
+    {
+      "id": 200,
+      "slug": "optical-alignment",
+      "en": "Optical alignment",
+      "zh": "光学对齐 / 视觉对齐",
+      "domain": "ui-ux",
+      "kind": "visual-style",
+      "summary": "几何居中往往看起来偏歪（如播放三角形图标、圆形与方形混排），需要人为微调 1-2px 实现肉眼真正的视觉平衡。",
+      "promptExample": "对播放按钮三角形图标和卡片左侧文字做 optical alignment 微调，向右偏移 2px 让视觉重心真正居中。",
+      "mentions": 4,
+      "authors": [
+        "@chris_bgp",
+        "@chenchengpro",
+        "@EXM7777",
+        "@ZhengHaoQVQ"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "光学对齐",
+        "图标居中",
+        "视觉重心"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "optical-alignment",
+        "beforeTitle": "播放三角严格几何居中",
+        "afterTitle": "向右微调 1.5–2px 视觉平衡",
+        "beforeDetail": "重心偏左肉眼总觉歪斜",
+        "afterDetail": "圆环与三角达到光学稳态",
+        "metric": "肉眼重心优先"
+      },
+      "agentSpec": {
+        "triggers": [
+          "光学对齐",
+          "图标居中",
+          "视觉重心",
+          "播放三角严格几何居中: 重心偏左肉眼总觉歪斜",
+          "光学对齐 / 视觉对齐"
+        ],
+        "directive": "对播放按钮三角形图标和卡片左侧文字做 optical alignment 微调，向右偏移 2px 让视觉重心真正居中。 避免：播放三角严格几何居中: 重心偏左肉眼总觉歪斜；改为：向右微调 1.5–2px 视觉平衡: 圆环与三角达到光学稳态。 参考基准：肉眼重心优先。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「肉眼重心优先」。",
+        "metric": "肉眼重心优先",
+        "contrast": {
+          "avoid": "播放三角严格几何居中: 重心偏左肉眼总觉歪斜",
+          "prefer": "向右微调 1.5–2px 视觉平衡: 圆环与三角达到光学稳态"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Optical align",
+          "Icon center",
+          "Balance",
+          "Mathematically centered triangle: Looks subtly off-left to the human eye",
+          "Optical alignment"
+        ],
+        "directive": "Apply optical alignment to the play icon triangle, shifting it +2px right so its visual center matches the enclosing circle. Avoid: Mathematically centered triangle: Looks subtly off-left to the human eye. Prefer: Nudged +1.5-2px right for balance: Circle and triangle share optical weight. Target benchmark: Perceived center first.",
+        "check": "Inspect both themes or target viewports and confirm \"Perceived center first\" holds.",
+        "metric": "Perceived center first",
+        "contrast": {
+          "avoid": "Mathematically centered triangle: Looks subtly off-left to the human eye",
+          "prefer": "Nudged +1.5-2px right for balance: Circle and triangle share optical weight"
+        }
+      }
+    },
+    {
+      "id": 201,
+      "slug": "interruptible-animation",
+      "en": "Interruptible animation",
+      "zh": "可中断动画",
+      "domain": "ui-ux",
+      "kind": "mechanism",
+      "summary": "弹窗、抽屉或菜单在动画播到一半时用户立刻反手点击关闭，动画能从当前位置平滑折返而非锁死等待播完。",
+      "promptExample": "所有抽屉和下拉菜单改成基于弹簧物理的 interruptible animation，中途快速开关时无缝平滑折返不卡顿。",
+      "mentions": 3,
+      "authors": [
+        "@chris_bgp",
+        "@chenchengpro",
+        "@ZhengHaoQVQ"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "可中断动画",
+        "弹簧响应",
+        "跟手交互"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "interruptible-anim",
+        "beforeTitle": "动画锁死播完才响应反向",
+        "afterTitle": "中途反手点击立即平滑折返",
+        "beforeDetail": "用户连点抽屉时出现阻塞卡顿",
+        "afterDetail": "继承当前速度无缝切换目标态",
+        "metric": "零输入阻塞感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "可中断动画",
+          "弹簧响应",
+          "跟手交互",
+          "动画锁死播完才响应反向: 用户连点抽屉时出现阻塞卡顿",
+          "Interruptible animation"
+        ],
+        "directive": "所有抽屉和下拉菜单改成基于弹簧物理的 interruptible animation，中途快速开关时无缝平滑折返不卡顿。 避免：动画锁死播完才响应反向: 用户连点抽屉时出现阻塞卡顿；改为：中途反手点击立即平滑折返: 继承当前速度无缝切换目标态。 参考基准：零输入阻塞感。",
+        "check": "验证关键参数或窗口已对齐「零输入阻塞感」，并在边界输入下实测 Interruptible animation 生效。",
+        "metric": "零输入阻塞感",
+        "contrast": {
+          "avoid": "动画锁死播完才响应反向: 用户连点抽屉时出现阻塞卡顿",
+          "prefer": "中途反手点击立即平滑折返: 继承当前速度无缝切换目标态"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Interruptible",
+          "Spring motion",
+          "Responsive",
+          "Locks until animation completes: Rapid toggling feels sluggish and stuck",
+          "Interruptible animation"
+        ],
+        "directive": "Build drawers and dropdowns with spring-driven interruptible animation so rapid toggles reverse seamlessly without locking. Avoid: Locks until animation completes: Rapid toggling feels sluggish and stuck. Prefer: Reverses smoothly mid-gesture: Preserves momentum toward new target. Target benchmark: Zero input lock.",
+        "check": "Verify key thresholds match \"Zero input lock\" and confirm Interruptible animation activates under boundary inputs.",
+        "metric": "Zero input lock",
+        "contrast": {
+          "avoid": "Locks until animation completes: Rapid toggling feels sluggish and stuck",
+          "prefer": "Reverses smoothly mid-gesture: Preserves momentum toward new target"
+        }
+      }
+    },
+    {
+      "id": 202,
+      "slug": "undo-over-confirm",
+      "en": "Undo over confirm",
+      "zh": "撤销优于确认",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "对可恢复的归档、移除或批量修改操作，直接执行并弹出带「撤销」按钮的 Toast，比频繁弹确认框更丝滑高效。",
+      "promptExample": "归档和删除列表项改用 undo over confirm 模式：点击立刻移除并底部弹出 5 秒可点击撤销的 Snackbar。",
+      "mentions": 3,
+      "authors": [
+        "@chris_bgp",
+        "@chenchengpro",
+        "@ZhengHaoQVQ"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "撤销优先",
+        "减少打断",
+        "Toast"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "undo-over-confirm",
+        "beforeTitle": "每次归档都弹确认对话框",
+        "afterTitle": "立即执行并提示 5 秒撤销",
+        "beforeDetail": "高频操作被打断且易顺手乱点",
+        "afterDetail": "可逆操作丝滑连贯且安全可控",
+        "metric": "少一次弹窗摩擦"
+      },
+      "agentSpec": {
+        "triggers": [
+          "撤销优先",
+          "减少打断",
+          "Toast",
+          "每次归档都弹确认对话框: 高频操作被打断且易顺手乱点",
+          "撤销优于确认"
+        ],
+        "directive": "归档和删除列表项改用 undo over confirm 模式：点击立刻移除并底部弹出 5 秒可点击撤销的 Snackbar。 避免：每次归档都弹确认对话框: 高频操作被打断且易顺手乱点；改为：立即执行并提示 5 秒撤销: 可逆操作丝滑连贯且安全可控。 参考基准：少一次弹窗摩擦。",
+        "check": "对照 diff 确认已消除「每次归档都弹确认对话框: 高频操作被打断且易顺手乱点」，并落地「立即执行并提示 5 秒撤销: 可逆操作丝滑连贯且安全可控」。",
+        "metric": "少一次弹窗摩擦",
+        "contrast": {
+          "avoid": "每次归档都弹确认对话框: 高频操作被打断且易顺手乱点",
+          "prefer": "立即执行并提示 5 秒撤销: 可逆操作丝滑连贯且安全可控"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Undo pattern",
+          "Less friction",
+          "Toast",
+          "Modal prompt on every archive: Interrupts flow and trains blind clicks",
+          "Undo over confirm"
+        ],
+        "directive": "Use undo over confirm for archive actions: remove the row immediately and show a 5-second Snackbar with an Undo button. Avoid: Modal prompt on every archive: Interrupts flow and trains blind clicks. Prefer: Instant action with 5s Undo toast: Fluid reversible action with safety net. Target benchmark: One fewer modal.",
+        "check": "Check the diff removes \"Modal prompt on every archive: Interrupts flow and trains blind clicks\" and implements \"Instant action with 5s Undo toast: Fluid reversible action with safety net\".",
+        "metric": "One fewer modal",
+        "contrast": {
+          "avoid": "Modal prompt on every archive: Interrupts flow and trains blind clicks",
+          "prefer": "Instant action with 5s Undo toast: Fluid reversible action with safety net"
+        }
+      }
+    },
+    {
+      "id": 203,
+      "slug": "touch-targets-44-44px",
+      "en": "Touch targets (44×44px)",
+      "zh": "触控热区扩展",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "即使视觉图标只有 16-20px，底层可点击热区也必须扩至至少 44×44px，避免手指或鼠标频繁点空。",
+      "promptExample": "所有小尺寸图标按钮通过透明伪元素将可点击热区扩展至 44×44px touch targets，不改变视觉大小但大幅提升易点性。",
+      "mentions": 2,
+      "authors": [
+        "@chris_bgp",
+        "@ZhengHaoQVQ"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "触控热区",
+        "44px",
+        "易点性"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "touch-targets",
+        "beforeTitle": "仅 16px 图标可点击区域",
+        "afterTitle": "透明热区扩至 44×44px",
+        "beforeDetail": "移动端或快速点击频繁点空",
+        "afterDetail": "视觉保持精致同时大幅降低误触",
+        "metric": "WCAG / iOS 标准"
+      },
+      "agentSpec": {
+        "triggers": [
+          "触控热区",
+          "44px",
+          "易点性",
+          "仅 16px 图标可点击区域: 移动端或快速点击频繁点空",
+          "触控热区扩展"
+        ],
+        "directive": "所有小尺寸图标按钮通过透明伪元素将可点击热区扩展至 44×44px touch targets，不改变视觉大小但大幅提升易点性。 避免：仅 16px 图标可点击区域: 移动端或快速点击频繁点空；改为：透明热区扩至 44×44px: 视觉保持精致同时大幅降低误触。 参考基准：WCAG / iOS 标准。",
+        "check": "自检设计取舍：避免「仅 16px 图标可点击区域: 移动端或快速点击频繁点空」，优先达成「透明热区扩至 44×44px: 视觉保持精致同时大幅降低误触」。",
+        "metric": "WCAG / iOS 标准",
+        "contrast": {
+          "avoid": "仅 16px 图标可点击区域: 移动端或快速点击频繁点空",
+          "prefer": "透明热区扩至 44×44px: 视觉保持精致同时大幅降低误触"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Touch target",
+          "44px",
+          "Accessibility",
+          "Tiny 16px clickable hit box: Frequent mis-taps on touch or fast mice",
+          "Touch targets (44×44px)"
+        ],
+        "directive": "Expand small icon buttons to 44×44px touch targets using transparent pseudo-elements while preserving compact visual size. Avoid: Tiny 16px clickable hit box: Frequent mis-taps on touch or fast mice. Prefer: Invisible 44×44px hit padding: Crisp icon visuals with generous reach. Target benchmark: WCAG / iOS guideline.",
+        "check": "Review tradeoffs: confirm \"Tiny 16px clickable hit box: Frequent mis-taps on touch or fast mice\" is avoided in favor of \"Invisible 44×44px hit padding: Crisp icon visuals with generous reach\".",
+        "metric": "WCAG / iOS guideline",
+        "contrast": {
+          "avoid": "Tiny 16px clickable hit box: Frequent mis-taps on touch or fast mice",
+          "prefer": "Invisible 44×44px hit padding: Crisp icon visuals with generous reach"
+        }
+      }
+    },
+    {
+      "id": 204,
+      "slug": "300ms-delay-spinner",
+      "en": "300ms delay spinner",
+      "zh": "防闪烁延迟加载",
+      "domain": "ui-ux",
+      "kind": "mechanism",
+      "summary": "请求在 300ms 内即可返回时根本不显示 Loading 图标，避免屏幕一闪而过的廉价闪烁感。",
+      "promptExample": "给加载指示器加上 300ms delay spinner 策略：接口 300ms 内返回直接展示结果，超过 300ms 才平滑淡入骨架屏。",
+      "mentions": 1,
+      "authors": [
+        "@ZhengHaoQVQ"
+      ],
+      "sourceUrl": "https://x.com/ZhengHaoQVQ/status/2130700047662841940",
+      "tags": [
+        "延迟加载",
+        "防闪烁",
+        "300ms"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "delay-spinner",
+        "beforeTitle": "180ms 快请求也闪一下转圈",
+        "afterTitle": "超过 300ms 才淡入加载态",
+        "beforeDetail": "短暂闪烁制造廉价卡顿错觉",
+        "afterDetail": "快速响应直出结果清爽利落",
+        "metric": "消除加载闪屏"
+      },
+      "agentSpec": {
+        "triggers": [
+          "延迟加载",
+          "防闪烁",
+          "300ms",
+          "180ms 快请求也闪一下转圈: 短暂闪烁制造廉价卡顿错觉",
+          "防闪烁延迟加载"
+        ],
+        "directive": "给加载指示器加上 300ms delay spinner 策略：接口 300ms 内返回直接展示结果，超过 300ms 才平滑淡入骨架屏。 避免：180ms 快请求也闪一下转圈: 短暂闪烁制造廉价卡顿错觉；改为：超过 300ms 才淡入加载态: 快速响应直出结果清爽利落。 参考基准：消除加载闪屏。",
+        "check": "验证关键参数或窗口已对齐「消除加载闪屏」，并在边界输入下实测 300ms delay spinner 生效。",
+        "metric": "消除加载闪屏",
+        "contrast": {
+          "avoid": "180ms 快请求也闪一下转圈: 短暂闪烁制造廉价卡顿错觉",
+          "prefer": "超过 300ms 才淡入加载态: 快速响应直出结果清爽利落"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Delay spinner",
+          "No flicker",
+          "300ms",
+          "Flashes spinner on 180ms fetch: Brief flicker feels slow and unpolished",
+          "300ms delay spinner"
+        ],
+        "directive": "Add a 300ms delay spinner rule: render results immediately for fast calls and fade in skeletons only after 300ms. Avoid: Flashes spinner on 180ms fetch: Brief flicker feels slow and unpolished. Prefer: Shows loader only after 300ms: Fast responses land cleanly in place. Target benchmark: Eliminates flash.",
+        "check": "Verify key thresholds match \"Eliminates flash\" and confirm 300ms delay spinner activates under boundary inputs.",
+        "metric": "Eliminates flash",
+        "contrast": {
+          "avoid": "Flashes spinner on 180ms fetch: Brief flicker feels slow and unpolished",
+          "prefer": "Shows loader only after 300ms: Fast responses land cleanly in place"
+        }
+      }
+    },
+    {
+      "id": 205,
+      "slug": "reward-early-punish-late",
+      "en": "Reward early, punish late",
+      "zh": "早奖励晚惩罚（表单校验）",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "用户首次输入时不要刚打第一个字就爆红报错（失焦后再提示），但一旦用户开始修正错误，改对瞬间立刻变绿肯定。",
+      "promptExample": "表单校验遵循 reward early, punish late：首次填写失焦后才提示错误，修改过程中一旦格式合法立刻消除红框变绿。",
+      "mentions": 1,
+      "authors": [
+        "@ZhengHaoQVQ"
+      ],
+      "sourceUrl": "https://x.com/ZhengHaoQVQ/status/2130700047662841940",
+      "tags": [
+        "表单校验",
+        "即时肯定",
+        "容错体验"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "reward-early",
+        "beforeTitle": "刚打首字母就立刻爆红报错",
+        "afterTitle": "失焦再报错、改对瞬间变绿",
+        "beforeDetail": "打断输入心流让人烦躁紧张",
+        "afterDetail": "宽容引导并及时给出正向反馈",
+        "metric": "降低填写焦虑"
+      },
+      "agentSpec": {
+        "triggers": [
+          "表单校验",
+          "即时肯定",
+          "容错体验",
+          "刚打首字母就立刻爆红报错: 打断输入心流让人烦躁紧张",
+          "早奖励晚惩罚（表单校验）"
+        ],
+        "directive": "表单校验遵循 reward early, punish late：首次填写失焦后才提示错误，修改过程中一旦格式合法立刻消除红框变绿。 避免：刚打首字母就立刻爆红报错: 打断输入心流让人烦躁紧张；改为：失焦再报错、改对瞬间变绿: 宽容引导并及时给出正向反馈。 参考基准：降低填写焦虑。",
+        "check": "自检设计取舍：避免「刚打首字母就立刻爆红报错: 打断输入心流让人烦躁紧张」，优先达成「失焦再报错、改对瞬间变绿: 宽容引导并及时给出正向反馈」。",
+        "metric": "降低填写焦虑",
+        "contrast": {
+          "avoid": "刚打首字母就立刻爆红报错: 打断输入心流让人烦躁紧张",
+          "prefer": "失焦再报错、改对瞬间变绿: 宽容引导并及时给出正向反馈"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Form validation",
+          "Live praise",
+          "UX tone",
+          "Turns red on the first keystroke: Scolds users mid-typing and breaks focus",
+          "Reward early, punish late"
+        ],
+        "directive": "Implement reward early, punish late validation: validate on blur first, then clear errors live as soon as input turns valid. Avoid: Turns red on the first keystroke: Scolds users mid-typing and breaks focus. Prefer: Checks on blur, clears instantly: Forgiving guidance with immediate win. Target benchmark: Lower form anxiety.",
+        "check": "Review tradeoffs: confirm \"Turns red on the first keystroke: Scolds users mid-typing and breaks focus\" is avoided in favor of \"Checks on blur, clears instantly: Forgiving guidance with immediate win\".",
+        "metric": "Lower form anxiety",
+        "contrast": {
+          "avoid": "Turns red on the first keystroke: Scolds users mid-typing and breaks focus",
+          "prefer": "Checks on blur, clears instantly: Forgiving guidance with immediate win"
+        }
+      }
+    },
+    {
+      "id": 206,
+      "slug": "poka-yoke",
+      "en": "Poka-yoke",
+      "zh": "防呆设计 / 错漏预防",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "源自精益制造，通过界面约束（如日期选择器禁选过去日期、格式化掩码）让用户从物理上就无法犯低级错误。",
+      "promptExample": "给转账和配置表单引入 poka-yoke 防呆机制：自动禁用非法组合选项、限制数值范围并自动格式化输入。",
+      "mentions": 1,
+      "authors": [
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+      "tags": [
+        "防呆设计",
+        "约束预防",
+        "表单安全"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "poka-yoke",
+        "beforeTitle": "允许填过去日期再弹窗报错",
+        "afterTitle": "结构上禁用非法选项与输入",
+        "beforeDetail": "靠事后报错补救低级失误",
+        "afterDetail": "让错误路径根本无法被选中",
+        "metric": "源头消灭低级错"
+      },
+      "agentSpec": {
+        "triggers": [
+          "防呆设计",
+          "约束预防",
+          "表单安全",
+          "允许填过去日期再弹窗报错: 靠事后报错补救低级失误",
+          "防呆设计 / 错漏预防"
+        ],
+        "directive": "给转账和配置表单引入 poka-yoke 防呆机制：自动禁用非法组合选项、限制数值范围并自动格式化输入。 避免：允许填过去日期再弹窗报错: 靠事后报错补救低级失误；改为：结构上禁用非法选项与输入: 让错误路径根本无法被选中。 参考基准：源头消灭低级错。",
+        "check": "对照 diff 确认已消除「允许填过去日期再弹窗报错: 靠事后报错补救低级失误」，并落地「结构上禁用非法选项与输入: 让错误路径根本无法被选中」。",
+        "metric": "源头消灭低级错",
+        "contrast": {
+          "avoid": "允许填过去日期再弹窗报错: 靠事后报错补救低级失误",
+          "prefer": "结构上禁用非法选项与输入: 让错误路径根本无法被选中"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Poka-yoke",
+          "Error prevention",
+          "Constraints",
+          "Allows past date then throws error: Relies on reactive error messages"
+        ],
+        "directive": "Apply poka-yoke constraints to transfer forms: disable illegal option pairs, cap ranges, and auto-format numeric inputs. Avoid: Allows past date then throws error: Relies on reactive error messages. Prefer: Disables invalid choices upfront: Wrong path cannot be selected at all. Target benchmark: Stops mistakes early.",
+        "check": "Check the diff removes \"Allows past date then throws error: Relies on reactive error messages\" and implements \"Disables invalid choices upfront: Wrong path cannot be selected at all\".",
+        "metric": "Stops mistakes early",
+        "contrast": {
+          "avoid": "Allows past date then throws error: Relies on reactive error messages",
+          "prefer": "Disables invalid choices upfront: Wrong path cannot be selected at all"
+        }
+      }
+    },
+    {
+      "id": 207,
+      "slug": "doherty-threshold",
+      "en": "Doherty threshold",
+      "zh": "多尔蒂阈值（400ms 响应线）",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "系统响应时间控制在 400ms 以内时，用户注意力不会被打断且能进入流畅心流；超过此阈值必须给明确进度反馈。",
+      "promptExample": "以 Doherty threshold（400ms）为体验红线优化核心交互，超 400ms 的操作必须配合乐观更新或进度预览。",
+      "mentions": 3,
+      "authors": [
+        "@chris_bgp",
+        "@chenchengpro",
+        "@quotesdaily100"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "多尔蒂阈值",
+        "400ms",
+        "心流响应"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "doherty-threshold",
+        "beforeTitle": "操作等待 1.4s 毫无反馈",
+        "afterTitle": "400ms 内响应或立刻预演进度",
+        "beforeDetail": "注意力被打断脱离工作心流",
+        "afterDetail": "人机节奏紧密联动效率倍增",
+        "metric": "< 400ms 心流红线"
+      },
+      "agentSpec": {
+        "triggers": [
+          "多尔蒂阈值",
+          "400ms",
+          "心流响应",
+          "操作等待 1.4s 毫无反馈: 注意力被打断脱离工作心流",
+          "多尔蒂阈值（400ms 响应线）"
+        ],
+        "directive": "以 Doherty threshold（400ms）为体验红线优化核心交互，超 400ms 的操作必须配合乐观更新或进度预览。 避免：操作等待 1.4s 毫无反馈: 注意力被打断脱离工作心流；改为：400ms 内响应或立刻预演进度: 人机节奏紧密联动效率倍增。 参考基准：< 400ms 心流红线。",
+        "check": "自检设计取舍：避免「操作等待 1.4s 毫无反馈: 注意力被打断脱离工作心流」，优先达成「400ms 内响应或立刻预演进度: 人机节奏紧密联动效率倍增」。",
+        "metric": "< 400ms 心流红线",
+        "contrast": {
+          "avoid": "操作等待 1.4s 毫无反馈: 注意力被打断脱离工作心流",
+          "prefer": "400ms 内响应或立刻预演进度: 人机节奏紧密联动效率倍增"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Doherty 400ms",
+          "Flow state",
+          "Latency",
+          "1.4s wait with zero feedback: Breaks attention and flow momentum",
+          "Doherty threshold"
+        ],
+        "directive": "Treat the 400ms Doherty threshold as the UX budget, adding optimistic updates or live progress for anything slower. Avoid: 1.4s wait with zero feedback: Breaks attention and flow momentum. Prefer: <400ms reply or instant progress: Tight feedback keeps users in rhythm. Target benchmark: < 400ms flow line.",
+        "check": "Review tradeoffs: confirm \"1.4s wait with zero feedback: Breaks attention and flow momentum\" is avoided in favor of \"<400ms reply or instant progress: Tight feedback keeps users in rhythm\".",
+        "metric": "< 400ms flow line",
+        "contrast": {
+          "avoid": "1.4s wait with zero feedback: Breaks attention and flow momentum",
+          "prefer": "<400ms reply or instant progress: Tight feedback keeps users in rhythm"
+        }
+      }
+    },
+    {
+      "id": 208,
+      "slug": "jakobs-law",
+      "en": "Jakob's law",
+      "zh": "雅各布定律",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "用户绝大部分时间花在其他成熟产品上，因此他们期待你的导航、快捷键与图标行为符合行业惯例而非标新立异。",
+      "promptExample": "遵循 Jakob's law 设计导航与快捷键：搜索用 Cmd+K、关闭用 Esc、Logo 点击回首页，不发明反直觉手势。",
+      "mentions": 2,
+      "authors": [
+        "@chris_bgp",
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "雅各布定律",
+        "行业惯例",
+        "低学习成本"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "jakobs-law",
+        "beforeTitle": "自创反直觉快捷键与导航",
+        "afterTitle": "复用 ⌘K / Esc / 回首页惯例",
+        "beforeDetail": "新用户每一步都要重新记忆",
+        "afterDetail": "无缝迁移既有肌肉记忆零上手阻力",
+        "metric": "顺应心智模型"
+      },
+      "agentSpec": {
+        "triggers": [
+          "雅各布定律",
+          "行业惯例",
+          "低学习成本",
+          "自创反直觉快捷键与导航: 新用户每一步都要重新记忆",
+          "Jakob's law"
+        ],
+        "directive": "遵循 Jakob's law 设计导航与快捷键：搜索用 Cmd+K、关闭用 Esc、Logo 点击回首页，不发明反直觉手势。 避免：自创反直觉快捷键与导航: 新用户每一步都要重新记忆；改为：复用 ⌘K / Esc / 回首页惯例: 无缝迁移既有肌肉记忆零上手阻力。 参考基准：顺应心智模型。",
+        "check": "自检设计取舍：避免「自创反直觉快捷键与导航: 新用户每一步都要重新记忆」，优先达成「复用 ⌘K / Esc / 回首页惯例: 无缝迁移既有肌肉记忆零上手阻力」。",
+        "metric": "顺应心智模型",
+        "contrast": {
+          "avoid": "自创反直觉快捷键与导航: 新用户每一步都要重新记忆",
+          "prefer": "复用 ⌘K / Esc / 回首页惯例: 无缝迁移既有肌肉记忆零上手阻力"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Jakob's law",
+          "Conventions",
+          "Learnability",
+          "Invents odd custom shortcuts: Forces users to relearn basic habits"
+        ],
+        "directive": "Follow Jakob's law for shortcuts: use Cmd+K for search, Esc to close, and logo click to return home. Avoid: Invents odd custom shortcuts: Forces users to relearn basic habits. Prefer: Honors Cmd+K / Esc / Home: Transfers muscle memory effortlessly. Target benchmark: Fits mental models.",
+        "check": "Review tradeoffs: confirm \"Invents odd custom shortcuts: Forces users to relearn basic habits\" is avoided in favor of \"Honors Cmd+K / Esc / Home: Transfers muscle memory effortlessly\".",
+        "metric": "Fits mental models",
+        "contrast": {
+          "avoid": "Invents odd custom shortcuts: Forces users to relearn basic habits",
+          "prefer": "Honors Cmd+K / Esc / Home: Transfers muscle memory effortlessly"
+        }
+      }
+    },
+    {
+      "id": 209,
+      "slug": "millers-law",
+      "en": "Miller's law",
+      "zh": "米勒定律（7±2 组块）",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "人类工作记忆一次只能轻松容纳约 5-9 个信息组块；长列表、长表单和复杂菜单必须分组块（Chunking）呈现。",
+      "promptExample": "按 Miller's law 重组这个 20 项配置面板：拆分为 4 个清晰语义分组，每组不超过 5 个选项。",
+      "mentions": 2,
+      "authors": [
+        "@chris_bgp",
+        "@quotesdaily100"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "米勒定律",
+        "组块化",
+        "工作记忆"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "millers-law",
+        "beforeTitle": "20 项配置平铺成一长列",
+        "afterTitle": "拆成 4 个清晰语义分组",
+        "beforeDetail": "扫描费劲容易漏看关键选项",
+        "afterDetail": "每组 3–5 项瞬间建立全局认知",
+        "metric": "5–9 信息组块"
+      },
+      "agentSpec": {
+        "triggers": [
+          "米勒定律",
+          "组块化",
+          "工作记忆",
+          "20 项配置平铺成一长列: 扫描费劲容易漏看关键选项",
+          "米勒定律（7±2 组块）"
+        ],
+        "directive": "按 Miller's law 重组这个 20 项配置面板：拆分为 4 个清晰语义分组，每组不超过 5 个选项。 避免：20 项配置平铺成一长列: 扫描费劲容易漏看关键选项；改为：拆成 4 个清晰语义分组: 每组 3–5 项瞬间建立全局认知。 参考基准：5–9 信息组块。",
+        "check": "自检设计取舍：避免「20 项配置平铺成一长列: 扫描费劲容易漏看关键选项」，优先达成「拆成 4 个清晰语义分组: 每组 3–5 项瞬间建立全局认知」。",
+        "metric": "5–9 信息组块",
+        "contrast": {
+          "avoid": "20 项配置平铺成一长列: 扫描费劲容易漏看关键选项",
+          "prefer": "拆成 4 个清晰语义分组: 每组 3–5 项瞬间建立全局认知"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Miller's law",
+          "Chunking",
+          "Memory",
+          "Flat wall of 20 settings: Slow scanning and missed controls"
+        ],
+        "directive": "Refactor this flat 20-option panel using Miller's law into 4 labeled sections of no more than 5 controls each. Avoid: Flat wall of 20 settings: Slow scanning and missed controls. Prefer: 4 clear semantic groups: 3-5 items per group scan instantly. Target benchmark: 5-9 item chunks.",
+        "check": "Review tradeoffs: confirm \"Flat wall of 20 settings: Slow scanning and missed controls\" is avoided in favor of \"4 clear semantic groups: 3-5 items per group scan instantly\".",
+        "metric": "5-9 item chunks",
+        "contrast": {
+          "avoid": "Flat wall of 20 settings: Slow scanning and missed controls",
+          "prefer": "4 clear semantic groups: 3-5 items per group scan instantly"
+        }
+      }
+    },
+    {
+      "id": 210,
+      "slug": "teslers-law",
+      "en": "Tesler's law",
+      "zh": "泰斯勒定律 / 复杂度守恒",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "任何系统都存在无法消除的固有复杂度，要么由工程师在底层替用户消化，要么转嫁给用户手动操作。",
+      "promptExample": "用 Tesler's law 审视导入流程：把编码识别、字段映射和容错清洗留在后端自动完成，而不是让用户手填 8 个参数。",
+      "mentions": 1,
+      "authors": [
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "泰斯勒定律",
+        "复杂度守恒",
+        "默认自动化"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "teslers-law",
+        "beforeTitle": "要用户手填 8 个底层技术参数",
+        "afterTitle": "后端自动识别编码与字段映射",
+        "beforeDetail": "把系统复杂度转嫁给最终用户",
+        "afterDetail": "由工程团队一次性消化固有复杂",
+        "metric": "复杂度下沉后端"
+      },
+      "agentSpec": {
+        "triggers": [
+          "泰斯勒定律",
+          "复杂度守恒",
+          "默认自动化",
+          "要用户手填 8 个底层技术参数: 把系统复杂度转嫁给最终用户",
+          "泰斯勒定律 / 复杂度守恒"
+        ],
+        "directive": "用 Tesler's law 审视导入流程：把编码识别、字段映射和容错清洗留在后端自动完成，而不是让用户手填 8 个参数。 避免：要用户手填 8 个底层技术参数: 把系统复杂度转嫁给最终用户；改为：后端自动识别编码与字段映射: 由工程团队一次性消化固有复杂。 参考基准：复杂度下沉后端。",
+        "check": "自检设计取舍：避免「要用户手填 8 个底层技术参数: 把系统复杂度转嫁给最终用户」，优先达成「后端自动识别编码与字段映射: 由工程团队一次性消化固有复杂」。",
+        "metric": "复杂度下沉后端",
+        "contrast": {
+          "avoid": "要用户手填 8 个底层技术参数: 把系统复杂度转嫁给最终用户",
+          "prefer": "后端自动识别编码与字段映射: 由工程团队一次性消化固有复杂"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Tesler's law",
+          "Complexity",
+          "Automation",
+          "Exposes 8 technical import fields: Dumps engineering burden onto users"
+        ],
+        "directive": "Apply Tesler's law to CSV import: auto-detect encoding and field mappings on the backend instead of exposing 8 flags. Avoid: Exposes 8 technical import fields: Dumps engineering burden onto users. Prefer: Auto-detects schema and encoding: Absorbs complexity inside the engine. Target benchmark: Complexity moved down.",
+        "check": "Review tradeoffs: confirm \"Exposes 8 technical import fields: Dumps engineering burden onto users\" is avoided in favor of \"Auto-detects schema and encoding: Absorbs complexity inside the engine\".",
+        "metric": "Complexity moved down",
+        "contrast": {
+          "avoid": "Exposes 8 technical import fields: Dumps engineering burden onto users",
+          "prefer": "Auto-detects schema and encoding: Absorbs complexity inside the engine"
+        }
+      }
+    },
+    {
+      "id": 211,
+      "slug": "von-restorff-effect",
+      "en": "Von Restorff effect",
+      "zh": "冯·雷斯托夫效应 / 孤立效应",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "在一组相似元素中，视觉上唯一与众不同的那一项最容易被注意和记住，常用于定价页推荐套餐与主按钮。",
+      "promptExample": "在三档定价卡片中应用 Von Restorff effect：仅给推荐 Pro 档加高亮边框与醒目主按钮，其余两档保持素雅。",
+      "mentions": 2,
+      "authors": [
+        "@chris_bgp",
+        "@quotesdaily100"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "孤立效应",
+        "视觉焦点",
+        "定价推荐"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "von-restorff",
+        "beforeTitle": "三档套餐样式权重完全相同",
+        "afterTitle": "仅主推 Pro 档加高亮锚点",
+        "beforeDetail": "决策平均分配容易犹豫拖延",
+        "afterDetail": "唯一异类自然吸引第一眼注视",
+        "metric": "突出主推行动项"
+      },
+      "agentSpec": {
+        "triggers": [
+          "孤立效应",
+          "视觉焦点",
+          "定价推荐",
+          "三档套餐样式权重完全相同: 决策平均分配容易犹豫拖延",
+          "冯·雷斯托夫效应 / 孤立效应"
+        ],
+        "directive": "在三档定价卡片中应用 Von Restorff effect：仅给推荐 Pro 档加高亮边框与醒目主按钮，其余两档保持素雅。 避免：三档套餐样式权重完全相同: 决策平均分配容易犹豫拖延；改为：仅主推 Pro 档加高亮锚点: 唯一异类自然吸引第一眼注视。 参考基准：突出主推行动项。",
+        "check": "自检设计取舍：避免「三档套餐样式权重完全相同: 决策平均分配容易犹豫拖延」，优先达成「仅主推 Pro 档加高亮锚点: 唯一异类自然吸引第一眼注视」。",
+        "metric": "突出主推行动项",
+        "contrast": {
+          "avoid": "三档套餐样式权重完全相同: 决策平均分配容易犹豫拖延",
+          "prefer": "仅主推 Pro 档加高亮锚点: 唯一异类自然吸引第一眼注视"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Isolation effect",
+          "Focus",
+          "Pricing CTA",
+          "Three identical pricing cards: Equal weight causes hesitation",
+          "Von Restorff effect"
+        ],
+        "directive": "Use the Von Restorff effect on pricing cards: highlight only the recommended Pro tier with a bold border and primary CTA. Avoid: Three identical pricing cards: Equal weight causes hesitation. Prefer: One highlighted Pro anchor: Distinct element draws instant gaze. Target benchmark: Guides key choice.",
+        "check": "Review tradeoffs: confirm \"Three identical pricing cards: Equal weight causes hesitation\" is avoided in favor of \"One highlighted Pro anchor: Distinct element draws instant gaze\".",
+        "metric": "Guides key choice",
+        "contrast": {
+          "avoid": "Three identical pricing cards: Equal weight causes hesitation",
+          "prefer": "One highlighted Pro anchor: Distinct element draws instant gaze"
+        }
+      }
+    },
+    {
+      "id": 212,
+      "slug": "aesthetic-usability-effect",
+      "en": "Aesthetic-usability effect",
+      "zh": "美即好用效应",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "用户会本能地认为视觉精致美观的界面更好用、更可靠，并对微小瑕疵表现出更高的容忍度。",
+      "promptExample": "重视 aesthetic-usability effect：统一间距、对比度与圆角细节，让工具页第一时间建立专业信任感。",
+      "mentions": 2,
+      "authors": [
+        "@chris_bgp",
+        "@quotesdaily100"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "美即好用",
+        "视觉信任",
+        "细节工艺"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "aesthetic-usability",
+        "beforeTitle": "对齐松散与对比度混乱",
+        "afterTitle": "间距、圆角与字阶高度克制",
+        "beforeDetail": "用户本能怀疑软件可靠性",
+        "afterDetail": "精致秩序先建立专业信任感",
+        "metric": "视觉提升宽容度"
+      },
+      "agentSpec": {
+        "triggers": [
+          "美即好用",
+          "视觉信任",
+          "细节工艺",
+          "对齐松散与对比度混乱: 用户本能怀疑软件可靠性",
+          "美即好用效应"
+        ],
+        "directive": "重视 aesthetic-usability effect：统一间距、对比度与圆角细节，让工具页第一时间建立专业信任感。 避免：对齐松散与对比度混乱: 用户本能怀疑软件可靠性；改为：间距、圆角与字阶高度克制: 精致秩序先建立专业信任感。 参考基准：视觉提升宽容度。",
+        "check": "自检设计取舍：避免「对齐松散与对比度混乱: 用户本能怀疑软件可靠性」，优先达成「间距、圆角与字阶高度克制: 精致秩序先建立专业信任感」。",
+        "metric": "视觉提升宽容度",
+        "contrast": {
+          "avoid": "对齐松散与对比度混乱: 用户本能怀疑软件可靠性",
+          "prefer": "间距、圆角与字阶高度克制: 精致秩序先建立专业信任感"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Aesthetics",
+          "Trust",
+          "Craft",
+          "Sloppy alignment and weak contrast: Users subconsciously doubt reliability",
+          "Aesthetic-usability effect"
+        ],
+        "directive": "Honor the aesthetic-usability effect with tight spacing, strong contrast, and aligned radii to earn immediate user trust. Avoid: Sloppy alignment and weak contrast: Users subconsciously doubt reliability. Prefer: Crisp spacing, radii, and scale: Orderly craft builds instant trust. Target benchmark: Polish aids usability.",
+        "check": "Review tradeoffs: confirm \"Sloppy alignment and weak contrast: Users subconsciously doubt reliability\" is avoided in favor of \"Crisp spacing, radii, and scale: Orderly craft builds instant trust\".",
+        "metric": "Polish aids usability",
+        "contrast": {
+          "avoid": "Sloppy alignment and weak contrast: Users subconsciously doubt reliability",
+          "prefer": "Crisp spacing, radii, and scale: Orderly craft builds instant trust"
+        }
+      }
+    },
+    {
+      "id": 213,
+      "slug": "zeigarnik-effect",
+      "en": "Zeigarnik effect",
+      "zh": "蔡格尼克效应（未完成情结）",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "人们对「进行到一半尚未完成」的任务记忆更深、更有驱动力去补完，非常适合用进度条和引导清单提升激活率。",
+      "promptExample": "在新手引导中加入基于 Zeigarnik effect 的完成度进度条，默认预填已完成第 1 步（25%），激励用户补完剩余步骤。",
+      "mentions": 2,
+      "authors": [
+        "@chris_bgp",
+        "@quotesdaily100"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "蔡格尼克效应",
+        "未完成驱动",
+        "进度条"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "zeigarnik-effect",
+        "beforeTitle": "空白 0% 引导清单无起点",
+        "afterTitle": "预完成第 1 步显示 25% 进度",
+        "beforeDetail": "缺乏启动势能容易直接放弃",
+        "afterDetail": "未完成状态持续吸引用户补完",
+        "metric": "提升引导激活率"
+      },
+      "agentSpec": {
+        "triggers": [
+          "蔡格尼克效应",
+          "未完成驱动",
+          "进度条",
+          "空白 0% 引导清单无起点: 缺乏启动势能容易直接放弃",
+          "蔡格尼克效应（未完成情结）"
+        ],
+        "directive": "在新手引导中加入基于 Zeigarnik effect 的完成度进度条，默认预填已完成第 1 步（25%），激励用户补完剩余步骤。 避免：空白 0% 引导清单无起点: 缺乏启动势能容易直接放弃；改为：预完成第 1 步显示 25% 进度: 未完成状态持续吸引用户补完。 参考基准：提升引导激活率。",
+        "check": "自检设计取舍：避免「空白 0% 引导清单无起点: 缺乏启动势能容易直接放弃」，优先达成「预完成第 1 步显示 25% 进度: 未完成状态持续吸引用户补完」。",
+        "metric": "提升引导激活率",
+        "contrast": {
+          "avoid": "空白 0% 引导清单无起点: 缺乏启动势能容易直接放弃",
+          "prefer": "预完成第 1 步显示 25% 进度: 未完成状态持续吸引用户补完"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Zeigarnik",
+          "Open tasks",
+          "Progress bar",
+          "Empty 0% setup checklist: No starting momentum to continue",
+          "Zeigarnik effect"
+        ],
+        "directive": "Add a Zeigarnik onboarding bar pre-credited with step 1 (25%) done to motivate users to finish the checklist. Avoid: Empty 0% setup checklist: No starting momentum to continue. Prefer: Starts pre-filled at 25%: Incomplete loop pulls to finish. Target benchmark: Boosts activation.",
+        "check": "Review tradeoffs: confirm \"Empty 0% setup checklist: No starting momentum to continue\" is avoided in favor of \"Starts pre-filled at 25%: Incomplete loop pulls to finish\".",
+        "metric": "Boosts activation",
+        "contrast": {
+          "avoid": "Empty 0% setup checklist: No starting momentum to continue",
+          "prefer": "Starts pre-filled at 25%: Incomplete loop pulls to finish"
+        }
+      }
+    },
+    {
+      "id": 214,
+      "slug": "serial-position-effect",
+      "en": "Serial position effect",
+      "zh": "序列位置效应（首因/近因）",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "用户最容易记住列表最开头和最末尾的项目，中间项最易被忽略；导航栏与功能卖点应把核心项放两端。",
+      "promptExample": "按 serial position effect 排布底部 Tab 栏和卖点列表：最核心的入口放第一位，次核心或行动项放最后一位。",
+      "mentions": 1,
+      "authors": [
+        "@quotesdaily100"
+      ],
+      "sourceUrl": "https://x.com/quotesdaily100/status/2053231122017132597",
+      "tags": [
+        "序列位置",
+        "首因近因",
+        "导航排序"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "serial-position",
+        "beforeTitle": "核心入口埋在列表正中间",
+        "afterTitle": "关键功能与 CTA 稳居首尾两端",
+        "beforeDetail": "中间项记忆率低最易被跳过",
+        "afterDetail": "借首因与近因效应强化召回",
+        "metric": "两端记忆最强"
+      },
+      "agentSpec": {
+        "triggers": [
+          "序列位置",
+          "首因近因",
+          "导航排序",
+          "核心入口埋在列表正中间: 中间项记忆率低最易被跳过",
+          "序列位置效应（首因/近因）"
+        ],
+        "directive": "按 serial position effect 排布底部 Tab 栏和卖点列表：最核心的入口放第一位，次核心或行动项放最后一位。 避免：核心入口埋在列表正中间: 中间项记忆率低最易被跳过；改为：关键功能与 CTA 稳居首尾两端: 借首因与近因效应强化召回。 参考基准：两端记忆最强。",
+        "check": "自检设计取舍：避免「核心入口埋在列表正中间: 中间项记忆率低最易被跳过」，优先达成「关键功能与 CTA 稳居首尾两端: 借首因与近因效应强化召回」。",
+        "metric": "两端记忆最强",
+        "contrast": {
+          "avoid": "核心入口埋在列表正中间: 中间项记忆率低最易被跳过",
+          "prefer": "关键功能与 CTA 稳居首尾两端: 借首因与近因效应强化召回"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Serial position",
+          "Primacy",
+          "Nav order",
+          "Hides core link in the middle: Middle entries see weakest recall",
+          "Serial position effect"
+        ],
+        "directive": "Order the bottom tab bar via the serial position effect: anchor the core destination first and primary action last. Avoid: Hides core link in the middle: Middle entries see weakest recall. Prefer: Anchors key actions at both ends: Primacy and recency boost clicks. Target benchmark: Strongest at edges.",
+        "check": "Review tradeoffs: confirm \"Hides core link in the middle: Middle entries see weakest recall\" is avoided in favor of \"Anchors key actions at both ends: Primacy and recency boost clicks\".",
+        "metric": "Strongest at edges",
+        "contrast": {
+          "avoid": "Hides core link in the middle: Middle entries see weakest recall",
+          "prefer": "Anchors key actions at both ends: Primacy and recency boost clicks"
+        }
+      }
+    },
+    {
+      "id": 215,
+      "slug": "peak-end-rule",
+      "en": "Peak-end rule",
+      "zh": "峰终定律",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "用户对一段体验的整体记忆，主要由「情绪最高峰的瞬间」和「结束那一刻」决定，而非全程平均值。",
+      "promptExample": "按 peak-end rule 打磨交付收尾体验：任务完成瞬间给出精致的微庆祝动效与清晰下一步建议，而不是冷冰冰消失。",
+      "mentions": 3,
+      "authors": [
+        "@chris_bgp",
+        "@chenchengpro",
+        "@jnlng18198"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "峰终定律",
+        "完成反馈",
+        "记忆塑造"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "peak-end-rule",
+        "beforeTitle": "任务结束冷冰冰直接消失",
+        "afterTitle": "收尾给出高光反馈与下一步",
+        "beforeDetail": "平淡或糟糕收尾拉低全盘评价",
+        "afterDetail": "用峰值与终点锚定愉悦回忆",
+        "metric": "雕琢高光与收尾"
+      },
+      "agentSpec": {
+        "triggers": [
+          "峰终定律",
+          "完成反馈",
+          "记忆塑造",
+          "任务结束冷冰冰直接消失: 平淡或糟糕收尾拉低全盘评价",
+          "Peak-end rule"
+        ],
+        "directive": "按 peak-end rule 打磨交付收尾体验：任务完成瞬间给出精致的微庆祝动效与清晰下一步建议，而不是冷冰冰消失。 避免：任务结束冷冰冰直接消失: 平淡或糟糕收尾拉低全盘评价；改为：收尾给出高光反馈与下一步: 用峰值与终点锚定愉悦回忆。 参考基准：雕琢高光与收尾。",
+        "check": "自检设计取舍：避免「任务结束冷冰冰直接消失: 平淡或糟糕收尾拉低全盘评价」，优先达成「收尾给出高光反馈与下一步: 用峰值与终点锚定愉悦回忆」。",
+        "metric": "雕琢高光与收尾",
+        "contrast": {
+          "avoid": "任务结束冷冰冰直接消失: 平淡或糟糕收尾拉低全盘评价",
+          "prefer": "收尾给出高光反馈与下一步: 用峰值与终点锚定愉悦回忆"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Peak-end rule",
+          "Completion",
+          "Memory",
+          "Task ends silently and vanishes: Flat finish sours overall impression"
+        ],
+        "directive": "Polish completion moments via the peak-end rule with subtle celebratory feedback and a helpful next action. Avoid: Task ends silently and vanishes: Flat finish sours overall impression. Prefer: Warm confirmation + next step: High peak and closing anchor delight. Target benchmark: Shape peak & finish.",
+        "check": "Review tradeoffs: confirm \"Task ends silently and vanishes: Flat finish sours overall impression\" is avoided in favor of \"Warm confirmation + next step: High peak and closing anchor delight\".",
+        "metric": "Shape peak & finish",
+        "contrast": {
+          "avoid": "Task ends silently and vanishes: Flat finish sours overall impression",
+          "prefer": "Warm confirmation + next step: High peak and closing anchor delight"
+        }
+      }
+    },
+    {
+      "id": 216,
+      "slug": "goal-gradient-effect",
+      "en": "Goal gradient effect",
+      "zh": "目标趋近效应",
+      "domain": "ui-ux",
+      "kind": "principle",
+      "summary": "离终点越近，人们完成任务的动力越强；可视化剩余步数与阶段里程碑可显著拉高流程完成率。",
+      "promptExample": "在多步向导顶部展示清晰的步骤进度条，利用 goal gradient effect 让用户感知「只差最后一步」。",
+      "mentions": 1,
+      "authors": [
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "目标趋近",
+        "完成率",
+        "里程碑"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "goal-gradient",
+        "beforeTitle": "不知道向导还剩几步结束",
+        "afterTitle": "直观展示进度与“只差一步”",
+        "beforeDetail": "中途缺乏期待易产生流失",
+        "afterDetail": "越临近终点用户推进越快",
+        "metric": "可视化剩余距离"
+      },
+      "agentSpec": {
+        "triggers": [
+          "目标趋近",
+          "完成率",
+          "里程碑",
+          "不知道向导还剩几步结束: 中途缺乏期待易产生流失",
+          "目标趋近效应"
+        ],
+        "directive": "在多步向导顶部展示清晰的步骤进度条，利用 goal gradient effect 让用户感知「只差最后一步」。 避免：不知道向导还剩几步结束: 中途缺乏期待易产生流失；改为：直观展示进度与“只差一步”: 越临近终点用户推进越快。 参考基准：可视化剩余距离。",
+        "check": "自检设计取舍：避免「不知道向导还剩几步结束: 中途缺乏期待易产生流失」，优先达成「直观展示进度与“只差一步”: 越临近终点用户推进越快」。",
+        "metric": "可视化剩余距离",
+        "contrast": {
+          "avoid": "不知道向导还剩几步结束: 中途缺乏期待易产生流失",
+          "prefer": "直观展示进度与“只差一步”: 越临近终点用户推进越快"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Goal gradient",
+          "Milestones",
+          "Completion",
+          "No hint how many steps remain: Mid-flow ambiguity triggers drop-off",
+          "Goal gradient effect"
+        ],
+        "directive": "Display a crisp stepper bar using the goal gradient effect so users clearly feel only one step remains. Avoid: No hint how many steps remain: Mid-flow ambiguity triggers drop-off. Prefer: Shows clear remaining distance: Effort speeds up near 100%. Target benchmark: Visible finish line.",
+        "check": "Review tradeoffs: confirm \"No hint how many steps remain: Mid-flow ambiguity triggers drop-off\" is avoided in favor of \"Shows clear remaining distance: Effort speeds up near 100%\".",
+        "metric": "Visible finish line",
+        "contrast": {
+          "avoid": "No hint how many steps remain: Mid-flow ambiguity triggers drop-off",
+          "prefer": "Shows clear remaining distance: Effort speeds up near 100%"
+        }
+      }
+    },
+    {
+      "id": 217,
+      "slug": "command-palette-cmd-k",
+      "en": "Command palette (Cmd+K)",
+      "zh": "全局命令面板",
+      "domain": "ui-ux",
+      "kind": "pattern",
+      "summary": "键盘党效率神器：一键呼出模糊搜索框，直达所有页面跳转、快捷操作与设置开关，极大压缩操作路径。",
+      "promptExample": "为应用加上键盘优先的 Cmd+K command palette，支持模糊搜索所有页面、最近文档和常用操作命令。",
+      "mentions": 2,
+      "authors": [
+        "@chris_bgp",
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "命令面板",
+        "⌘K",
+        "键盘效率"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "command-palette",
+        "beforeTitle": "点开 4 层嵌套菜单找功能",
+        "afterTitle": "⌘K 模糊搜索直达任意操作",
+        "beforeDetail": "高频切换依赖鼠标效率低下",
+        "afterDetail": "专家用户双手不离键盘秒切",
+        "metric": "压缩操作路径"
+      },
+      "agentSpec": {
+        "triggers": [
+          "命令面板",
+          "⌘K",
+          "键盘效率",
+          "点开 4 层嵌套菜单找功能: 高频切换依赖鼠标效率低下",
+          "全局命令面板"
+        ],
+        "directive": "为应用加上键盘优先的 Cmd+K command palette，支持模糊搜索所有页面、最近文档和常用操作命令。 避免：点开 4 层嵌套菜单找功能: 高频切换依赖鼠标效率低下；改为：⌘K 模糊搜索直达任意操作: 专家用户双手不离键盘秒切。 参考基准：压缩操作路径。",
+        "check": "对照 diff 确认已消除「点开 4 层嵌套菜单找功能: 高频切换依赖鼠标效率低下」，并落地「⌘K 模糊搜索直达任意操作: 专家用户双手不离键盘秒切」。",
+        "metric": "压缩操作路径",
+        "contrast": {
+          "avoid": "点开 4 层嵌套菜单找功能: 高频切换依赖鼠标效率低下",
+          "prefer": "⌘K 模糊搜索直达任意操作: 专家用户双手不离键盘秒切"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Command palette",
+          "Cmd+K",
+          "Keyboard UX",
+          "Click through 4 nested menus: Mouse-heavy trips slow frequent work",
+          "Command palette (Cmd+K)"
+        ],
+        "directive": "Add a Cmd+K command palette with fuzzy search across routes, recent docs, and quick actions. Avoid: Click through 4 nested menus: Mouse-heavy trips slow frequent work. Prefer: Cmd+K fuzzy jump in one stroke: Hands stay on home row for speed. Target benchmark: Cuts nav depth.",
+        "check": "Check the diff removes \"Click through 4 nested menus: Mouse-heavy trips slow frequent work\" and implements \"Cmd+K fuzzy jump in one stroke: Hands stay on home row for speed\".",
+        "metric": "Cuts nav depth",
+        "contrast": {
+          "avoid": "Click through 4 nested menus: Mouse-heavy trips slow frequent work",
+          "prefer": "Cmd+K fuzzy jump in one stroke: Hands stay on home row for speed"
+        }
+      }
+    },
+    {
+      "id": 218,
+      "slug": "hover-intent",
+      "en": "Hover intent",
+      "zh": "悬停意图判断",
+      "domain": "ui-ux",
+      "kind": "mechanism",
+      "summary": "鼠标快速划过元素时不立刻触发弹窗或菜单，仅当光标减速停顿超过极短阈值（如 120ms）才展开，防误触闪烁。",
+      "promptExample": "给顶部导航下拉菜单和信息预览卡片加上 hover intent 延迟判断，鼠标快速扫过时不要乱弹遮挡视线。",
+      "mentions": 1,
+      "authors": [
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "悬停意图",
+        "防误触",
+        "下拉菜单"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "hover-intent",
+        "beforeTitle": "鼠标刚扫过就乱弹浮层遮挡",
+        "afterTitle": "停顿超 120ms 确认意图才展开",
+        "beforeDetail": "斜向移鼠屏幕闪烁极易误点",
+        "afterDetail": "过滤偶然经过保持界面安静",
+        "metric": "消除菜单闪烁"
+      },
+      "agentSpec": {
+        "triggers": [
+          "悬停意图",
+          "防误触",
+          "下拉菜单",
+          "鼠标刚扫过就乱弹浮层遮挡: 斜向移鼠屏幕闪烁极易误点",
+          "悬停意图判断"
+        ],
+        "directive": "给顶部导航下拉菜单和信息预览卡片加上 hover intent 延迟判断，鼠标快速扫过时不要乱弹遮挡视线。 避免：鼠标刚扫过就乱弹浮层遮挡: 斜向移鼠屏幕闪烁极易误点；改为：停顿超 120ms 确认意图才展开: 过滤偶然经过保持界面安静。 参考基准：消除菜单闪烁。",
+        "check": "验证关键参数或窗口已对齐「消除菜单闪烁」，并在边界输入下实测 Hover intent 生效。",
+        "metric": "消除菜单闪烁",
+        "contrast": {
+          "avoid": "鼠标刚扫过就乱弹浮层遮挡: 斜向移鼠屏幕闪烁极易误点",
+          "prefer": "停顿超 120ms 确认意图才展开: 过滤偶然经过保持界面安静"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Hover intent",
+          "Anti-flicker",
+          "Menus",
+          "Opens overlay on brief graze: Diagonal pointer sweeps cause jitter"
+        ],
+        "directive": "Add hover intent delay to top-nav mega menus and preview cards so quick cursor sweeps do not pop overlays. Avoid: Opens overlay on brief graze: Diagonal pointer sweeps cause jitter. Prefer: Confirms 120ms pause before open: Filters accidental passes cleanly. Target benchmark: Zero menu flicker.",
+        "check": "Verify key thresholds match \"Zero menu flicker\" and confirm Hover intent activates under boundary inputs.",
+        "metric": "Zero menu flicker",
+        "contrast": {
+          "avoid": "Opens overlay on brief graze: Diagonal pointer sweeps cause jitter",
+          "prefer": "Confirms 120ms pause before open: Filters accidental passes cleanly"
+        }
+      }
+    },
+    {
+      "id": 219,
+      "slug": "direct-manipulation",
+      "en": "Direct manipulation",
+      "zh": "直接操纵",
+      "domain": "ui-ux",
+      "kind": "mechanism",
+      "summary": "让用户直接在画布或数据对象上拖拽、缩放、行内双击编辑并即时看到结果，而不是跳去独立表单填数字。",
+      "promptExample": "日程调整和看板排序采用 direct manipulation：支持直接拖拽改时长和跨列移动，省去打开编辑弹窗。",
+      "mentions": 1,
+      "authors": [
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "直接操纵",
+        "画布拖拽",
+        "所见即所得"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "direct-manipulation",
+        "beforeTitle": "打开弹窗手改开始与结束数字",
+        "afterTitle": "在时间轴上直接拖拽改时长",
+        "beforeDetail": "对象与控制面板割裂不直观",
+        "afterDetail": "指哪动哪实时预览空间结果",
+        "metric": "操作对象一体化"
+      },
+      "agentSpec": {
+        "triggers": [
+          "直接操纵",
+          "画布拖拽",
+          "所见即所得",
+          "打开弹窗手改开始与结束数字: 对象与控制面板割裂不直观",
+          "Direct manipulation"
+        ],
+        "directive": "日程调整和看板排序采用 direct manipulation：支持直接拖拽改时长和跨列移动，省去打开编辑弹窗。 避免：打开弹窗手改开始与结束数字: 对象与控制面板割裂不直观；改为：在时间轴上直接拖拽改时长: 指哪动哪实时预览空间结果。 参考基准：操作对象一体化。",
+        "check": "验证关键参数或窗口已对齐「操作对象一体化」，并在边界输入下实测 Direct manipulation 生效。",
+        "metric": "操作对象一体化",
+        "contrast": {
+          "avoid": "打开弹窗手改开始与结束数字: 对象与控制面板割裂不直观",
+          "prefer": "在时间轴上直接拖拽改时长: 指哪动哪实时预览空间结果"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Direct manip",
+          "Drag & drop",
+          "WYSIWYG",
+          "Opens modal to type start/end: Splits object from its controls",
+          "Direct manipulation"
+        ],
+        "directive": "Support direct manipulation on the timeline and kanban board via drag-to-resize and cross-column drops. Avoid: Opens modal to type start/end: Splits object from its controls. Prefer: Drags bar directly on canvas: Instant tactile spatial feedback. Target benchmark: Act on the object.",
+        "check": "Verify key thresholds match \"Act on the object\" and confirm Direct manipulation activates under boundary inputs.",
+        "metric": "Act on the object",
+        "contrast": {
+          "avoid": "Opens modal to type start/end: Splits object from its controls",
+          "prefer": "Drags bar directly on canvas: Instant tactile spatial feedback"
+        }
+      }
+    },
+    {
+      "id": 220,
+      "slug": "squint-test",
+      "en": "Squint test",
+      "zh": "眯眼测试",
+      "domain": "ui-ux",
+      "kind": "verification",
+      "summary": "设计师快速验收法：把页面模糊或眯起眼睛看，若仍能一眼分清主标题、主按钮和信息分组，则视觉层级过关。",
+      "promptExample": "按 squint test 标准审查当前落地页：降低次要元素对比度，确保页面模糊状态下核心 CTA 依然一眼跳出来。",
+      "mentions": 1,
+      "authors": [
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "眯眼测试",
+        "视觉层级",
+        "快速走查"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "squint-test",
+        "beforeTitle": "模糊后全页灰成一片分不清主次",
+        "afterTitle": "眯眼仍能一眼锁定标题与主按钮",
+        "beforeDetail": "元素权重平均缺乏视觉焦点",
+        "afterDetail": "层级对比清晰过关方可上线",
+        "metric": "3 秒视觉层级检验"
+      },
+      "agentSpec": {
+        "triggers": [
+          "眯眼测试",
+          "视觉层级",
+          "快速走查",
+          "模糊后全页灰成一片分不清主次: 元素权重平均缺乏视觉焦点",
+          "Squint test"
+        ],
+        "directive": "按 squint test 标准审查当前落地页：降低次要元素对比度，确保页面模糊状态下核心 CTA 依然一眼跳出来。 避免：模糊后全页灰成一片分不清主次: 元素权重平均缺乏视觉焦点；改为：眯眼仍能一眼锁定标题与主按钮: 层级对比清晰过关方可上线。 参考基准：3 秒视觉层级检验。",
+        "check": "构造反例验证检查会拦住「模糊后全页灰成一片分不清主次: 元素权重平均缺乏视觉焦点」，且正常路径满足「眯眼仍能一眼锁定标题与主按钮: 层级对比清晰过关方可上线」。",
+        "metric": "3 秒视觉层级检验",
+        "contrast": {
+          "avoid": "模糊后全页灰成一片分不清主次: 元素权重平均缺乏视觉焦点",
+          "prefer": "眯眼仍能一眼锁定标题与主按钮: 层级对比清晰过关方可上线"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Squint test",
+          "Hierarchy",
+          "Quick audit",
+          "Blurs into an even gray mush: Equal weight obscures key focus"
+        ],
+        "directive": "Audit the landing page with a squint test: lower secondary contrast so the primary CTA still pops while blurred. Avoid: Blurs into an even gray mush: Equal weight obscures key focus. Prefer: Title and CTA still pop clearly: Hierarchy passes at a glance. Target benchmark: 3s hierarchy check.",
+        "check": "Prove the check rejects \"Blurs into an even gray mush: Equal weight obscures key focus\" and passes on \"Title and CTA still pop clearly: Hierarchy passes at a glance\".",
+        "metric": "3s hierarchy check",
+        "contrast": {
+          "avoid": "Blurs into an even gray mush: Equal weight obscures key focus",
+          "prefer": "Title and CTA still pop clearly: Hierarchy passes at a glance"
+        }
+      }
+    }
+  ]
+}

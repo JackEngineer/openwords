@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "openwords": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/skills/openwords/scripts/openwords.mjs",
+        "--mcp"
+      ]
+    }
+  }
+}

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { DOMAIN_MAP, getRelatedTerms, KIND_MAP, REPO_URL } from '@/data/catalog';
 import { loadTermPrompts } from '@/data/prompts';
+import { formatTermAgentRule } from '@/lib/agentSpec';
 import { attachDialogLightDismissFallback } from '@/lib/dialog';
 import type { Term, TermPromptItem } from '@/schema/term';
 import { TermDemo } from './demos/registry';
@@ -33,6 +34,7 @@ export function TermDialog({
 }: TermDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
+  const [copiedRule, setCopiedRule] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [promptItems, setPromptItems] = useState<TermPromptItem[]>([]);
   const [activePromptSeq, setActivePromptSeq] = useState<number>(1);
@@ -102,6 +104,17 @@ export function TermDialog({
       await navigator.clipboard.writeText(term.promptExample);
       setCopiedPrompt(true);
       window.setTimeout(() => setCopiedPrompt(false), 1600);
+    } catch {
+      // 忽略异常
+    }
+  };
+
+  const copyAgentRule = async () => {
+    if (!term) return;
+    try {
+      await navigator.clipboard.writeText(formatTermAgentRule(term, locale));
+      setCopiedRule(true);
+      window.setTimeout(() => setCopiedRule(false), 1600);
     } catch {
       // 忽略异常
     }
@@ -249,23 +262,42 @@ export function TermDialog({
                     <h2 className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
                       {locale === 'zh' ? '直接这样问 AI' : 'Ask AI like this'}
                     </h2>
-                    <button
-                      type="button"
-                      onClick={copyPrompt}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95 transition-all cursor-pointer"
-                    >
-                      {copiedPrompt ? (
-                        <>
-                          <Check className="h-3 w-3 text-[var(--accent-ok)]" aria-hidden="true" />
-                          <span className="text-[var(--accent-ok)]">{locale === 'zh' ? '已复制' : 'Copied'}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3 w-3" aria-hidden="true" />
-                          <span>{locale === 'zh' ? '复制' : 'Copy'}</span>
-                        </>
-                      )}
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={copyAgentRule}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95 transition-all cursor-pointer"
+                      >
+                        {copiedRule ? (
+                          <>
+                            <Check className="h-3 w-3 text-[var(--accent-ok)]" aria-hidden="true" />
+                            <span className="text-[var(--accent-ok)]">{locale === 'zh' ? '已复制规则' : 'Rule copied'}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" aria-hidden="true" />
+                            <span>{locale === 'zh' ? 'Agent 规则' : 'Agent rule'}</span>
+                          </>
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={copyPrompt}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95 transition-all cursor-pointer"
+                      >
+                        {copiedPrompt ? (
+                          <>
+                            <Check className="h-3 w-3 text-[var(--accent-ok)]" aria-hidden="true" />
+                            <span className="text-[var(--accent-ok)]">{locale === 'zh' ? '已复制' : 'Copied'}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" aria-hidden="true" />
+                            <span>{locale === 'zh' ? '复制' : 'Copy'}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                   <p className="text-sm leading-relaxed text-[var(--ink-primary)]">
                     “{term.promptExample}”

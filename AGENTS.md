@@ -11,9 +11,11 @@ OpenWords 是基于 Vite 6 + React 19 + TypeScript (`strict: true`) + Tailwind C
 | 任务 | 入口文件 |
 | --- | --- |
 | 修改术语数据结构或动画参数 Schema | `src/schema/term.ts` |
-| 增删改术语与提示词数据 | `data/terms/*.json`、`data/terms-en/*.json`、`data/prompts/*.json`、`data/domains.json` |
+| 增删改术语、提示词与配方数据 | `data/terms/*.json`、`data/terms-en/*.json`、`data/prompts/*.json`、`data/domains.json`、`data/recipes.json` |
+| 调整 Agent 执行规约派生与规则格式 | `src/lib/agentSpec.ts` |
 | 重新从表格导数或调整词条剧本 | `scripts/import-sheet.mjs`、`scripts/term-blueprints.mjs` |
-| 校验数据与生成开放产物 | `scripts/validate-data.mjs`、`scripts/audit-demos.mjs`、`scripts/generate-llms.mjs` |
+| 校验数据与生成开放产物/插件包 | `scripts/validate-data.mjs`、`scripts/audit-demos.mjs`、`scripts/generate-llms.mjs`、`scripts/build-agent-plugin.mjs` |
+| 浏览器端 WebMCP 注册 | `src/lib/webmcp.ts` |
 | 调整筛选、排序或 URL 状态同步 | `src/lib/filterTerms.ts` |
 | 新增或优化 15 类参数化动画引擎 | `src/components/demos/engines/`、`src/components/demos/useDemoClock.ts` |
 | 新增或优化 26 个专属互动实验室 | `src/components/demos/labs/`、`src/components/demos/primitives.tsx`、`src/components/demos/registry.tsx` |
@@ -23,7 +25,8 @@ OpenWords 是基于 Vite 6 + React 19 + TypeScript (`strict: true`) + Tailwind C
 ## 工程约定
 
 - **权威数据源**：`src/schema/term.ts` 为唯一类型源，勿在业务代码手写平行接口。
+- **插件与开放产物同源**：`public/llms.txt`、`public/llms/**/*.md`、`public/api/**/*.json`、`skills/`、`plugin.json` 与 `mcp_config.json` 均由 `pnpm generate:llms` 生成，勿手工改写派生文件。
 - **现代 Web 规范**：弹窗统一使用原生 `<dialog closedby="any">` + `showModal()`，保留 `src/lib/dialog.ts` 指针降级；明暗切换维持 `light-dark()` 与 `meta[name="color-scheme"]` 同步机制。
 - **无障碍与动效**：持续动画须支持视口暂停与显式播放/暂停按钮（不设 `aria-pressed`），遵守 `prefers-reduced-motion` 与 WCAG 2.3.1。
-- **验证命令**：改动后依次执行 `pnpm validate && pnpm audit:demos && pnpm typecheck && pnpm test && pnpm build`。
+- **验证命令**：改动后依次执行 `pnpm generate:llms && pnpm validate && pnpm audit:demos && pnpm typecheck && pnpm test && pnpm build`。
 - **Git 提交**：使用简体中文 Conventional Commits。

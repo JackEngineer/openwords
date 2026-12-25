@@ -1,0 +1,1813 @@
+{
+  "domain": {
+    "id": "graphics-cinema",
+    "nameZh": "图形渲染与影视摄影",
+    "nameEn": "Graphics & Cinematography",
+    "accent": "#6D28D9",
+    "descriptionZh": "用光学物理与电影剪辑语言精准控制 3D 渲染、景深与视频节奏。",
+    "descriptionEn": "Direct 3D lighting, lens optics, and editing rhythm with precise film terminology.",
+    "expectedCount": 33
+  },
+  "count": 33,
+  "terms": [
+    {
+      "id": 138,
+      "slug": "pbr-physically-based-rendering",
+      "en": "PBR (Physically based rendering)",
+      "zh": "基于物理的渲染",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "依据真实光学能量守恒定律计算材质粗糙度、金属度与反光，让物体在任何光照环境下都自然真实不假。",
+      "promptExample": "3D 场景材质全部切换到 PBR（roughness/metalness）工作流，确保不同光照下金属与布料质感真实。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "物理渲染",
+        "金属粗糙度",
+        "能量守恒"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "pbr",
+        "labels": [
+          "粗糙哑光",
+          "光滑金属",
+          "反照率"
+        ],
+        "metric": "不同光下皆真实",
+        "palette": [
+          "#334155",
+          "#38BDF8"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "物理渲染",
+          "金属粗糙度",
+          "能量守恒",
+          "基于物理的渲染",
+          "PBR (Physically based rendering)"
+        ],
+        "directive": "3D 场景材质全部切换到 PBR（roughness/metalness）工作流，确保不同光照下金属与布料质感真实。 参考基准：不同光下皆真实。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「不同光下皆真实」。",
+        "metric": "不同光下皆真实"
+      },
+      "enSpec": {
+        "triggers": [
+          "PBR",
+          "Roughness / Metal",
+          "Energy Conservation",
+          "PBR (Physically based rendering)"
+        ],
+        "directive": "Convert all 3D scene materials to a PBR (roughness/metalness) workflow so metals and fabrics react accurately under every light setup. Target benchmark: Consistent in any light.",
+        "check": "Inspect both themes or target viewports and confirm \"Consistent in any light\" holds.",
+        "metric": "Consistent in any light"
+      }
+    },
+    {
+      "id": 139,
+      "slug": "global-illumination-gi",
+      "en": "Global illumination (GI)",
+      "zh": "全局光照",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "不仅计算光源直接照射，还模拟光线在墙面与物体间多次反弹的间接漫反射，消除暗部死黑塑料感。",
+      "promptExample": "开启轻量级 global illumination 间接光反弹，让室内阴影区域带有温暖的环境反射色而不是死黑。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "全局光照",
+        "间接反弹",
+        "色溢氛围"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "gi",
+        "labels": [
+          "直射光",
+          "漫反射弹射",
+          "环境色溢"
+        ],
+        "metric": "暗部有柔和反弹光",
+        "palette": [
+          "#1E293B",
+          "#FB923C"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "全局光照",
+          "间接反弹",
+          "色溢氛围",
+          "Global illumination (GI)"
+        ],
+        "directive": "开启轻量级 global illumination 间接光反弹，让室内阴影区域带有温暖的环境反射色而不是死黑。 参考基准：暗部有柔和反弹光。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「暗部有柔和反弹光」。",
+        "metric": "暗部有柔和反弹光"
+      },
+      "enSpec": {
+        "triggers": [
+          "Global Illumination",
+          "Indirect Bounce",
+          "Color Bleed",
+          "Global illumination (GI)"
+        ],
+        "directive": "Enable lightweight global illumination bounce lighting so interior shadows pick up warm ambient color instead of crushing to black. Target benchmark: Soft indirect shadows.",
+        "check": "Inspect both themes or target viewports and confirm \"Soft indirect shadows\" holds.",
+        "metric": "Soft indirect shadows"
+      }
+    },
+    {
+      "id": 140,
+      "slug": "ambient-occlusion-ssao-gtao",
+      "en": "Ambient occlusion (SSAO / GTAO)",
+      "zh": "环境光遮蔽",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "模拟墙角、缝隙和物体接触处因光线被遮挡形成的柔和暗影，瞬间让 3D 物体「稳稳落在地面上」不再飘浮。",
+      "promptExample": "给场景开启 GTAO ambient occlusion，增强物体接缝与脚底接触阴影，消除模型悬浮塑料感。",
+      "mentions": 2,
+      "authors": [
+        "@ziwenxu_",
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "环境光遮蔽",
+        "缝隙暗影",
+        "立体接地"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "ao",
+        "labels": [
+          "墙角夹缝",
+          "接触阴影"
+        ],
+        "metric": "消除物体悬浮感",
+        "palette": [
+          "#111827",
+          "#CBD5E1"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "环境光遮蔽",
+          "缝隙暗影",
+          "立体接地",
+          "Ambient occlusion (SSAO / GTAO)"
+        ],
+        "directive": "给场景开启 GTAO ambient occlusion，增强物体接缝与脚底接触阴影，消除模型悬浮塑料感。 参考基准：消除物体悬浮感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「消除物体悬浮感」。",
+        "metric": "消除物体悬浮感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Ambient Occlusion",
+          "Contact Shadow",
+          "Grounding",
+          "Ambient occlusion (SSAO / GTAO)"
+        ],
+        "directive": "Turn on GTAO ambient occlusion to deepen contact shadows along seams and feet, eliminating that floating plastic look. Target benchmark: Grounds floating forms.",
+        "check": "Inspect both themes or target viewports and confirm \"Grounds floating forms\" holds.",
+        "metric": "Grounds floating forms"
+      }
+    },
+    {
+      "id": 141,
+      "slug": "subsurface-scattering-sss",
+      "en": "Subsurface scattering (SSS)",
+      "zh": "次表面散射",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "光线穿透皮肤、玉石、树叶或蜡烛表层并在内部散射透出柔和红光/暖光的效果，是写实人像与自然材质的灵魂。",
+      "promptExample": "给人物皮肤和树叶材质开启 subsurface scattering，逆光时耳朵与叶片边缘呈现通透暖光。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "次表面散射",
+        "半透暖光",
+        "材质质感"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "sss",
+        "labels": [
+          "光线入射",
+          "内部散射",
+          "柔红透出"
+        ],
+        "metric": "皮肤/蜡/玉石透光",
+        "palette": [
+          "#450A0A",
+          "#FB7185"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "次表面散射",
+          "半透暖光",
+          "材质质感",
+          "Subsurface scattering (SSS)"
+        ],
+        "directive": "给人物皮肤和树叶材质开启 subsurface scattering，逆光时耳朵与叶片边缘呈现通透暖光。 参考基准：皮肤/蜡/玉石透光。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「皮肤/蜡/玉石透光」。",
+        "metric": "皮肤/蜡/玉石透光"
+      },
+      "enSpec": {
+        "triggers": [
+          "SSS",
+          "Translucency",
+          "Organic Shader",
+          "Subsurface scattering (SSS)"
+        ],
+        "directive": "Enable subsurface scattering on skin and foliage materials so backlit ears and leaf edges glow warmly. Target benchmark: Skin / wax / jade glow.",
+        "check": "Inspect both themes or target viewports and confirm \"Skin / wax / jade glow\" holds.",
+        "metric": "Skin / wax / jade glow"
+      }
+    },
+    {
+      "id": 142,
+      "slug": "fresnel-effect",
+      "en": "Fresnel effect",
+      "zh": "菲涅尔效应",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "观察角度越贴近物体边缘（掠射角），表面反光越强烈；水、玻璃、车漆与角色轮廓光都离不开它。",
+      "promptExample": "给水面和角色材质加入细腻的 Fresnel 边缘反光，让主体在暗背景中自然勾勒出立体轮廓。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "菲涅尔效应",
+        "掠射反光",
+        "边缘轮廓"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "fresnel-effect",
+        "caption": "调节观察角度体验边缘反光强度变化"
+      },
+      "agentSpec": {
+        "triggers": [
+          "菲涅尔效应",
+          "掠射反光",
+          "边缘轮廓",
+          "Fresnel effect"
+        ],
+        "directive": "给水面和角色材质加入细腻的 Fresnel 边缘反光，让主体在暗背景中自然勾勒出立体轮廓。",
+        "check": "在目标视口下目视核对 Fresnel effect 的对比度、层次与留白，确认无粗糙模板感。"
+      },
+      "enSpec": {
+        "triggers": [
+          "Fresnel Effect",
+          "Grazing Angle",
+          "Rim Reflection"
+        ],
+        "directive": "Add subtle Fresnel rim reflections to the water and character shaders so silhouettes pop naturally against dark backgrounds.",
+        "check": "Inspect contrast, hierarchy, and spacing at target viewports to confirm Fresnel effect reads cleanly."
+      }
+    },
+    {
+      "id": 143,
+      "slug": "tone-mapping-aces-agx",
+      "en": "Tone mapping (ACES / AgX)",
+      "zh": "色调映射",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "将高动态范围（HDR）画面自然压缩到普通屏幕可显示范围，保留高光细节与电影级色彩过渡而不死白过曝。",
+      "promptExample": "后处理管线改用 AgX 或 ACES tone mapping，避免强光区域色彩断层死白，整体画面更有胶片电影感。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "色调映射",
+        "高光滚降",
+        "ACES"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "tonemap",
+        "labels": [
+          "线性过曝",
+          "AgX/ACES 压缩"
+        ],
+        "metric": "高光保留色彩层次",
+        "palette": [
+          "#09090B",
+          "#FDE047"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "色调映射",
+          "高光滚降",
+          "ACES",
+          "Tone mapping (ACES / AgX)"
+        ],
+        "directive": "后处理管线改用 AgX 或 ACES tone mapping，避免强光区域色彩断层死白，整体画面更有胶片电影感。 参考基准：高光保留色彩层次。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「高光保留色彩层次」。",
+        "metric": "高光保留色彩层次"
+      },
+      "enSpec": {
+        "triggers": [
+          "Tone Mapping",
+          "Highlight Roll-Off",
+          "ACES / AgX",
+          "Tone mapping (ACES / AgX)"
+        ],
+        "directive": "Switch the post-processing pipeline to AgX or ACES tone mapping so bright lights roll off cleanly with a cinematic feel instead of clipping. Target benchmark: Rich highlight detail.",
+        "check": "Inspect both themes or target viewports and confirm \"Rich highlight detail\" holds.",
+        "metric": "Rich highlight detail"
+      }
+    },
+    {
+      "id": 144,
+      "slug": "depth-of-field-bokeh",
+      "en": "Depth of field / bokeh",
+      "zh": "景深与焦外散景",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "模拟真实大光圈镜头让焦点清晰、前景与背景柔和虚化出光斑，迅速突出视觉主体并拉出空间纵深。",
+      "promptExample": "特写镜头开启物理 depth of field，主体保持锐利同时把远景灯光虚化成柔和 bokeh 光斑。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "景深散景",
+        "大光圈",
+        "虚化聚焦"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "bokeh",
+        "labels": [
+          "焦点主体",
+          "焦外光斑"
+        ],
+        "metric": "浅景深突出主体",
+        "palette": [
+          "#0F172A",
+          "#A78BFA"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "景深散景",
+          "大光圈",
+          "虚化聚焦",
+          "景深与焦外散景",
+          "Depth of field / bokeh"
+        ],
+        "directive": "特写镜头开启物理 depth of field，主体保持锐利同时把远景灯光虚化成柔和 bokeh 光斑。 参考基准：浅景深突出主体。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「浅景深突出主体」。",
+        "metric": "浅景深突出主体"
+      },
+      "enSpec": {
+        "triggers": [
+          "Depth of Field",
+          "Bokeh",
+          "Focal Pull",
+          "Depth of field / bokeh"
+        ],
+        "directive": "Enable physical depth of field on the close-up shot so the hero subject stays crisp while distant lights melt into soft bokeh. Target benchmark: Shallow DoF focus.",
+        "check": "Inspect both themes or target viewports and confirm \"Shallow DoF focus\" holds.",
+        "metric": "Shallow DoF focus"
+      }
+    },
+    {
+      "id": 145,
+      "slug": "bloom-halation",
+      "en": "Bloom / halation",
+      "zh": "辉光与胶片晕光",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "强光源边缘自然溢出柔和光晕（Bloom）或胶片特有的暖红微晕（Halation），营造梦幻或复古电影氛围。",
+      "promptExample": "给霓虹灯和强高光区域叠加克制的 bloom 与轻微胶片 halation，提升夜景质感但不要糊成一团。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "辉光晕光",
+        "胶片高光",
+        "氛围营造"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "bloom",
+        "labels": [
+          "超白像素",
+          "柔和泛红晕边"
+        ],
+        "metric": "克制泛光不糊字",
+        "palette": [
+          "#18181B",
+          "#F97316"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "辉光晕光",
+          "胶片高光",
+          "氛围营造",
+          "辉光与胶片晕光",
+          "Bloom / halation"
+        ],
+        "directive": "给霓虹灯和强高光区域叠加克制的 bloom 与轻微胶片 halation，提升夜景质感但不要糊成一团。 参考基准：克制泛光不糊字。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「克制泛光不糊字」。",
+        "metric": "克制泛光不糊字"
+      },
+      "enSpec": {
+        "triggers": [
+          "Bloom",
+          "Halation",
+          "Film Glow",
+          "Bloom / halation"
+        ],
+        "directive": "Layer restrained bloom and subtle film halation onto neon signs and specular peaks to lift the night mood without muddying detail. Target benchmark: Controlled glow spill.",
+        "check": "Inspect both themes or target viewports and confirm \"Controlled glow spill\" holds.",
+        "metric": "Controlled glow spill"
+      }
+    },
+    {
+      "id": 146,
+      "slug": "colour-grading-lut",
+      "en": "Colour grading / LUT",
+      "zh": "电影调色与查找表",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "通过统一色彩映射表（LUT）调整画面冷暖、对比与暗部色调，瞬间确立赛博、胶片、清冷或温暖的视觉情绪。",
+      "promptExample": "为整套画面应用一套低饱和暖高光+青暗部的 colour grading LUT，让所有场景情绪高度统一。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "电影调色",
+        "LUT查找表",
+        "情绪影调"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "lut",
+        "labels": [
+          "灰片原色",
+          "青橙电影感"
+        ],
+        "metric": "统一全片色温情绪",
+        "palette": [
+          "#0E7490",
+          "#EA580C"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "电影调色",
+          "LUT查找表",
+          "情绪影调",
+          "电影调色与查找表",
+          "Colour grading / LUT"
+        ],
+        "directive": "为整套画面应用一套低饱和暖高光+青暗部的 colour grading LUT，让所有场景情绪高度统一。 参考基准：统一全片色温情绪。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「统一全片色温情绪」。",
+        "metric": "统一全片色温情绪"
+      },
+      "enSpec": {
+        "triggers": [
+          "Color Grading",
+          "LUT",
+          "Mood Tone",
+          "Colour grading / LUT"
+        ],
+        "directive": "Apply a cohesive colour grading LUT with desaturated warm highlights and teal shadows across every scene. Target benchmark: Unified color mood.",
+        "check": "Inspect both themes or target viewports and confirm \"Unified color mood\" holds.",
+        "metric": "Unified color mood"
+      }
+    },
+    {
+      "id": 147,
+      "slug": "god-rays-light-shafts",
+      "en": "God rays / light shafts",
+      "zh": "耶稣光 / 穿透光柱",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "阳光穿过云层、树冠或窗棂在空气微粒中形成清晰的斜向光柱，极具神圣感与空气透视深度。",
+      "promptExample": "在森林树冠缝隙和教堂高窗处加入柔和 god rays 光柱，强化早晨空气感与空间层次。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "耶稣光",
+        "穿透光柱",
+        "丁达尔"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "godrays",
+        "labels": [
+          "遮挡间隙",
+          "散射光束"
+        ],
+        "metric": "瞬间拉满神圣氛围",
+        "palette": [
+          "#0F172A",
+          "#FCD34D"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "耶稣光",
+          "穿透光柱",
+          "丁达尔",
+          "耶稣光 / 穿透光柱",
+          "God rays / light shafts"
+        ],
+        "directive": "在森林树冠缝隙和教堂高窗处加入柔和 god rays 光柱，强化早晨空气感与空间层次。 参考基准：瞬间拉满神圣氛围。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「瞬间拉满神圣氛围」。",
+        "metric": "瞬间拉满神圣氛围"
+      },
+      "enSpec": {
+        "triggers": [
+          "God Rays",
+          "Light Shafts",
+          "Atmosphere",
+          "God rays / light shafts"
+        ],
+        "directive": "Add soft god rays slicing through the forest canopy and cathedral windows to heighten morning air and depth. Target benchmark: Instant dramatic air.",
+        "check": "Inspect both themes or target viewports and confirm \"Instant dramatic air\" holds.",
+        "metric": "Instant dramatic air"
+      }
+    },
+    {
+      "id": 148,
+      "slug": "aerial-perspective",
+      "en": "Aerial perspective",
+      "zh": "空气透视",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "远处山脉与建筑随距离增加逐渐降低对比度并偏蓝灰，利用大气散射自然拉开宏大场景的空间距离感。",
+      "promptExample": "大场景远景加入细腻的 aerial perspective 大气雾效，让近中远三层山峦层次分明、极具纵深。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "空气透视",
+        "远山淡雾",
+        "纵深层次"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "aerial",
+        "labels": [
+          "高对比前景",
+          "柔雾中景",
+          "低饱和远山"
+        ],
+        "metric": "距离越远越偏蓝灰",
+        "focusNote": "无需复杂多边形即可拉开千里纵深"
+      },
+      "agentSpec": {
+        "triggers": [
+          "空气透视",
+          "远山淡雾",
+          "纵深层次",
+          "Aerial perspective"
+        ],
+        "directive": "大场景远景加入细腻的 aerial perspective 大气雾效，让近中远三层山峦层次分明、极具纵深。 参考基准：距离越远越偏蓝灰。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「距离越远越偏蓝灰」。",
+        "metric": "距离越远越偏蓝灰"
+      },
+      "enSpec": {
+        "triggers": [
+          "Aerial Perspective",
+          "Depth Haze",
+          "Scale"
+        ],
+        "directive": "Add subtle aerial perspective haze to the vista so near, mid, and far mountain ridges separate clearly with sweeping depth. Target benchmark: Cooler, softer with range.",
+        "check": "Inspect both themes or target viewports and confirm \"Cooler, softer with range\" holds.",
+        "metric": "Cooler, softer with range"
+      }
+    },
+    {
+      "id": 149,
+      "slug": "lod-level-of-detail",
+      "en": "LOD (Level of detail)",
+      "zh": "多细节层次",
+      "domain": "graphics-cinema",
+      "kind": "mechanism",
+      "summary": "物体离镜头越远自动切换越低面数的模型与低分辨率贴图，在肉眼无感的前提下成倍提升渲染帧率。",
+      "promptExample": "为所有 3D 植被和建筑生成 3 级 LOD，远距离自动降面数以稳住 60fps 帧率预算。",
+      "mentions": 1,
+      "authors": [
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/ziwenxu_/status/2129076297951322265",
+      "tags": [
+        "多细节层次",
+        "LOD切换",
+        "性能优化"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "lod",
+        "labels": [
+          "近景 4k 面",
+          "中景 1k 面",
+          "远景 200 面"
+        ],
+        "metric": "帧率稳如直线",
+        "focusNote": "依相机距离无感切换模型面数节约 GPU 算力"
+      },
+      "agentSpec": {
+        "triggers": [
+          "多细节层次",
+          "LOD切换",
+          "性能优化",
+          "LOD (Level of detail)"
+        ],
+        "directive": "为所有 3D 植被和建筑生成 3 级 LOD，远距离自动降面数以稳住 60fps 帧率预算。 参考基准：帧率稳如直线。",
+        "check": "验证关键参数或窗口已对齐「帧率稳如直线」，并在边界输入下实测 LOD (Level of detail) 生效。",
+        "metric": "帧率稳如直线"
+      },
+      "enSpec": {
+        "triggers": [
+          "LOD",
+          "Poly Budget",
+          "Performance",
+          "LOD (Level of detail)"
+        ],
+        "directive": "Generate 3 LOD tiers for all foliage and architecture meshes to drop distant poly counts and lock a steady 60fps budget. Target benchmark: Rock-steady frame rate.",
+        "check": "Verify key thresholds match \"Rock-steady frame rate\" and confirm LOD (Level of detail) activates under boundary inputs.",
+        "metric": "Rock-steady frame rate"
+      }
+    },
+    {
+      "id": 150,
+      "slug": "j-cut-l-cut",
+      "en": "J-cut / L-cut",
+      "zh": "J 剪 / L 剪（声画错位剪辑）",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "J-cut 是下个镜头声音先入画再切画面；L-cut 是画面已切走但上个镜头声音延续，让视频转场极其丝滑自然。",
+      "promptExample": "写视频分镜脚本时在场景切换处使用 J-cut 和 L-cut 声画交错衔接，消除生硬的硬切感。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "J剪L剪",
+        "声画错位",
+        "剪辑流畅"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "j-cut-l-cut",
+        "caption": "切换 J-cut 与 L-cut 观察声音先入或延后"
+      },
+      "agentSpec": {
+        "triggers": [
+          "J剪L剪",
+          "声画错位",
+          "剪辑流畅",
+          "J 剪 / L 剪（声画错位剪辑）",
+          "J-cut / L-cut"
+        ],
+        "directive": "写视频分镜脚本时在场景切换处使用 J-cut 和 L-cut 声画交错衔接，消除生硬的硬切感。",
+        "check": "在目标视口下目视核对 J-cut / L-cut 的对比度、层次与留白，确认无粗糙模板感。"
+      },
+      "enSpec": {
+        "triggers": [
+          "J-cut / L-cut",
+          "Split Edit",
+          "Flow"
+        ],
+        "directive": "Use J-cuts and L-cuts at scene transitions in the storyboard to overlap audio and picture instead of jarring hard cuts.",
+        "check": "Inspect contrast, hierarchy, and spacing at target viewports to confirm J-cut / L-cut reads cleanly."
+      }
+    },
+    {
+      "id": 151,
+      "slug": "match-cut",
+      "en": "Match cut",
+      "zh": "匹配剪辑",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "通过相似的形状、构图或动作轨迹将两个完全不同的时空镜头无缝衔接，制造惊艳的视觉叙事呼应。",
+      "promptExample": "在转场脚本里设计一个 match cut：前镜头旋转的咖啡杯无缝衔接到后镜头旋转的数据仪表盘。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "匹配剪辑",
+        "形态衔接",
+        "转场叙事"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "match-cut",
+        "tracks": [
+          "镜头 A 圆形轮廓",
+          "几何对齐点",
+          "镜头 B 圆形月亮"
+        ],
+        "marker": "无缝衔接",
+        "metric": "时空流畅跳跃"
+      },
+      "agentSpec": {
+        "triggers": [
+          "匹配剪辑",
+          "形态衔接",
+          "转场叙事",
+          "Match cut"
+        ],
+        "directive": "在转场脚本里设计一个 match cut：前镜头旋转的咖啡杯无缝衔接到后镜头旋转的数据仪表盘。 参考基准：时空流畅跳跃。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「时空流畅跳跃」。",
+        "metric": "时空流畅跳跃"
+      },
+      "enSpec": {
+        "triggers": [
+          "Match Cut",
+          "Shape Bridge",
+          "Visual Story"
+        ],
+        "directive": "Design a match cut transition where a spinning coffee cup dissolves seamlessly into a rotating analytics dial. Target benchmark: Fluid jump in time.",
+        "check": "Inspect both themes or target viewports and confirm \"Fluid jump in time\" holds.",
+        "metric": "Fluid jump in time"
+      }
+    },
+    {
+      "id": 152,
+      "slug": "jump-cut",
+      "en": "Jump cut",
+      "zh": "跳切",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "删去口播或动作中的气口与停顿直接硬切，加快短视频叙事节奏、提升信息密度并留住观众注意力。",
+      "promptExample": "口播视频剪辑规范采用紧凑 jump cut 去掉所有停顿气口，配合关键句 punch-in zoom 推近强调。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "跳切",
+        "去停顿",
+        "节奏提速"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "jump-cut",
+        "tracks": [
+          "原素材长句",
+          "删掉换气停顿",
+          "紧凑高密度输出"
+        ],
+        "marker": "剪除空白",
+        "metric": "完播节奏更紧"
+      },
+      "agentSpec": {
+        "triggers": [
+          "跳切",
+          "去停顿",
+          "节奏提速",
+          "Jump cut"
+        ],
+        "directive": "口播视频剪辑规范采用紧凑 jump cut 去掉所有停顿气口，配合关键句 punch-in zoom 推近强调。 参考基准：完播节奏更紧。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「完播节奏更紧」。",
+        "metric": "完播节奏更紧"
+      },
+      "enSpec": {
+        "triggers": [
+          "Jump Cut",
+          "Tight Pacing",
+          "No Dead Air"
+        ],
+        "directive": "Edit the talking-head clip with tight jump cuts removing dead air, accented by punch-in zooms on key lines. Target benchmark: Snappier retention.",
+        "check": "Inspect both themes or target viewports and confirm \"Snappier retention\" holds.",
+        "metric": "Snappier retention"
+      }
+    },
+    {
+      "id": 153,
+      "slug": "a-roll-b-roll",
+      "en": "A-roll / B-roll",
+      "zh": "主镜头与空镜/素材画面",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "A-roll 是人物口播主线，B-roll 是穿插覆盖的演示、特写或场景画面，合理交替可极大提升观看留存。",
+      "promptExample": "按每 5-8 秒切换一次的节奏为口播 A-roll 配上对应的产品操作与数据图表 B-roll 清单。",
+      "mentions": 1,
+      "authors": [
+        "@BentoBoiNFT"
+      ],
+      "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
+      "tags": [
+        "主镜头",
+        "空镜素材",
+        "视觉留白"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "ab-roll",
+        "tracks": [
+          "A-roll 主讲人",
+          "音频连续底轨",
+          "B-roll 演示空镜"
+        ],
+        "marker": "覆盖画面",
+        "metric": "信息密而不枯燥"
+      },
+      "agentSpec": {
+        "triggers": [
+          "主镜头",
+          "空镜素材",
+          "视觉留白",
+          "主镜头与空镜/素材画面",
+          "A-roll / B-roll"
+        ],
+        "directive": "按每 5-8 秒切换一次的节奏为口播 A-roll 配上对应的产品操作与数据图表 B-roll 清单。 参考基准：信息密而不枯燥。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「信息密而不枯燥」。",
+        "metric": "信息密而不枯燥"
+      },
+      "enSpec": {
+        "triggers": [
+          "A-roll",
+          "B-roll",
+          "Visual Variety",
+          "A-roll / B-roll"
+        ],
+        "directive": "Draft a B-roll shot list of product demos and charts cutting over the A-roll monologue every 5–8 seconds. Target benchmark: Dense yet engaging.",
+        "check": "Inspect both themes or target viewports and confirm \"Dense yet engaging\" holds.",
+        "metric": "Dense yet engaging"
+      }
+    },
+    {
+      "id": 265,
+      "slug": "chiaroscuro",
+      "en": "Chiaroscuro",
+      "zh": "明暗对照法",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "源自文艺复兴油画与黑色电影的强烈高反差明暗布光，用深邃阴影衬托极亮主体，瞬间赋予画面戏剧张力与电影史诗感。",
+      "promptExample": "人物特写采用 chiaroscuro 明暗对照布光：一侧脸颊被暖光精准照亮，另一侧没入深邃阴影，充满戏剧张力。",
+      "mentions": 3,
+      "authors": [
+        "@dustinhollywood",
+        "@dilli_builds",
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+      "tags": [
+        "明暗对照",
+        "高反差",
+        "戏剧光影"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "chiaroscuro",
+        "labels": [
+          "强反差",
+          "黑色电影"
+        ],
+        "metric": "12:1 戏剧明暗比",
+        "palette": [
+          "#0B090E",
+          "#F59E0B"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "明暗对照",
+          "高反差",
+          "戏剧光影",
+          "明暗对照法",
+          "Chiaroscuro"
+        ],
+        "directive": "人物特写采用 chiaroscuro 明暗对照布光：一侧脸颊被暖光精准照亮，另一侧没入深邃阴影，充满戏剧张力。 参考基准：12:1 戏剧明暗比。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「12:1 戏剧明暗比」。",
+        "metric": "12:1 戏剧明暗比"
+      },
+      "enSpec": {
+        "triggers": [
+          "Chiaroscuro",
+          "High contrast",
+          "Noir light"
+        ],
+        "directive": "Light the portrait with chiaroscuro: half the face bathed in warm key light while the other melts into deep shadow. Target benchmark: 12:1 dramatic ratio.",
+        "check": "Inspect both themes or target viewports and confirm \"12:1 dramatic ratio\" holds.",
+        "metric": "12:1 dramatic ratio"
+      }
+    },
+    {
+      "id": 266,
+      "slug": "rembrandt-lighting",
+      "en": "Rembrandt lighting",
+      "zh": "伦勃朗布光",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "经典人像布光法：45 度高侧主光在人物暗侧脸颊下方投射出一个标志性的倒三角亮区，兼具立体雕塑感与自然情绪。",
+      "promptExample": "人像生成与 3D 角色展示采用 Rembrandt lighting，在暗侧脸颊保留自然柔和的三角光斑，突出面部立体轮廓。",
+      "mentions": 2,
+      "authors": [
+        "@dustinhollywood",
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+      "tags": [
+        "伦勃朗布光",
+        "三角亮斑",
+        "人像立体"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "rembrandt-lighting",
+        "labels": [
+          "45° 主光",
+          "暗侧三角"
+        ],
+        "metric": "雕塑感人像经典光",
+        "palette": [
+          "#121016",
+          "#FBBF24"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "伦勃朗布光",
+          "三角亮斑",
+          "人像立体",
+          "Rembrandt lighting"
+        ],
+        "directive": "人像生成与 3D 角色展示采用 Rembrandt lighting，在暗侧脸颊保留自然柔和的三角光斑，突出面部立体轮廓。 参考基准：雕塑感人像经典光。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「雕塑感人像经典光」。",
+        "metric": "雕塑感人像经典光"
+      },
+      "enSpec": {
+        "triggers": [
+          "Rembrandt",
+          "Triangle light",
+          "Portrait",
+          "Rembrandt lighting"
+        ],
+        "directive": "Use Rembrandt lighting on the 3D portrait to cast a soft triangle highlight on the shadow cheek for sculptural depth. Target benchmark: Classic portrait key.",
+        "check": "Inspect both themes or target viewports and confirm \"Classic portrait key\" holds.",
+        "metric": "Classic portrait key"
+      }
+    },
+    {
+      "id": 267,
+      "slug": "rim-lighting",
+      "en": "Rim lighting",
+      "zh": "轮廓光 / 边缘勾边光",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "从主体斜后方打出一道窄光勾勒人物发丝、肩线或产品边缘，瞬间将主体从深色背景中利落剥离出来。",
+      "promptExample": "暗黑背景的产品渲染图加上一道柔和的冷色 rim lighting，清晰勾勒机身金属倒角边缘，让主体立刻跳出背景。",
+      "mentions": 1,
+      "authors": [
+        "@dilli_builds"
+      ],
+      "sourceUrl": "https://x.com/dilli_builds/status/2133431243358511378",
+      "tags": [
+        "轮廓光",
+        "边缘勾边",
+        "主体剥离"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "rim-lighting",
+        "labels": [
+          "斜后窄光",
+          "剥离暗底"
+        ],
+        "metric": "发丝与倒角勾边",
+        "palette": [
+          "#0E1117",
+          "#60A5FA"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "轮廓光",
+          "边缘勾边",
+          "主体剥离",
+          "轮廓光 / 边缘勾边光",
+          "Rim lighting"
+        ],
+        "directive": "暗黑背景的产品渲染图加上一道柔和的冷色 rim lighting，清晰勾勒机身金属倒角边缘，让主体立刻跳出背景。 参考基准：发丝与倒角勾边。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「发丝与倒角勾边」。",
+        "metric": "发丝与倒角勾边"
+      },
+      "enSpec": {
+        "triggers": [
+          "Rim light",
+          "Edge halo",
+          "Separation",
+          "Rim lighting"
+        ],
+        "directive": "Add cool subtle rim lighting to the dark studio render to trace metallic edges and lift the product off the backdrop. Target benchmark: Crisp edge separation.",
+        "check": "Inspect both themes or target viewports and confirm \"Crisp edge separation\" holds.",
+        "metric": "Crisp edge separation"
+      }
+    },
+    {
+      "id": 268,
+      "slug": "motivated-practical-lighting",
+      "en": "Motivated / practical lighting",
+      "zh": "有理布光与实景光源",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "画面中的每一束光都来自镜头内可见或合理的真实光源（台灯、霓虹牌、窗光），彻底消除生硬虚假的「棚拍悬浮光」。",
+      "promptExample": "室内夜景采用 motivated practical lighting：仅以桌角暖黄台灯和窗外冷蓝霓虹作为主光源，真实自然不假亮。",
+      "mentions": 1,
+      "authors": [
+        "@dustinhollywood"
+      ],
+      "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+      "tags": [
+        "有理布光",
+        "实景光源",
+        "真实感"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "practical-lighting",
+        "labels": [
+          "台灯暖源",
+          "窗外冷霓虹"
+        ],
+        "metric": "消除悬浮棚拍假亮",
+        "palette": [
+          "#2563EB",
+          "#F59E0B"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "有理布光",
+          "实景光源",
+          "真实感",
+          "有理布光与实景光源",
+          "Motivated / practical lighting"
+        ],
+        "directive": "室内夜景采用 motivated practical lighting：仅以桌角暖黄台灯和窗外冷蓝霓虹作为主光源，真实自然不假亮。 参考基准：消除悬浮棚拍假亮。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「消除悬浮棚拍假亮」。",
+        "metric": "消除悬浮棚拍假亮"
+      },
+      "enSpec": {
+        "triggers": [
+          "Practical light",
+          "Motivated",
+          "Realism",
+          "Motivated / practical lighting"
+        ],
+        "directive": "Light the night room with motivated practical lighting using only a warm desk lamp and cool window neon. Target benchmark: Zero fake studio fill.",
+        "check": "Inspect both themes or target viewports and confirm \"Zero fake studio fill\" holds.",
+        "metric": "Zero fake studio fill"
+      }
+    },
+    {
+      "id": 269,
+      "slug": "golden-hour-blue-hour",
+      "en": "Golden hour / blue hour",
+      "zh": "黄金时刻与蓝调时刻",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "日出后/日落前 1 小时低角度暖金柔光（Golden hour），以及日落后天空呈深邃靛蓝配城市暖灯的冷暖撞色时刻（Blue hour）。",
+      "promptExample": "户外建筑和旅行大片优先选用 golden hour 低角度暖金侧逆光，或 blue hour 靛蓝暮色配温暖室内灯光。",
+      "mentions": 2,
+      "authors": [
+        "@dustinhollywood",
+        "@dilli_builds"
+      ],
+      "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+      "tags": [
+        "黄金时刻",
+        "蓝调时刻",
+        "冷暖撞色"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "golden-blue-hour",
+        "labels": [
+          "低角暖金",
+          "暮色靛蓝"
+        ],
+        "metric": "日落前后魔法光线",
+        "palette": [
+          "#1E3A8A",
+          "#F59E0B"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "黄金时刻",
+          "蓝调时刻",
+          "冷暖撞色",
+          "黄金时刻与蓝调时刻",
+          "Golden hour / blue hour"
+        ],
+        "directive": "户外建筑和旅行大片优先选用 golden hour 低角度暖金侧逆光，或 blue hour 靛蓝暮色配温暖室内灯光。 参考基准：日落前后魔法光线。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「日落前后魔法光线」。",
+        "metric": "日落前后魔法光线"
+      },
+      "enSpec": {
+        "triggers": [
+          "Golden hour",
+          "Blue hour",
+          "Warm/cool",
+          "Golden hour / blue hour"
+        ],
+        "directive": "Shoot exteriors during golden hour low amber sidelight or blue hour indigo dusk with warm glowing interiors. Target benchmark: Natural magic light.",
+        "check": "Inspect both themes or target viewports and confirm \"Natural magic light\" holds.",
+        "metric": "Natural magic light"
+      }
+    },
+    {
+      "id": 270,
+      "slug": "dolly-zoom-vertigo-shot",
+      "en": "Dolly zoom (Vertigo shot)",
+      "zh": "滑动变焦 / 希区柯克式眩晕镜头",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "摄影机一边向前推（或后拉）一边反向变焦，前景主体大小不变但背景急剧拉伸压缩，制造震撼的心理眩晕与压迫感。",
+      "promptExample": "在主角意识到真相的瞬间使用缓慢 dolly zoom（Vertigo shot）：人物居中大小不变，身后走廊急剧向远方拉伸。",
+      "mentions": 3,
+      "authors": [
+        "@dustinhollywood",
+        "@dilli_builds",
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+      "tags": [
+        "滑动变焦",
+        "希区柯克",
+        "眩晕镜头"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "dolly-zoom",
+        "labels": [
+          "主体大小不变",
+          "背景急拉伸"
+        ],
+        "metric": "推轨+反向变焦",
+        "palette": [
+          "#6D28D9",
+          "#EC4899"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "滑动变焦",
+          "希区柯克",
+          "眩晕镜头",
+          "滑动变焦 / 希区柯克式眩晕镜头",
+          "Dolly zoom (Vertigo shot)"
+        ],
+        "directive": "在主角意识到真相的瞬间使用缓慢 dolly zoom（Vertigo shot）：人物居中大小不变，身后走廊急剧向远方拉伸。 参考基准：推轨+反向变焦。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「推轨+反向变焦」。",
+        "metric": "推轨+反向变焦"
+      },
+      "enSpec": {
+        "triggers": [
+          "Dolly zoom",
+          "Vertigo shot",
+          "Perspective",
+          "Dolly zoom (Vertigo shot)"
+        ],
+        "directive": "Trigger a slow dolly zoom (Vertigo shot) as the protagonist realizes the truth: subject fixed, hallway stretches back. Target benchmark: Dolly + reverse zoom.",
+        "check": "Inspect both themes or target viewports and confirm \"Dolly + reverse zoom\" holds.",
+        "metric": "Dolly + reverse zoom"
+      }
+    },
+    {
+      "id": 271,
+      "slug": "rack-focus",
+      "en": "Rack focus",
+      "zh": "移焦 / 焦点切换",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "在同一个连续镜头内，把清晰焦点从前景物体平滑转移到背景人物（或反之），不用剪辑即可精准引导观众视线与叙事重点。",
+      "promptExample": "用 rack focus 衔接前景桌面手机通知与背景人物微表情，镜头不动却自然完成视觉重心转移。",
+      "mentions": 2,
+      "authors": [
+        "@dustinhollywood",
+        "@dilli_builds"
+      ],
+      "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+      "tags": [
+        "移焦",
+        "焦点切换",
+        "视线引导"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "rack-focus",
+        "labels": [
+          "前景锐利",
+          "背景接管"
+        ],
+        "metric": "单镜头内转移重心",
+        "palette": [
+          "#6D28D9",
+          "#0EA5E9"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "移焦",
+          "焦点切换",
+          "视线引导",
+          "移焦 / 焦点切换",
+          "Rack focus"
+        ],
+        "directive": "用 rack focus 衔接前景桌面手机通知与背景人物微表情，镜头不动却自然完成视觉重心转移。 参考基准：单镜头内转移重心。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「单镜头内转移重心」。",
+        "metric": "单镜头内转移重心"
+      },
+      "enSpec": {
+        "triggers": [
+          "Rack focus",
+          "Focus pull",
+          "Attention"
+        ],
+        "directive": "Use a rack focus from the glowing phone screen in front to the character's reaction behind without cutting the shot. Target benchmark: Single-take attention shift.",
+        "check": "Inspect both themes or target viewports and confirm \"Single-take attention shift\" holds.",
+        "metric": "Single-take attention shift"
+      }
+    },
+    {
+      "id": 272,
+      "slug": "split-diopter",
+      "en": "Split diopter",
+      "zh": "分焦镜构图",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "使用半片近摄滤镜让极近的前景特写与极远的背景人物同时保持绝对锐利对焦，极具惊悚片与大师级视觉张力。",
+      "promptExample": "悬疑对峙镜头采用 split diopter 构图：画面左侧前景手枪与右侧远处推门而入的人物同时清晰锐利对焦。",
+      "mentions": 1,
+      "authors": [
+        "@dustinhollywood"
+      ],
+      "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+      "tags": [
+        "分焦镜",
+        "双焦清晰",
+        "惊悚构图"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "split-diopter",
+        "labels": [
+          "极近特写",
+          "极远人物"
+        ],
+        "metric": "半片近摄双锐平面",
+        "palette": [
+          "#6D28D9",
+          "#F97316"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "分焦镜",
+          "双焦清晰",
+          "惊悚构图",
+          "分焦镜构图",
+          "Split diopter"
+        ],
+        "directive": "悬疑对峙镜头采用 split diopter 构图：画面左侧前景手枪与右侧远处推门而入的人物同时清晰锐利对焦。 参考基准：半片近摄双锐平面。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「半片近摄双锐平面」。",
+        "metric": "半片近摄双锐平面"
+      },
+      "enSpec": {
+        "triggers": [
+          "Split diopter",
+          "Dual focus",
+          "Thriller"
+        ],
+        "directive": "Compose the standoff with a split diopter so the foreground prop on the left and distant doorway stay tack-sharp. Target benchmark: Two sharp focal planes.",
+        "check": "Inspect both themes or target viewports and confirm \"Two sharp focal planes\" holds.",
+        "metric": "Two sharp focal planes"
+      }
+    },
+    {
+      "id": 273,
+      "slug": "dutch-angle",
+      "en": "Dutch angle",
+      "zh": "荷兰角 / 倾斜构图",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "刻意将相机沿水平轴倾斜一定角度，打破地平线稳定感，强烈传递不安、混乱、癫狂或动感张力。",
+      "promptExample": "危机爆发和追逐片段切入轻微 15 度 Dutch angle 倾斜构图，直观传达失衡与紧迫感。",
+      "mentions": 2,
+      "authors": [
+        "@dustinhollywood",
+        "@dilli_builds"
+      ],
+      "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+      "tags": [
+        "荷兰角",
+        "倾斜构图",
+        "不安张力"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "dutch-angle",
+        "labels": [
+          "倾斜地平线",
+          "15° 失衡"
+        ],
+        "metric": "传递危机与紧迫感",
+        "palette": [
+          "#6D28D9",
+          "#E11D48"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "荷兰角",
+          "倾斜构图",
+          "不安张力",
+          "荷兰角 / 倾斜构图",
+          "Dutch angle"
+        ],
+        "directive": "危机爆发和追逐片段切入轻微 15 度 Dutch angle 倾斜构图，直观传达失衡与紧迫感。 参考基准：传递危机与紧迫感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「传递危机与紧迫感」。",
+        "metric": "传递危机与紧迫感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Dutch angle",
+          "Tilted frame",
+          "Tension"
+        ],
+        "directive": "Use a subtle 15° Dutch angle during the chase sequence to signal tension and disorientation. Target benchmark: Signals unease & pace.",
+        "check": "Inspect both themes or target viewports and confirm \"Signals unease & pace\" holds.",
+        "metric": "Signals unease & pace"
+      }
+    },
+    {
+      "id": 274,
+      "slug": "whip-pan-crash-zoom",
+      "en": "Whip pan / crash zoom",
+      "zh": "甩镜与急推变焦",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "高速横摇带出动态模糊的转场（Whip pan），或瞬间猛推至人物惊愕特写（Crash zoom），极大幅度提速短视频与喜剧节奏。",
+      "promptExample": "两个场景间用高速 whip pan 动态模糊衔接，在反转笑点瞬间配一个干脆的 crash zoom 急推面部特写。",
+      "mentions": 2,
+      "authors": [
+        "@dustinhollywood",
+        "@dilli_builds"
+      ],
+      "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+      "tags": [
+        "甩镜",
+        "急推变焦",
+        "动态模糊"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "whip-pan",
+        "labels": [
+          "高速横摇",
+          "反转急推"
+        ],
+        "metric": "加速剪辑转场节奏",
+        "palette": [
+          "#6D28D9",
+          "#14B8A6"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "甩镜",
+          "急推变焦",
+          "动态模糊",
+          "甩镜与急推变焦",
+          "Whip pan / crash zoom"
+        ],
+        "directive": "两个场景间用高速 whip pan 动态模糊衔接，在反转笑点瞬间配一个干脆的 crash zoom 急推面部特写。 参考基准：加速剪辑转场节奏。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「加速剪辑转场节奏」。",
+        "metric": "加速剪辑转场节奏"
+      },
+      "enSpec": {
+        "triggers": [
+          "Whip pan",
+          "Crash zoom",
+          "Motion blur",
+          "Whip pan / crash zoom"
+        ],
+        "directive": "Bridge the two locations with a fast whip pan and punch into the punchline with a crisp crash zoom. Target benchmark: High-energy cut pace.",
+        "check": "Inspect both themes or target viewports and confirm \"High-energy cut pace\" holds.",
+        "metric": "High-energy cut pace"
+      }
+    },
+    {
+      "id": 275,
+      "slug": "anamorphic-lens",
+      "en": "Anamorphic lens",
+      "zh": "变形宽银幕镜头质感",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "2.39:1 超宽画幅、标志性水平蓝色拉丝眩光与椭圆形焦外光斑，一键赋予 AI 视频和图片顶级好莱坞电影感。",
+      "promptExample": "商业宣传片与 AI 视频生成指定 anamorphic lens 质感：宽银幕构图、克制的水平眩光与柔和椭圆散景。",
+      "mentions": 2,
+      "authors": [
+        "@dustinhollywood",
+        "@dilli_builds"
+      ],
+      "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+      "tags": [
+        "变形宽银幕",
+        "水平眩光",
+        "椭圆散景"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "anamorphic-lens",
+        "labels": [
+          "2.39:1 画幅",
+          "蓝色拉丝"
+        ],
+        "metric": "电影级宽银幕光学",
+        "palette": [
+          "#090D16",
+          "#38BDF8"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "变形宽银幕",
+          "水平眩光",
+          "椭圆散景",
+          "变形宽银幕镜头质感",
+          "Anamorphic lens"
+        ],
+        "directive": "商业宣传片与 AI 视频生成指定 anamorphic lens 质感：宽银幕构图、克制的水平眩光与柔和椭圆散景。 参考基准：电影级宽银幕光学。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「电影级宽银幕光学」。",
+        "metric": "电影级宽银幕光学"
+      },
+      "enSpec": {
+        "triggers": [
+          "Anamorphic",
+          "Blue flare",
+          "Oval bokeh",
+          "Anamorphic lens"
+        ],
+        "directive": "Grade the product film with anamorphic lens aesthetics: 2.39:1 scope, restrained blue flare streaks, and oval bokeh. Target benchmark: Widescreen film optics.",
+        "check": "Inspect both themes or target viewports and confirm \"Widescreen film optics\" holds.",
+        "metric": "Widescreen film optics"
+      }
+    },
+    {
+      "id": 276,
+      "slug": "tilt-shift",
+      "en": "Tilt-shift",
+      "zh": "移轴微缩效果",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "通过极窄焦平面让真实城市、建筑或风景看起来像精致的微缩玩具模型，非常适合俯拍航拍与创意转场。",
+      "promptExample": "俯拍城市车流时加入 tilt-shift 移轴浅景深效果，把真实街景拍出精致的微缩沙盘模型质感。",
+      "mentions": 2,
+      "authors": [
+        "@dustinhollywood",
+        "@dilli_builds"
+      ],
+      "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+      "tags": [
+        "移轴摄影",
+        "微缩沙盘",
+        "极窄焦面"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "tilt-shift",
+        "labels": [
+          "上下虚化",
+          "窄带锐利"
+        ],
+        "metric": "真实街景玩具化",
+        "palette": [
+          "#6D28D9",
+          "#F59E0B"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "移轴摄影",
+          "微缩沙盘",
+          "极窄焦面",
+          "移轴微缩效果",
+          "Tilt-shift"
+        ],
+        "directive": "俯拍城市车流时加入 tilt-shift 移轴浅景深效果，把真实街景拍出精致的微缩沙盘模型质感。 参考基准：真实街景玩具化。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「真实街景玩具化」。",
+        "metric": "真实街景玩具化"
+      },
+      "enSpec": {
+        "triggers": [
+          "Tilt-shift",
+          "Miniature",
+          "Narrow plane"
+        ],
+        "directive": "Apply tilt-shift shallow depth of field to the overhead traffic shot so real streets look like a miniature model. Target benchmark: Scale-model illusion.",
+        "check": "Inspect both themes or target viewports and confirm \"Scale-model illusion\" holds.",
+        "metric": "Scale-model illusion"
+      }
+    },
+    {
+      "id": 277,
+      "slug": "leading-lines",
+      "en": "Leading lines",
+      "zh": "视觉引导线",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "借助道路、走廊、栏杆或光影线条自然把观众目光从画面边缘一路牵引向核心主体，强化构图秩序与纵深。",
+      "promptExample": "构图时善用走廊透视和地面光带作为 leading lines，把观众视线直接汇聚到画面黄金分割点上的主体。",
+      "mentions": 1,
+      "authors": [
+        "@dilli_builds"
+      ],
+      "sourceUrl": "https://x.com/dilli_builds/status/2133431243358511378",
+      "tags": [
+        "视觉引导线",
+        "透视汇聚",
+        "空间纵深"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "leading-lines",
+        "labels": [
+          "走廊边缘",
+          "地面光带",
+          "视觉焦点"
+        ],
+        "metric": "透视线牵引目光",
+        "focusNote": "利用透视线条把观众视线直引至画面核心主体。"
+      },
+      "agentSpec": {
+        "triggers": [
+          "视觉引导线",
+          "透视汇聚",
+          "空间纵深",
+          "Leading lines"
+        ],
+        "directive": "构图时善用走廊透视和地面光带作为 leading lines，把观众视线直接汇聚到画面黄金分割点上的主体。 参考基准：透视线牵引目光。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「透视线牵引目光」。",
+        "metric": "透视线牵引目光"
+      },
+      "enSpec": {
+        "triggers": [
+          "Leading lines",
+          "Perspective",
+          "Depth"
+        ],
+        "directive": "Use corridor perspective and floor light strips as leading lines converging onto the subject at the focal point. Target benchmark: Guides eye to subject.",
+        "check": "Inspect both themes or target viewports and confirm \"Guides eye to subject\" holds.",
+        "metric": "Guides eye to subject"
+      }
+    },
+    {
+      "id": 278,
+      "slug": "rule-of-thirds",
+      "en": "Rule of thirds",
+      "zh": "三分法构图",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "用井字格将画面横竖三等分，把视觉主体和地平线放在交叉点或三分线上而非呆板正中，让画面自然舒展有呼吸感。",
+      "promptExample": "人物半身像按 rule of thirds 放置在右侧三分线，左侧留出柔和虚化环境空间用于叠加文字排版。",
+      "mentions": 1,
+      "authors": [
+        "@dustinhollywood"
+      ],
+      "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+      "tags": [
+        "三分法",
+        "井字构图",
+        "呼吸平衡"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "rule-of-thirds",
+        "labels": [
+          "左三分线",
+          "交叉焦点",
+          "留白区"
+        ],
+        "metric": "黄金交点非居中",
+        "focusNote": "主体落于井字交点而非死板正中，留出叙事呼吸感。"
+      },
+      "agentSpec": {
+        "triggers": [
+          "三分法",
+          "井字构图",
+          "呼吸平衡",
+          "三分法构图",
+          "Rule of thirds"
+        ],
+        "directive": "人物半身像按 rule of thirds 放置在右侧三分线，左侧留出柔和虚化环境空间用于叠加文字排版。 参考基准：黄金交点非居中。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「黄金交点非居中」。",
+        "metric": "黄金交点非居中"
+      },
+      "enSpec": {
+        "triggers": [
+          "Rule of thirds",
+          "3x3 grid",
+          "Balance"
+        ],
+        "directive": "Place the portrait subject on the right third line with calm soft-focus copy space across the left two-thirds. Target benchmark: Off-center harmony.",
+        "check": "Inspect both themes or target viewports and confirm \"Off-center harmony\" holds.",
+        "metric": "Off-center harmony"
+      }
+    },
+    {
+      "id": 279,
+      "slug": "frame-within-a-frame",
+      "en": "Frame within a frame",
+      "zh": "框中框构图",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "利用门框、窗户、拱门或前景剪影在画面内再套一层自然画框，瞬间增强层次纵深与窥视叙事感。",
+      "promptExample": "透过前景虚化的咖啡馆木质窗框拍摄室内主角，用 frame within a frame 构图拉出强烈空间层次。",
+      "mentions": 1,
+      "authors": [
+        "@dustinhollywood"
+      ],
+      "sourceUrl": "https://x.com/dustinhollywood/status/1943844810311483665",
+      "tags": [
+        "框中框",
+        "自然画框",
+        "景深层次"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "frame-in-frame",
+        "labels": [
+          "前景门窗",
+          "画内框",
+          "主体聚焦"
+        ],
+        "metric": "双层画框纵深感",
+        "focusNote": "借门窗或前景剪影再套画框，增强窥视与空间层次。"
+      },
+      "agentSpec": {
+        "triggers": [
+          "框中框",
+          "自然画框",
+          "景深层次",
+          "框中框构图",
+          "Frame within a frame"
+        ],
+        "directive": "透过前景虚化的咖啡馆木质窗框拍摄室内主角，用 frame within a frame 构图拉出强烈空间层次。 参考基准：双层画框纵深感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「双层画框纵深感」。",
+        "metric": "双层画框纵深感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Frame in frame",
+          "Natural frame",
+          "Depth",
+          "Frame within a frame"
+        ],
+        "directive": "Shoot the subject through a blurred wooden cafe window using frame within a frame composition for added depth. Target benchmark: Layered portal depth.",
+        "check": "Inspect both themes or target viewports and confirm \"Layered portal depth\" holds.",
+        "metric": "Layered portal depth"
+      }
+    },
+    {
+      "id": 280,
+      "slug": "speed-ramp",
+      "en": "Speed ramp",
+      "zh": "变速曲线 / 抽帧快慢切",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "在单镜头内平滑衔接极速快进与瞬间慢动作（如快速推进到动作最高点突然放慢），是高燃产品片与短视频节奏杀手锏。",
+      "promptExample": "剪辑产品演示转场时加入丝滑 speed ramp：镜头快速拉近至关键交互瞬间平滑降至 0.3x 慢放定格细节。",
+      "mentions": 1,
+      "authors": [
+        "@dilli_builds"
+      ],
+      "sourceUrl": "https://x.com/dilli_builds/status/2133431243358511378",
+      "tags": [
+        "变速曲线",
+        "快慢切",
+        "卡点节奏"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "speed-ramp",
+        "tracks": [
+          "极速推进 4x",
+          "高光慢放 0.3x",
+          "收尾恢复 1x"
+        ],
+        "marker": "速度平滑衔接",
+        "metric": "高燃节奏杀手锏"
+      },
+      "agentSpec": {
+        "triggers": [
+          "变速曲线",
+          "快慢切",
+          "卡点节奏",
+          "变速曲线 / 抽帧快慢切",
+          "Speed ramp"
+        ],
+        "directive": "剪辑产品演示转场时加入丝滑 speed ramp：镜头快速拉近至关键交互瞬间平滑降至 0.3x 慢放定格细节。 参考基准：高燃节奏杀手锏。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「高燃节奏杀手锏」。",
+        "metric": "高燃节奏杀手锏"
+      },
+      "enSpec": {
+        "triggers": [
+          "Speed ramp",
+          "Slow-mo",
+          "Rhythm"
+        ],
+        "directive": "Add a smooth speed ramp into the product demo reveal, sweeping fast then dropping to 0.3x slow motion on the key interaction. Target benchmark: High-impact pacing.",
+        "check": "Inspect both themes or target viewports and confirm \"High-impact pacing\" holds.",
+        "metric": "High-impact pacing"
+      }
+    },
+    {
+      "id": 281,
+      "slug": "negative-space",
+      "en": "Negative space",
+      "zh": "负空间 / 刻意留白",
+      "domain": "graphics-cinema",
+      "kind": "visual-style",
+      "summary": "在主体周围保留大面积干净克制的空白区域，不仅让视觉主体极具高级感与呼吸感，也为标题文案留出天然落脚点。",
+      "promptExample": "海报和产品 Hero 图右侧保留至少 40% 干净 negative space，让产品本身成为绝对焦点且方便排版文字。",
+      "mentions": 2,
+      "authors": [
+        "@dilli_builds",
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/dilli_builds/status/2133431243358511378",
+      "tags": [
+        "负空间",
+        "刻意留白",
+        "高级呼吸感"
+      ],
+      "demo": {
+        "engine": "spatial-stage",
+        "variant": "negative-space",
+        "labels": [
+          "紧凑主体",
+          "40% 留白",
+          "文案落点"
+        ],
+        "metric": "少即是多视觉聚焦",
+        "focusNote": "大面积克制空白突出核心主体，并为标题提供天然落脚点。"
+      },
+      "agentSpec": {
+        "triggers": [
+          "负空间",
+          "刻意留白",
+          "高级呼吸感",
+          "负空间 / 刻意留白",
+          "Negative space"
+        ],
+        "directive": "海报和产品 Hero 图右侧保留至少 40% 干净 negative space，让产品本身成为绝对焦点且方便排版文字。 参考基准：少即是多视觉聚焦。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「少即是多视觉聚焦」。",
+        "metric": "少即是多视觉聚焦"
+      },
+      "enSpec": {
+        "triggers": [
+          "Negative space",
+          "Breathing room",
+          "Restraint"
+        ],
+        "directive": "Reserve at least 40% clean negative space on the right half of the hero visual so product and title both breathe. Target benchmark: Less-is-more focus.",
+        "check": "Inspect both themes or target viewports and confirm \"Less-is-more focus\" holds.",
+        "metric": "Less-is-more focus"
+      }
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import { Hero } from '@/components/Hero';
 import { TermCard, TermTableRow } from '@/components/TermCard';
 import { TermDialog } from '@/components/TermDialog';
 import { ContributeDialog } from '@/components/ContributeDialog';
+import { AgentEquipDialog } from '@/components/AgentEquipDialog';
 import { getTerms, TERM_BY_SLUG } from '@/data/catalog';
 import {
   countByDomain,
@@ -18,6 +19,7 @@ import {
   type ViewMode,
 } from '@/lib/filterTerms';
 import { subscribeColorSchemeStorage } from '@/lib/theme';
+import { registerOpenWordsWebMcp } from '@/lib/webmcp';
 import type { Term } from '@/schema/term';
 
 const INITIAL_VISIBLE = 48;
@@ -33,9 +35,12 @@ export default function App() {
     initial.termSlug && TERM_BY_SLUG.has(initial.termSlug) ? initial.termSlug : null,
   );
   const [contributeOpen, setContributeOpen] = useState(false);
+  const [equipAiOpen, setEquipAiOpen] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
+  const localeRef = useRef(locale);
+  localeRef.current = locale;
 
   const terms = useMemo(() => getTerms(locale), [locale]);
   const activeTerm = useMemo(
@@ -54,6 +59,21 @@ export default function App() {
 
   // 多标签页主题同步
   useEffect(() => subscribeColorSchemeStorage(), []);
+
+  // 浏览器端 WebMCP 工具注册（不支持时静默跳过）
+  useEffect(
+    () =>
+      registerOpenWordsWebMcp({
+        getLocale: () => localeRef.current,
+        onFocusTerm: (term) => setActiveSlug(term.slug),
+        onFilterDomain: (domain) =>
+          setFilter((prev) => ({
+            ...prev,
+            domain,
+          })),
+      }),
+    [],
+  );
 
   // URL query 双向同步
   useEffect(() => {
@@ -115,6 +135,7 @@ export default function App() {
   const handleResetFilter = useCallback(() => setFilter(INITIAL_FILTER), []);
   const handleToggleLocale = useCallback(() => setLocale((l) => (l === 'zh' ? 'en' : 'zh')), []);
   const handleOpenContribute = useCallback(() => setContributeOpen(true), []);
+  const handleOpenEquipAi = useCallback(() => setEquipAiOpen(true), []);
 
   const handleOpenTerm = useCallback((term: Term) => {
     const update = () => setActiveSlug(term.slug);
@@ -147,6 +168,7 @@ export default function App() {
         locale={locale}
         onLocaleToggle={handleToggleLocale}
         onOpenContribute={handleOpenContribute}
+        onOpenEquipAi={handleOpenEquipAi}
       />
 
       <main className="flex-1">
@@ -238,6 +260,12 @@ export default function App() {
         open={contributeOpen}
         locale={locale}
         onClose={() => setContributeOpen(false)}
+      />
+
+      <AgentEquipDialog
+        open={equipAiOpen}
+        locale={locale}
+        onClose={() => setEquipAiOpen(false)}
       />
     </div>
   );

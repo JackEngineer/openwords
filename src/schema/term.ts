@@ -593,3 +593,52 @@ export type TermPromptItem = z.infer<typeof TermPromptItemSchema>;
 export const DomainPromptFileSchema = z.record(z.string(), z.array(TermPromptItemSchema).min(1));
 
 export type DomainPromptFile = z.infer<typeof DomainPromptFileSchema>;
+
+/** 面向 AI Agent 的可执行规约（由词条与演示规格派生，或后续精修覆盖） */
+export const AgentSpecSchema = z.object({
+  triggers: z.array(z.string().min(1)).min(1).max(5),
+  directive: z.string().min(1),
+  check: z.string().min(1),
+  metric: z.string().min(1).optional(),
+  contrast: z
+    .object({
+      avoid: z.string().min(1),
+      prefer: z.string().min(1),
+    })
+    .optional(),
+});
+
+export type AgentSpec = z.infer<typeof AgentSpecSchema>;
+
+/** 跨邻域同构借词（迁移机制与失效边界） */
+export const RecipeAnalogySchema = z.object({
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  fromDomain: DomainIdSchema,
+  bridgeZh: z.string().min(1),
+  bridgeEn: z.string().min(1),
+  limitZh: z.string().min(1),
+  limitEn: z.string().min(1),
+});
+
+export type RecipeAnalogy = z.infer<typeof RecipeAnalogySchema>;
+
+/** 高频跨词条任务配方 */
+export const RecipeSchema = z.object({
+  id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  titleZh: z.string().min(1),
+  titleEn: z.string().min(1),
+  symptomZh: z.string().min(1),
+  symptomEn: z.string().min(1),
+  domains: z.array(DomainIdSchema).min(1).max(3),
+  terms: z
+    .array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/))
+    .min(2)
+    .max(6),
+  analogies: z.array(RecipeAnalogySchema).min(1).max(3),
+  stepsZh: z.array(z.string().min(1)).min(2).max(4),
+  stepsEn: z.array(z.string().min(1)).min(2).max(4),
+  verifyZh: z.string().min(1),
+  verifyEn: z.string().min(1),
+});
+
+export type Recipe = z.infer<typeof RecipeSchema>;

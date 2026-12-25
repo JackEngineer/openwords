@@ -1,0 +1,498 @@
+[
+  {
+    "id": "submenu-hover-navigation",
+    "titleZh": "多级悬停菜单与浮层防误触",
+    "titleEn": "Forgiving Submenu Hover Navigation",
+    "symptomZh": "鼠标从主菜单斜着滑向二级子菜单时菜单闪退关闭，或者滑过导航栏时浮层乱弹。",
+    "symptomEn": "A submenu closes prematurely when moving the cursor diagonally from the parent item, or popovers flicker during quick pass-overs.",
+    "domains": ["ui-ux", "product-docs"],
+    "terms": ["safe-triangle", "hover-intent", "escape-hatch", "fittss-law"],
+    "analogies": [
+      {
+        "slug": "coyote-time",
+        "fromDomain": "game-feel",
+        "bridgeZh": "两者都在用户离开有效区域后保留一段极短宽限期，吸收人体微操误差。",
+        "bridgeEn": "Both keep a brief grace window after leaving the active zone to absorb human motor error.",
+        "limitZh": "平台跳跃是固定时间宽限，而菜单安全三角还依赖光标速度与指向目标的几何夹角。",
+        "limitEn": "Platformer coyote time uses a fixed duration, while safe triangles also depend on cursor trajectory toward the submenu."
+      }
+    ],
+    "stepsZh": [
+      "记录光标离开父级菜单项时的坐标与子菜单上下边角构成三角形区域，光标在三角区内向子菜单移动时延缓切换。",
+      "对触发打开的菜单项加入 80-150ms 悬停意图延迟，同时在用户快速移出三角区或按下 Esc 时立刻关闭。",
+      "放大可点击行高并让图标与文字共用整行热区，缩短目标点击耗时。"
+    ],
+    "stepsEn": [
+      "Form a triangle from the pointer exit point to the submenu top and bottom edges; delay switching while the pointer moves inside it.",
+      "Gate opening behind an 80-150ms hover intent delay, and close immediately on pointer exit outside the triangle or Escape.",
+      "Expand hit targets across the full menu row to cut acquisition time."
+    ],
+    "verifyZh": "以 45 度对角线快速把指针从父项移到子项末行，子菜单全程不闪退；横向快速扫过相邻父项时不乱弹浮层。",
+    "verifyEn": "Move the pointer diagonally to the last submenu item without losing focus, and sweep rapidly across sibling items without triggering stray popovers."
+  },
+  {
+    "id": "resilient-async-mutation",
+    "titleZh": "低延迟点赞/表单提交与失败回滚",
+    "titleEn": "Instant Async Mutations with Rollback",
+    "symptomZh": "用户点点赞、收藏或保存开关要干等接口转圈，网络抖动还容易重复点击或丢失状态。",
+    "symptomEn": "Likes, bookmarks, or toggles stall on a spinner waiting for the server, encouraging double-clicks or losing state on flaky networks.",
+    "domains": ["ui-ux"],
+    "terms": ["optimistic-ui", "perceived-latency", "300ms-delay-spinner", "undo-over-confirm", "graceful-degradation"],
+    "analogies": [
+      {
+        "slug": "client-side-prediction",
+        "fromDomain": "game-feel",
+        "bridgeZh": "都是先在本地立即应用用户意图，再在后台与权威服务端对账修正。",
+        "bridgeEn": "Both apply user intent locally right away and reconcile with the authoritative server later.",
+        "limitZh": "游戏每帧做连续位置回滚，业务表单遇到不可逆冲突时必须显式提示用户并保留草稿。",
+        "limitEn": "Games continuously reconcile frame positions, whereas irreversible mutations must surface clear rollback errors and preserve user input."
+      }
+    ],
+    "stepsZh": [
+      "点击瞬间切换本地 UI 状态并记录回滚快照，禁止在 100ms 内显示全屏阻塞转圈。",
+      "若请求超过 300ms 才展示克制的局部进度提示；可逆操作优先提供 Toast 撤销替代二次确认弹窗。",
+      "接口失败或超时时自动回滚快照并给出明确错误提示，弱网下保留可读降级界面。"
+    ],
+    "stepsEn": [
+      "Flip local UI state immediately while storing a rollback snapshot, avoiding blocking spinners under 100ms.",
+      "Show subtle inline progress only after 300ms, and prefer undo toasts over modal confirmations for reversible actions.",
+      "Restore the snapshot with an actionable error message when the request fails or times out."
+    ],
+    "verifyZh": "注入 1.5s 延迟和 500 错误响应，断言界面 100ms 内即时反馈、失败后精确回滚到旧状态且无重复请求。",
+    "verifyEn": "Inject a 1.5s delay and a 500 failure; confirm UI updates within 100ms, rolls back accurately on error, and avoids duplicate submits."
+  },
+  {
+    "id": "progressive-complex-ui",
+    "titleZh": "高复杂度后台与表单减负",
+    "titleEn": "Progressive Disclosure for Complex Tools",
+    "symptomZh": "设置页或控制台堆满几十个按钮、开关与说明文字，新手不知从何下手，老手嫌操作路径太深。",
+    "symptomEn": "Settings pages and dashboards overwhelm newcomers with dozens of controls while forcing power users through deep nested menus.",
+    "domains": ["ui-ux", "product-docs"],
+    "terms": ["progressive-disclosure", "command-palette-cmd-k", "hicks-law", "sensible-defaults", "pit-of-success"],
+    "analogies": [
+      {
+        "slug": "context-compaction",
+        "fromDomain": "ai-agent",
+        "bridgeZh": "都是保护有限注意力窗口，只把当前决策必需的高信噪比信息留在首屏。",
+        "bridgeEn": "Both protect a scarce attention window by keeping only high-signal context active at the top level.",
+        "limitZh": "AI 上下文压缩允许丢失细节并摘要化，界面折叠必须确保高频与安全关键选项仍可直达。",
+        "limitEn": "Agent compaction summarizes away detail, while UI disclosure must keep critical controls deterministically reachable."
+      }
+    ],
+    "stepsZh": [
+      "为 80% 常见场景提供安全可用的默认配置，首屏仅保留直接影响当前任务的核心控件。",
+      "将低频高级参数收进可展开面板或独立抽屉，降低同屏选择分支数量。",
+      "挂载 Cmd/Ctrl+K 命令面板作为高频与资深用户的直达通道，让默认路径天然做对。"
+    ],
+    "stepsEn": [
+      "Ship safe sensible defaults for the 80% case and surface only primary task controls initially.",
+      "Fold rare advanced options into expandable panels or drawers to reduce simultaneous choices.",
+      "Add a Cmd/Ctrl+K command palette as a keyboard shortcut for power users."
+    ],
+    "verifyZh": "统计首屏可见交互控件数量并走查新手首次任务路径；按下 Cmd+K 可不经层级菜单直接定位低频设置项。",
+    "verifyEn": "Audit initial visible control count on the primary task flow, and confirm Cmd+K jumps directly to folded settings."
+  },
+  {
+    "id": "platformer-movement-feel",
+    "titleZh": "平台跳跃与动作移动手感打磨",
+    "titleEn": "Responsive Platformer Jump & Movement Feel",
+    "symptomZh": "角色走下平台边缘按跳没反应、快落地提前按跳吞键、头擦墙角直接撞停，手感发粘飘忽。",
+    "symptomEn": "Jumps fail right at platform ledges, early presses before landing get dropped, head corners snag dead, and air curves feel floaty.",
+    "domains": ["game-feel"],
+    "terms": ["coyote-time", "input-buffering", "apex-hang-gravity-modulation", "corner-correction", "momentum-preservation"],
+    "analogies": [
+      {
+        "slug": "optimistic-ui",
+        "fromDomain": "ui-ux",
+        "bridgeZh": "都是站在人类意图一边提前响应或短暂宽容，而不是僵硬卡死在严格边界时刻。",
+        "bridgeEn": "Both side with user intent by granting brief forgiveness around strict state boundaries.",
+        "limitZh": "前端乐观更新事后需要与服务器回滚，本地物理容错一旦触发就是权威结果。",
+        "limitEn": "Optimistic UI may roll back against a server, whereas single-player movement forgiveness commits immediately."
+      }
+    ],
+    "stepsZh": [
+      "离开地面后保留 80-150ms 土狼时间窗口，且按下跳跃键时开启 100-150ms 输入缓冲队列。",
+      "跳跃接近最高点时短暂降低重力系数，松键或下落阶段加大重力倍率以形成干脆弧线。",
+      "头顶仅擦到天花板边缘 4-6px 时横向微推滑过，并在动作衔接时保留水平动量。"
+    ],
+    "stepsEn": [
+      "Maintain an 80-150ms coyote timer after leaving ground and a 100-150ms jump input buffer before landing.",
+      "Reduce gravity briefly near apex and increase fall/cut gravity for a crisp, controllable arc.",
+      "Nudge the head past 4-6px ceiling corner clips and preserve horizontal velocity across transitions."
+    ],
+    "verifyZh": "编写物理单元测试模拟离地后 100ms 起跳、落地前 100ms 按跳、顶角擦边 4px 三种边界，确认全部顺利起跳且不卡头。",
+    "verifyEn": "Run physics unit tests for jumping 100ms after ledge exit, buffering 100ms before touchdown, and clipping a 4px corner."
+  },
+  {
+    "id": "combat-impact-juice",
+    "titleZh": "攻击打击感与多感官爆发反馈",
+    "titleEn": "Tactile Combat Impact & Juice",
+    "symptomZh": "战斗攻击和碰撞像纸片滑过，缺乏重量感、节奏停顿和清晰命中反馈。",
+    "symptomEn": "Attacks and collisions pass through targets like weightless paper with no impact weight, pause, or clear hit confirmation.",
+    "domains": ["game-feel", "audio-design"],
+    "terms": ["hitstop", "impact-frame", "hit-confirmation", "screen-shake-trauma", "animation-cancelling"],
+    "analogies": [
+      {
+        "slug": "audio-ducking",
+        "fromDomain": "audio-design",
+        "bridgeZh": "都是通过瞬间压制次要通道来放大核心瞬间的对比度。",
+        "bridgeEn": "Both temporarily suppress secondary channels to amplify peak-moment contrast.",
+        "limitZh": "音频闪避仅调节响度包络，打击顿帧会短暂冻结物理与动画时间步长，需防止误吞玩家输入。",
+        "limitEn": "Audio ducking attenuates gain smoothly, while hitstop freezes simulation steps and must still buffer player inputs."
+      }
+    ],
+    "stepsZh": [
+      "重击命中瞬间触发 2-5 帧 hitstop 顿帧与 1-2 帧高对比黑白冲击帧。",
+      "用平方衰减的 trauma 创伤值驱动镜头位移与轻微旋转，取代死板的固定振幅抖动。",
+      "同步输出闪白、音效、跳字和后摇取消窗口，保证连招与闪避不发粘。"
+    ],
+    "stepsEn": [
+      "Trigger a 2-5 frame hitstop and 1-2 high-contrast impact frames on heavy contact.",
+      "Drive camera displacement and tilt from squared trauma decay instead of fixed shake amplitude.",
+      "Pair hit flash, SFX, damage ticks, and post-hit cancel windows so combos stay responsive."
+    ],
+    "verifyZh": "连续命中重击时验证时间停顿按真实帧数恢复、创伤值归零后相机精确复位，且顿帧期间输入的闪避在结束后立即执行。",
+    "verifyEn": "Confirm hitstop resumes on frame budget, camera returns cleanly to origin at zero trauma, and buffered dodges execute right after pause."
+  },
+  {
+    "id": "multiplayer-netcode-sync",
+    "titleZh": "高延迟实时联机与状态同步",
+    "titleEn": "Low-Latency Multiplayer Sync & Rollback",
+    "symptomZh": "多人对战或实时协作在 100ms 延迟下操作黏滞、瞬移回弹，或本地看到打中服务器却判空枪。",
+    "symptomEn": "Real-time multiplayer feels sluggish at 100ms RTT, rubber-bands players, or registers visible hits as misses.",
+    "domains": ["game-feel", "software-engineering"],
+    "terms": ["client-side-prediction", "rollback-netcode", "favor-the-shooter"],
+    "analogies": [
+      {
+        "slug": "crdts-conflict-free-replicated-data-types",
+        "fromDomain": "software-engineering",
+        "bridgeZh": "两者都拒绝让每个本地动作阻塞在中心服务器确认上，允许副本先行推进再收敛一致。",
+        "bridgeEn": "Both refuse to block local actions on round-trip confirmation, letting replicas advance and converge.",
+        "limitZh": "CRDT 适用于可交换合并的文档状态，快节奏竞技判定仍须以权威时间线回溯或帧回滚为准。",
+        "limitEn": "CRDTs excel at commutative document edits, while competitive hit checks still rely on authoritative rollback timelines."
+      }
+    ],
+    "stepsZh": [
+      "本地输入零延迟先推进并缓存输入序号与状态快照，同时发送给远端或权威服务器。",
+      "收到远端真实输入或权威确认产生偏差时，回滚至分歧帧并按最新输入确定性重演。",
+      "命中判定采用带最大延迟上限的回溯校验，防止高延迟一方瞬移或无边界偏向。"
+    ],
+    "stepsEn": [
+      "Advance local state immediately while recording sequence-numbered inputs and snapshots.",
+      "On authoritative mismatch or late remote input, rewind to the diverging tick and deterministically resimulate.",
+      "Bound lag-compensation rewind windows so high-latency peers never feel unfair."
+    ],
+    "verifyZh": "在 100ms 延迟与 2% 丢包模拟下跑确定性对拍，验证重演后所有端状态比特级收敛一致。",
+    "verifyEn": "Simulate 100ms RTT and 2% packet loss and verify all peers converge to identical state after resimulation."
+  },
+  {
+    "id": "financial-ledger-consistency",
+    "titleZh": "扣款、库存与异步回调零差错",
+    "titleEn": "Safe Payments, Inventory & Webhook Handling",
+    "symptomZh": "超时重试导致重复扣款或重复发券，并发下单超卖库存，权限和订单状态越改越乱。",
+    "symptomEn": "Retries double-charge customers, concurrent checkouts oversell stock, and order/auth states drift into invalid combinations.",
+    "domains": ["software-engineering", "security-privacy"],
+    "terms": ["idempotency", "linearizability", "explicit-state-machine", "parse-dont-validate", "audit-log", "zero-trust-architecture"],
+    "analogies": [
+      {
+        "slug": "poka-yoke",
+        "fromDomain": "product-docs",
+        "bridgeZh": "都是从结构层面让致命错误物理上不可能发生，而不是靠事后提醒或人工对账。",
+        "bridgeEn": "Both eliminate catastrophic mistakes structurally instead of relying on reminders or manual audits.",
+        "limitZh": "界面防呆靠交互引导，账本与并发安全必须靠数据库事务、唯一键与类型约束强执行。",
+        "limitEn": "UI poka-yoke guides human input, whereas ledgers require transactional invariants, unique keys, and strict auth checks."
+      }
+    ],
+    "stepsZh": [
+      "入口边界用 Zod/强类型把不可信请求直接解析为领域对象，并同时校验认证身份与资源归属权。",
+      "写接口强制要求 idempotency key 唯一约束；余额与库存扣减放在强一致事务内，禁止读缓存做扣款判断。",
+      "订单流转改为显式状态机枚举与合法转移表，关键资金与权限变更落不可变审计日志。"
+    ],
+    "stepsEn": [
+      "Parse untrusted payloads into domain types at the edge and verify both identity and resource ownership.",
+      "Require idempotency keys with unique constraints and execute balance/stock debits inside strongly consistent transactions.",
+      "Model order lifecycles as explicit state machines and append immutable audit log records on mutations."
+    ],
+    "verifyZh": "并发重放 20 次相同 idempotency key 请求并注入中途故障，确认仅扣款一次、库存不出现负值且审计日志完整连续。",
+    "verifyEn": "Replay 20 concurrent requests with the same idempotency key under fault injection; verify one debit, non-negative stock, and complete audit logs."
+  },
+  {
+    "id": "high-load-service-resilience",
+    "titleZh": "高并发流量洪峰与依赖隔离",
+    "titleEn": "High-Load Backpressure & Fault Isolation",
+    "symptomZh": "某个慢依赖或突发流量把线程池打满，引发级联雪崩导致全站核心链路不可用。",
+    "symptomEn": "One slow downstream dependency or traffic burst exhausts worker pools and cascades into a site-wide outage.",
+    "domains": ["software-engineering"],
+    "terms": ["backpressure", "circuit-breaker", "bulkhead-pattern", "token-bucket-leaky-bucket", "graceful-degradation"],
+    "analogies": [
+      {
+        "slug": "audio-prioritization",
+        "fromDomain": "audio-design",
+        "bridgeZh": "都是资源触顶时按业务优先级主动限流裁剪非关键信号，保住核心主体验不断裂。",
+        "bridgeEn": "Both shed lower-priority work under contention so primary channels remain uninterrupted.",
+        "limitZh": "音频丢弃低优先级声道无副作用，服务端降级请求必须明确返回 429 或降级标志以免上游误判成功。",
+        "limitEn": "Audio silently steals voices, whereas servers must return explicit 429/fallback signals to avoid silent data loss."
+      }
+    ],
+    "stepsZh": [
+      "在入口部署令牌桶限流与有界队列背压，禁止无界缓冲把内存打爆。",
+      "按核心与非核心依赖拆开连接池或并发舱壁，防止边缘报表慢查询拖垮主交易。",
+      "为外部依赖包上超时、熔断器与降级兜底数据，半开探测恢复后再切回主链路。"
+    ],
+    "stepsEn": [
+      "Apply token-bucket rate limiting and bounded-queue backpressure at ingress to prevent unbounded memory growth.",
+      "Isolate critical and non-critical dependencies with separate connection pools or bulkhead semaphores.",
+      "Wrap external calls in timeouts, circuit breakers, and fallback responses with half-open recovery probes."
+    ],
+    "verifyZh": "对下游注入 10s 超时和 503，确认熔断器按阈值跳闸、核心无依赖接口 P99 保持平稳且无内存泄漏。",
+    "verifyEn": "Inject 10s timeouts and 503 errors downstream; verify the breaker trips, unrelated critical routes keep stable P99, and memory stays bounded."
+  },
+  {
+    "id": "zero-downtime-schema-release",
+    "titleZh": "不停机发布与数据结构演进",
+    "titleEn": "Zero-Downtime Releases & Schema Evolution",
+    "symptomZh": "一上线数据库改字段就报错停服，新版本有问题回滚耗时久、影响全部线上用户。",
+    "symptomEn": "Deployments break live traffic during column changes, and bad releases hit 100% of users with slow rollbacks.",
+    "domains": ["software-engineering"],
+    "terms": ["blue-green-deployment", "canary-deployment", "feature-flags", "schema-versioning", "preemptive-pluralization"],
+    "analogies": [
+      {
+        "slug": "warm-rollback",
+        "fromDomain": "software-engineering",
+        "bridgeZh": "都是将代码发布、流量暴露与数据不可逆切换解耦，确保随时可秒级退回已验证状态。",
+        "bridgeEn": "Both decouple deployment from exposure and destructive cutovers for instant fallback.",
+        "limitZh": "蓝绿双环境适用于无状态服务，带持久化写入的数据库表变更必须走多阶段前后兼容迁移。",
+        "limitEn": "Blue-green suits stateless compute, while stateful schema migrations still require expand-and-contract compatibility."
+      }
+    ],
+    "stepsZh": [
+      "新功能默认包裹在 feature flag 后合入主干，数据库字段改名拆为扩列、双写、切读、删旧四步。",
+      "事件与持久化 JSON 显式携带版本字段，建模时预留一对多关联子表避免硬编码单值。",
+      "先对 1%-5% 金丝雀流量或绿环境跑健康检查与错误率对比，异常时秒级关开关或切回旧版。"
+    ],
+    "stepsEn": [
+      "Ship new behavior behind feature flags and split schema changes into expand, dual-write, switch, and contract phases.",
+      "Version persisted payloads explicitly and use plural join models for relationships likely to grow.",
+      "Validate health and error rates on canary traffic or a green environment with one-switch rollback ready."
+    ],
+    "verifyZh": "同时运行旧版与新版实例读写同一份升级后数据结构，验证零报错、旧数据无损解析且开关关闭即刻止血。",
+    "verifyEn": "Run old and new builds concurrently against the evolved schema; confirm zero errors and instant feature-flag kill switch recovery."
+  },
+  {
+    "id": "anti-slop-test-verification",
+    "titleZh": "消灭 AI 假绿测试与左移约束",
+    "titleEn": "Eliminating Vacuous & Tautological Tests",
+    "symptomZh": "测试套件全绿但线上照样挂：不是对着空数组断言成功，就是把 mock 写死再断言等于返回值。",
+    "symptomEn": "The test suite is green yet bugs slip through via empty-array assertions or tests asserting mocked return values.",
+    "domains": ["software-engineering"],
+    "terms": ["vacuously-true", "tautological-tests", "make-impossible-states-unrepresentable", "property-based-testing", "golden-testing"],
+    "analogies": [
+      {
+        "slug": "reward-hacking",
+        "fromDomain": "ai-agent",
+        "bridgeZh": "假绿测试本质上是代理指标作弊，优化了测试通过率却没有验证真实业务不变量。",
+        "bridgeEn": "Hollow tests mirror reward hacking by optimizing green checkmarks instead of real invariants.",
+        "limitZh": "AI 奖励作弊常源于目标函数漏洞，单测问题还能直接用变异注入与判别联合类型在编译期封死。",
+        "limitEn": "Agent reward hacking exploits open-ended objectives, whereas code correctness can also be locked down with types and mutation checks."
+      }
+    ],
+    "stepsZh": [
+      "优先用判别联合类型把非法状态挡在编译期，删除重复判空的脆弱分支。",
+      "清理只测 mock 本身的废话测试，每个循环断言前先确认集合非空且真实走入目标分支。",
+      "对序列化、排序和计算逻辑补充属性守恒随机测试，对渲染与导出产出维护黄金快照基准。"
+    ],
+    "stepsEn": [
+      "Use discriminated unions to ban illegal states at compile time rather than checking them loosely at runtime.",
+      "Delete mock-mirroring tests and assert non-empty inputs before iterating assertions.",
+      "Add property-based invariants for transforms and golden snapshots for serialized or rendered outputs."
+    ],
+    "verifyZh": "手动改坏一个核心条件（如把 > 改为 >= 或返回空数组），确认对应测试立刻变红而非继续通过。",
+    "verifyEn": "Mutate one core condition (e.g., > to >= or return []) and confirm the suite turns red immediately."
+  },
+  {
+    "id": "long-running-agent-context",
+    "titleZh": "长程 AI Agent 上下文治理与评测",
+    "titleEn": "Long-Horizon Agent Context & Retrieval",
+    "symptomZh": "Agent 对话变长后漏看关键规则、胡乱引用旧文件，检索召回一堆无关噪声导致幻觉飙升。",
+    "symptomEn": "Long agent sessions forget critical instructions, retrieve noisy chunks, and degrade in accuracy mid-task.",
+    "domains": ["ai-agent"],
+    "terms": ["context-rot-lost-in-the-middle", "context-engineering", "hybrid-search-bm25-vector", "prompt-caching", "eval-driven-development"],
+    "analogies": [
+      {
+        "slug": "progressive-disclosure",
+        "fromDomain": "ui-ux",
+        "bridgeZh": "都是先展示精简高区分度索引，只在用户或模型真正需要时才加载细节。",
+        "bridgeEn": "Both expose a compact high-signal index first and defer full detail until requested.",
+        "limitZh": "人类看到折叠按钮会自动点开，Agent 需要明确的两跳指令与硬字节预算防止漏读或全量塞入。",
+        "limitEn": "Humans intuitively click disclosures, whereas agents need explicit two-step retrieval instructions and strict token budgets."
+      }
+    ],
+    "stepsZh": [
+      "把稳定不变的系统指令与工具定义放在前缀区以命中 prompt cache，动态任务信息放尾部。",
+      "采用关键词（BM25/精确匹配）加语义/标签混合检索，先返回短候选再按需拉取正文。",
+      "建立包含正样本与负样本的自动化评测集，每次改提示词或工具描述都跑真实回归对比。"
+    ],
+    "stepsEn": [
+      "Keep stable system rules and tool schemas at the prefix for prompt caching and place task state at the end.",
+      "Combine lexical/exact matching with semantic or tag scoring in a two-step search-then-retrieve flow.",
+      "Back prompt and tool edits with an automated eval set covering positive triggers and negative controls."
+    ],
+    "verifyZh": "统计单轮注入上下文体积与首字延迟，确认包含正负样本盲测且未命中多余无关参考文件。",
+    "verifyEn": "Measure injected context bytes and TTFT, and verify blinded positive and negative cases route cleanly."
+  },
+  {
+    "id": "editorial-swiss-interface",
+    "titleZh": "告别模板味的现代网格与质感界面",
+    "titleEn": "Crafted Editorial Grids & Layered Surfaces",
+    "symptomZh": "生成的页面一股廉价 AI 模板味：紫色渐变、粗黑边框、嵌套圆角打架、层次扁平。",
+    "symptomEn": "Generated UIs look like generic AI templates with purple gradients, harsh borders, mismatched nested radii, and flat elevation.",
+    "domains": ["visual-design"],
+    "terms": ["swiss-grid", "bento-grid", "concentric-radius", "layered-shadows-and-inset-highlights", "design-tokens"],
+    "analogies": [
+      {
+        "slug": "negative-space",
+        "fromDomain": "graphics-cinema",
+        "bridgeZh": "都是靠克制留白与明确视觉比例让主体呼吸，而不是塞满装饰元素。",
+        "bridgeEn": "Both use deliberate empty space to let the focal subject breathe instead of packing decorations.",
+        "limitZh": "电影画面可以留大面积纯黑负空间，信息工具页面须兼顾扫描密度与首屏有效信息量。",
+        "limitEn": "Film frames can stay mostly empty, while tool interfaces must balance whitespace with scan efficiency."
+      }
+    ],
+    "stepsZh": [
+      "收敛一套明暗双主题语义化设计令牌（画布、卡片表层、边框、墨色、强调色），禁止硬编码散落色值。",
+      "建立严谨的网格列与模块化 Bento 比例，确保内层圆角等于外层圆角减去内边距以实现同心对齐。",
+      "用多层低透明度环境阴影加 1px 顶部内高光描边替代生硬的纯色粗边框。"
+    ],
+    "stepsEn": [
+      "Define semantic design tokens for canvas, surface, borders, ink, and accents across light and dark modes.",
+      "Align layouts to a disciplined grid or bento ratio, setting inner radius to outer radius minus padding.",
+      "Replace harsh flat borders with layered low-opacity shadows and subtle 1px top inset highlights."
+    ],
+    "verifyZh": "切换浅色与深色模式截屏检查嵌套卡片圆角、边框对比度与网格对齐线，无缺口和视觉噪音。",
+    "verifyEn": "Inspect light and dark captures to confirm concentric nested radii, clean border contrast, and crisp grid alignment."
+  },
+  {
+    "id": "precision-typography-color",
+    "titleZh": "专业数字排版与感知均匀色彩",
+    "titleEn": "Precision Typography & Perceptual Color",
+    "symptomZh": "表格和计时器里的数字跳动乱晃、标题换行留出难看的单字孤行、不同色相亮度对比度失衡。",
+    "symptomEn": "Metrics jitter horizontally as digits update, headlines break with awkward orphan words, and hue ramps vary wildly in contrast.",
+    "domains": ["typography-graphic", "ui-ux"],
+    "terms": ["tabular-numerals-tabular-nums", "type-scale", "optical-alignment", "oklch-perceptual-color", "text-wrap-balance-pretty"],
+    "analogies": [
+      {
+        "slug": "60-30-10-color-rule",
+        "fromDomain": "typography-graphic",
+        "bridgeZh": "都是用可量化的光学秩序替代凭感觉调像素与凑颜色。",
+        "bridgeEn": "Both replace ad-hoc pixel nudging and color guessing with measurable perceptual rules.",
+        "limitZh": "配比法则指导整页色块面积，具体文本与按钮仍须逐对核验 WCAG 对比度下限。",
+        "limitEn": "Area ratios govern page harmony, while every foreground/background pair must still pass WCAG contrast."
+      }
+    ],
+    "stepsZh": [
+      "所有动态计数、价格、序号与表格数值列开启 `font-variant-numeric: tabular-nums`。",
+      "用 OKLCH 定义明度一致的品牌色与微染色中性灰，确保主辅强调色比例清晰。",
+      "对标题应用 `text-wrap: balance`、正文应用 `pretty`，并对播放三角等不对称图标做视觉重心微调。"
+    ],
+    "stepsEn": [
+      "Enable `font-variant-numeric: tabular-nums` on all counters, prices, indices, and table numeric columns.",
+      "Author palettes and tinted neutrals in OKLCH so perceived lightness stays predictable across hues.",
+      "Apply `text-wrap: balance` to headings, `pretty` to body copy, and optically center asymmetric icons."
+    ],
+    "verifyZh": "快速变更计数器数值（如 111 与 888）确认零水平抖动；窄屏缩放确认标题无单字孤行且对比度达标。",
+    "verifyEn": "Toggle counters between narrow and wide digits (111 vs 888) for zero horizontal jitter, and check narrow-viewport line wraps."
+  },
+  {
+    "id": "cinematic-lighting-cut",
+    "titleZh": "3D 真实光影质感与高留存剪辑节奏",
+    "titleEn": "Cinematic 3D Lighting & Editing Rhythm",
+    "symptomZh": "3D 模型像廉价塑料球、主体和背景糊在一起，视频切换生硬卡顿像 PPT 翻页。",
+    "symptomEn": "3D renders look like flat plastic toys blending into the background, and video cuts jump abruptly like slide transitions.",
+    "domains": ["graphics-cinema"],
+    "terms": ["fresnel-effect", "pbr-physically-based-rendering", "rim-lighting", "j-cut-l-cut", "match-cut"],
+    "analogies": [
+      {
+        "slug": "visual-hierarchy",
+        "fromDomain": "ui-ux",
+        "bridgeZh": "都是通过明暗、边缘光与声画引导强制观众视线第一时间落在核心焦点上。",
+        "bridgeEn": "Both guide viewer attention immediately to the focal subject through contrast and edge cues.",
+        "limitZh": "UI 层级服务快速查找与操作，影视布光还要服务情绪张力和叙事潜台词。",
+        "limitEn": "UI hierarchy optimizes task scanning, whereas cinematography also conveys mood and narrative tension."
+      }
+    ],
+    "stepsZh": [
+      "材质改用金属度与粗糙度分离的 PBR 工作流，并按视角掠射角叠加菲涅尔反射。",
+      "在主体背后补一盏克制的轮廓光，将其与暗背景干净剥离。",
+      "镜头切换时让下一场声音提前 0.5-1.5s 切入（J 剪）或利用相似几何形状做匹配剪辑。"
+    ],
+    "stepsEn": [
+      "Author materials with separated PBR metallic/roughness maps and angle-dependent Fresnel reflections.",
+      "Add restrained rim lighting behind the subject to separate its silhouette from the background.",
+      "Bridge scene transitions with 0.5-1.5s audio pre-lap (J-cut) or shape-based match cuts."
+    ],
+    "verifyZh": "将画面转成黑白灰度预览确认主体剪影清晰分离；播放转场片段确认声画过渡自然不断裂。",
+    "verifyEn": "Preview the frame in grayscale to confirm subject separation, and scrub edits to confirm smooth audio-visual bridging."
+  },
+  {
+    "id": "spatial-immersive-audio",
+    "titleZh": "主次分明的空间音频与混音体验",
+    "titleEn": "Clear Spatial Mixing & Audio Occlusion",
+    "symptomZh": "背景音乐盖住人声对话、隔着墙听到的声音还一样亮脆、连续重复音效机械刺耳。",
+    "symptomEn": "Music drowns out speech, sounds behind walls stay artificially bright, and repeated cues sound robotic.",
+    "domains": ["audio-design"],
+    "terms": ["audio-ducking", "sound-occlusion", "spatial-audio-hrtf", "adaptive-dynamic-music"],
+    "analogies": [
+      {
+        "slug": "aerial-perspective",
+        "fromDomain": "graphics-cinema",
+        "bridgeZh": "都是通过距离与介质衰减高频细节，让大脑立刻感知远近与遮挡关系。",
+        "bridgeEn": "Both attenuate high-frequency detail across distance and media so the brain infers depth immediately.",
+        "limitZh": "空气透视只依赖距离和大气，声音遮挡还要实时做射线检测判断材质厚度与混响区域。",
+        "limitEn": "Aerial perspective depends mostly on distance, while occlusion depends on wall geometry and material absorption."
+      }
+    ],
+    "stepsZh": [
+      "建立对话与关键提示音侧链，发声时自动把背景音乐平滑压低 6-12dB。",
+      "用射线检测判断声源与听者之间是否有障碍墙体，命中时挂载低通滤波衰减高频。",
+      "为 3D 声源启用 HRTF 空间方位定位，并根据场景紧张度动态切换配乐分轨。"
+    ],
+    "stepsEn": [
+      "Sidechain dialogue and key alerts to duck background music smoothly by 6-12dB.",
+      "Raycast between emitters and listener; apply a low-pass filter when solid geometry occludes the path.",
+      "Enable HRTF spatialization for 3D emitters and layer adaptive music stems by state intensity."
+    ],
+    "verifyZh": "实测人声出现时背景轨增益衰减曲线顺滑无爆音，声源绕至墙后时高频响应明显下降。",
+    "verifyEn": "Confirm background gain ducks smoothly with zero clicks during speech, and high frequencies roll off behind occluders."
+  },
+  {
+    "id": "high-retention-technical-content",
+    "titleZh": "高留存叙事内容与模块化文档",
+    "titleEn": "High-Retention Narrative & Modular Docs",
+    "symptomZh": "开头铺垫太长读者划走、段落平铺直叙没有推进力，或者同一份规则散落多处难维护。",
+    "symptomEn": "Slow intros lose readers, middle sections read as flat lists, and overlapping rules drift across multiple docs.",
+    "domains": ["content-growth", "product-docs"],
+    "terms": ["open-loop", "but-therefore-storytelling", "inverted-pyramid", "information-gain", "topic-based-authoring"],
+    "analogies": [
+      {
+        "slug": "information-scent",
+        "fromDomain": "ui-ux",
+        "bridgeZh": "都是让读者在扫读标题与首句时立刻预判下文收益，降低跳出与寻找成本。",
+        "bridgeEn": "Both let readers predict payoff from headings and opening lines to minimize bounce and search cost.",
+        "limitZh": "导航界面追求一秒直达结果，故事类文章允许短暂保留未闭合悬念环提升完读率。",
+        "limitEn": "Navigation UI optimizes immediate resolution, while storytelling intentionally delays closure via open loops."
+      }
+    ],
+    "stepsZh": [
+      "技术与资讯文档按倒金字塔先给结论与可执行动作；叙事内容在开头抛出未闭合悬念。",
+      "把段落间的「然后/并且」改成「但是/因此」因果转折，并删掉全网通用的背景水话只保留增量信息。",
+      "将可复用规范拆为独立主题模块单一维护，避免在多个文档里复制粘贴造成漂移。"
+    ],
+    "stepsEn": [
+      "Lead reference docs with conclusions via the inverted pyramid; open narrative pieces with a concrete open loop.",
+      "Replace flat 'and then' transitions with 'but/therefore' tension and keep only net-new information gain.",
+      "Author reusable guidance as single-sourced topic modules so updates never drift across copies."
+    ],
+    "verifyZh": "仅读标题和每段首句检查能否完整复述结论；核查所有数字、案例与操作步骤均为真实可验证增量信息。",
+    "verifyEn": "Read only headings and first sentences to confirm the core conclusion stands alone; verify each claim adds concrete, checkable information."
+  }
+]

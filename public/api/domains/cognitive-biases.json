@@ -1,0 +1,2359 @@
+{
+  "domain": {
+    "id": "cognitive-biases",
+    "nameZh": "逻辑谬误与认知偏误",
+    "nameEn": "Logical Fallacies & Cognitive Biases",
+    "accent": "#A21CAF",
+    "descriptionZh": "识别逻辑谬误与认知偏误，武装 AI 批判性审稿、辩论防坑与决策排雷。",
+    "descriptionEn": "Spot logical fallacies and cognitive biases for sharper critical review, debate rigor, and decision hygiene.",
+    "expectedCount": 35
+  },
+  "count": 35,
+  "terms": [
+    {
+      "id": 376,
+      "slug": "strawman-fallacy",
+      "en": "Strawman fallacy",
+      "zh": "稻草人谬误",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "故意歪曲、极端化或简化对方原观点，竖起一个不堪一击的「假靶子」来攻击，从而回避正面回应对方真正的主张。",
+      "promptExample": "检查我这篇反驳文章里是否犯了 strawman fallacy：逐段对照对方原话，标出任何被我刻意歪曲或弱化的论点。",
+      "mentions": 5,
+      "authors": [
+        "@xinhuoke",
+        "@Rococo90933671",
+        "@quotesdaily100",
+        "@jeff_t918",
+        "@PeterPerthWA"
+      ],
+      "sourceUrl": "https://x.com/quotesdaily100/status/2069671367335928244",
+      "tags": [
+        "逻辑谬误",
+        "论证审计",
+        "沟通思辨"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "strawman-fallacy",
+        "pattern": "distortion",
+        "claimLabel": "歪曲成极端假靶子",
+        "rebutLabel": "逐句核对原始主张",
+        "cues": [
+          "断章取义",
+          "极端放大",
+          "回避主论点"
+        ],
+        "metric": "核验：原话对齐度"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "论证审计",
+          "沟通思辨",
+          "歪曲成极端假靶子",
+          "稻草人谬误"
+        ],
+        "directive": "检查我这篇反驳文章里是否犯了 strawman fallacy：逐段对照对方原话，标出任何被我刻意歪曲或弱化的论点。 避免：歪曲成极端假靶子；改为：逐句核对原始主张。 参考基准：核验：原话对齐度。",
+        "check": "构造反例验证检查会拦住「歪曲成极端假靶子」，且正常路径满足「逐句核对原始主张」。",
+        "metric": "核验：原话对齐度",
+        "contrast": {
+          "avoid": "歪曲成极端假靶子",
+          "prefer": "逐句核对原始主张"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Argument Audit",
+          "Critical Thinking",
+          "Distort into fake target",
+          "Strawman fallacy"
+        ],
+        "directive": "Audit my rebuttal draft for strawman fallacies: compare each paragraph against the original quotes and flag any claim I twisted or weakened. Avoid: Distort into fake target. Prefer: Check exact original claim. Target benchmark: Check: Quote fidelity.",
+        "check": "Prove the check rejects \"Distort into fake target\" and passes on \"Check exact original claim\".",
+        "metric": "Check: Quote fidelity",
+        "contrast": {
+          "avoid": "Distort into fake target",
+          "prefer": "Check exact original claim"
+        }
+      }
+    },
+    {
+      "id": 377,
+      "slug": "steelman-argument",
+      "en": "Steelman argument",
+      "zh": "钢铁人论证",
+      "domain": "cognitive-biases",
+      "kind": "principle",
+      "summary": "稻草人谬误的正面解药：在反驳对手前，先替对方把观点补强成最严谨、最合理、最具说服力的最强版本，再展开攻防，极大提升思辨质量。",
+      "promptExample": "不要直接附和我的观点，请先用 steelman argument 为反对派构造出最强有力、证据最扎实的反方论证，然后再帮我逐一拆解。",
+      "mentions": 3,
+      "authors": [
+        "@PeterPerthWA",
+        "@uTobian",
+        "@piyushnp"
+      ],
+      "sourceUrl": "https://x.com/PeterPerthWA/status/2091028113996058977",
+      "tags": [
+        "思辨原则",
+        "论证强化",
+        "对抗思维"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "steelman-argument",
+        "pattern": "scale",
+        "claimLabel": "只挑最弱处反驳",
+        "rebutLabel": "先补强为最强版本",
+        "cues": [
+          "善意诠释",
+          "补足证据",
+          "正面攻防"
+        ],
+        "metric": "目标：最强反方校验"
+      },
+      "agentSpec": {
+        "triggers": [
+          "思辨原则",
+          "论证强化",
+          "对抗思维",
+          "只挑最弱处反驳",
+          "钢铁人论证"
+        ],
+        "directive": "不要直接附和我的观点，请先用 steelman argument 为反对派构造出最强有力、证据最扎实的反方论证，然后再帮我逐一拆解。 避免：只挑最弱处反驳；改为：先补强为最强版本。 参考基准：目标：最强反方校验。",
+        "check": "自检设计取舍：避免「只挑最弱处反驳」，优先达成「先补强为最强版本」。",
+        "metric": "目标：最强反方校验",
+        "contrast": {
+          "avoid": "只挑最弱处反驳",
+          "prefer": "先补强为最强版本"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Reasoning Principle",
+          "Argument Strength",
+          "Red Teaming",
+          "Attack weakest version",
+          "Steelman argument"
+        ],
+        "directive": "Do not agree with me yet. Use a steelman argument to build the strongest, best-evidenced counter-position first, then help me address each point. Avoid: Attack weakest version. Prefer: Build strongest counter. Target benchmark: Goal: Max counter rigor.",
+        "check": "Review tradeoffs: confirm \"Attack weakest version\" is avoided in favor of \"Build strongest counter\".",
+        "metric": "Goal: Max counter rigor",
+        "contrast": {
+          "avoid": "Attack weakest version",
+          "prefer": "Build strongest counter"
+        }
+      }
+    },
+    {
+      "id": 378,
+      "slug": "ad-hominem",
+      "en": "Ad hominem",
+      "zh": "人身攻击谬误",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "不讨论论点本身的事实与逻辑，而是通过攻击发言者的身份、动机、外貌或人品来否定其主张。",
+      "promptExample": "帮我审计这段辩论稿和社区回复，剔除所有 ad hominem 人身攻击成分，只保留针对事实与逻辑链条的有效反驳。",
+      "mentions": 5,
+      "authors": [
+        "@xinhuoke",
+        "@Rococo90933671",
+        "@quotesdaily100",
+        "@jeff_t918",
+        "@imchristan"
+      ],
+      "sourceUrl": "https://x.com/quotesdaily100/status/2069671367335928244",
+      "tags": [
+        "逻辑谬误",
+        "辩论评审",
+        "去情绪化"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "ad-hominem",
+        "pattern": "shift",
+        "claimLabel": "攻击发言者人品动机",
+        "rebutLabel": "剥离身份只看论据",
+        "cues": [
+          "贴标签",
+          "诛心论",
+          "偏离事实"
+        ],
+        "metric": "边界：对事不对人"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "辩论评审",
+          "去情绪化",
+          "攻击发言者人品动机",
+          "人身攻击谬误"
+        ],
+        "directive": "帮我审计这段辩论稿和社区回复，剔除所有 ad hominem 人身攻击成分，只保留针对事实与逻辑链条的有效反驳。 避免：攻击发言者人品动机；改为：剥离身份只看论据。 参考基准：边界：对事不对人。",
+        "check": "构造反例验证检查会拦住「攻击发言者人品动机」，且正常路径满足「剥离身份只看论据」。",
+        "metric": "边界：对事不对人",
+        "contrast": {
+          "avoid": "攻击发言者人品动机",
+          "prefer": "剥离身份只看论据"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Debate Review",
+          "De-biasing",
+          "Attack speaker character",
+          "Ad hominem"
+        ],
+        "directive": "Review this debate transcript and community thread. Strip out every ad hominem remark and keep only valid rebuttals backed by facts and logic. Avoid: Attack speaker character. Prefer: Judge evidence alone. Target benchmark: Rule: Claim over person.",
+        "check": "Prove the check rejects \"Attack speaker character\" and passes on \"Judge evidence alone\".",
+        "metric": "Rule: Claim over person",
+        "contrast": {
+          "avoid": "Attack speaker character",
+          "prefer": "Judge evidence alone"
+        }
+      }
+    },
+    {
+      "id": 379,
+      "slug": "slippery-slope-fallacy",
+      "en": "Slippery slope fallacy",
+      "zh": "滑坡谬误",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "缺乏中间因果证据，武断宣称迈出微小第一步就必然触发一连串不可控的极端灾难后果，常用于制造恐慌阻止改革。",
+      "promptExample": "审查这份风险评估报告中是否存在 slippery slope fallacy：哪些灾难推演缺少中间因果概率支撑，属于情绪化夸大？",
+      "mentions": 4,
+      "authors": [
+        "@xinhuoke",
+        "@Rococo90933671",
+        "@jeff_t918",
+        "@OchoZaco"
+      ],
+      "sourceUrl": "https://x.com/xinhuoke/status/2117824248224092212",
+      "tags": [
+        "逻辑谬误",
+        "风险评估",
+        "因果链条"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "slippery-slope-fallacy",
+        "pattern": "loop",
+        "claimLabel": "第一步必然通向灾难",
+        "rebutLabel": "逐段验证中间概率",
+        "cues": [
+          "跳过因果",
+          "恐慌推演",
+          "缺少护栏"
+        ],
+        "metric": "核验：中间转化概率"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "风险评估",
+          "因果链条",
+          "第一步必然通向灾难",
+          "滑坡谬误"
+        ],
+        "directive": "审查这份风险评估报告中是否存在 slippery slope fallacy：哪些灾难推演缺少中间因果概率支撑，属于情绪化夸大？ 避免：第一步必然通向灾难；改为：逐段验证中间概率。 参考基准：核验：中间转化概率。",
+        "check": "构造反例验证检查会拦住「第一步必然通向灾难」，且正常路径满足「逐段验证中间概率」。",
+        "metric": "核验：中间转化概率",
+        "contrast": {
+          "avoid": "第一步必然通向灾难",
+          "prefer": "逐段验证中间概率"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Risk Review",
+          "Causal Chain",
+          "Small step guarantees doom",
+          "Slippery slope fallacy"
+        ],
+        "directive": "Inspect this risk assessment for slippery slope fallacies: which catastrophic projections lack intermediate causal probabilities and rely on exaggeration? Avoid: Small step guarantees doom. Prefer: Verify each causal link. Target benchmark: Check: Step probability.",
+        "check": "Prove the check rejects \"Small step guarantees doom\" and passes on \"Verify each causal link\".",
+        "metric": "Check: Step probability",
+        "contrast": {
+          "avoid": "Small step guarantees doom",
+          "prefer": "Verify each causal link"
+        }
+      }
+    },
+    {
+      "id": 380,
+      "slug": "false-dichotomy-false-dilemma",
+      "en": "False dichotomy (False dilemma)",
+      "zh": "虚假两难（错误二分法）",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "人为把复杂问题强行压缩成「非 A 即 B」两个极端选项，故意隐藏中间方案、灰度策略与第三条路。",
+      "promptExample": "这个方案讨论陷入了「要么大改要么不动」的 false dichotomy，请帮我找出 3 个被忽略的中间灰度方案或渐进路径。",
+      "mentions": 5,
+      "authors": [
+        "@xinhuoke",
+        "@Rococo90933671",
+        "@quotesdaily100",
+        "@jeff_t918",
+        "@LivePippas"
+      ],
+      "sourceUrl": "https://x.com/quotesdaily100/status/2069671367335928244",
+      "tags": [
+        "逻辑谬误",
+        "决策分析",
+        "选项拓展"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "false-dichotomy-false-dilemma",
+        "pattern": "split",
+        "claimLabel": "强行压缩成非A即B",
+        "rebutLabel": "展开灰度与第三方案",
+        "cues": [
+          "非黑即白",
+          "隐藏选项",
+          "极端对立"
+        ],
+        "metric": "解法：补充中间路径"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "决策分析",
+          "选项拓展",
+          "强行压缩成非A即B",
+          "虚假两难（错误二分法）"
+        ],
+        "directive": "这个方案讨论陷入了「要么大改要么不动」的 false dichotomy，请帮我找出 3 个被忽略的中间灰度方案或渐进路径。 避免：强行压缩成非A即B；改为：展开灰度与第三方案。 参考基准：解法：补充中间路径。",
+        "check": "构造反例验证检查会拦住「强行压缩成非A即B」，且正常路径满足「展开灰度与第三方案」。",
+        "metric": "解法：补充中间路径",
+        "contrast": {
+          "avoid": "强行压缩成非A即B",
+          "prefer": "展开灰度与第三方案"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Decision Framing",
+          "Option Space",
+          "Force either A or B only",
+          "False dichotomy (False dilemma)"
+        ],
+        "directive": "This debate is stuck in a false dichotomy between a full rewrite and doing nothing. Suggest 3 overlooked middle-ground or incremental options. Avoid: Force either A or B only. Prefer: Surface gray third paths. Target benchmark: Fix: Map middle ground.",
+        "check": "Prove the check rejects \"Force either A or B only\" and passes on \"Surface gray third paths\".",
+        "metric": "Fix: Map middle ground",
+        "contrast": {
+          "avoid": "Force either A or B only",
+          "prefer": "Surface gray third paths"
+        }
+      }
+    },
+    {
+      "id": 381,
+      "slug": "appeal-to-authority",
+      "en": "Appeal to authority",
+      "zh": "诉诸权威谬误",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "仅因为某位专家、名人或大厂说了某句话就认定其必然正确，而不去检验其论据是否成立或是否跨出专业领域。",
+      "promptExample": "审读这篇行业分析文章，标出所有只靠「某大佬说」撑场面、缺乏一手数据验证的 appeal to authority 段落。",
+      "mentions": 4,
+      "authors": [
+        "@xinhuoke",
+        "@Rococo90933671",
+        "@jeff_t918",
+        "@imchristan"
+      ],
+      "sourceUrl": "https://x.com/xinhuoke/status/2117824248224092212",
+      "tags": [
+        "逻辑谬误",
+        "证据核验",
+        "独立判断"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "appeal-to-authority",
+        "pattern": "distortion",
+        "claimLabel": "大佬说了就必然对",
+        "rebutLabel": "检验一手数据与边界",
+        "cues": [
+          "名头背书",
+          "跨界权威",
+          "省略证明"
+        ],
+        "metric": "核验：领域匹配+证据"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "证据核验",
+          "独立判断",
+          "大佬说了就必然对",
+          "诉诸权威谬误"
+        ],
+        "directive": "审读这篇行业分析文章，标出所有只靠「某大佬说」撑场面、缺乏一手数据验证的 appeal to authority 段落。 避免：大佬说了就必然对；改为：检验一手数据与边界。 参考基准：核验：领域匹配+证据。",
+        "check": "构造反例验证检查会拦住「大佬说了就必然对」，且正常路径满足「检验一手数据与边界」。",
+        "metric": "核验：领域匹配+证据",
+        "contrast": {
+          "avoid": "大佬说了就必然对",
+          "prefer": "检验一手数据与边界"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Evidence Check",
+          "Independent Thought",
+          "Expert said so it is true",
+          "Appeal to authority"
+        ],
+        "directive": "Review this industry memo and highlight every appeal to authority that leans on famous names without primary data or domain-relevant proof. Avoid: Expert said so it is true. Prefer: Test data and scope. Target benchmark: Check: Scope & evidence.",
+        "check": "Prove the check rejects \"Expert said so it is true\" and passes on \"Test data and scope\".",
+        "metric": "Check: Scope & evidence",
+        "contrast": {
+          "avoid": "Expert said so it is true",
+          "prefer": "Test data and scope"
+        }
+      }
+    },
+    {
+      "id": 382,
+      "slug": "red-herring",
+      "en": "Red herring",
+      "zh": "红鲱鱼（转移话题）",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "在讨论陷入被动时，故意抛出一个情绪性或看似相关但实则偏离核心的新议题，把听众注意力从原问题引开。",
+      "promptExample": "复盘这次会议纪要，指出哪些争论属于偏离主线的 red herring，帮我把讨论拉回真正需要拍板的核心问题。",
+      "mentions": 3,
+      "authors": [
+        "@xinhuoke",
+        "@Rococo90933671",
+        "@jeff_t918"
+      ],
+      "sourceUrl": "https://x.com/xinhuoke/status/2117824248224092212",
+      "tags": [
+        "逻辑谬误",
+        "议题聚焦",
+        "会议复盘"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "red-herring",
+        "pattern": "shift",
+        "claimLabel": "抛出无关话题带偏",
+        "rebutLabel": "锚定原核心问题作答",
+        "cues": [
+          "转移焦点",
+          "情绪诱饵",
+          "答非所问"
+        ],
+        "metric": "目标：主线回归率"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "议题聚焦",
+          "会议复盘",
+          "抛出无关话题带偏",
+          "红鲱鱼（转移话题）"
+        ],
+        "directive": "复盘这次会议纪要，指出哪些争论属于偏离主线的 red herring，帮我把讨论拉回真正需要拍板的核心问题。 避免：抛出无关话题带偏；改为：锚定原核心问题作答。 参考基准：目标：主线回归率。",
+        "check": "构造反例验证检查会拦住「抛出无关话题带偏」，且正常路径满足「锚定原核心问题作答」。",
+        "metric": "目标：主线回归率",
+        "contrast": {
+          "avoid": "抛出无关话题带偏",
+          "prefer": "锚定原核心问题作答"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Focus Control",
+          "Meeting Audit",
+          "Drop decoy topic to divert",
+          "Red herring"
+        ],
+        "directive": "Audit these meeting notes for red herrings that derailed the agenda, and pull the discussion back to the core decision that needs sign-off. Avoid: Drop decoy topic to divert. Prefer: Anchor back to core issue. Target benchmark: Goal: Stay on agenda.",
+        "check": "Prove the check rejects \"Drop decoy topic to divert\" and passes on \"Anchor back to core issue\".",
+        "metric": "Goal: Stay on agenda",
+        "contrast": {
+          "avoid": "Drop decoy topic to divert",
+          "prefer": "Anchor back to core issue"
+        }
+      }
+    },
+    {
+      "id": 383,
+      "slug": "circular-reasoning",
+      "en": "Circular reasoning",
+      "zh": "循环论证",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "把尚未证明的结论改头换面塞进前提里，用结论本身来证明结论，看似逻辑严密实则零信息增量。",
+      "promptExample": "检查我这份产品定位文档里有没有 circular reasoning（例如用「因为高端所以用户愿意付高价」来论证定价合理性）。",
+      "mentions": 2,
+      "authors": [
+        "@xinhuoke",
+        "@jeff_t918"
+      ],
+      "sourceUrl": "https://x.com/xinhuoke/status/2117824248224092212",
+      "tags": [
+        "逻辑谬误",
+        "定义核查",
+        "论证闭环"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "circular-reasoning",
+        "pattern": "loop",
+        "claimLabel": "拿结论本身当做前提",
+        "rebutLabel": "引入独立外部证据",
+        "cues": [
+          "同义反复",
+          "自我循环",
+          "零信息量"
+        ],
+        "metric": "检验：前提独立性"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "定义核查",
+          "论证闭环",
+          "拿结论本身当做前提",
+          "循环论证"
+        ],
+        "directive": "检查我这份产品定位文档里有没有 circular reasoning（例如用「因为高端所以用户愿意付高价」来论证定价合理性）。 避免：拿结论本身当做前提；改为：引入独立外部证据。 参考基准：检验：前提独立性。",
+        "check": "构造反例验证检查会拦住「拿结论本身当做前提」，且正常路径满足「引入独立外部证据」。",
+        "metric": "检验：前提独立性",
+        "contrast": {
+          "avoid": "拿结论本身当做前提",
+          "prefer": "引入独立外部证据"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Logic Check",
+          "Premise Audit",
+          "Use conclusion as premise",
+          "Circular reasoning"
+        ],
+        "directive": "Check my product positioning doc for circular reasoning, such as claiming \"users pay more because it is premium\" to justify the price point. Avoid: Use conclusion as premise. Prefer: Add external evidence. Target benchmark: Test: Independent proof.",
+        "check": "Prove the check rejects \"Use conclusion as premise\" and passes on \"Add external evidence\".",
+        "metric": "Test: Independent proof",
+        "contrast": {
+          "avoid": "Use conclusion as premise",
+          "prefer": "Add external evidence"
+        }
+      }
+    },
+    {
+      "id": 384,
+      "slug": "post-hoc-ergo-propter-hoc",
+      "en": "Post hoc ergo propter hoc",
+      "zh": "后此谬误（先后即因果）",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "仅仅因为事件 B 发生在事件 A 之后，就草率认定 A 是 B 的原因，忽略了混杂变量、季节性与巧合。",
+      "promptExample": "我们改版后次周留存涨了 5%，请用 post hoc fallacy 视角帮我排查所有可能混淆归因的外部变量，避免误判改版效果。",
+      "mentions": 3,
+      "authors": [
+        "@xinhuoke",
+        "@Rococo90933671",
+        "@jeff_t918"
+      ],
+      "sourceUrl": "https://x.com/jeff_t918/status/1975591895427432677",
+      "tags": [
+        "逻辑谬误",
+        "归因分析",
+        "数据分析"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "post-hoc-ergo-propter-hoc",
+        "pattern": "shift",
+        "claimLabel": "先后发生就认定因果",
+        "rebutLabel": "排查混杂变量与对照",
+        "cues": [
+          "伪因果",
+          "忽略巧合",
+          "缺少对照"
+        ],
+        "metric": "核验：A/B 因果对照"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "归因分析",
+          "数据分析",
+          "先后发生就认定因果",
+          "后此谬误（先后即因果）"
+        ],
+        "directive": "我们改版后次周留存涨了 5%，请用 post hoc fallacy 视角帮我排查所有可能混淆归因的外部变量，避免误判改版效果。 避免：先后发生就认定因果；改为：排查混杂变量与对照。 参考基准：核验：A/B 因果对照。",
+        "check": "构造反例验证检查会拦住「先后发生就认定因果」，且正常路径满足「排查混杂变量与对照」。",
+        "metric": "核验：A/B 因果对照",
+        "contrast": {
+          "avoid": "先后发生就认定因果",
+          "prefer": "排查混杂变量与对照"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Attribution",
+          "Data Analysis",
+          "After A means caused by A",
+          "Post hoc ergo propter hoc"
+        ],
+        "directive": "Retention rose 5% the week after our redesign. Apply a post hoc fallacy lens to list confounding external variables before attributing the lift. Avoid: After A means caused by A. Prefer: Control for confounders. Target benchmark: Check: Controlled lift.",
+        "check": "Prove the check rejects \"After A means caused by A\" and passes on \"Control for confounders\".",
+        "metric": "Check: Controlled lift",
+        "contrast": {
+          "avoid": "After A means caused by A",
+          "prefer": "Control for confounders"
+        }
+      }
+    },
+    {
+      "id": 385,
+      "slug": "cherry-picking",
+      "en": "Cherry picking",
+      "zh": "采樱桃谬误（选择性举证）",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "只刻意挑选支持自己结论的少数有利数据或好评案例，隐瞒大盘整体统计与大量反面样本。",
+      "promptExample": "审查这份季度汇报的数据选样是否存在 cherry picking：指出哪些指标只截了有利时间窗口，需要补全全周期对照。",
+      "mentions": 1,
+      "authors": [
+        "@xinhuoke"
+      ],
+      "sourceUrl": "https://x.com/xinhuoke/status/2117824248224092212",
+      "tags": [
+        "逻辑谬误",
+        "选样偏差",
+        "汇报审计"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "cherry-picking",
+        "pattern": "filter",
+        "claimLabel": "只挑有利样本讲故事",
+        "rebutLabel": "补全大盘与反面数据",
+        "cues": [
+          "截断窗口",
+          "隐瞒反例",
+          "幸存者样"
+        ],
+        "metric": "核验：全周期完整样本"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "选样偏差",
+          "汇报审计",
+          "只挑有利样本讲故事",
+          "采樱桃谬误（选择性举证）"
+        ],
+        "directive": "审查这份季度汇报的数据选样是否存在 cherry picking：指出哪些指标只截了有利时间窗口，需要补全全周期对照。 避免：只挑有利样本讲故事；改为：补全大盘与反面数据。 参考基准：核验：全周期完整样本。",
+        "check": "构造反例验证检查会拦住「只挑有利样本讲故事」，且正常路径满足「补全大盘与反面数据」。",
+        "metric": "核验：全周期完整样本",
+        "contrast": {
+          "avoid": "只挑有利样本讲故事",
+          "prefer": "补全大盘与反面数据"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Sampling Bias",
+          "Report Audit",
+          "Pick only winning samples",
+          "Cherry picking"
+        ],
+        "directive": "Audit this quarterly report for cherry picking: flag any metric clipped to a flattering window and specify the full-period baseline needed. Avoid: Pick only winning samples. Prefer: Show full distribution. Target benchmark: Check: Full-cycle data.",
+        "check": "Prove the check rejects \"Pick only winning samples\" and passes on \"Show full distribution\".",
+        "metric": "Check: Full-cycle data",
+        "contrast": {
+          "avoid": "Pick only winning samples",
+          "prefer": "Show full distribution"
+        }
+      }
+    },
+    {
+      "id": 386,
+      "slug": "whataboutism-tu-quoque",
+      "en": "Whataboutism (Tu quoque)",
+      "zh": "你也一样（比烂谬误）",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "面对自身缺陷或质疑时不正面回答，而是反指对方或第三方「也有类似问题」来转移焦点、合理化自身错误。",
+      "promptExample": "在回应用户对我们产品 Bug 的质疑时，避免陷入 whataboutism（不要提竞品也有问题），请给出坦诚、聚焦修复的公关回复。",
+      "mentions": 1,
+      "authors": [
+        "@Rococo90933671"
+      ],
+      "sourceUrl": "https://x.com/Rococo90933671/status/2081186719664423191",
+      "tags": [
+        "逻辑谬误",
+        "公关应对",
+        "责任边界"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "whataboutism-tu-quoque",
+        "pattern": "shift",
+        "claimLabel": "反指对方也有同款错",
+        "rebutLabel": "正面回应自身问题",
+        "cues": [
+          "比烂转移",
+          "回避责任",
+          "双重标准"
+        ],
+        "metric": "边界：先解决自身缺陷"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "公关应对",
+          "责任边界",
+          "反指对方也有同款错",
+          "你也一样（比烂谬误）"
+        ],
+        "directive": "在回应用户对我们产品 Bug 的质疑时，避免陷入 whataboutism（不要提竞品也有问题），请给出坦诚、聚焦修复的公关回复。 避免：反指对方也有同款错；改为：正面回应自身问题。 参考基准：边界：先解决自身缺陷。",
+        "check": "构造反例验证检查会拦住「反指对方也有同款错」，且正常路径满足「正面回应自身问题」。",
+        "metric": "边界：先解决自身缺陷",
+        "contrast": {
+          "avoid": "反指对方也有同款错",
+          "prefer": "正面回应自身问题"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "PR Response",
+          "Accountability",
+          "Point at others flaws too",
+          "Whataboutism (Tu quoque)"
+        ],
+        "directive": "Draft a candid PR response to users flagging our bug without resorting to whataboutism (do not bring up competitor bugs); focus squarely on the fix. Avoid: Point at others flaws too. Prefer: Own and fix our issue. Target benchmark: Rule: Own the flaw.",
+        "check": "Prove the check rejects \"Point at others flaws too\" and passes on \"Own and fix our issue\".",
+        "metric": "Rule: Own the flaw",
+        "contrast": {
+          "avoid": "Point at others flaws too",
+          "prefer": "Own and fix our issue"
+        }
+      }
+    },
+    {
+      "id": 387,
+      "slug": "bandwagon-fallacy",
+      "en": "Bandwagon fallacy",
+      "zh": "乐队花车谬误（诉诸大众）",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "认为「大多数人都相信或都在做某件事」，所以它就必然正确或最优；常在技术跟风与投资泡沫中误导决策。",
+      "promptExample": "评估我们是否该跟风引入这项热门技术，剔除 bandwagon fallacy（别因为同行都在用就上），仅从自身业务 ROI 论证。",
+      "mentions": 2,
+      "authors": [
+        "@xinhuoke",
+        "@ZachJones1994"
+      ],
+      "sourceUrl": "https://x.com/xinhuoke/status/2117824248224092212",
+      "tags": [
+        "逻辑谬误",
+        "从众效应",
+        "技术选型"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "bandwagon-fallacy",
+        "pattern": "scale",
+        "claimLabel": "大家都在用所以最优",
+        "rebutLabel": "回归自身业务 ROI",
+        "cues": [
+          "盲目跟风",
+          "声量替代",
+          "忽略适配"
+        ],
+        "metric": "判据：独立成本收益"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "从众效应",
+          "技术选型",
+          "大家都在用所以最优",
+          "乐队花车谬误（诉诸大众）"
+        ],
+        "directive": "评估我们是否该跟风引入这项热门技术，剔除 bandwagon fallacy（别因为同行都在用就上），仅从自身业务 ROI 论证。 避免：大家都在用所以最优；改为：回归自身业务 ROI。 参考基准：判据：独立成本收益。",
+        "check": "构造反例验证检查会拦住「大家都在用所以最优」，且正常路径满足「回归自身业务 ROI」。",
+        "metric": "判据：独立成本收益",
+        "contrast": {
+          "avoid": "大家都在用所以最优",
+          "prefer": "回归自身业务 ROI"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Herd Mentality",
+          "Tech Selection",
+          "Everyone uses it so best",
+          "Bandwagon fallacy"
+        ],
+        "directive": "Evaluate whether we should adopt this trending tool without falling for the bandwagon fallacy. Ignore peer adoption and argue strictly from our ROI. Avoid: Everyone uses it so best. Prefer: Evaluate our own ROI. Target benchmark: Test: Local fit & ROI.",
+        "check": "Prove the check rejects \"Everyone uses it so best\" and passes on \"Evaluate our own ROI\".",
+        "metric": "Test: Local fit & ROI",
+        "contrast": {
+          "avoid": "Everyone uses it so best",
+          "prefer": "Evaluate our own ROI"
+        }
+      }
+    },
+    {
+      "id": 388,
+      "slug": "hasty-generalization",
+      "en": "Hasty generalization",
+      "zh": "草率概括（以偏概全）",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "仅凭极少数样本或个别极端案例就推导出涵盖整个群体的普遍结论。",
+      "promptExample": "分析这 5 条用户差评时避免 hasty generalization：先区分这是个案还是共性痛点，并给出验证真实比例的量化方法。",
+      "mentions": 3,
+      "authors": [
+        "@Rococo90933671",
+        "@jeff_t918",
+        "@ZachJones1994"
+      ],
+      "sourceUrl": "https://x.com/jeff_t918/status/1975591895427432677",
+      "tags": [
+        "逻辑谬误",
+        "样本量",
+        "用户研究"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "hasty-generalization",
+        "pattern": "scale",
+        "claimLabel": "凭几条个案定论全体",
+        "rebutLabel": "量化真实分布与占比",
+        "cues": [
+          "样本过小",
+          "极端案例",
+          "以偏概全"
+        ],
+        "metric": "阈值：置信样本规模"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "样本量",
+          "用户研究",
+          "凭几条个案定论全体",
+          "草率概括（以偏概全）"
+        ],
+        "directive": "分析这 5 条用户差评时避免 hasty generalization：先区分这是个案还是共性痛点，并给出验证真实比例的量化方法。 避免：凭几条个案定论全体；改为：量化真实分布与占比。 参考基准：阈值：置信样本规模。",
+        "check": "构造反例验证检查会拦住「凭几条个案定论全体」，且正常路径满足「量化真实分布与占比」。",
+        "metric": "阈值：置信样本规模",
+        "contrast": {
+          "avoid": "凭几条个案定论全体",
+          "prefer": "量化真实分布与占比"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Sample Size",
+          "User Research",
+          "Tiny sample defines whole",
+          "Hasty generalization"
+        ],
+        "directive": "Analyze these 5 negative reviews without hasty generalization: separate isolated incidents from systemic pain points and propose a quantitative check. Avoid: Tiny sample defines whole. Prefer: Measure true base share. Target benchmark: Gate: Significant N.",
+        "check": "Prove the check rejects \"Tiny sample defines whole\" and passes on \"Measure true base share\".",
+        "metric": "Gate: Significant N",
+        "contrast": {
+          "avoid": "Tiny sample defines whole",
+          "prefer": "Measure true base share"
+        }
+      }
+    },
+    {
+      "id": 389,
+      "slug": "equivocation",
+      "en": "Equivocation",
+      "zh": "偷换概念谬误",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "在同一段推理中，悄悄把同一个关键词在前提与结论之间切换成不同含义，从而得出荒谬但表面顺滑的推论。",
+      "promptExample": "逐句核查这份合同条款和宣传文案是否存在 equivocation 偷换概念，把核心术语（如「无限」「免费」「实时」）定义彻底锁死。",
+      "mentions": 1,
+      "authors": [
+        "@xinhuoke"
+      ],
+      "sourceUrl": "https://x.com/xinhuoke/status/2117824248224092212",
+      "tags": [
+        "逻辑谬误",
+        "概念定义",
+        "合同审阅"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "equivocation",
+        "pattern": "distortion",
+        "claimLabel": "同一词暗中切换含义",
+        "rebutLabel": "锁死核心术语定义",
+        "cues": [
+          "一词多义",
+          "概念漂移",
+          "文字游戏"
+        ],
+        "metric": "规范：单义术语词典"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "概念定义",
+          "合同审阅",
+          "同一词暗中切换含义",
+          "偷换概念谬误"
+        ],
+        "directive": "逐句核查这份合同条款和宣传文案是否存在 equivocation 偷换概念，把核心术语（如「无限」「免费」「实时」）定义彻底锁死。 避免：同一词暗中切换含义；改为：锁死核心术语定义。 参考基准：规范：单义术语词典。",
+        "check": "构造反例验证检查会拦住「同一词暗中切换含义」，且正常路径满足「锁死核心术语定义」。",
+        "metric": "规范：单义术语词典",
+        "contrast": {
+          "avoid": "同一词暗中切换含义",
+          "prefer": "锁死核心术语定义"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Term Clarity",
+          "Contract Review",
+          "Shift word meaning mid-way",
+          "Equivocation"
+        ],
+        "directive": "Check these contract clauses and marketing claims for equivocation, and lock down precise definitions for terms like \"unlimited\", \"free\", and \"real-time\". Avoid: Shift word meaning mid-way. Prefer: Lock exact term scope. Target benchmark: Rule: One term one sense.",
+        "check": "Prove the check rejects \"Shift word meaning mid-way\" and passes on \"Lock exact term scope\".",
+        "metric": "Rule: One term one sense",
+        "contrast": {
+          "avoid": "Shift word meaning mid-way",
+          "prefer": "Lock exact term scope"
+        }
+      }
+    },
+    {
+      "id": 390,
+      "slug": "burden-of-proof-fallacy",
+      "en": "Burden of proof fallacy",
+      "zh": "举证责任转移谬误",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "提出新主张的一方不提供证据，反而要求质疑者「你证明它是错的，否则它就是对的」。",
+      "promptExample": "评审这份新功能立项提案时坚持拒绝 burden of proof fallacy：列出提案方必须先拿出哪 3 项一手证据，才能通过立项。",
+      "mentions": 1,
+      "authors": [
+        "@xinhuoke"
+      ],
+      "sourceUrl": "https://x.com/xinhuoke/status/2117824248224092212",
+      "tags": [
+        "逻辑谬误",
+        "立项评审",
+        "证据责任"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "burden-of-proof-fallacy",
+        "pattern": "shift",
+        "claimLabel": "你证不伪就算我正确",
+        "rebutLabel": "主张方先举一手证据",
+        "cues": [
+          "责任倒置",
+          "空口主张",
+          "无据立项"
+        ],
+        "metric": "规则：谁主张谁举证"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "立项评审",
+          "证据责任",
+          "你证不伪就算我正确",
+          "举证责任转移谬误"
+        ],
+        "directive": "评审这份新功能立项提案时坚持拒绝 burden of proof fallacy：列出提案方必须先拿出哪 3 项一手证据，才能通过立项。 避免：你证不伪就算我正确；改为：主张方先举一手证据。 参考基准：规则：谁主张谁举证。",
+        "check": "构造反例验证检查会拦住「你证不伪就算我正确」，且正常路径满足「主张方先举一手证据」。",
+        "metric": "规则：谁主张谁举证",
+        "contrast": {
+          "avoid": "你证不伪就算我正确",
+          "prefer": "主张方先举一手证据"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Proposal Review",
+          "Proof Duty",
+          "Disprove it or I am right",
+          "Burden of proof fallacy"
+        ],
+        "directive": "Review this feature pitch while rejecting the burden of proof fallacy: list 3 primary pieces of evidence the proposer must bring before approval. Avoid: Disprove it or I am right. Prefer: Claimant brings first proof. Target benchmark: Rule: Claimant proves.",
+        "check": "Prove the check rejects \"Disprove it or I am right\" and passes on \"Claimant brings first proof\".",
+        "metric": "Rule: Claimant proves",
+        "contrast": {
+          "avoid": "Disprove it or I am right",
+          "prefer": "Claimant brings first proof"
+        }
+      }
+    },
+    {
+      "id": 391,
+      "slug": "genetic-fallacy",
+      "en": "Genetic fallacy",
+      "zh": "基因谬误（出身论）",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "仅凭一个观点或方案的来源、出身背景或提出者身份就直接判定其好坏真假，而忽略方案本身的实际价值。",
+      "promptExample": "按反 genetic fallacy 原则盲审这 4 份架构方案：隐去作者资历与部门背景，纯粹按技术指标与风险客观打分。",
+      "mentions": 1,
+      "authors": [
+        "@xinhuoke"
+      ],
+      "sourceUrl": "https://x.com/xinhuoke/status/2117824248224092212",
+      "tags": [
+        "逻辑谬误",
+        "盲审机制",
+        "客观评估"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "genetic-fallacy",
+        "pattern": "filter",
+        "claimLabel": "凭出身来源直接定性",
+        "rebutLabel": "隐去作者做盲审打分",
+        "cues": [
+          "唯出身论",
+          "来源偏见",
+          "忽视内容"
+        ],
+        "metric": "机制：去身份盲审评估"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "盲审机制",
+          "客观评估",
+          "凭出身来源直接定性",
+          "基因谬误（出身论）"
+        ],
+        "directive": "按反 genetic fallacy 原则盲审这 4 份架构方案：隐去作者资历与部门背景，纯粹按技术指标与风险客观打分。 避免：凭出身来源直接定性；改为：隐去作者做盲审打分。 参考基准：机制：去身份盲审评估。",
+        "check": "构造反例验证检查会拦住「凭出身来源直接定性」，且正常路径满足「隐去作者做盲审打分」。",
+        "metric": "机制：去身份盲审评估",
+        "contrast": {
+          "avoid": "凭出身来源直接定性",
+          "prefer": "隐去作者做盲审打分"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Blind Review",
+          "Objective Scoring",
+          "Judge idea by its origin",
+          "Genetic fallacy"
+        ],
+        "directive": "Run a blind review of these 4 architecture proposals to avoid the genetic fallacy: strip author seniority and score strictly on metrics and risk. Avoid: Judge idea by its origin. Prefer: Score blindly on merit. Target benchmark: Method: Blind evaluation.",
+        "check": "Prove the check rejects \"Judge idea by its origin\" and passes on \"Score blindly on merit\".",
+        "metric": "Method: Blind evaluation",
+        "contrast": {
+          "avoid": "Judge idea by its origin",
+          "prefer": "Score blindly on merit"
+        }
+      }
+    },
+    {
+      "id": 392,
+      "slug": "gamblers-fallacy",
+      "en": "Gambler's fallacy",
+      "zh": "赌徒谬误",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "误以为彼此独立的随机事件之间存在「补偿记忆」（例如连续 5 次抛硬币正面后，误以为下一次反面概率大大增加）。",
+      "promptExample": "检查我们的增长实验和投放复盘是否陷入 gambler's fallacy：区分独立随机波动与真实趋势变化。",
+      "mentions": 2,
+      "authors": [
+        "@xinhuoke",
+        "@Iamanirudhsethi"
+      ],
+      "sourceUrl": "https://x.com/xinhuoke/status/2117824248224092212",
+      "tags": [
+        "认知偏误",
+        "概率直觉",
+        "实验分析"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "gamblers-fallacy",
+        "pattern": "loop",
+        "claimLabel": "连出五次该反向补偿",
+        "rebutLabel": "独立事件无记忆效应",
+        "cues": [
+          "错觉补偿",
+          "忽略独立",
+          "混淆回归"
+        ],
+        "metric": "概率：单次独立 p 恒定"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "概率直觉",
+          "实验分析",
+          "连出五次该反向补偿",
+          "赌徒谬误"
+        ],
+        "directive": "检查我们的增长实验和投放复盘是否陷入 gambler's fallacy：区分独立随机波动与真实趋势变化。 避免：连出五次该反向补偿；改为：独立事件无记忆效应。 参考基准：概率：单次独立 p 恒定。",
+        "check": "构造反例验证检查会拦住「连出五次该反向补偿」，且正常路径满足「独立事件无记忆效应」。",
+        "metric": "概率：单次独立 p 恒定",
+        "contrast": {
+          "avoid": "连出五次该反向补偿",
+          "prefer": "独立事件无记忆效应"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "Probability",
+          "Experimentation",
+          "Streak must balance next",
+          "Gambler's fallacy"
+        ],
+        "directive": "Inspect our growth experiments and ad pacing for gambler’s fallacy: separate independent random variance from genuine trend shifts. Avoid: Streak must balance next. Prefer: Trials stay independent. Target benchmark: Math: Fixed trial odds.",
+        "check": "Prove the check rejects \"Streak must balance next\" and passes on \"Trials stay independent\".",
+        "metric": "Math: Fixed trial odds",
+        "contrast": {
+          "avoid": "Streak must balance next",
+          "prefer": "Trials stay independent"
+        }
+      }
+    },
+    {
+      "id": 393,
+      "slug": "nirvana-fallacy",
+      "en": "Nirvana fallacy",
+      "zh": "完美主义谬误",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "将现实中可行但有瑕疵的改进方案，与不切实际的「完美乌托邦」对比，因为方案不完美就将其全盘否定。",
+      "promptExample": "针对团队对 V1 方案的质疑，用 nirvana fallacy 视角区分「致命硬伤」与「可后续迭代的不完美」，推动先上线再演进。",
+      "mentions": 1,
+      "authors": [
+        "@Rococo90933671"
+      ],
+      "sourceUrl": "https://x.com/Rococo90933671/status/2081186719664423191",
+      "tags": [
+        "逻辑谬误",
+        "敏捷迭代",
+        "方案取舍"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "nirvana-fallacy",
+        "pattern": "split",
+        "claimLabel": "不完美就等于没价值",
+        "rebutLabel": "对比当下现实最优解",
+        "cues": [
+          "乌托邦标",
+          "完美主义",
+          "否定增量"
+        ],
+        "metric": "判据：优于当前基线"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "敏捷迭代",
+          "方案取舍",
+          "不完美就等于没价值",
+          "完美主义谬误"
+        ],
+        "directive": "针对团队对 V1 方案的质疑，用 nirvana fallacy 视角区分「致命硬伤」与「可后续迭代的不完美」，推动先上线再演进。 避免：不完美就等于没价值；改为：对比当下现实最优解。 参考基准：判据：优于当前基线。",
+        "check": "构造反例验证检查会拦住「不完美就等于没价值」，且正常路径满足「对比当下现实最优解」。",
+        "metric": "判据：优于当前基线",
+        "contrast": {
+          "avoid": "不完美就等于没价值",
+          "prefer": "对比当下现实最优解"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Iteration",
+          "Trade-offs",
+          "Not perfect means reject",
+          "Nirvana fallacy"
+        ],
+        "directive": "Reframe team pushback on our V1 launch using the nirvana fallacy lens: separate fatal blockers from flaws we can iterate on after shipping. Avoid: Not perfect means reject. Prefer: Compare to real baseline. Target benchmark: Test: Beats status quo.",
+        "check": "Prove the check rejects \"Not perfect means reject\" and passes on \"Compare to real baseline\".",
+        "metric": "Test: Beats status quo",
+        "contrast": {
+          "avoid": "Not perfect means reject",
+          "prefer": "Compare to real baseline"
+        }
+      }
+    },
+    {
+      "id": 394,
+      "slug": "appeal-to-emotion",
+      "en": "Appeal to emotion",
+      "zh": "诉诸情感谬误",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "用恐惧、愧疚、愤怒或同情等强烈情绪渲染替代客观事实与严密推理来操控受众判断。",
+      "promptExample": "帮我把这篇公关/立项文档里的 appeal to emotion 情绪化渲染全部去掉，改写为冷静克制、用事实和数据说话的专业文本。",
+      "mentions": 3,
+      "authors": [
+        "@xinhuoke",
+        "@Rococo90933671",
+        "@jeff_t918"
+      ],
+      "sourceUrl": "https://x.com/jeff_t918/status/1975591895427432677",
+      "tags": [
+        "逻辑谬误",
+        "情绪操控",
+        "专业写作"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "appeal-to-emotion",
+        "pattern": "distortion",
+        "claimLabel": "用恐惧同情代替推理",
+        "rebutLabel": "降噪情绪还原事实链",
+        "cues": [
+          "贩卖焦虑",
+          "道德绑架",
+          "论据缺位"
+        ],
+        "metric": "核验：去形容词后的事实"
+      },
+      "agentSpec": {
+        "triggers": [
+          "逻辑谬误",
+          "情绪操控",
+          "专业写作",
+          "用恐惧同情代替推理",
+          "诉诸情感谬误"
+        ],
+        "directive": "帮我把这篇公关/立项文档里的 appeal to emotion 情绪化渲染全部去掉，改写为冷静克制、用事实和数据说话的专业文本。 避免：用恐惧同情代替推理；改为：降噪情绪还原事实链。 参考基准：核验：去形容词后的事实。",
+        "check": "构造反例验证检查会拦住「用恐惧同情代替推理」，且正常路径满足「降噪情绪还原事实链」。",
+        "metric": "核验：去形容词后的事实",
+        "contrast": {
+          "avoid": "用恐惧同情代替推理",
+          "prefer": "降噪情绪还原事实链"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Logical Fallacy",
+          "Manipulation",
+          "Clear Writing",
+          "Use fear or pity as proof",
+          "Appeal to emotion"
+        ],
+        "directive": "Strip all appeal to emotion language out of this PR and proposal memo, and rewrite it in a calm, rigorous tone grounded in facts and numbers. Avoid: Use fear or pity as proof. Prefer: Keep calm verifiable facts. Target benchmark: Test: Strip adjectives.",
+        "check": "Prove the check rejects \"Use fear or pity as proof\" and passes on \"Keep calm verifiable facts\".",
+        "metric": "Test: Strip adjectives",
+        "contrast": {
+          "avoid": "Use fear or pity as proof",
+          "prefer": "Keep calm verifiable facts"
+        }
+      }
+    },
+    {
+      "id": 395,
+      "slug": "availability-heuristic",
+      "en": "Availability heuristic",
+      "zh": "可得性启发",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "大脑倾向于把「最近发生、画面生动、容易回想起来」的事件当成高频事件，从而严重高估罕见风险、低估日常隐患。",
+      "promptExample": "做系统稳定性复盘时警惕 availability heuristic：不要只围着昨天刚出的那次偶发故障打转，请按全年故障频率与影响面重新排序优先级。",
+      "mentions": 7,
+      "authors": [
+        "@quotesdaily100",
+        "@stacy_muur",
+        "@stethandstocks",
+        "@TheDeadCarp",
+        "@jnlng18198",
+        "@vishaganr",
+        "@theprasad_"
+      ],
+      "sourceUrl": "https://x.com/quotesdaily100/status/2048619190303768828",
+      "tags": [
+        "认知偏误",
+        "风险排序",
+        "启发式"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "availability-heuristic",
+        "pattern": "filter",
+        "claimLabel": "刚发生的画面权重虚高",
+        "rebutLabel": "按全年发生率重排序",
+        "cues": [
+          "易回想起",
+          "鲜活冲击",
+          "忽略基率"
+        ],
+        "metric": "校准：全年真实频率"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "风险排序",
+          "启发式",
+          "刚发生的画面权重虚高",
+          "可得性启发"
+        ],
+        "directive": "做系统稳定性复盘时警惕 availability heuristic：不要只围着昨天刚出的那次偶发故障打转，请按全年故障频率与影响面重新排序优先级。 避免：刚发生的画面权重虚高；改为：按全年发生率重排序。 参考基准：校准：全年真实频率。",
+        "check": "构造反例验证检查会拦住「刚发生的画面权重虚高」，且正常路径满足「按全年发生率重排序」。",
+        "metric": "校准：全年真实频率",
+        "contrast": {
+          "avoid": "刚发生的画面权重虚高",
+          "prefer": "按全年发生率重排序"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "Risk Ranking",
+          "Heuristic",
+          "Vivid memory equals high odds",
+          "Availability heuristic"
+        ],
+        "directive": "Guard against availability heuristic in our reliability review: do not fixate only on yesterday’s incident; re-rank priorities by annual frequency and blast radius. Avoid: Vivid memory equals high odds. Prefer: Rank by annual base rate. Target benchmark: Fix: Full-year frequency.",
+        "check": "Prove the check rejects \"Vivid memory equals high odds\" and passes on \"Rank by annual base rate\".",
+        "metric": "Fix: Full-year frequency",
+        "contrast": {
+          "avoid": "Vivid memory equals high odds",
+          "prefer": "Rank by annual base rate"
+        }
+      }
+    },
+    {
+      "id": 396,
+      "slug": "framing-effect",
+      "en": "Framing effect",
+      "zh": "框架效应",
+      "domain": "cognitive-biases",
+      "kind": "principle",
+      "summary": "同一组客观事实仅改变表达方式（如「90% 成功率」vs「10% 失败率」），就会显著改变人们的风险偏好与最终决策。",
+      "promptExample": "请用 framing effect 为我们的付费转化页设计 3 种不同叙事框架（收益框架、止损框架、时间节省框架），供 A/B 测试对比。",
+      "mentions": 4,
+      "authors": [
+        "@stacy_muur",
+        "@thebarrywenger",
+        "@tangjiawen10",
+        "@FalcnStormChase"
+      ],
+      "sourceUrl": "https://x.com/stacy_muur/status/2047366404555608212",
+      "tags": [
+        "认知偏误",
+        "叙事设计",
+        "A/B测试"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "framing-effect",
+        "pattern": "split",
+        "claimLabel": "同事实换措辞反转选择",
+        "rebutLabel": "并排呈现收益与损失",
+        "cues": [
+          "得失框定",
+          "锚定语境",
+          "隐性引导"
+        ],
+        "metric": "对策：双框架对照测试"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "叙事设计",
+          "A/B测试",
+          "同事实换措辞反转选择",
+          "框架效应"
+        ],
+        "directive": "请用 framing effect 为我们的付费转化页设计 3 种不同叙事框架（收益框架、止损框架、时间节省框架），供 A/B 测试对比。 避免：同事实换措辞反转选择；改为：并排呈现收益与损失。 参考基准：对策：双框架对照测试。",
+        "check": "自检设计取舍：避免「同事实换措辞反转选择」，优先达成「并排呈现收益与损失」。",
+        "metric": "对策：双框架对照测试",
+        "contrast": {
+          "avoid": "同事实换措辞反转选择",
+          "prefer": "并排呈现收益与损失"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "Framing",
+          "A/B Testing",
+          "Rewording flips the choice",
+          "Framing effect"
+        ],
+        "directive": "Use the framing effect to draft 3 narrative variants for our pricing page—gain frame, loss-prevention frame, and time-saved frame—for an A/B test. Avoid: Rewording flips the choice. Prefer: Show gain and loss sides. Target benchmark: Fix: Dual-frame test.",
+        "check": "Review tradeoffs: confirm \"Rewording flips the choice\" is avoided in favor of \"Show gain and loss sides\".",
+        "metric": "Fix: Dual-frame test",
+        "contrast": {
+          "avoid": "Rewording flips the choice",
+          "prefer": "Show gain and loss sides"
+        }
+      }
+    },
+    {
+      "id": 397,
+      "slug": "status-quo-bias",
+      "en": "Status quo bias",
+      "zh": "现状偏误",
+      "domain": "cognitive-biases",
+      "kind": "principle",
+      "summary": "人们天生偏爱维持现状，哪怕现有方案早已低效陈旧，也会把「改变」本身感知为损失而本能抗拒。",
+      "promptExample": "面对客户对切换新系统的本能抗拒，请结合 status quo bias 设计低摩擦迁移路径（如并行试用、一键导入、无损回退）。",
+      "mentions": 5,
+      "authors": [
+        "@quotesdaily100",
+        "@stethandstocks",
+        "@dsancheztweets",
+        "@vishaganr",
+        "@theprasad_"
+      ],
+      "sourceUrl": "https://x.com/quotesdaily100/status/2048619190303768828",
+      "tags": [
+        "认知偏误",
+        "变革管理",
+        "迁移设计"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "status-quo-bias",
+        "pattern": "distortion",
+        "claimLabel": "把改变本身视为净损失",
+        "rebutLabel": "降低迁移摩擦与回退风险",
+        "cues": [
+          "默认惯性",
+          "改变厌恶",
+          "切换阻力"
+        ],
+        "metric": "对策：并行试用+无损回退"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "变革管理",
+          "迁移设计",
+          "把改变本身视为净损失",
+          "现状偏误"
+        ],
+        "directive": "面对客户对切换新系统的本能抗拒，请结合 status quo bias 设计低摩擦迁移路径（如并行试用、一键导入、无损回退）。 避免：把改变本身视为净损失；改为：降低迁移摩擦与回退风险。 参考基准：对策：并行试用+无损回退。",
+        "check": "自检设计取舍：避免「把改变本身视为净损失」，优先达成「降低迁移摩擦与回退风险」。",
+        "metric": "对策：并行试用+无损回退",
+        "contrast": {
+          "avoid": "把改变本身视为净损失",
+          "prefer": "降低迁移摩擦与回退风险"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "Change Mgmt",
+          "Migration",
+          "Change feels like a loss",
+          "Status quo bias"
+        ],
+        "directive": "Design a low-friction migration path for customers hesitating due to status quo bias, including shadow trials, one-click import, and lossless rollback. Avoid: Change feels like a loss. Prefer: Offer safe parallel trial. Target benchmark: Fix: Safe rollback path.",
+        "check": "Review tradeoffs: confirm \"Change feels like a loss\" is avoided in favor of \"Offer safe parallel trial\".",
+        "metric": "Fix: Safe rollback path",
+        "contrast": {
+          "avoid": "Change feels like a loss",
+          "prefer": "Offer safe parallel trial"
+        }
+      }
+    },
+    {
+      "id": 398,
+      "slug": "halo-effect",
+      "en": "Halo effect",
+      "zh": "光环效应",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "因为一个人、公司或产品在某一个显眼维度（如颜值、名校、大厂光环、精美 UI）表现突出，就无意识地推断其在所有维度都同样优秀。",
+      "promptExample": "面试评估与供应商选型时如何规避 halo effect？帮我设计一套分维度独立打分表，防止候选人靠单一名企光环掩盖实操短板。",
+      "mentions": 5,
+      "authors": [
+        "@TheCalKnox",
+        "@FalcnStormChase",
+        "@imSugela",
+        "@twentynineawin",
+        "@DrJohnAfam"
+      ],
+      "sourceUrl": "https://x.com/FalcnStormChase/status/1983543126904983578",
+      "tags": [
+        "认知偏误",
+        "人才评估",
+        "供应商评审"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "halo-effect",
+        "pattern": "scale",
+        "claimLabel": "单一亮眼优点外溢全局",
+        "rebutLabel": "拆解维度做独立打分",
+        "cues": [
+          "名企光环",
+          "首因滤镜",
+          "盲区掩盖"
+        ],
+        "metric": "工具：分维度评分量表"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "人才评估",
+          "供应商评审",
+          "单一亮眼优点外溢全局",
+          "光环效应"
+        ],
+        "directive": "面试评估与供应商选型时如何规避 halo effect？帮我设计一套分维度独立打分表，防止候选人靠单一名企光环掩盖实操短板。 避免：单一亮眼优点外溢全局；改为：拆解维度做独立打分。 参考基准：工具：分维度评分量表。",
+        "check": "构造反例验证检查会拦住「单一亮眼优点外溢全局」，且正常路径满足「拆解维度做独立打分」。",
+        "metric": "工具：分维度评分量表",
+        "contrast": {
+          "avoid": "单一亮眼优点外溢全局",
+          "prefer": "拆解维度做独立打分"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "Hiring Rubric",
+          "Vendor Eval",
+          "One shine lifts all scores",
+          "Halo effect"
+        ],
+        "directive": "Create a dimension-isolated scorecard to neutralize the halo effect in hiring and vendor selection so one prestige logo cannot mask execution gaps. Avoid: One shine lifts all scores. Prefer: Rate each axis separately. Target benchmark: Tool: Isolated scorecard.",
+        "check": "Prove the check rejects \"One shine lifts all scores\" and passes on \"Rate each axis separately\".",
+        "metric": "Tool: Isolated scorecard",
+        "contrast": {
+          "avoid": "One shine lifts all scores",
+          "prefer": "Rate each axis separately"
+        }
+      }
+    },
+    {
+      "id": 399,
+      "slug": "endowment-effect",
+      "en": "Endowment effect",
+      "zh": "禀赋效应",
+      "domain": "cognitive-biases",
+      "kind": "principle",
+      "summary": "一旦人们拥有（或心理上觉得自己拥有）某样东西，就会对其赋予远高于客观市价的估值，从而极度不舍得割舍或止损。",
+      "promptExample": "用 endowment effect 思路优化我们的免费试用体验：如何让用户在试用第 1 天就沉淀出专属数据与配置，产生「已经属于我」的留存黏性？",
+      "mentions": 5,
+      "authors": [
+        "@maverickli_me",
+        "@amruirui123",
+        "@stethandstocks",
+        "@dsancheztweets",
+        "@vishaganr"
+      ],
+      "sourceUrl": "https://x.com/maverickli_me/status/1919281874880581960",
+      "tags": [
+        "认知偏误",
+        "留存设计",
+        "定价心理"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "endowment-effect",
+        "pattern": "scale",
+        "claimLabel": "拥有后心理估值远超市场",
+        "rebutLabel": "问自己若未拥有愿否买",
+        "cues": [
+          "所有权感",
+          "割舍厌恶",
+          "溢价错觉"
+        ],
+        "metric": "校准：零基重置买入测试"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "留存设计",
+          "定价心理",
+          "拥有后心理估值远超市场",
+          "禀赋效应"
+        ],
+        "directive": "用 endowment effect 思路优化我们的免费试用体验：如何让用户在试用第 1 天就沉淀出专属数据与配置，产生「已经属于我」的留存黏性？ 避免：拥有后心理估值远超市场；改为：问自己若未拥有愿否买。 参考基准：校准：零基重置买入测试。",
+        "check": "自检设计取舍：避免「拥有后心理估值远超市场」，优先达成「问自己若未拥有愿否买」。",
+        "metric": "校准：零基重置买入测试",
+        "contrast": {
+          "avoid": "拥有后心理估值远超市场",
+          "prefer": "问自己若未拥有愿否买"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "Retention",
+          "Pricing Psych",
+          "Owned item feels worth more",
+          "Endowment effect"
+        ],
+        "directive": "Apply the endowment effect to our free trial: how can users build personal data and workflows on day one so the product already feels like theirs? Avoid: Owned item feels worth more. Prefer: Test fresh buy-in price. Target benchmark: Test: Zero-base rebuy.",
+        "check": "Review tradeoffs: confirm \"Owned item feels worth more\" is avoided in favor of \"Test fresh buy-in price\".",
+        "metric": "Test: Zero-base rebuy",
+        "contrast": {
+          "avoid": "Owned item feels worth more",
+          "prefer": "Test fresh buy-in price"
+        }
+      }
+    },
+    {
+      "id": 400,
+      "slug": "hindsight-bias",
+      "en": "Hindsight bias",
+      "zh": "后见之明偏误（事后诸葛亮）",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "结果尘埃落定后，大脑会下意识重构记忆，觉得「我早就知道会这样」，导致严重低估当时的不确定性、复盘流于表面。",
+      "promptExample": "做项目复盘时对抗 hindsight bias：请还原决策当时实际掌握的信息边界，区分「决策过程失误」与「合理决策下的坏运气」。",
+      "mentions": 5,
+      "authors": [
+        "@stacy_muur",
+        "@stethandstocks",
+        "@FalcnStormChase",
+        "@Iamanirudhsethi",
+        "@DrJohnAfam"
+      ],
+      "sourceUrl": "https://x.com/stacy_muur/status/2047366404555608212",
+      "tags": [
+        "认知偏误",
+        "复盘方法",
+        "不确定性"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "hindsight-bias",
+        "pattern": "loop",
+        "claimLabel": "事后重构我早知会这样",
+        "rebutLabel": "还原当时信息边界复盘",
+        "cues": [
+          "马后炮",
+          "记忆篡改",
+          "轻视运气"
+        ],
+        "metric": "纪律：决策日志留痕对比"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "复盘方法",
+          "不确定性",
+          "事后重构我早知会这样",
+          "后见之明偏误（事后诸葛亮）"
+        ],
+        "directive": "做项目复盘时对抗 hindsight bias：请还原决策当时实际掌握的信息边界，区分「决策过程失误」与「合理决策下的坏运气」。 避免：事后重构我早知会这样；改为：还原当时信息边界复盘。 参考基准：纪律：决策日志留痕对比。",
+        "check": "构造反例验证检查会拦住「事后重构我早知会这样」，且正常路径满足「还原当时信息边界复盘」。",
+        "metric": "纪律：决策日志留痕对比",
+        "contrast": {
+          "avoid": "事后重构我早知会这样",
+          "prefer": "还原当时信息边界复盘"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "Post-mortem",
+          "Uncertainty",
+          "I knew it all along",
+          "Hindsight bias"
+        ],
+        "directive": "Fight hindsight bias in this retrospective: reconstruct what information we actually had at decision time and separate bad process from bad luck. Avoid: I knew it all along. Prefer: Restore past info limit. Target benchmark: Habit: Decision journal.",
+        "check": "Prove the check rejects \"I knew it all along\" and passes on \"Restore past info limit\".",
+        "metric": "Habit: Decision journal",
+        "contrast": {
+          "avoid": "I knew it all along",
+          "prefer": "Restore past info limit"
+        }
+      }
+    },
+    {
+      "id": 401,
+      "slug": "negativity-bias",
+      "en": "Negativity bias",
+      "zh": "负面偏误",
+      "domain": "cognitive-biases",
+      "kind": "principle",
+      "summary": "负面经历、差评和损失在人脑中留下的权重与记忆深度远大于同等程度的正面收益，一条严重差评往往需要多条好评才能对冲。",
+      "promptExample": "结合 negativity bias 审视我们的用户 onboarding 流程：优先彻底消除最容易引发挫败的 3 个卡点，而不是锦上添花加炫技功能。",
+      "mentions": 4,
+      "authors": [
+        "@quotesdaily100",
+        "@stacy_muur",
+        "@cellinlab",
+        "@FalcnStormChase"
+      ],
+      "sourceUrl": "https://x.com/quotesdaily100/status/2048619190303768828",
+      "tags": [
+        "认知偏误",
+        "体验设计",
+        "风险敏感"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "negativity-bias",
+        "pattern": "scale",
+        "claimLabel": "一条差评压倒多条好评",
+        "rebutLabel": "先清零卡点再加新亮点",
+        "cues": [
+          "损失权重",
+          "负面记忆",
+          "非对称感"
+        ],
+        "metric": "比例：负面权重 ≈ 2–5×"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "体验设计",
+          "风险敏感",
+          "一条差评压倒多条好评",
+          "负面偏误"
+        ],
+        "directive": "结合 negativity bias 审视我们的用户 onboarding 流程：优先彻底消除最容易引发挫败的 3 个卡点，而不是锦上添花加炫技功能。 避免：一条差评压倒多条好评；改为：先清零卡点再加新亮点。 参考基准：比例：负面权重 ≈ 2–5×。",
+        "check": "自检设计取舍：避免「一条差评压倒多条好评」，优先达成「先清零卡点再加新亮点」。",
+        "metric": "比例：负面权重 ≈ 2–5×",
+        "contrast": {
+          "avoid": "一条差评压倒多条好评",
+          "prefer": "先清零卡点再加新亮点"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "UX Priority",
+          "Loss Weight",
+          "One flaw outweighs wins",
+          "Negativity bias"
+        ],
+        "directive": "Audit our onboarding flow with negativity bias in mind: identify the top 3 friction spikes causing frustration so we fix them before adding flashy features. Avoid: One flaw outweighs wins. Prefer: Eliminate top friction first. Target benchmark: Ratio: Bad hurts 2-5x.",
+        "check": "Review tradeoffs: confirm \"One flaw outweighs wins\" is avoided in favor of \"Eliminate top friction first\".",
+        "metric": "Ratio: Bad hurts 2-5x",
+        "contrast": {
+          "avoid": "One flaw outweighs wins",
+          "prefer": "Eliminate top friction first"
+        }
+      }
+    },
+    {
+      "id": 402,
+      "slug": "recency-bias",
+      "en": "Recency bias",
+      "zh": "近因偏误",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "过度放大刚刚发生的近期事件或最新数据，误把短期波动当成长期趋势，忽略历史长周期规律。",
+      "promptExample": "审查这份季度业务预测是否受 recency bias 影响：把近 7 天异常峰值与过去 12 个月基准曲线放在一起重新校准预测。",
+      "mentions": 3,
+      "authors": [
+        "@stacy_muur",
+        "@stethandstocks",
+        "@expo_eve"
+      ],
+      "sourceUrl": "https://x.com/stacy_muur/status/2047366404555608212",
+      "tags": [
+        "认知偏误",
+        "趋势预测",
+        "周期校准"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "recency-bias",
+        "pattern": "filter",
+        "claimLabel": "拿近七天波动外推全年",
+        "rebutLabel": "拉回十二个月基准曲线",
+        "cues": [
+          "近因放大",
+          "短期噪声",
+          "忽视周期"
+        ],
+        "metric": "校准：12 月滚动基准线"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "趋势预测",
+          "周期校准",
+          "拿近七天波动外推全年",
+          "近因偏误"
+        ],
+        "directive": "审查这份季度业务预测是否受 recency bias 影响：把近 7 天异常峰值与过去 12 个月基准曲线放在一起重新校准预测。 避免：拿近七天波动外推全年；改为：拉回十二个月基准曲线。 参考基准：校准：12 月滚动基准线。",
+        "check": "构造反例验证检查会拦住「拿近七天波动外推全年」，且正常路径满足「拉回十二个月基准曲线」。",
+        "metric": "校准：12 月滚动基准线",
+        "contrast": {
+          "avoid": "拿近七天波动外推全年",
+          "prefer": "拉回十二个月基准曲线"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "Forecasting",
+          "Time Horizon",
+          "Last week defines the year",
+          "Recency bias"
+        ],
+        "directive": "Check this quarterly forecast for recency bias by plotting the past 7 days’ spike against the trailing 12-month baseline before adjusting targets. Avoid: Last week defines the year. Prefer: Compare 12-month baseline. Target benchmark: Fix: 12m rolling base.",
+        "check": "Prove the check rejects \"Last week defines the year\" and passes on \"Compare 12-month baseline\".",
+        "metric": "Fix: 12m rolling base",
+        "contrast": {
+          "avoid": "Last week defines the year",
+          "prefer": "Compare 12-month baseline"
+        }
+      }
+    },
+    {
+      "id": 403,
+      "slug": "overconfidence-bias",
+      "en": "Overconfidence bias",
+      "zh": "过度自信偏误",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "系统性高估自己的判断准确率、控制力与乐观工期，低估黑天鹅与未知风险；专家往往比新手更易陷入。",
+      "promptExample": "对抗 overconfidence bias：为我的这份预测给出 90% 置信区间（最悲观/基准/最乐观），并列出哪 3 个前提崩塌会直接证伪它。",
+      "mentions": 4,
+      "authors": [
+        "@stacy_muur",
+        "@stethandstocks",
+        "@Iamanirudhsethi",
+        "@vishaganr"
+      ],
+      "sourceUrl": "https://x.com/stacy_muur/status/2047366404555608212",
+      "tags": [
+        "认知偏误",
+        "预测校准",
+        "置信区间"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "overconfidence-bias",
+        "pattern": "distortion",
+        "claimLabel": "单点笃定工期与准确率",
+        "rebutLabel": "给90%区间与证伪条件",
+        "cues": [
+          "区间过窄",
+          "忽略未知",
+          "乐观估算"
+        ],
+        "metric": "工具：悲观/基准/乐观三档"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "预测校准",
+          "置信区间",
+          "单点笃定工期与准确率",
+          "过度自信偏误"
+        ],
+        "directive": "对抗 overconfidence bias：为我的这份预测给出 90% 置信区间（最悲观/基准/最乐观），并列出哪 3 个前提崩塌会直接证伪它。 避免：单点笃定工期与准确率；改为：给90%区间与证伪条件。 参考基准：工具：悲观/基准/乐观三档。",
+        "check": "构造反例验证检查会拦住「单点笃定工期与准确率」，且正常路径满足「给90%区间与证伪条件」。",
+        "metric": "工具：悲观/基准/乐观三档",
+        "contrast": {
+          "avoid": "单点笃定工期与准确率",
+          "prefer": "给90%区间与证伪条件"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "Calibration",
+          "Confidence Interval",
+          "Single bold point guess",
+          "Overconfidence bias"
+        ],
+        "directive": "Counter my overconfidence bias: convert this estimate into a 90% confidence range (downside/base/upside) and list 3 broken assumptions that would falsify it. Avoid: Single bold point guess. Prefer: Give 90% range & killers. Target benchmark: Tool: 3-case band.",
+        "check": "Prove the check rejects \"Single bold point guess\" and passes on \"Give 90% range & killers\".",
+        "metric": "Tool: 3-case band",
+        "contrast": {
+          "avoid": "Single bold point guess",
+          "prefer": "Give 90% range & killers"
+        }
+      }
+    },
+    {
+      "id": 404,
+      "slug": "false-consensus-effect",
+      "en": "False consensus effect",
+      "zh": "虚假共识效应",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "高估周围人和目标用户与自己想法、习惯、痛点一致的程度，是产品经理「替用户做决定」的最大根源。",
+      "promptExample": "用 false consensus effect 检查我们的产品需求文档：标出哪些「用户肯定喜欢」的假设其实只是团队内部自嗨，设计最小验证问卷。",
+      "mentions": 3,
+      "authors": [
+        "@FalcnStormChase",
+        "@veenaji",
+        "@DrJohnAfam"
+      ],
+      "sourceUrl": "https://x.com/FalcnStormChase/status/1983543126904983578",
+      "tags": [
+        "认知偏误",
+        "需求验证",
+        "产品调研"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "false-consensus-effect",
+        "pattern": "scale",
+        "claimLabel": "以为用户都和我想法一样",
+        "rebutLabel": "用最小调研验证真实分歧",
+        "cues": [
+          "自我投射",
+          "内部自嗨",
+          "假设当真"
+        ],
+        "metric": "对策：真实用户盲测问卷"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "需求验证",
+          "产品调研",
+          "以为用户都和我想法一样",
+          "虚假共识效应"
+        ],
+        "directive": "用 false consensus effect 检查我们的产品需求文档：标出哪些「用户肯定喜欢」的假设其实只是团队内部自嗨，设计最小验证问卷。 避免：以为用户都和我想法一样；改为：用最小调研验证真实分歧。 参考基准：对策：真实用户盲测问卷。",
+        "check": "构造反例验证检查会拦住「以为用户都和我想法一样」，且正常路径满足「用最小调研验证真实分歧」。",
+        "metric": "对策：真实用户盲测问卷",
+        "contrast": {
+          "avoid": "以为用户都和我想法一样",
+          "prefer": "用最小调研验证真实分歧"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "Discovery",
+          "User Validation",
+          "Assume users think like me",
+          "False consensus effect"
+        ],
+        "directive": "Audit our PRD for false consensus effect: flag \"users will obviously love this\" assumptions born inside the team, and design a minimal validation survey. Avoid: Assume users think like me. Prefer: Run quick external check. Target benchmark: Fix: Blind user pulse.",
+        "check": "Prove the check rejects \"Assume users think like me\" and passes on \"Run quick external check\".",
+        "metric": "Fix: Blind user pulse",
+        "contrast": {
+          "avoid": "Assume users think like me",
+          "prefer": "Run quick external check"
+        }
+      }
+    },
+    {
+      "id": 405,
+      "slug": "self-serving-bias",
+      "en": "Self-serving bias",
+      "zh": "自利偏误",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "成功时把功劳归于自己的能力和英明决策，失败时把责任归咎于运气、市场环境或队友拖后腿。",
+      "promptExample": "用反 self-serving bias 视角重写这份复盘：客观拆分这次增长中有多少来自行业红利/运气，失败中有多少源于我们自身的执行短板。",
+      "mentions": 2,
+      "authors": [
+        "@stacy_muur",
+        "@DrJohnAfam"
+      ],
+      "sourceUrl": "https://x.com/stacy_muur/status/2047366404555608212",
+      "tags": [
+        "认知偏误",
+        "归因校准",
+        "团队复盘"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "self-serving-bias",
+        "pattern": "split",
+        "claimLabel": "成功归自己失败赖环境",
+        "rebutLabel": "对称拆分实力与运气成分",
+        "cues": [
+          "功劳内归",
+          "责任外推",
+          "双向失衡"
+        ],
+        "metric": "核验：对称归因矩阵"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "归因校准",
+          "团队复盘",
+          "成功归自己失败赖环境",
+          "自利偏误"
+        ],
+        "directive": "用反 self-serving bias 视角重写这份复盘：客观拆分这次增长中有多少来自行业红利/运气，失败中有多少源于我们自身的执行短板。 避免：成功归自己失败赖环境；改为：对称拆分实力与运气成分。 参考基准：核验：对称归因矩阵。",
+        "check": "构造反例验证检查会拦住「成功归自己失败赖环境」，且正常路径满足「对称拆分实力与运气成分」。",
+        "metric": "核验：对称归因矩阵",
+        "contrast": {
+          "avoid": "成功归自己失败赖环境",
+          "prefer": "对称拆分实力与运气成分"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "Attribution",
+          "Self Review",
+          "Wins are skill, fails luck",
+          "Self-serving bias"
+        ],
+        "directive": "Rewrite this review to strip self-serving bias: objectively split how much of our win came from tailwinds/luck and how much of our miss came from execution gaps. Avoid: Wins are skill, fails luck. Prefer: Split skill and luck evenly. Target benchmark: Check: Symmetric split.",
+        "check": "Prove the check rejects \"Wins are skill, fails luck\" and passes on \"Split skill and luck evenly\".",
+        "metric": "Check: Symmetric split",
+        "contrast": {
+          "avoid": "Wins are skill, fails luck",
+          "prefer": "Split skill and luck evenly"
+        }
+      }
+    },
+    {
+      "id": 406,
+      "slug": "representative-heuristic",
+      "en": "Representative heuristic",
+      "zh": "代表性启发",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "仅凭某人或某项目表面特征像不像大脑里的「典型模板」（如名校辍学=下一个乔布斯），就草率评估其成功概率，忽略统计基率。",
+      "promptExample": "评估这个投资/合作机会时警惕 representative heuristic：剔除「很像某某爆款」的表面类比，回归核心单位经济模型与真实留存数据。",
+      "mentions": 2,
+      "authors": [
+        "@TheDeadCarp",
+        "@vishaganr"
+      ],
+      "sourceUrl": "https://x.com/vishaganr/status/1960912013997301791",
+      "tags": [
+        "认知偏误",
+        "基率思维",
+        "投资评估"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "representative-heuristic",
+        "pattern": "filter",
+        "claimLabel": "长得像爆款就会成爆款",
+        "rebutLabel": "剔除类比回归统计基率",
+        "cues": [
+          "刻板印象",
+          "表面类比",
+          "忽略基率"
+        ],
+        "metric": "校准：单位经济与基率"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "基率思维",
+          "投资评估",
+          "长得像爆款就会成爆款",
+          "代表性启发"
+        ],
+        "directive": "评估这个投资/合作机会时警惕 representative heuristic：剔除「很像某某爆款」的表面类比，回归核心单位经济模型与真实留存数据。 避免：长得像爆款就会成爆款；改为：剔除类比回归统计基率。 参考基准：校准：单位经济与基率。",
+        "check": "构造反例验证检查会拦住「长得像爆款就会成爆款」，且正常路径满足「剔除类比回归统计基率」。",
+        "metric": "校准：单位经济与基率",
+        "contrast": {
+          "avoid": "长得像爆款就会成爆款",
+          "prefer": "剔除类比回归统计基率"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "Base Rate",
+          "Deal Screening",
+          "Looks like a hit so will win",
+          "Representative heuristic"
+        ],
+        "directive": "Guard against representative heuristic on this partnership pitch: drop \"looks just like X\" analogies and return to unit economics and real retention. Avoid: Looks like a hit so will win. Prefer: Check base rate & metrics. Target benchmark: Fix: Unit economics.",
+        "check": "Prove the check rejects \"Looks like a hit so will win\" and passes on \"Check base rate & metrics\".",
+        "metric": "Fix: Unit economics",
+        "contrast": {
+          "avoid": "Looks like a hit so will win",
+          "prefer": "Check base rate & metrics"
+        }
+      }
+    },
+    {
+      "id": 407,
+      "slug": "prospect-theory",
+      "en": "Prospect theory",
+      "zh": "前景理论",
+      "domain": "cognitive-biases",
+      "kind": "principle",
+      "summary": "卡尼曼与特沃斯基获诺奖的核心决策模型：人不是按绝对财富效用做决策，而是围绕「心理参照点」评估相对得失，面对盈利厌恶风险、面对亏损却敢赌一把。",
+      "promptExample": "结合 Prospect Theory 优化我们的续费与挽留策略：如何重塑用户的心理参照点，让不续费被感知为「失去既有特权」而非省钱？",
+      "mentions": 1,
+      "authors": [
+        "@bitwater3"
+      ],
+      "sourceUrl": "https://x.com/bitwater3/status/2070429242526163169",
+      "tags": [
+        "行为经济学",
+        "参照点",
+        "风险决策"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "prospect-theory",
+        "pattern": "scale",
+        "claimLabel": "盈利怕亏但亏损敢豪赌",
+        "rebutLabel": "重设心理参照点看净值",
+        "cues": [
+          "参照点",
+          "损失厌恶",
+          "反射效应"
+        ],
+        "metric": "特征：S 型非对称价值曲线"
+      },
+      "agentSpec": {
+        "triggers": [
+          "行为经济学",
+          "参照点",
+          "风险决策",
+          "盈利怕亏但亏损敢豪赌",
+          "前景理论"
+        ],
+        "directive": "结合 Prospect Theory 优化我们的续费与挽留策略：如何重塑用户的心理参照点，让不续费被感知为「失去既有特权」而非省钱？ 避免：盈利怕亏但亏损敢豪赌；改为：重设心理参照点看净值。 参考基准：特征：S 型非对称价值曲线。",
+        "check": "自检设计取舍：避免「盈利怕亏但亏损敢豪赌」，优先达成「重设心理参照点看净值」。",
+        "metric": "特征：S 型非对称价值曲线",
+        "contrast": {
+          "avoid": "盈利怕亏但亏损敢豪赌",
+          "prefer": "重设心理参照点看净值"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Behavioral Econ",
+          "Reference Point",
+          "Risk Choice",
+          "Safe on gains, gamble losses",
+          "Prospect theory"
+        ],
+        "directive": "Apply Prospect Theory to our renewal flow: how can we reframe the reference point so churning feels like losing an active benefit rather than saving money? Avoid: Safe on gains, gamble losses. Prefer: Reset reference to net value. Target benchmark: Shape: Asymmetric S-curve.",
+        "check": "Review tradeoffs: confirm \"Safe on gains, gamble losses\" is avoided in favor of \"Reset reference to net value\".",
+        "metric": "Shape: Asymmetric S-curve",
+        "contrast": {
+          "avoid": "Safe on gains, gamble losses",
+          "prefer": "Reset reference to net value"
+        }
+      }
+    },
+    {
+      "id": 408,
+      "slug": "fundamental-attribution-error",
+      "en": "Fundamental attribution error",
+      "zh": "基本归因错误",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "评价别人犯错时倾向于归咎于对方的「人品/能力缺陷」，而评价自己犯同样错误时却归咎于「客观环境与运气不好」。",
+      "promptExample": "做跨部门事故复盘时警惕 fundamental attribution error：先排查流程缺陷、工具防呆缺失与激励错位，再谈个人执行问题。",
+      "mentions": 3,
+      "authors": [
+        "@quotesdaily100",
+        "@theprasad_",
+        "@FalcnStormChase"
+      ],
+      "sourceUrl": "https://x.com/theprasad_/status/2127245986846130425",
+      "tags": [
+        "认知偏误",
+        "系统思维",
+        "事故复盘"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "fundamental-attribution-error",
+        "pattern": "shift",
+        "claimLabel": "别人出错是人品能力差",
+        "rebutLabel": "先查流程防呆与激励位",
+        "cues": [
+          "苛责个体",
+          "忽略情境",
+          "双重归因"
+        ],
+        "metric": "顺序：系统缺陷 → 个人执行"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "系统思维",
+          "事故复盘",
+          "别人出错是人品能力差",
+          "基本归因错误"
+        ],
+        "directive": "做跨部门事故复盘时警惕 fundamental attribution error：先排查流程缺陷、工具防呆缺失与激励错位，再谈个人执行问题。 避免：别人出错是人品能力差；改为：先查流程防呆与激励位。 参考基准：顺序：系统缺陷 → 个人执行。",
+        "check": "构造反例验证检查会拦住「别人出错是人品能力差」，且正常路径满足「先查流程防呆与激励位」。",
+        "metric": "顺序：系统缺陷 → 个人执行",
+        "contrast": {
+          "avoid": "别人出错是人品能力差",
+          "prefer": "先查流程防呆与激励位"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "Systems View",
+          "Incident Review",
+          "Others fail due to character",
+          "Fundamental attribution error"
+        ],
+        "directive": "Counter fundamental attribution error in this cross-team post-mortem: inspect broken workflows, missing guardrails, and misaligned incentives before blaming people. Avoid: Others fail due to character. Prefer: Audit systems & context. Target benchmark: Order: System then person.",
+        "check": "Prove the check rejects \"Others fail due to character\" and passes on \"Audit systems & context\".",
+        "metric": "Order: System then person",
+        "contrast": {
+          "avoid": "Others fail due to character",
+          "prefer": "Audit systems & context"
+        }
+      }
+    },
+    {
+      "id": 409,
+      "slug": "barnum-effect",
+      "en": "Barnum effect",
+      "zh": "巴纳姆效应",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "人们很容易把笼统、模糊、放之四海而皆准的描述（如星座运势或泛泛的 AI 夸奖）误以为是为自己量身定制的精准洞察。",
+      "promptExample": "检查 AI 给我的这份用户画像和诊断报告是否犯了 Barnum effect：删掉所有「对任何公司都成立」的正确废话，只保留尖锐具体的判断。",
+      "mentions": 1,
+      "authors": [
+        "@twentynineawin"
+      ],
+      "sourceUrl": "https://x.com/twentynineawin/status/2081348227706900545",
+      "tags": [
+        "认知偏误",
+        "AI输出审计",
+        "精准表达"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "barnum-effect",
+        "pattern": "filter",
+        "claimLabel": "笼统万金油误当量身定",
+        "rebutLabel": "删去正确废话留硬判断",
+        "cues": [
+          "模糊放广",
+          "迎合错觉",
+          "不可证伪"
+        ],
+        "metric": "判据：能否被反例证伪"
+      },
+      "agentSpec": {
+        "triggers": [
+          "认知偏误",
+          "AI输出审计",
+          "精准表达",
+          "笼统万金油误当量身定",
+          "巴纳姆效应"
+        ],
+        "directive": "检查 AI 给我的这份用户画像和诊断报告是否犯了 Barnum effect：删掉所有「对任何公司都成立」的正确废话，只保留尖锐具体的判断。 避免：笼统万金油误当量身定；改为：删去正确废话留硬判断。 参考基准：判据：能否被反例证伪。",
+        "check": "构造反例验证检查会拦住「笼统万金油误当量身定」，且正常路径满足「删去正确废话留硬判断」。",
+        "metric": "判据：能否被反例证伪",
+        "contrast": {
+          "avoid": "笼统万金油误当量身定",
+          "prefer": "删去正确废话留硬判断"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Cognitive Bias",
+          "AI Output Audit",
+          "Precision",
+          "Generic praise feels custom",
+          "Barnum effect"
+        ],
+        "directive": "Audit this AI-generated persona and diagnostic report for the Barnum effect: delete every platitude true of any company and keep only sharp, falsifiable calls. Avoid: Generic praise feels custom. Prefer: Keep only falsifiable cuts. Target benchmark: Test: Falsifiable insight.",
+        "check": "Prove the check rejects \"Generic praise feels custom\" and passes on \"Keep only falsifiable cuts\".",
+        "metric": "Test: Falsifiable insight",
+        "contrast": {
+          "avoid": "Generic praise feels custom",
+          "prefer": "Keep only falsifiable cuts"
+        }
+      }
+    },
+    {
+      "id": 410,
+      "slug": "disposition-effect",
+      "en": "Disposition effect",
+      "zh": "处置效应",
+      "domain": "cognitive-biases",
+      "kind": "verification",
+      "summary": "投资与业务管理中的典型非理性：过早卖掉正在上涨的盈利资产落袋为安，却死扛不断亏损的烂资产幻想回本。",
+      "promptExample": "用 disposition effect 审视我们的产品线资源分配：我们是不是过早收割了高增长明星项目，却还在持续给长期亏损的僵尸业务输血？",
+      "mentions": 1,
+      "authors": [
+        "@stethandstocks"
+      ],
+      "sourceUrl": "https://x.com/stethandstocks/status/2094142764183105767",
+      "tags": [
+        "行为金融",
+        "资源配置",
+        "止盈止损"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "disposition-effect",
+        "pattern": "split",
+        "claimLabel": "早卖盈利资产死扛亏损",
+        "rebutLabel": "按未来赔率重平衡仓位",
+        "cues": [
+          "落袋太急",
+          "死扛回本",
+          "锚定买价"
+        ],
+        "metric": "纪律：截断亏损让利润跑"
+      },
+      "agentSpec": {
+        "triggers": [
+          "行为金融",
+          "资源配置",
+          "止盈止损",
+          "早卖盈利资产死扛亏损",
+          "处置效应"
+        ],
+        "directive": "用 disposition effect 审视我们的产品线资源分配：我们是不是过早收割了高增长明星项目，却还在持续给长期亏损的僵尸业务输血？ 避免：早卖盈利资产死扛亏损；改为：按未来赔率重平衡仓位。 参考基准：纪律：截断亏损让利润跑。",
+        "check": "构造反例验证检查会拦住「早卖盈利资产死扛亏损」，且正常路径满足「按未来赔率重平衡仓位」。",
+        "metric": "纪律：截断亏损让利润跑",
+        "contrast": {
+          "avoid": "早卖盈利资产死扛亏损",
+          "prefer": "按未来赔率重平衡仓位"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Behavioral Finance",
+          "Allocation",
+          "Cut Losses",
+          "Sell winners, hold losers",
+          "Disposition effect"
+        ],
+        "directive": "Inspect our roadmap allocation through the disposition effect: are we prematurely harvesting high-growth stars while still funding chronic underperformers? Avoid: Sell winners, hold losers. Prefer: Rebalance on forward odds. Target benchmark: Rule: Cut losers early.",
+        "check": "Prove the check rejects \"Sell winners, hold losers\" and passes on \"Rebalance on forward odds\".",
+        "metric": "Rule: Cut losers early",
+        "contrast": {
+          "avoid": "Sell winners, hold losers",
+          "prefer": "Rebalance on forward odds"
+        }
+      }
+    }
+  ]
+}

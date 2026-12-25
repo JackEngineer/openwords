@@ -1,0 +1,2178 @@
+{
+  "domain": {
+    "id": "visual-design",
+    "nameZh": "前端与视觉设计",
+    "nameEn": "Frontend & Visual Design",
+    "accent": "#9A3412",
+    "descriptionZh": "告别模板味，精准召唤版式网格、材质肌理与克制动效。",
+    "descriptionEn": "Replace generic templates with grid typography, texture, and purposeful motion.",
+    "expectedCount": 39
+  },
+  "count": 39,
+  "terms": [
+    {
+      "id": 62,
+      "slug": "nine-patch",
+      "en": "Nine-patch",
+      "zh": "九宫格缩放",
+      "domain": "visual-design",
+      "kind": "mechanism",
+      "summary": "将图片切分为 9 宫格，拉伸自适应尺寸时四角保持原样不变形，仅拉伸四边与中心，适合聊天气泡和游戏 UI 框。",
+      "promptExample": "用 nine-patch（CSS border-image）方式切分这个复古像素按钮背景，保证任意宽度下圆角和边框不拉伸变形。",
+      "mentions": 2,
+      "authors": [
+        "@superlinear_fm",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "九宫格",
+        "保角缩放",
+        "UI切图"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "nine-patch",
+        "caption": "拖动尺寸对比保角九宫格与普通拉伸"
+      },
+      "agentSpec": {
+        "triggers": [
+          "九宫格",
+          "保角缩放",
+          "UI切图",
+          "九宫格缩放",
+          "Nine-patch"
+        ],
+        "directive": "用 nine-patch（CSS border-image）方式切分这个复古像素按钮背景，保证任意宽度下圆角和边框不拉伸变形。",
+        "check": "在真实交互或运行路径中实测触发 Nine-patch，确认边界条件不会回退为旧行为。"
+      },
+      "enSpec": {
+        "triggers": [
+          "Nine-Patch",
+          "Corner Safe",
+          "UI Slicing"
+        ],
+        "directive": "Slice this retro pixel button frame as a nine-patch (CSS border-image) so rounded corners and borders never distort at any width.",
+        "check": "Exercise the real interaction or runtime path and confirm Nine-patch activates on edge cases."
+      }
+    },
+    {
+      "id": 63,
+      "slug": "rice-the-design",
+      "en": "Rice the design",
+      "zh": "极客精装 / 视觉打磨",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "源自 Linux 桌面美化圈，指把终端、仪表盘或工具界面打磨出极致的色彩、字体、间距与质感，彻底告别毛坯感。",
+      "promptExample": "帮我 rice the design：优化配色对比、等宽字体排版、微边框与状态栏细节，让这个 CLI/仪表盘显得极度精致。",
+      "mentions": 2,
+      "authors": [
+        "@superlinear_fm",
+        "@Hamburgerai"
+      ],
+      "sourceUrl": "https://x.com/superlinear_fm/status/2130722441203012027",
+      "tags": [
+        "视觉打磨",
+        "微细节",
+        "极客美学"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "polish",
+        "labels": [
+          "基准原型",
+          "字距微调",
+          "光影细线"
+        ],
+        "metric": "1px 细线质感",
+        "palette": [
+          "#18181B",
+          "#E11D48"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "视觉打磨",
+          "微细节",
+          "极客美学",
+          "极客精装 / 视觉打磨",
+          "Rice the design"
+        ],
+        "directive": "帮我 rice the design：优化配色对比、等宽字体排版、微边框与状态栏细节，让这个 CLI/仪表盘显得极度精致。 参考基准：1px 细线质感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「1px 细线质感」。",
+        "metric": "1px 细线质感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Visual Polish",
+          "Micro Details",
+          "Craft Aesthetic",
+          "Rice the design"
+        ],
+        "directive": "Rice the design: refine color contrast, monospace typography, hairline borders, and status bar polish so this CLI/dashboard looks razor-sharp. Target benchmark: 1px hairline craft.",
+        "check": "Inspect both themes or target viewports and confirm \"1px hairline craft\" holds.",
+        "metric": "1px hairline craft"
+      }
+    },
+    {
+      "id": 64,
+      "slug": "masked-text-reveal",
+      "en": "Masked text reveal",
+      "zh": "遮罩文字显现",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "通过 overflow:hidden 裁切容器让文字从底线平滑上浮显露，是高级官网首屏最常用的丝滑入场动效。",
+      "promptExample": "首屏主标题用 masked text reveal 动效入场，每行文字从裁切线下方配合缓动曲线依次滑出。",
+      "mentions": 1,
+      "authors": [
+        "@joyalexo"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "遮罩显现",
+        "标题动效",
+        "入场节奏"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "mask-reveal",
+        "labels": [
+          "裁切线",
+          "逐行升起"
+        ],
+        "metric": "transform + clip",
+        "palette": [
+          "#111827",
+          "#2563EB"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "遮罩显现",
+          "标题动效",
+          "入场节奏",
+          "遮罩文字显现",
+          "Masked text reveal"
+        ],
+        "directive": "首屏主标题用 masked text reveal 动效入场，每行文字从裁切线下方配合缓动曲线依次滑出。 参考基准：transform + clip。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「transform + clip」。",
+        "metric": "transform + clip"
+      },
+      "enSpec": {
+        "triggers": [
+          "Mask Reveal",
+          "Type Motion",
+          "Hero Entrance",
+          "Masked text reveal"
+        ],
+        "directive": "Animate the hero headline with a masked text reveal, sliding each line smoothly up from beneath a clip mask with an easing curve. Target benchmark: transform + clip.",
+        "check": "Inspect both themes or target viewports and confirm \"transform + clip\" holds.",
+        "metric": "transform + clip"
+      }
+    },
+    {
+      "id": 65,
+      "slug": "staggered-entrance",
+      "en": "Staggered entrance",
+      "zh": "交错入场动效",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "让列表项或卡片按 40-80ms 极短间隔依次显现，而不是整块同时蹦出，瞬间提升界面节奏感与高级感。",
+      "promptExample": "功能卡片网格加上 staggered entrance，每个卡片间隔 60ms 依次淡入上移 12px。",
+      "mentions": 1,
+      "authors": [
+        "@joyalexo"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "交错入场",
+        "列表动效",
+        "节奏感"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "stagger",
+        "labels": [
+          "卡片 1",
+          "卡片 2",
+          "卡片 3",
+          "卡片 4"
+        ],
+        "metric": "间隔 45ms",
+        "palette": [
+          "#0F172A",
+          "#0EA5E9"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "交错入场",
+          "列表动效",
+          "节奏感",
+          "交错入场动效",
+          "Staggered entrance"
+        ],
+        "directive": "功能卡片网格加上 staggered entrance，每个卡片间隔 60ms 依次淡入上移 12px。 参考基准：间隔 45ms。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「间隔 45ms」。",
+        "metric": "间隔 45ms"
+      },
+      "enSpec": {
+        "triggers": [
+          "Stagger",
+          "List Motion",
+          "Rhythm",
+          "Staggered entrance"
+        ],
+        "directive": "Add a staggered entrance to the feature card grid, fading each card in while rising 12px at 60ms intervals. Target benchmark: 45ms interval.",
+        "check": "Inspect both themes or target viewports and confirm \"45ms interval\" holds.",
+        "metric": "45ms interval"
+      }
+    },
+    {
+      "id": 66,
+      "slug": "glassmorphism",
+      "en": "Glassmorphism",
+      "zh": "毛玻璃拟态",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "半透明背景叠加 backdrop-filter 模糊、极细高光描边与柔和阴影，营造通透悬浮的层次质感。",
+      "promptExample": "顶部悬浮导航栏采用克制的 glassmorphism 风格：半透明背景、12px 背景模糊和 1px 半透明高光边框。",
+      "mentions": 1,
+      "authors": [
+        "@joyalexo"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "毛玻璃",
+        "背景模糊",
+        "半透描边"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "glassmorphism",
+        "caption": "调节模糊半径对比前景可读性"
+      },
+      "agentSpec": {
+        "triggers": [
+          "毛玻璃",
+          "背景模糊",
+          "半透描边",
+          "毛玻璃拟态",
+          "Glassmorphism"
+        ],
+        "directive": "顶部悬浮导航栏采用克制的 glassmorphism 风格：半透明背景、12px 背景模糊和 1px 半透明高光边框。",
+        "check": "在目标视口下目视核对 Glassmorphism 的对比度、层次与留白，确认无粗糙模板感。"
+      },
+      "enSpec": {
+        "triggers": [
+          "Glassmorphism",
+          "Backdrop Blur",
+          "Translucent Rim"
+        ],
+        "directive": "Style the sticky top nav with restrained glassmorphism: translucent fill, 12px backdrop blur, and a 1px translucent highlight border.",
+        "check": "Inspect contrast, hierarchy, and spacing at target viewports to confirm Glassmorphism reads cleanly."
+      }
+    },
+    {
+      "id": 67,
+      "slug": "chromatic-aberration",
+      "en": "Chromatic aberration",
+      "zh": "色差 / 色散效果",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "在文字或图像边缘制造细微的红蓝通道偏移分离，带来复古镜头、赛博朋克或强烈冲击感。",
+      "promptExample": "在悬停或故障转场瞬间给大标题叠加轻微 chromatic aberration 红蓝边缘色散效果。",
+      "mentions": 2,
+      "authors": [
+        "@joyalexo",
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "色差效果",
+        "RGB偏移",
+        "光学质感"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "chromatic",
+        "labels": [
+          "R 通道偏移",
+          "G 基准",
+          "B 通道偏移"
+        ],
+        "metric": "边缘 2px 微色散",
+        "palette": [
+          "#EF4444",
+          "#06B6D4"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "色差效果",
+          "RGB偏移",
+          "光学质感",
+          "色差 / 色散效果",
+          "Chromatic aberration"
+        ],
+        "directive": "在悬停或故障转场瞬间给大标题叠加轻微 chromatic aberration 红蓝边缘色散效果。 参考基准：边缘 2px 微色散。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「边缘 2px 微色散」。",
+        "metric": "边缘 2px 微色散"
+      },
+      "enSpec": {
+        "triggers": [
+          "Chromatic Split",
+          "RGB Offset",
+          "Optical Feel",
+          "Chromatic aberration"
+        ],
+        "directive": "Add a subtle chromatic aberration red/blue edge split on the display headline during hover or glitch transitions. Target benchmark: 2px edge dispersion.",
+        "check": "Inspect both themes or target viewports and confirm \"2px edge dispersion\" holds.",
+        "metric": "2px edge dispersion"
+      }
+    },
+    {
+      "id": 68,
+      "slug": "anisotropic-blur",
+      "en": "Anisotropic blur",
+      "zh": "各向异性模糊",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "不向四周均匀模糊，而是沿单一轴向（如水平或垂直）定向拉伸模糊，常用于速度感、转场与光晕质感。",
+      "promptExample": "横向轮播切换瞬间加入轻微水平方向 anisotropic blur，营造顺滑的高速动势。",
+      "mentions": 1,
+      "authors": [
+        "@joyalexo"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "各向异性模糊",
+        "方向拖影",
+        "速度感"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "anisotropic",
+        "labels": [
+          "横向拉丝",
+          "纵向清晰"
+        ],
+        "metric": "方向模糊核",
+        "palette": [
+          "#1E293B",
+          "#8B5CF6"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "各向异性模糊",
+          "方向拖影",
+          "速度感",
+          "Anisotropic blur"
+        ],
+        "directive": "横向轮播切换瞬间加入轻微水平方向 anisotropic blur，营造顺滑的高速动势。 参考基准：方向模糊核。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「方向模糊核」。",
+        "metric": "方向模糊核"
+      },
+      "enSpec": {
+        "triggers": [
+          "Anisotropic Blur",
+          "Motion Streak",
+          "Speed Cue"
+        ],
+        "directive": "Apply a brief horizontal anisotropic blur during carousel swipes to convey crisp, high-speed momentum. Target benchmark: Directional blur kernel.",
+        "check": "Inspect both themes or target viewports and confirm \"Directional blur kernel\" holds.",
+        "metric": "Directional blur kernel"
+      }
+    },
+    {
+      "id": 69,
+      "slug": "text-displacement",
+      "en": "Text displacement",
+      "zh": "文字置换扭曲",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "借助 SVG 滤镜或 Shader 让文字随光标或波动产生弯曲、涟漪或液态扭曲变形。",
+      "promptExample": "给 Hero 区域的艺术字加上随鼠标距离衰减的 text displacement 涟漪扭曲交互。",
+      "mentions": 1,
+      "authors": [
+        "@joyalexo"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "文字扭曲",
+        "置换滤镜",
+        "实验排版"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "displace",
+        "labels": [
+          "噪声场",
+          "位移文字"
+        ],
+        "metric": "SVG 置换波纹",
+        "palette": [
+          "#18181B",
+          "#F59E0B"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "文字扭曲",
+          "置换滤镜",
+          "实验排版",
+          "文字置换扭曲",
+          "Text displacement"
+        ],
+        "directive": "给 Hero 区域的艺术字加上随鼠标距离衰减的 text displacement 涟漪扭曲交互。 参考基准：SVG 置换波纹。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「SVG 置换波纹」。",
+        "metric": "SVG 置换波纹"
+      },
+      "enSpec": {
+        "triggers": [
+          "Text Warp",
+          "Displacement",
+          "Experimental Type",
+          "Text displacement"
+        ],
+        "directive": "Apply interactive text displacement ripples to the hero display type that decay smoothly with distance from the cursor. Target benchmark: SVG ripple filter.",
+        "check": "Inspect both themes or target viewports and confirm \"SVG ripple filter\" holds.",
+        "metric": "SVG ripple filter"
+      }
+    },
+    {
+      "id": 70,
+      "slug": "volumetric-lighting",
+      "en": "Volumetric lighting",
+      "zh": "体积光 / 丁达尔光束",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "在画面中渲染柔和穿透空气的光束与光晕衰减，赋予 UI 背景或 3D 场景强烈的电影纵深感。",
+      "promptExample": "在深色首屏背景顶部加入柔和的 volumetric lighting 顶部光束，增强层次感但保持正文高可读性。",
+      "mentions": 2,
+      "authors": [
+        "@joyalexo",
+        "@ziwenxu_"
+      ],
+      "sourceUrl": "https://x.com/joyalexo/status/2128578142784684135",
+      "tags": [
+        "体积光",
+        "丁达尔光",
+        "空间层次"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "volumetric",
+        "labels": [
+          "主光源",
+          "尘埃散射",
+          "暗角反差"
+        ],
+        "metric": "光束景深感",
+        "palette": [
+          "#0B0F1A",
+          "#FBBF24"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "体积光",
+          "丁达尔光",
+          "空间层次",
+          "体积光 / 丁达尔光束",
+          "Volumetric lighting"
+        ],
+        "directive": "在深色首屏背景顶部加入柔和的 volumetric lighting 顶部光束，增强层次感但保持正文高可读性。 参考基准：光束景深感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「光束景深感」。",
+        "metric": "光束景深感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Volumetric Light",
+          "Tyndall Rays",
+          "Depth",
+          "Volumetric lighting"
+        ],
+        "directive": "Add soft volumetric lighting rays from the top of the dark hero backdrop to boost depth while keeping body copy crisp. Target benchmark: Deep light shafts.",
+        "check": "Inspect both themes or target viewports and confirm \"Deep light shafts\" holds.",
+        "metric": "Deep light shafts"
+      }
+    },
+    {
+      "id": 71,
+      "slug": "editorial-design",
+      "en": "Editorial design",
+      "zh": "杂志编辑部排版风格",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "借鉴高端纸媒杂志的强留白、大衬线标题、多栏网格与图文反差，彻底摆脱千篇一律的 SaaS 模板味。",
+      "promptExample": "首页改用 editorial design 风格：大胆的衬线大标题、不对称两栏网格、克制配色与充裕呼吸留白。",
+      "mentions": 1,
+      "authors": [
+        "@_saranshbarua"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "编辑部排版",
+        "杂志网格",
+        "衬线对比"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "editorial",
+        "labels": [
+          "超大标题",
+          "双栏正文",
+          "导语细线"
+        ],
+        "metric": "纸面阅读韵律",
+        "palette": [
+          "#1C1917",
+          "#B45309"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "编辑部排版",
+          "杂志网格",
+          "衬线对比",
+          "杂志编辑部排版风格",
+          "Editorial design"
+        ],
+        "directive": "首页改用 editorial design 风格：大胆的衬线大标题、不对称两栏网格、克制配色与充裕呼吸留白。 参考基准：纸面阅读韵律。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「纸面阅读韵律」。",
+        "metric": "纸面阅读韵律"
+      },
+      "enSpec": {
+        "triggers": [
+          "Editorial",
+          "Magazine Grid",
+          "Serif Contrast",
+          "Editorial design"
+        ],
+        "directive": "Restyle the landing page with editorial design: bold serif headline, asymmetric two-column grid, restrained palette, and airy margins. Target benchmark: Print reading rhythm.",
+        "check": "Inspect both themes or target viewports and confirm \"Print reading rhythm\" holds.",
+        "metric": "Print reading rhythm"
+      }
+    },
+    {
+      "id": 72,
+      "slug": "swiss-grid",
+      "en": "Swiss grid",
+      "zh": "瑞士国际主义网格",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "以严格数学比例网格、无衬线字体、左对齐和清晰结构线著称的经典现代主义平面排版体系。",
+      "promptExample": "用 Swiss grid 规范重构整个页面布局：严格 12 列网格、1px 细结构分隔线、强对比无衬线字阶。",
+      "mentions": 1,
+      "authors": [
+        "@_saranshbarua"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "瑞士网格",
+        "栅格系统",
+        "左对齐"
+      ],
+      "demo": {
+        "engine": "custom",
+        "labId": "swiss-grid",
+        "caption": "切换 12 列栅格与基线辅助观察对齐"
+      },
+      "agentSpec": {
+        "triggers": [
+          "瑞士网格",
+          "栅格系统",
+          "左对齐",
+          "瑞士国际主义网格",
+          "Swiss grid"
+        ],
+        "directive": "用 Swiss grid 规范重构整个页面布局：严格 12 列网格、1px 细结构分隔线、强对比无衬线字阶。",
+        "check": "在目标视口下目视核对 Swiss grid 的对比度、层次与留白，确认无粗糙模板感。"
+      },
+      "enSpec": {
+        "triggers": [
+          "Swiss Grid",
+          "Grid System",
+          "Flush Left"
+        ],
+        "directive": "Rebuild the layout on a Swiss grid: strict 12-column structure, 1px hairline dividers, and high-contrast sans-serif type scale.",
+        "check": "Inspect contrast, hierarchy, and spacing at target viewports to confirm Swiss grid reads cleanly."
+      }
+    },
+    {
+      "id": 73,
+      "slug": "bauhaus",
+      "en": "Bauhaus",
+      "zh": "包豪斯几何风格",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "强调形式追随功能，运用圆/方/三角基础几何形与红黄蓝黑原色块构建极简而有力的视觉辨识度。",
+      "promptExample": "图标和插画区块采用 Bauhaus 视觉语言：纯几何色块、清晰功能分区与克制的红蓝黄点缀色。",
+      "mentions": 2,
+      "authors": [
+        "@_saranshbarua",
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "包豪斯",
+        "几何三原色",
+        "功能主义"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "bauhaus",
+        "labels": [
+          "圆形",
+          "三角",
+          "方框"
+        ],
+        "metric": "红黄蓝极简秩序",
+        "palette": [
+          "#DC2626",
+          "#2563EB"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "包豪斯",
+          "几何三原色",
+          "功能主义",
+          "包豪斯几何风格",
+          "Bauhaus"
+        ],
+        "directive": "图标和插画区块采用 Bauhaus 视觉语言：纯几何色块、清晰功能分区与克制的红蓝黄点缀色。 参考基准：红黄蓝极简秩序。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「红黄蓝极简秩序」。",
+        "metric": "红黄蓝极简秩序"
+      },
+      "enSpec": {
+        "triggers": [
+          "Bauhaus",
+          "Primary Colors",
+          "Functionalism"
+        ],
+        "directive": "Design icons and spot illustrations in a Bauhaus style: pure geometric primitives, clear functional zones, and restrained primary accents. Target benchmark: Minimal RYB order.",
+        "check": "Inspect both themes or target viewports and confirm \"Minimal RYB order\" holds.",
+        "metric": "Minimal RYB order"
+      }
+    },
+    {
+      "id": 74,
+      "slug": "risograph",
+      "en": "Risograph",
+      "zh": "孔版印刷质感",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "模拟油墨套印微偏移、颗粒网点与高饱和叠印色彩的复古独立出版物视觉风格。",
+      "promptExample": "专题海报和插画背景做成 risograph 质感：双色专色叠印、细微纸张噪点和轻微套印错位。",
+      "mentions": 1,
+      "authors": [
+        "@_saranshbarua"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "孔版印刷",
+        "叠印错位",
+        "颗粒纹理"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "risograph",
+        "labels": [
+          "荧光红层",
+          "群青叠印"
+        ],
+        "metric": "正片叠底错位 3px",
+        "palette": [
+          "#EC4899",
+          "#1D4ED8"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "孔版印刷",
+          "叠印错位",
+          "颗粒纹理",
+          "孔版印刷质感",
+          "Risograph"
+        ],
+        "directive": "专题海报和插画背景做成 risograph 质感：双色专色叠印、细微纸张噪点和轻微套印错位。 参考基准：正片叠底错位 3px。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「正片叠底错位 3px」。",
+        "metric": "正片叠底错位 3px"
+      },
+      "enSpec": {
+        "triggers": [
+          "Risograph",
+          "Overprint",
+          "Grain Texture"
+        ],
+        "directive": "Give the feature poster and illustrations a risograph look with two-spot-color overprinting, subtle paper grain, and slight misregistration. Target benchmark: 3px multiply misprint.",
+        "check": "Inspect both themes or target viewports and confirm \"3px multiply misprint\" holds.",
+        "metric": "3px multiply misprint"
+      }
+    },
+    {
+      "id": 75,
+      "slug": "duotone",
+      "en": "Duotone",
+      "zh": "双色调处理",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "将图片明暗映射到两种精选对比色上，既统一杂乱配图的视觉风格，又极具品牌识别度。",
+      "promptExample": "所有文章封面图统一应用深靛蓝+暖米白的 duotone 双色调滤镜，让页面视觉高度一致。",
+      "mentions": 1,
+      "authors": [
+        "@_saranshbarua"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "双色调",
+        "高反差",
+        "品牌影调"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "duotone",
+        "labels": [
+          "暗部映射",
+          "高光映射"
+        ],
+        "metric": "双色梯度统一视觉",
+        "palette": [
+          "#1E1B4B",
+          "#2DD4BF"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "双色调",
+          "高反差",
+          "品牌影调",
+          "双色调处理",
+          "Duotone"
+        ],
+        "directive": "所有文章封面图统一应用深靛蓝+暖米白的 duotone 双色调滤镜，让页面视觉高度一致。 参考基准：双色梯度统一视觉。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「双色梯度统一视觉」。",
+        "metric": "双色梯度统一视觉"
+      },
+      "enSpec": {
+        "triggers": [
+          "Duotone",
+          "High Contrast",
+          "Brand Palette"
+        ],
+        "directive": "Apply a deep indigo and warm cream duotone treatment across all article cover images so the feed looks cohesive. Target benchmark: 2-tone unified look.",
+        "check": "Inspect both themes or target viewports and confirm \"2-tone unified look\" holds.",
+        "metric": "2-tone unified look"
+      }
+    },
+    {
+      "id": 76,
+      "slug": "stippled-etching",
+      "en": "Stippled etching",
+      "zh": "点刻蚀版画风格",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "通过疏密不同的微小圆点或短线勾勒明暗阴影，呈现复古博物志或手工版画般的精致纹理。",
+      "promptExample": "为空状态和章节头图生成 stippled etching 点刻版画风格的黑白单色线稿插画。",
+      "mentions": 1,
+      "authors": [
+        "@_saranshbarua"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "点刻版画",
+        "排线密度",
+        "复古插画"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "etching",
+        "labels": [
+          "高光疏点",
+          "暗部密点"
+        ],
+        "metric": "网点密度控明暗",
+        "palette": [
+          "#1C1917",
+          "#78716C"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "点刻版画",
+          "排线密度",
+          "复古插画",
+          "点刻蚀版画风格",
+          "Stippled etching"
+        ],
+        "directive": "为空状态和章节头图生成 stippled etching 点刻版画风格的黑白单色线稿插画。 参考基准：网点密度控明暗。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「网点密度控明暗」。",
+        "metric": "网点密度控明暗"
+      },
+      "enSpec": {
+        "triggers": [
+          "Stipple Etching",
+          "Hatch Density",
+          "Vintage Art",
+          "Stippled etching"
+        ],
+        "directive": "Create monochrome stippled etching line-art illustrations for the empty states and section headers. Target benchmark: Dot density shading.",
+        "check": "Inspect both themes or target viewports and confirm \"Dot density shading\" holds.",
+        "metric": "Dot density shading"
+      }
+    },
+    {
+      "id": 77,
+      "slug": "isometric",
+      "en": "Isometric",
+      "zh": "等距视角 / 2.5D 轴测",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "无近大远小透视变形的 30 度斜向立体投影，非常适合展示架构图、产品流程与微缩场景。",
+      "promptExample": "用 isometric 等距视角画一张系统架构示意图，清晰展示前端、网关、队列与数据库的数据流。",
+      "mentions": 1,
+      "authors": [
+        "@_saranshbarua"
+      ],
+      "sourceUrl": "https://x.com/_saranshbarua/status/2128377772963930548",
+      "tags": [
+        "等距视角",
+        "2.5D轴测",
+        "立体图标"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "isometric",
+        "labels": [
+          "30° 左轴",
+          "30° 右轴",
+          "无透视畸变"
+        ],
+        "metric": "30° 等角投影",
+        "palette": [
+          "#0F172A",
+          "#10B981"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "等距视角",
+          "2.5D轴测",
+          "立体图标",
+          "等距视角 / 2.5D 轴测",
+          "Isometric"
+        ],
+        "directive": "用 isometric 等距视角画一张系统架构示意图，清晰展示前端、网关、队列与数据库的数据流。 参考基准：30° 等角投影。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「30° 等角投影」。",
+        "metric": "30° 等角投影"
+      },
+      "enSpec": {
+        "triggers": [
+          "Isometric",
+          "2.5D Axonometric",
+          "Diagram Art"
+        ],
+        "directive": "Draw an isometric system architecture diagram showing data flowing cleanly across the frontend, gateway, queue, and database. Target benchmark: 30 deg projection.",
+        "check": "Inspect both themes or target viewports and confirm \"30 deg projection\" holds.",
+        "metric": "30 deg projection"
+      }
+    },
+    {
+      "id": 78,
+      "slug": "async-react",
+      "en": "Async React",
+      "zh": "异步 React 并发交互模式",
+      "domain": "visual-design",
+      "kind": "pattern",
+      "summary": "利用 React 并发特性（Transitions、Suspense、useOptimistic）把异步加载与界面响应无缝解耦，防卡顿闪烁。",
+      "promptExample": "用 Async React 模式（startTransition + Suspense + useOptimistic）重构筛选列表，切换条件不白屏闪烁。",
+      "mentions": 1,
+      "authors": [
+        "@takuya_stmn"
+      ],
+      "sourceUrl": "https://x.com/takuya_stmn/status/2132429116746191009",
+      "tags": [
+        "异步并发",
+        "React过渡",
+        "防阻塞"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "async-ui",
+        "tracks": [
+          "用户输入高优",
+          "过渡渲染中",
+          "旧内容保持可点"
+        ],
+        "marker": "不阻塞输入",
+        "metric": "INP 保持低延迟"
+      },
+      "agentSpec": {
+        "triggers": [
+          "异步并发",
+          "React过渡",
+          "防阻塞",
+          "异步 React 并发交互模式",
+          "Async React"
+        ],
+        "directive": "用 Async React 模式（startTransition + Suspense + useOptimistic）重构筛选列表，切换条件不白屏闪烁。 参考基准：INP 保持低延迟。",
+        "check": "检查模块边界与状态流转是否符合 Async React，无平行状态或临时补丁。",
+        "metric": "INP 保持低延迟"
+      },
+      "enSpec": {
+        "triggers": [
+          "Async React",
+          "Transitions",
+          "Non-Blocking"
+        ],
+        "directive": "Refactor the filtered list with Async React (startTransition + Suspense + useOptimistic) so changing filters never flashes blank. Target benchmark: Low INP latency.",
+        "check": "Verify module boundaries and state flow follow Async React with no duplicate state.",
+        "metric": "Low INP latency"
+      }
+    },
+    {
+      "id": 221,
+      "slug": "bento-grid",
+      "en": "Bento grid",
+      "zh": "便当盒网格布局",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "源自日式便当盒与苹果发布会的模块化不对称圆角卡片网格，极适合在首屏高密度又优雅地展示多维产品特性。",
+      "promptExample": "用 bento grid 布局重构功能特性区：主特性占 2×2 大卡、次特性占 1×1 与 2×1 小卡，保持统一圆角与呼吸间距。",
+      "mentions": 1,
+      "authors": [
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "便当盒网格",
+        "模块化卡片",
+        "不对称布局"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "bento-grid",
+        "labels": [
+          "2×2 主卡",
+          "1×1 辅卡"
+        ],
+        "metric": "高密度优雅特性区",
+        "palette": [
+          "#9A3412",
+          "#EA580C"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "便当盒网格",
+          "模块化卡片",
+          "不对称布局",
+          "便当盒网格布局",
+          "Bento grid"
+        ],
+        "directive": "用 bento grid 布局重构功能特性区：主特性占 2×2 大卡、次特性占 1×1 与 2×1 小卡，保持统一圆角与呼吸间距。 参考基准：高密度优雅特性区。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「高密度优雅特性区」。",
+        "metric": "高密度优雅特性区"
+      },
+      "enSpec": {
+        "triggers": [
+          "Bento grid",
+          "Modular cards",
+          "Asymmetry"
+        ],
+        "directive": "Redesign the features section as a bento grid with one 2×2 hero card and balanced 1×1 and 2×1 supporting tiles. Target benchmark: Dense yet calm showcase.",
+        "check": "Inspect both themes or target viewports and confirm \"Dense yet calm showcase\" holds.",
+        "metric": "Dense yet calm showcase"
+      }
+    },
+    {
+      "id": 222,
+      "slug": "spring-physics",
+      "en": "Spring physics",
+      "zh": "弹簧物理动效",
+      "domain": "visual-design",
+      "kind": "mechanism",
+      "summary": "用刚度（stiffness）、阻尼（damping）和质量驱动动画，而非固定时长贝塞尔曲线，手感更自然且天然支持中断回弹。",
+      "promptExample": "把所有弹窗和卡片交互从固定 duration ease-in-out 改成 spring physics（适度阻尼无多余回弹），让交互更有物理手感。",
+      "mentions": 2,
+      "authors": [
+        "@chris_bgp",
+        "@zer0point_eth"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "弹簧物理",
+        "刚度阻尼",
+        "中断回弹"
+      ],
+      "demo": {
+        "engine": "motion-physics",
+        "variant": "spring-physics",
+        "labels": [
+          "起点",
+          "过冲",
+          "阻尼",
+          "稳态"
+        ],
+        "metric": "弹簧物理动效曲线",
+        "beforeLabel": "生硬固定时长曲线",
+        "afterLabel": "带阻尼与速度继承自然回稳"
+      },
+      "agentSpec": {
+        "triggers": [
+          "弹簧物理",
+          "刚度阻尼",
+          "中断回弹",
+          "生硬固定时长曲线",
+          "弹簧物理动效"
+        ],
+        "directive": "把所有弹窗和卡片交互从固定 duration ease-in-out 改成 spring physics（适度阻尼无多余回弹），让交互更有物理手感。 避免：生硬固定时长曲线；改为：带阻尼与速度继承自然回稳。 参考基准：弹簧物理动效曲线。",
+        "check": "验证关键参数或窗口已对齐「弹簧物理动效曲线」，并在边界输入下实测 Spring physics 生效。",
+        "metric": "弹簧物理动效曲线",
+        "contrast": {
+          "avoid": "生硬固定时长曲线",
+          "prefer": "带阻尼与速度继承自然回稳"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Spring physics",
+          "Damping",
+          "Interruptible",
+          "Rigid fixed-duration ease"
+        ],
+        "directive": "Replace fixed duration ease-in-out transitions on dialogs and cards with damped spring physics without excessive bounce. Avoid: Rigid fixed-duration ease. Prefer: Damped velocity-aware settle. Target benchmark: Spring motion curve.",
+        "check": "Verify key thresholds match \"Spring motion curve\" and confirm Spring physics activates under boundary inputs.",
+        "metric": "Spring motion curve",
+        "contrast": {
+          "avoid": "Rigid fixed-duration ease",
+          "prefer": "Damped velocity-aware settle"
+        }
+      }
+    },
+    {
+      "id": 223,
+      "slug": "kinetic-typography",
+      "en": "Kinetic typography",
+      "zh": "动态排版动画",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "将文字本身作为视觉主角，通过缩放、位移、遮罩、字重变化与节奏编排制造强烈的现代电影级张力。",
+      "promptExample": "产品发布页首屏采用 kinetic typography 动态排版，随滚动或节拍依次呈现核心主张关键词。",
+      "mentions": 1,
+      "authors": [
+        "@zer0point_eth"
+      ],
+      "sourceUrl": "https://x.com/zer0point_eth/status/2108538211761033553",
+      "tags": [
+        "动态排版",
+        "标题主角",
+        "视觉张力"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "kinetic-type",
+        "labels": [
+          "缩放 · 位移",
+          "节奏编排"
+        ],
+        "metric": "文字即视觉主角",
+        "palette": [
+          "#9A3412",
+          "#F97316"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "动态排版",
+          "标题主角",
+          "视觉张力",
+          "动态排版动画",
+          "Kinetic typography"
+        ],
+        "directive": "产品发布页首屏采用 kinetic typography 动态排版，随滚动或节拍依次呈现核心主张关键词。 参考基准：文字即视觉主角。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「文字即视觉主角」。",
+        "metric": "文字即视觉主角"
+      },
+      "enSpec": {
+        "triggers": [
+          "Kinetic type",
+          "Hero motion",
+          "Tension",
+          "Kinetic typography"
+        ],
+        "directive": "Use kinetic typography on the launch hero to sequence core value statements along the scroll rhythm. Target benchmark: Type as visual hero.",
+        "check": "Inspect both themes or target viewports and confirm \"Type as visual hero\" holds.",
+        "metric": "Type as visual hero"
+      }
+    },
+    {
+      "id": 224,
+      "slug": "squircles-corner-smoothing",
+      "en": "Squircles / corner smoothing",
+      "zh": "超椭圆平滑圆角",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "曲率连续平滑过渡的苹果风圆角（非普通几何圆弧硬接直线），视觉上更圆润温润、极具精致硬件质感。",
+      "promptExample": "App 图标和核心大卡片采用 squircles 平滑圆角（或 SVG clip-path 模拟 iOS corner smoothing），告别生硬圆角。",
+      "mentions": 1,
+      "authors": [
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "超椭圆",
+        "曲率连续",
+        "苹果圆角"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "squircles",
+        "labels": [
+          "普通圆弧",
+          "平滑 G2"
+        ],
+        "metric": "温润硬件级圆角",
+        "palette": [
+          "#9A3412",
+          "#C2410C"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "超椭圆",
+          "曲率连续",
+          "苹果圆角",
+          "超椭圆平滑圆角",
+          "Squircles / corner smoothing"
+        ],
+        "directive": "App 图标和核心大卡片采用 squircles 平滑圆角（或 SVG clip-path 模拟 iOS corner smoothing），告别生硬圆角。 参考基准：温润硬件级圆角。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「温润硬件级圆角」。",
+        "metric": "温润硬件级圆角"
+      },
+      "enSpec": {
+        "triggers": [
+          "Squircles",
+          "G2 continuity",
+          "Corner craft",
+          "Squircles / corner smoothing"
+        ],
+        "directive": "Style app icons and flagship cards with squircles (corner smoothing) instead of plain geometric border-radius. Target benchmark: Hardware-grade corners.",
+        "check": "Inspect both themes or target viewports and confirm \"Hardware-grade corners\" holds.",
+        "metric": "Hardware-grade corners"
+      }
+    },
+    {
+      "id": 225,
+      "slug": "container-queries",
+      "en": "Container queries",
+      "zh": "CSS 容器查询",
+      "domain": "visual-design",
+      "kind": "pattern",
+      "summary": "让组件依据「自身父容器宽度」而非整个浏览器视口宽度自适应排版，真正实现组件放进侧边栏或主栏都完美适配。",
+      "promptExample": "这个卡片组件改用 CSS container queries（@container）做响应式切换，放进窄侧栏自动竖排、放主栏自动横排。",
+      "mentions": 1,
+      "authors": [
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "容器查询",
+        "@container",
+        "组件自适应"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "container-queries",
+        "labels": [
+          "侧栏竖排",
+          "主栏横排"
+        ],
+        "metric": "按父容器宽度响应",
+        "palette": [
+          "#9A3412",
+          "#0E7490"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "容器查询",
+          "@container",
+          "组件自适应",
+          "CSS 容器查询",
+          "Container queries"
+        ],
+        "directive": "这个卡片组件改用 CSS container queries（@container）做响应式切换，放进窄侧栏自动竖排、放主栏自动横排。 参考基准：按父容器宽度响应。",
+        "check": "检查模块边界与状态流转是否符合 Container queries，无平行状态或临时补丁。",
+        "metric": "按父容器宽度响应"
+      },
+      "enSpec": {
+        "triggers": [
+          "Container query",
+          "@container",
+          "Adaptive UI",
+          "Container queries"
+        ],
+        "directive": "Convert this card to CSS container queries so it stacks in narrow sidebars and switches to row layout in wide panes. Target benchmark: Responds to parent width.",
+        "check": "Verify module boundaries and state flow follow Container queries with no duplicate state.",
+        "metric": "Responds to parent width"
+      }
+    },
+    {
+      "id": 226,
+      "slug": "fluid-typography-and-spacing",
+      "en": "Fluid typography & spacing",
+      "zh": "流体响应式字号与间距",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "利用 CSS clamp() 让字号与留白随屏幕宽度平滑线性缩放，告别断点切换时的突兀跳跃并大幅减少媒体查询代码。",
+      "promptExample": "主标题和区块间距改用 CSS clamp() 实现 fluid typography & spacing，在移动端到 4K 屏之间平滑过渡。",
+      "mentions": 1,
+      "authors": [
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "流体字号",
+        "clamp()",
+        "平滑缩放"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "fluid-type",
+        "labels": [
+          "零断点跳跃",
+          "clamp 线性"
+        ],
+        "metric": "移动至 4K 丝滑过渡",
+        "palette": [
+          "#9A3412",
+          "#D97706"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "流体字号",
+          "clamp()",
+          "平滑缩放",
+          "流体响应式字号与间距",
+          "Fluid typography & spacing"
+        ],
+        "directive": "主标题和区块间距改用 CSS clamp() 实现 fluid typography & spacing，在移动端到 4K 屏之间平滑过渡。 参考基准：移动至 4K 丝滑过渡。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「移动至 4K 丝滑过渡」。",
+        "metric": "移动至 4K 丝滑过渡"
+      },
+      "enSpec": {
+        "triggers": [
+          "Fluid type",
+          "clamp()",
+          "Smooth scale",
+          "Fluid typography & spacing"
+        ],
+        "directive": "Switch display headings and section padding to CSS clamp() for smooth fluid typography & spacing from mobile to 4K. Target benchmark: Mobile to 4K glide.",
+        "check": "Inspect both themes or target viewports and confirm \"Mobile to 4K glide\" holds.",
+        "metric": "Mobile to 4K glide"
+      }
+    },
+    {
+      "id": 227,
+      "slug": "layout-shift-cls",
+      "en": "Layout shift (CLS)",
+      "zh": "累计布局偏移",
+      "domain": "visual-design",
+      "kind": "verification",
+      "summary": "图片、字体或异步卡片晚加载导致页面内容突然下跳的糟糕体验；提前预留宽高比与骨架占位即可根治。",
+      "promptExample": "排查并消除首页的 layout shift（CLS）：为所有图片声明 aspect-ratio、固定异步区块高度并设置字体 fallback。",
+      "mentions": 2,
+      "authors": [
+        "@chris_bgp",
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "布局偏移",
+        "CLS",
+        "性能指标"
+      ],
+      "demo": {
+        "engine": "ui-compare",
+        "variant": "layout-shift",
+        "beforeTitle": "图片晚加载导致正文突然下跳",
+        "afterTitle": "预留 aspect-ratio 零抖动占位",
+        "beforeDetail": "读者正要点击按钮时突然点歪",
+        "afterDetail": "布局一次定型守住 Core Web Vitals",
+        "metric": "CLS ≈ 0 稳态体验"
+      },
+      "agentSpec": {
+        "triggers": [
+          "布局偏移",
+          "CLS",
+          "性能指标",
+          "图片晚加载导致正文突然下跳: 读者正要点击按钮时突然点歪",
+          "累计布局偏移"
+        ],
+        "directive": "排查并消除首页的 layout shift（CLS）：为所有图片声明 aspect-ratio、固定异步区块高度并设置字体 fallback。 避免：图片晚加载导致正文突然下跳: 读者正要点击按钮时突然点歪；改为：预留 aspect-ratio 零抖动占位: 布局一次定型守住 Core Web Vitals。 参考基准：CLS ≈ 0 稳态体验。",
+        "check": "构造反例验证检查会拦住「图片晚加载导致正文突然下跳: 读者正要点击按钮时突然点歪」，且正常路径满足「预留 aspect-ratio 零抖动占位: 布局一次定型守住 Core Web Vitals」。",
+        "metric": "CLS ≈ 0 稳态体验",
+        "contrast": {
+          "avoid": "图片晚加载导致正文突然下跳: 读者正要点击按钮时突然点歪",
+          "prefer": "预留 aspect-ratio 零抖动占位: 布局一次定型守住 Core Web Vitals"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Layout shift",
+          "CLS",
+          "Web Vitals",
+          "Late image pushes content downward: Clicks miss when buttons jump mid-tap",
+          "Layout shift (CLS)"
+        ],
+        "directive": "Eliminate homepage CLS by declaring aspect-ratio on images, reserving async slot heights, and tuning font fallbacks. Avoid: Late image pushes content downward: Clicks miss when buttons jump mid-tap. Prefer: Reserves aspect-ratio slot upfront: Steady layout preserves Web Vitals. Target benchmark: CLS ≈ 0 stability.",
+        "check": "Prove the check rejects \"Late image pushes content downward: Clicks miss when buttons jump mid-tap\" and passes on \"Reserves aspect-ratio slot upfront: Steady layout preserves Web Vitals\".",
+        "metric": "CLS ≈ 0 stability",
+        "contrast": {
+          "avoid": "Late image pushes content downward: Clicks miss when buttons jump mid-tap",
+          "prefer": "Reserves aspect-ratio slot upfront: Steady layout preserves Web Vitals"
+        }
+      }
+    },
+    {
+      "id": 228,
+      "slug": "scrims-overlays",
+      "en": "Scrims / overlays",
+      "zh": "渐变暗幕 / 保护遮罩",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "在背景图与前景白色文字之间垫一层极其柔和的半透明深色渐变遮罩，既保留图片通透感又保证文字 100% 清晰可读。",
+      "promptExample": "封面图文字下方加一层底部 60% 透明渐变 scrims 遮罩，确保无论图片多亮多花，白色标题都符合 WCAG AA 对比度。",
+      "mentions": 1,
+      "authors": [
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "渐变暗幕",
+        "对比度",
+        "保护遮罩"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "scrims",
+        "labels": [
+          "底部渐变",
+          "WCAG AA"
+        ],
+        "metric": "花底图白字依然清晰",
+        "palette": [
+          "#1E293B",
+          "#EA580C"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "渐变暗幕",
+          "对比度",
+          "保护遮罩",
+          "渐变暗幕 / 保护遮罩",
+          "Scrims / overlays"
+        ],
+        "directive": "封面图文字下方加一层底部 60% 透明渐变 scrims 遮罩，确保无论图片多亮多花，白色标题都符合 WCAG AA 对比度。 参考基准：花底图白字依然清晰。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「花底图白字依然清晰」。",
+        "metric": "花底图白字依然清晰"
+      },
+      "enSpec": {
+        "triggers": [
+          "Scrim",
+          "Overlay",
+          "Contrast",
+          "Scrims / overlays"
+        ],
+        "directive": "Add a subtle bottom 60% gradient scrim beneath hero copy so white titles pass WCAG AA over any photograph. Target benchmark: Crisp type over busy photos.",
+        "check": "Inspect both themes or target viewports and confirm \"Crisp type over busy photos\" holds.",
+        "metric": "Crisp type over busy photos"
+      }
+    },
+    {
+      "id": 229,
+      "slug": "shared-element-transitions",
+      "en": "Shared element transitions",
+      "zh": "共享元素过渡动画",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "列表卡片点击进入详情页时，封面图和标题平滑放大飞跃到新位置（如 View Transitions API），维持空间连续性。",
+      "promptExample": "用 View Transitions API 或 Framer Motion layoutId 实现列表到详情的 shared element transitions，消除硬切割裂感。",
+      "mentions": 1,
+      "authors": [
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "共享元素",
+        "View Transitions",
+        "空间连续"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "shared-element",
+        "tracks": [
+          "封面图映射",
+          "标题位置",
+          "新页内容"
+        ],
+        "marker": "无缝飞跃过渡",
+        "metric": "消除页面硬切割裂"
+      },
+      "agentSpec": {
+        "triggers": [
+          "共享元素",
+          "View Transitions",
+          "空间连续",
+          "共享元素过渡动画",
+          "Shared element transitions"
+        ],
+        "directive": "用 View Transitions API 或 Framer Motion layoutId 实现列表到详情的 shared element transitions，消除硬切割裂感。 参考基准：消除页面硬切割裂。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「消除页面硬切割裂」。",
+        "metric": "消除页面硬切割裂"
+      },
+      "enSpec": {
+        "triggers": [
+          "Shared element",
+          "View Transitions",
+          "Continuity",
+          "Shared element transitions"
+        ],
+        "directive": "Use View Transitions API or layoutId for shared element transitions between the gallery grid and detail view. Target benchmark: No jarring hard cut.",
+        "check": "Inspect both themes or target viewports and confirm \"No jarring hard cut\" holds.",
+        "metric": "No jarring hard cut"
+      }
+    },
+    {
+      "id": 230,
+      "slug": "scroll-linked-animation",
+      "en": "Scroll-linked animation",
+      "zh": "滚动联动动效",
+      "domain": "visual-design",
+      "kind": "mechanism",
+      "summary": "动画进度与页面滚动条位置实时绑定（非滚动触发后自动播放），带来丝滑可控的叙事沉浸体验。",
+      "promptExample": "用 CSS scroll-timeline 或 Motion useScroll 实现产品展示区的 scroll-linked animation，随滚动平滑展开层级。",
+      "mentions": 1,
+      "authors": [
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "滚动联动",
+        "scroll-timeline",
+        "叙事动效"
+      ],
+      "demo": {
+        "engine": "timeline-tracks",
+        "variant": "scroll-linked",
+        "tracks": [
+          "滚动进度",
+          "图层展开",
+          "文字显现"
+        ],
+        "marker": "绑定滚动条位置",
+        "metric": "可控沉浸滚动叙事"
+      },
+      "agentSpec": {
+        "triggers": [
+          "滚动联动",
+          "scroll-timeline",
+          "叙事动效",
+          "滚动联动动效",
+          "Scroll-linked animation"
+        ],
+        "directive": "用 CSS scroll-timeline 或 Motion useScroll 实现产品展示区的 scroll-linked animation，随滚动平滑展开层级。 参考基准：可控沉浸滚动叙事。",
+        "check": "验证关键参数或窗口已对齐「可控沉浸滚动叙事」，并在边界输入下实测 Scroll-linked animation 生效。",
+        "metric": "可控沉浸滚动叙事"
+      },
+      "enSpec": {
+        "triggers": [
+          "Scroll-linked",
+          "scroll-timeline",
+          "Story motion",
+          "Scroll-linked animation"
+        ],
+        "directive": "Build a scroll-linked animation with CSS scroll-timeline so product layers expand smoothly as the user scrolls. Target benchmark: Direct user pacing.",
+        "check": "Verify key thresholds match \"Direct user pacing\" and confirm Scroll-linked animation activates under boundary inputs.",
+        "metric": "Direct user pacing"
+      }
+    },
+    {
+      "id": 231,
+      "slug": "stale-while-revalidate-swr",
+      "en": "Stale-while-revalidate (SWR)",
+      "zh": "陈旧数据先显后台静默刷新",
+      "domain": "visual-design",
+      "kind": "pattern",
+      "summary": "进入页面先毫秒级渲染本地缓存旧数据消除白屏等待，同时后台静默拉取最新数据并无感更新视图。",
+      "promptExample": "列表和详情接口接入 stale-while-revalidate 缓存策略，二次进入页面零白屏秒开并后台静默同步最新数据。",
+      "mentions": 1,
+      "authors": [
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+      "tags": [
+        "SWR 缓存",
+        "秒开体验",
+        "后台同步"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "swr",
+        "nodes": [
+          "UI 视图",
+          "本地旧缓存",
+          "源站接口"
+        ],
+        "edgeLabel": "先显再更新",
+        "metric": "二次进入零白屏"
+      },
+      "agentSpec": {
+        "triggers": [
+          "SWR 缓存",
+          "秒开体验",
+          "后台同步",
+          "陈旧数据先显后台静默刷新",
+          "Stale-while-revalidate (SWR)"
+        ],
+        "directive": "列表和详情接口接入 stale-while-revalidate 缓存策略，二次进入页面零白屏秒开并后台静默同步最新数据。 参考基准：二次进入零白屏。",
+        "check": "检查模块边界与状态流转是否符合 Stale-while-revalidate (SWR)，无平行状态或临时补丁。",
+        "metric": "二次进入零白屏"
+      },
+      "enSpec": {
+        "triggers": [
+          "SWR cache",
+          "Instant load",
+          "Bg sync",
+          "Stale-while-revalidate (SWR)"
+        ],
+        "directive": "Adopt stale-while-revalidate caching on list endpoints so repeat visits render instantly and sync silently. Target benchmark: Zero repeat blanking.",
+        "check": "Verify module boundaries and state flow follow Stale-while-revalidate (SWR) with no duplicate state.",
+        "metric": "Zero repeat blanking"
+      }
+    },
+    {
+      "id": 232,
+      "slug": "prefetch-on-intent",
+      "en": "Prefetch on intent",
+      "zh": "意图预加载",
+      "domain": "visual-design",
+      "kind": "pattern",
+      "summary": "当用户鼠标悬停链接或手指触碰瞬间（点击前 100-300ms）就提前预拉下一页数据与代码，点下去瞬间秒开。",
+      "promptExample": "给核心导航和列表项加上 prefetch on intent：鼠标悬停超过 80ms 时预拉详情数据，实现点击零延迟切换。",
+      "mentions": 1,
+      "authors": [
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chenchengpro/status/2128692083011789077",
+      "tags": [
+        "意图预加载",
+        "悬停预拉",
+        "零延迟"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "prefetch-intent",
+        "nodes": [
+          "悬停触发",
+          "提前拉取",
+          "秒开切换"
+        ],
+        "edgeLabel": "点击前预热",
+        "metric": "悬停 80ms 预加载"
+      },
+      "agentSpec": {
+        "triggers": [
+          "意图预加载",
+          "悬停预拉",
+          "零延迟",
+          "Prefetch on intent"
+        ],
+        "directive": "给核心导航和列表项加上 prefetch on intent：鼠标悬停超过 80ms 时预拉详情数据，实现点击零延迟切换。 参考基准：悬停 80ms 预加载。",
+        "check": "检查模块边界与状态流转是否符合 Prefetch on intent，无平行状态或临时补丁。",
+        "metric": "悬停 80ms 预加载"
+      },
+      "enSpec": {
+        "triggers": [
+          "Prefetch",
+          "Hover warm",
+          "Zero wait",
+          "Prefetch on intent"
+        ],
+        "directive": "Add prefetch on intent for primary cards: begin loading detail payloads after 80ms of hover for instant navigation. Target benchmark: 80ms hover prefetch.",
+        "check": "Verify module boundaries and state flow follow Prefetch on intent with no duplicate state.",
+        "metric": "80ms hover prefetch"
+      }
+    },
+    {
+      "id": 233,
+      "slug": "design-tokens",
+      "en": "Design tokens",
+      "zh": "设计令牌",
+      "domain": "visual-design",
+      "kind": "pattern",
+      "summary": "将颜色、圆角、阴影、间距、字阶抽离为具语义的变量体系（如 --surface-elevated），实现全站风格与暗黑模式一键统一。",
+      "promptExample": "先建立一套完整的语义化 design tokens（CSS 变量），禁止在组件代码里写死散落的十六进制色值和魔法像素。",
+      "mentions": 2,
+      "authors": [
+        "@chris_bgp",
+        "@chenchengpro"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "设计令牌",
+        "CSS 变量",
+        "主题统一"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "design-tokens",
+        "labels": [
+          "背景",
+          "描边",
+          "主按钮"
+        ],
+        "metric": "语义 Token 驱动全站",
+        "palette": [
+          "#9A3412",
+          "#2563EB"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "设计令牌",
+          "CSS 变量",
+          "主题统一",
+          "Design tokens"
+        ],
+        "directive": "先建立一套完整的语义化 design tokens（CSS 变量），禁止在组件代码里写死散落的十六进制色值和魔法像素。 参考基准：语义 Token 驱动全站。",
+        "check": "检查模块边界与状态流转是否符合 Design tokens，无平行状态或临时补丁。",
+        "metric": "语义 Token 驱动全站"
+      },
+      "enSpec": {
+        "triggers": [
+          "Design tokens",
+          "CSS vars",
+          "Theming"
+        ],
+        "directive": "Define semantic design tokens as CSS variables first and forbid stray hardcoded hex colors or magic pixels in components. Target benchmark: Token-driven themes.",
+        "check": "Verify module boundaries and state flow follow Design tokens with no duplicate state.",
+        "metric": "Token-driven themes"
+      }
+    },
+    {
+      "id": 234,
+      "slug": "layered-shadows-and-inset-highlights",
+      "en": "Layered shadows & inset highlights",
+      "zh": "多层柔和阴影与内高光描边",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "用 2-3 层不同扩散半径的极淡阴影叠加 1px 顶部内高光边框，营造真实物理光照的通透立体层次，拒绝脏黑重阴影。",
+      "promptExample": "卡片和弹窗改用 layered shadows 叠加 1px 顶部微弱 inset highlight，让深色模式下的界面层次清透立体。",
+      "mentions": 1,
+      "authors": [
+        "@chris_bgp"
+      ],
+      "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
+      "tags": [
+        "多层阴影",
+        "内高光",
+        "立体层次"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "layered-shadows",
+        "labels": [
+          "柔光阴影",
+          "1px 顶边"
+        ],
+        "metric": "告别脏黑厚重投影",
+        "palette": [
+          "#334155",
+          "#9A3412"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "多层阴影",
+          "内高光",
+          "立体层次",
+          "多层柔和阴影与内高光描边",
+          "Layered shadows & inset highlights"
+        ],
+        "directive": "卡片和弹窗改用 layered shadows 叠加 1px 顶部微弱 inset highlight，让深色模式下的界面层次清透立体。 参考基准：告别脏黑厚重投影。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「告别脏黑厚重投影」。",
+        "metric": "告别脏黑厚重投影"
+      },
+      "enSpec": {
+        "triggers": [
+          "Layered shadow",
+          "Inset edge",
+          "Depth",
+          "Layered shadows & inset highlights"
+        ],
+        "directive": "Upgrade flat cards with layered shadows and a subtle 1px top inset highlight for crisp depth in dark mode. Target benchmark: Clean physical depth.",
+        "check": "Inspect both themes or target viewports and confirm \"Clean physical depth\" holds.",
+        "metric": "Clean physical depth"
+      }
+    },
+    {
+      "id": 450,
+      "slug": "data-ink-ratio",
+      "en": "Data-ink ratio",
+      "zh": "数据墨水比",
+      "domain": "visual-design",
+      "kind": "principle",
+      "summary": "信息图表宗师 Edward Tufte 核心准则：画面里真正用来表达数据的像素/墨水占总墨水的比例越高越好，坚决删掉多余边框、粗网格与装饰底纹。",
+      "promptExample": "按 data-ink ratio 原则重构这张仪表盘折线图：去掉外边框、厚重背景色和多余水平网格线，把所有视觉权重留给数据趋势与关键标注。",
+      "mentions": 1,
+      "authors": [
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "数据墨水比",
+        "图表极简",
+        "信息密度"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "data-ink-ratio",
+        "labels": [
+          "去外边框",
+          "减网格线",
+          "突出数据"
+        ],
+        "metric": "有效墨水占比最大化",
+        "palette": [
+          "#0f172a",
+          "#0d9488"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "数据墨水比",
+          "图表极简",
+          "信息密度",
+          "Data-ink ratio"
+        ],
+        "directive": "按 data-ink ratio 原则重构这张仪表盘折线图：去掉外边框、厚重背景色和多余水平网格线，把所有视觉权重留给数据趋势与关键标注。 参考基准：有效墨水占比最大化。",
+        "check": "复盘最终方案，指出至少一处体现 Data-ink ratio 的具体取舍或可观测证据。",
+        "metric": "有效墨水占比最大化"
+      },
+      "enSpec": {
+        "triggers": [
+          "Data-ink ratio",
+          "Minimal charts",
+          "Clarity"
+        ],
+        "directive": "Redesign this dashboard line chart for a higher data-ink ratio: strip the outer box, tinted background, and excess horizontal gridlines so all visual weight stays on the trend and key annotations. Target benchmark: Max signal per pixel.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Data-ink ratio.",
+        "metric": "Max signal per pixel"
+      }
+    },
+    {
+      "id": 451,
+      "slug": "chartjunk",
+      "en": "Chartjunk",
+      "zh": "图表垃圾",
+      "domain": "visual-design",
+      "kind": "principle",
+      "summary": "数据可视化中一切无助于理解数据甚至误导读数的花哨装饰（如伪 3D 立体柱状图、渐变荧光阴影、密密麻麻的斑马网格与冗余图例）。",
+      "promptExample": "彻底清理这个 BI 报表里的 chartjunk：禁用 3D 透视和炫彩渐变，改用克制的单色灰阶加 1 个高亮强调色突出异常拐点。",
+      "mentions": 1,
+      "authors": [
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "图表垃圾",
+        "可视化除噪",
+        "避免误导"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "chartjunk",
+        "labels": [
+          "删 3D 透视",
+          "去荧光渐变",
+          "留单色灰阶",
+          "高亮拐点"
+        ],
+        "metric": "零多余装饰干扰读数",
+        "palette": [
+          "#64748b",
+          "#ef4444"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "图表垃圾",
+          "可视化除噪",
+          "避免误导",
+          "Chartjunk"
+        ],
+        "directive": "彻底清理这个 BI 报表里的 chartjunk：禁用 3D 透视和炫彩渐变，改用克制的单色灰阶加 1 个高亮强调色突出异常拐点。 参考基准：零多余装饰干扰读数。",
+        "check": "复盘最终方案，指出至少一处体现 Chartjunk 的具体取舍或可观测证据。",
+        "metric": "零多余装饰干扰读数"
+      },
+      "enSpec": {
+        "triggers": [
+          "Chartjunk",
+          "Declutter",
+          "Data integrity"
+        ],
+        "directive": "Eliminate all chartjunk from this BI report: remove 3D perspective and flashy gradients, and switch to muted grayscale plus one accent color for the anomaly spike. Target benchmark: Zero visual noise.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Chartjunk.",
+        "metric": "Zero visual noise"
+      }
+    },
+    {
+      "id": 452,
+      "slug": "small-multiples",
+      "en": "Small multiples",
+      "zh": "小多图矩阵",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "把多组同维度数据放在统一坐标标尺下并排展示成一组迷你图表矩阵，比把 10 条折线挤成一团「意大利面图」清晰十倍。",
+      "promptExample": "不要把 8 个大区的营收曲线全叠在一张图里，改用 small multiples 小多图矩阵统一 Y 轴刻度并排对比，一眼看穿区域分化。",
+      "mentions": 1,
+      "authors": [
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "小多图",
+        "统一标尺",
+        "并行对比"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "small-multiples",
+        "labels": [
+          "拆分曲线",
+          "锁统一轴",
+          "矩阵并排"
+        ],
+        "metric": "一眼看穿区域分化",
+        "palette": [
+          "#2563eb",
+          "#0ea5e9"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "小多图",
+          "统一标尺",
+          "并行对比",
+          "小多图矩阵",
+          "Small multiples"
+        ],
+        "directive": "不要把 8 个大区的营收曲线全叠在一张图里，改用 small multiples 小多图矩阵统一 Y 轴刻度并排对比，一眼看穿区域分化。 参考基准：一眼看穿区域分化。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「一眼看穿区域分化」。",
+        "metric": "一眼看穿区域分化"
+      },
+      "enSpec": {
+        "triggers": [
+          "Small multiples",
+          "Shared scale",
+          "Comparison"
+        ],
+        "directive": "Stop stacking all 8 regional revenue curves on one chart; split them into small multiples with a locked Y-axis so regional divergence stands out immediately. Target benchmark: Instant pattern scan.",
+        "check": "Inspect both themes or target viewports and confirm \"Instant pattern scan\" holds.",
+        "metric": "Instant pattern scan"
+      }
+    },
+    {
+      "id": 453,
+      "slug": "sparkline",
+      "en": "Sparkline",
+      "zh": "微型火花线",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "嵌在文字段落或 KPI 数字卡片旁的极简无坐标轴迷你趋势折线，用极小空间提供丰富的历史走势上下文。",
+      "promptExample": "在表格每一行的日活数字右侧嵌入一个 48×16px 的 sparkline 微型火花线，不占列宽却能一眼看出近 14 天走势。",
+      "mentions": 1,
+      "authors": [
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "火花线",
+        "内联趋势",
+        "高密度KPI"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "sparkline",
+        "labels": [
+          "隐去坐标",
+          "嵌行内旁",
+          "极简走势"
+        ],
+        "metric": "48×16px 承载趋势",
+        "palette": [
+          "#10b981",
+          "#334155"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "火花线",
+          "内联趋势",
+          "高密度KPI",
+          "微型火花线",
+          "Sparkline"
+        ],
+        "directive": "在表格每一行的日活数字右侧嵌入一个 48×16px 的 sparkline 微型火花线，不占列宽却能一眼看出近 14 天走势。 参考基准：48×16px 承载趋势。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「48×16px 承载趋势」。",
+        "metric": "48×16px 承载趋势"
+      },
+      "enSpec": {
+        "triggers": [
+          "Sparkline",
+          "Inline trend",
+          "Compact KPI"
+        ],
+        "directive": "Embed a 48x16px sparkline next to each row's DAU figure so viewers can read the 14-day trajectory without widening the table. Target benchmark: Trend in 48x16px.",
+        "check": "Inspect both themes or target viewports and confirm \"Trend in 48x16px\" holds.",
+        "metric": "Trend in 48x16px"
+      }
+    },
+    {
+      "id": 454,
+      "slug": "sankey-diagram",
+      "en": "Sankey diagram",
+      "zh": "桑基流向图",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "用流动线条的宽度精确映射流量、资金、能量或用户漏斗在多节点间的分流与损耗比例，极适合展示转化路径与预算去向。",
+      "promptExample": "把我们从广告渠道到注册、激活、付费与流失的全链路转化改画成 Sankey diagram 桑基流向图，直观暴露最大流失分叉口。",
+      "mentions": 1,
+      "authors": [
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "桑基图",
+        "流量分流",
+        "转化漏斗"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "sankey-diagram",
+        "labels": [
+          "渠道汇入",
+          "线宽表量",
+          "流失分叉",
+          "付费沉淀"
+        ],
+        "metric": "宽度精准映射损耗",
+        "palette": [
+          "#6366f1",
+          "#f59e0b"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "桑基图",
+          "流量分流",
+          "转化漏斗",
+          "桑基流向图",
+          "Sankey diagram"
+        ],
+        "directive": "把我们从广告渠道到注册、激活、付费与流失的全链路转化改画成 Sankey diagram 桑基流向图，直观暴露最大流失分叉口。 参考基准：宽度精准映射损耗。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「宽度精准映射损耗」。",
+        "metric": "宽度精准映射损耗"
+      },
+      "enSpec": {
+        "triggers": [
+          "Sankey diagram",
+          "Flow allocation",
+          "Funnel loss"
+        ],
+        "directive": "Convert our full conversion funnel from ad channels through signup, activation, paid, and churn into a Sankey diagram to expose the biggest drop-off fork. Target benchmark: Width maps exact flow.",
+        "check": "Inspect both themes or target viewports and confirm \"Width maps exact flow\" holds.",
+        "metric": "Width maps exact flow"
+      }
+    },
+    {
+      "id": 455,
+      "slug": "hue-shifting",
+      "en": "Hue shifting",
+      "zh": "色相偏移（亮暖暗冷）",
+      "domain": "visual-design",
+      "kind": "principle",
+      "summary": "色彩科学秘诀：调制阴影和高光时不单靠加黑加白（会发灰发脏），而是让亮部色相微偏暖黄、暗部色相微偏冷蓝紫，瞬间获得高级通透感。",
+      "promptExample": "设计这套图标与插画色阶时使用 hue shifting：阴影不要纯叠黑色，而是把色相向冷蓝偏移 10° 同时微提饱和度，让色彩通透有呼吸感。",
+      "mentions": 1,
+      "authors": [
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "色相偏移",
+        "亮暖暗冷",
+        "色彩科学"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "hue-shifting",
+        "labels": [
+          "高光偏暖",
+          "固有色锚",
+          "阴影偏冷"
+        ],
+        "metric": "暗部冷偏 10° 更通透",
+        "palette": [
+          "#fbbf24",
+          "#3b82f6"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "色相偏移",
+          "亮暖暗冷",
+          "色彩科学",
+          "色相偏移（亮暖暗冷）",
+          "Hue shifting"
+        ],
+        "directive": "设计这套图标与插画色阶时使用 hue shifting：阴影不要纯叠黑色，而是把色相向冷蓝偏移 10° 同时微提饱和度，让色彩通透有呼吸感。 参考基准：暗部冷偏 10° 更通透。",
+        "check": "复盘最终方案，指出至少一处体现 Hue shifting 的具体取舍或可观测证据。",
+        "metric": "暗部冷偏 10° 更通透"
+      },
+      "enSpec": {
+        "triggers": [
+          "Hue shifting",
+          "Color ramps",
+          "Warm-cool"
+        ],
+        "directive": "Build this icon and illustration ramp using hue shifting: instead of overlaying black for shadows, shift hue 10 degrees toward cool blue and slightly boost saturation for luminous depth. Target benchmark: 10 deg cool shadow shift.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Hue shifting.",
+        "metric": "10 deg cool shadow shift"
+      }
+    },
+    {
+      "id": 456,
+      "slug": "teal-and-orange-grading",
+      "en": "Teal and orange grading",
+      "zh": "电影青橙分离调色",
+      "domain": "visual-design",
+      "kind": "visual-style",
+      "summary": "好莱坞经典互补色调色法：将暗部与阴影偏向冷青蓝（Teal），将肤色与高光偏向暖橙金（Orange），最大化画面立体分离度与电影感。",
+      "promptExample": "给这组产品夜景大片加上克制的 teal and orange grading 青橙分离调色：暗部环境偏冷青，主体金属高光与人物肤色保持温润暖调。",
+      "mentions": 1,
+      "authors": [
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "青橙调色",
+        "互补色阶",
+        "电影感"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "teal-and-orange-grading",
+        "labels": [
+          "暗部冷青",
+          "肤色暖橙",
+          "金属高光",
+          "立体分离"
+        ],
+        "metric": "冷暖互补拉满分离度",
+        "palette": [
+          "#0e7490",
+          "#f97316"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "青橙调色",
+          "互补色阶",
+          "电影感",
+          "电影青橙分离调色",
+          "Teal and orange grading"
+        ],
+        "directive": "给这组产品夜景大片加上克制的 teal and orange grading 青橙分离调色：暗部环境偏冷青，主体金属高光与人物肤色保持温润暖调。 参考基准：冷暖互补拉满分离度。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「冷暖互补拉满分离度」。",
+        "metric": "冷暖互补拉满分离度"
+      },
+      "enSpec": {
+        "triggers": [
+          "Teal and orange",
+          "Color grading",
+          "Complementary",
+          "Teal and orange grading"
+        ],
+        "directive": "Apply restrained teal and orange grading to this night product shoot: cool teal in the ambient shadows while keeping metallic highlights and skin tones warmly golden. Target benchmark: Complementary separation.",
+        "check": "Inspect both themes or target viewports and confirm \"Complementary separation\" holds.",
+        "metric": "Complementary separation"
+      }
+    },
+    {
+      "id": 457,
+      "slug": "dark-mode-elevation",
+      "en": "Dark mode elevation",
+      "zh": "暗黑模式海拔提亮",
+      "domain": "visual-design",
+      "kind": "principle",
+      "summary": "深色模式下投影几乎看不见，因此必须靠「层级越高、表面明度越亮」的阶梯灰阶（配合极细 1px 顶部微亮边）来清晰区分浮层、弹窗与卡片前后关系。",
+      "promptExample": "优化暗黑模式层级：遵循 dark mode elevation 原则，用 #0B0D10 → #14181F → #1E242E 三级明度阶梯加 1px 顶部微光边区分底板、卡片与弹窗。",
+      "mentions": 1,
+      "authors": [
+        "@VaneAILab"
+      ],
+      "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
+      "tags": [
+        "暗黑层级",
+        "海拔提亮",
+        "微光描边"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "dark-mode-elevation",
+        "labels": [
+          "底板 #0B",
+          "卡片 #14",
+          "弹窗 #1E",
+          "1px 微亮边"
+        ],
+        "metric": "越靠前表面明度越高",
+        "palette": [
+          "#0b0d10",
+          "#1e242e"
+        ]
+      },
+      "agentSpec": {
+        "triggers": [
+          "暗黑层级",
+          "海拔提亮",
+          "微光描边",
+          "暗黑模式海拔提亮",
+          "Dark mode elevation"
+        ],
+        "directive": "优化暗黑模式层级：遵循 dark mode elevation 原则，用 #0B0D10 → #14181F → #1E242E 三级明度阶梯加 1px 顶部微光边区分底板、卡片与弹窗。 参考基准：越靠前表面明度越高。",
+        "check": "复盘最终方案，指出至少一处体现 Dark mode elevation 的具体取舍或可观测证据。",
+        "metric": "越靠前表面明度越高"
+      },
+      "enSpec": {
+        "triggers": [
+          "Dark elevation",
+          "Surface ladder",
+          "UI depth",
+          "Dark mode elevation"
+        ],
+        "directive": "Refine dark-mode layering with dark mode elevation: step canvas, cards, and modals across #0B0D10 -> #14181F -> #1E242E with a subtle 1px top highlight. Target benchmark: Higher plane = lighter.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Dark mode elevation.",
+        "metric": "Higher plane = lighter"
+      }
+    }
+  ]
+}

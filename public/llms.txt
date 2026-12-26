@@ -1,6 +1,6 @@
 # OpenWords
 
-> 跨领域专业机制、工程模式、思维模型与设计法则词库（463 词 · 14 领域 · 5 类型 · 16 配方 · 2315 条实战提示词）。
+> 跨领域专业机制、工程模式、思维模型与设计法则词库（464 词 · 14 领域 · 5 类型 · 16 配方 · 2320 条实战提示词）。
 
 ## Agent 快速接入
 
@@ -23,7 +23,7 @@
 | `audio-design` (15) | 音频与声音设计 | [zh](./llms/audio-design.md) | [en](./llms/en/audio-design.md) | [json](./api/domains/audio-design.json) |
 | `typography-graphic` (14) | 字体排版与平面设计 | [zh](./llms/typography-graphic.md) | [en](./llms/en/typography-graphic.md) | [json](./api/domains/typography-graphic.json) |
 | `security-privacy` (10) | 安全与隐私工程 | [zh](./llms/security-privacy.md) | [en](./llms/en/security-privacy.md) | [json](./api/domains/security-privacy.json) |
-| `mental-models` (85) | 思维模型与决策框架 | [zh](./llms/mental-models.md) | [en](./llms/en/mental-models.md) | [json](./api/domains/mental-models.json) |
+| `mental-models` (86) | 思维模型与决策框架 | [zh](./llms/mental-models.md) | [en](./llms/en/mental-models.md) | [json](./api/domains/mental-models.json) |
 | `cognitive-biases` (35) | 逻辑谬误与认知偏误 | [zh](./llms/cognitive-biases.md) | [en](./llms/en/cognitive-biases.md) | [json](./api/domains/cognitive-biases.json) |
 | `cmf-architecture` (22) | 建筑空间与工业设计 CMF | [zh](./llms/cmf-architecture.md) | [en](./llms/en/cmf-architecture.md) | [json](./api/domains/cmf-architecture.json) |
 

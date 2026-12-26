@@ -5,11 +5,11 @@
   "repository": "https://github.com/JackEngineer/openwords",
   "license": "MIT",
   "counts": {
-    "terms": 463,
+    "terms": 464,
     "domains": 14,
     "kinds": 5,
     "recipes": 16,
-    "prompts": 2315
+    "prompts": 2320
   },
   "domains": [
     {
@@ -15228,6 +15228,34 @@
         ],
         "metric": "时长不变精确变调",
         "note": "保持原始节奏不变，把日常录音塑造成重型音效"
+      }
+    },
+    {
+      "id": 464,
+      "slug": "regret-minimization-framework",
+      "en": "Regret minimization framework",
+      "zh": "遗憾最小化框架",
+      "domain": "mental-models",
+      "kind": "principle",
+      "summary": "把自己投射到 80 岁回望当下，评估「做了但失败」与「没做而错过」哪种遗憾更大，从而剥离短期噪音与面子顾虑，做出高确定性的长期选择。",
+      "promptExample": "我正纠结 [选项 A vs 选项 B]，请用 regret minimization framework（遗憾最小化框架）带我站在十年与 80 岁视角分别评估后悔成本、可逆性与关键未知数。",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jeff_Bezos",
+      "tags": [
+        "长期决策",
+        "逆向视角",
+        "人生选择"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "regret-minimization-framework",
+        "shape": "lens",
+        "nodes": [
+          "短期噪音",
+          "80岁视角",
+          "核心遗憾"
+        ],
+        "formula": "min(未来遗憾) > 短期风险",
+        "metric": "剥离噪音"
       }
     }
   ]

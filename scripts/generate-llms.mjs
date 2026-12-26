@@ -186,17 +186,29 @@ function buildDomainMarkdown(domain, list, locale) {
     output = `${header.join('\n')}${tightBody}\n`;
   }
 
-  // 若 85 词级大领域仍超 25 KB，进一步收紧为索引摘要行（完整细节在 JSON 与 openwords.mjs）
+  // 若 85 词级大领域仍超 25 KB，优先按完整句号/分号子句收敛，避免腰斩词汇
   if (Buffer.byteLength(output, 'utf8') > 24800) {
-    const ultraTightBody = list
-      .map((term) => {
-        const summary = term.summary.length > 72 ? `${term.summary.slice(0, 72)}…` : term.summary;
-        return locale === 'zh'
-          ? `- **${term.zh}** \`${term.slug}\` [${term.kind}]：${summary}`
-          : `- **${term.en}** \`${term.slug}\` [${term.kind}]: ${summary}`;
-      })
-      .join('\n');
-    output = `${header.join('\n')}${ultraTightBody}\n`;
+    const trimSummaryClean = (text, maxLen) => {
+      if (text.length <= maxLen) return text;
+      const head = text.slice(0, maxLen);
+      const sepIdx = Math.max(head.lastIndexOf('；'), head.lastIndexOf('。'), head.lastIndexOf('，'), head.lastIndexOf('; '), head.lastIndexOf('. '));
+      if (sepIdx >= Math.floor(maxLen * 0.45)) {
+        return head.slice(0, sepIdx).trimEnd() + '…';
+      }
+      return `${head.trimEnd()}…`;
+    };
+    for (const maxLen of [86, 76, 68, 60]) {
+      const ultraTightBody = list
+        .map((term) => {
+          const summary = trimSummaryClean(term.summary, maxLen);
+          return locale === 'zh'
+            ? `- **${term.zh}** \`${term.slug}\` [${term.kind}]：${summary}`
+            : `- **${term.en}** \`${term.slug}\` [${term.kind}]: ${summary}`;
+        })
+        .join('\n');
+      output = `${header.join('\n')}${ultraTightBody}\n`;
+      if (Buffer.byteLength(output, 'utf8') <= 24800) break;
+    }
   }
 
   return output;

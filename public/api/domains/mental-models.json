@@ -8,7 +8,7 @@
     "descriptionEn": "Sharpen AI reasoning with cross-disciplinary models, philosophical razors, game theory, and strategy frameworks.",
     "expectedCount": 85
   },
-  "count": 85,
+  "count": 86,
   "terms": [
     {
       "id": 300,
@@ -4893,6 +4893,56 @@
         "directive": "Build an Opportunity Solution Tree for \"lift month-2 retention by 5%\": map 3 core user opportunity branches and list 2 low-cost validation experiments under each. Target benchmark: Skip feature factory.",
         "check": "Verify module boundaries and state flow follow Opportunity solution tree with no duplicate state.",
         "metric": "Skip feature factory"
+      }
+    },
+    {
+      "id": 464,
+      "slug": "regret-minimization-framework",
+      "en": "Regret minimization framework",
+      "zh": "遗憾最小化框架",
+      "domain": "mental-models",
+      "kind": "principle",
+      "summary": "把自己投射到 80 岁回望当下，评估「做了但失败」与「没做而错过」哪种遗憾更大，从而剥离短期噪音与面子顾虑，做出高确定性的长期选择。",
+      "promptExample": "我正纠结 [选项 A vs 选项 B]，请用 regret minimization framework（遗憾最小化框架）带我站在十年与 80 岁视角分别评估后悔成本、可逆性与关键未知数。",
+      "sourceUrl": "https://en.wikipedia.org/wiki/Jeff_Bezos",
+      "tags": [
+        "长期决策",
+        "逆向视角",
+        "人生选择"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "regret-minimization-framework",
+        "shape": "lens",
+        "nodes": [
+          "短期噪音",
+          "80岁视角",
+          "核心遗憾"
+        ],
+        "formula": "min(未来遗憾) > 短期风险",
+        "metric": "剥离噪音"
+      },
+      "agentSpec": {
+        "triggers": [
+          "长期决策",
+          "逆向视角",
+          "人生选择",
+          "遗憾最小化框架",
+          "Regret minimization framework"
+        ],
+        "directive": "我正纠结 [选项 A vs 选项 B]，请用 regret minimization framework（遗憾最小化框架）带我站在十年与 80 岁视角分别评估后悔成本、可逆性与关键未知数。 参考基准：剥离噪音。",
+        "check": "复盘最终方案，指出至少一处体现 Regret minimization framework 的具体取舍或可观测证据。",
+        "metric": "剥离噪音"
+      },
+      "enSpec": {
+        "triggers": [
+          "mental-models",
+          "principle",
+          "Regret minimization framework"
+        ],
+        "directive": "Apply Regret minimization framework to analyze this problem and recommend concrete next steps. Target benchmark: Structured view.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Regret minimization framework.",
+        "metric": "Structured view"
       }
     }
   ]

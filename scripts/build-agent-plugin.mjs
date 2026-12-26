@@ -113,8 +113,8 @@ const SYNONYMS = [
   [['intro', 'bounce', 'retention', 'story', 'docs', '开头', '划走', '留存', '叙事', '悬念', '文档'], ['open-loop', 'but-therefore-storytelling', 'inverted-pyramid', 'information-gain', 'topic-based-authoring']],
   [['security', 'auth', 'permission', 'injection', 'xss', 'ssrf', 'csrf', 'secret', '越权', '权限', '注入', '密钥', '零信任'], ['zero-trust-architecture', 'authn-vs-authz', 'defense-in-depth', 'principle-of-least-privilege']],
   [['first principles', 'second-order', 'mental model', 'razor', 'occam', 'steelman', '思维模型', '第一性原理', '二阶思维', '剃刀', '博弈论'], ['first-principles-thinking', 'second-order-thinking', 'inversion']],
-  [['bias', 'fallacy', 'survivorship', 'sunk cost', 'strawman', '认知偏差', '幸存者偏差', '沉没成本', '稻草人', '谬误'], ['survivorship-bias', 'sunk-cost-fallacy', 'straw-man-fallacy']],
-  [['cmf', 'anodized', 'chamfer', 'fluted glass', 'cantilever', 'biophilic', '阳极氧化', '倒角', '长虹玻璃', '悬挑', '建筑材质'], ['anodized-aluminum', 'fluted-glass', 'chamfer']],
+  [['bias', 'fallacy', 'survivorship', 'sunk cost', 'strawman', '认知偏差', '幸存者偏差', '沉没成本', '稻草人', '谬误'], ['survivorship-bias', 'sunk-cost-fallacy', 'strawman-fallacy']],
+  [['cmf', 'anodized', 'chamfer', 'fluted glass', 'cantilever', 'biophilic', '阳极氧化', '倒角', '长虹玻璃', '悬挑', '建筑材质'], ['anodized-aluminum', 'fluted-glass', 'cnc-chamfer']],
 ];
 
 const STOP_WORDS = new Set([

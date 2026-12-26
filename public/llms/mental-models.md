@@ -1,6 +1,6 @@
 # 思维模型与决策框架 (Mental Models & Decision Frameworks)
 
-> 用跨学科思维模型、哲学剃刀、博弈论、谈判与商业战略框架直接武装 AI 推理深度。 共 85 词。
+> 用跨学科思维模型、哲学剃刀、博弈论、谈判与商业战略框架直接武装 AI 推理深度。 共 86 词。
 
 返回索引：[llms.txt](../llms.txt) · JSON：[mental-models.json](../api/domains/mental-models.json)
 - **第一性原理** `first-principles-thinking` [principle]：剥掉一切行业惯例与隐形默认前提，将问题拆解到不可再分的物理/人性基本事实与原子成本，再站在当下新工具上从零重构最优解。
@@ -18,12 +18,12 @@
 - **减法思维（减法抗衰）** `via-negativa` [principle]：比起不断堆叠新招数、新功能、新补药，通过主动删减有害习惯、高息负债、低效流程与脆弱依赖来消除风险，往往收益更大且零副作用。
 - **奥卡姆剃刀** `occams-razor` [principle]：「如无必要，勿增实体」：在多个都能解释现象或解决问题的方案里，优先选择假设最少、结构最简、环节最少的那个，避免过度设计与脑补阴谋论。
 - **汉隆剃刀** `hanlons-razor` [principle]：能用粗心、疏忽、信息差或能力不足解释的失误，就不要轻易归因于恶意或阴谋；用来克制职场与协作中的过度脑补和无谓内耗。
-- **机会成本** `opportunity-cost` [principle]：选择 A 的真实代价不是账面花了多少钱，而是把同样的时间、注意力与资金投入次优选项 B 本可获得的价值；警惕「免费但极耗时间」与「70 分鸡肋陷…
+- **机会成本** `opportunity-cost` [principle]：选择 A 的真实代价不是账面花了多少钱，而是把同样的时间、注意力与资金投入次优选项 B 本可获得的价值；警惕「免费但极耗时间」与「70 分鸡肋陷阱」。
 - **贝叶斯更新** `bayesian-updating` [verification]：不死守非黑即白的立场，而是先看大盘先验概率（基础概率），给判断标上置信度（如 65%），一旦出现新证据尤其是反面证据，立刻客观动态修正胜率。
 - **基率忽视（基础概率谬误）** `base-rate-neglect-base-rate-fallacy` [verification]：判断成功率时被生动的个案故事带偏，忽略了大盘统计上的基础存活率/发生率（如餐厅首年存活率），导致严重高估胜算。
 - **确认偏误** `confirmation-bias` [verification]：大脑天生偏爱搜集、记住并放大支持自己既有观点的证据，而自动过滤反面证据；破解之道是刻意读空头报告、找差评与主动寻求证伪。
 - **无许可杠杆（代码与内容杠杆）** `permissionless-leverage` [pattern]：相较需要别人批准的人力与资本杠杆，代码、媒体内容与 AI 智能体是零边际复制成本、人人可用的无许可杠杆，让产出彻底与出勤时间脱钩。
-- **系统反馈环（增强回路与调节回路）** `feedback-loops-reinforcing-and-balancing` [mechanism]：复杂系统由「越滚越大的增强回路（飞轮/黑洞）」与「维持稳态的调节回路（自动刹车）」共同驱动，并伴随「时间延迟」；高阶解法是改系统规则与杠杆点，而…
+- **系统反馈环（增强回路与调节回路）** `feedback-loops-reinforcing-and-balancing` [mechanism]：复杂系统由「越滚越大的增强回路（飞轮/黑洞）」与「维持稳态的调节回路（自动刹车）」共同驱动，并伴随「时间延迟」；高阶解法是改系统规则与杠杆点，而非局部止痛。
 - **多元思维模型格栅** `latticework-of-mental-models` [pattern]：查理·芒格核心理念：把数学、物理、生物、经济、心理等多学科核心原理编织成相互关联的格栅网络，遇到复杂问题时交叉调用，避免单一视角盲区。
 - **能力圈** `circle-of-competence` [principle]：清楚识别自己真正懂与不懂的边界；关键不在于能力圈有多大，而在于诚实守住边界，不在认知盲区里凭运气下重注。
 - **帕累托法则（二八定律）** `pareto-principle-80-20-rule` [pattern]：约 80% 的核心结果往往由 20% 的关键少数因素驱动；资源有限时应果断识别并重仓那 20% 的高杠杆动作，砍掉 80% 的琐碎消耗。
@@ -55,15 +55,15 @@
 - **希钦斯剃刀** `hitchenss-razor` [verification]：「没有证据的断言，同样可以不需证据地驳回」：举证责任永远在提出主张的一方，用来快速过滤无根据的拍脑袋结论与营销吹嘘。
 - **奥尔德剃刀（牛顿烈焰激光剑）** `alders-razor-newtons-flaming-laser-sword` [verification]：「凡是无法通过实验或观测来验证解决的争论，就不值得花时间辩论」：把无休止的观点拉锯强行拉回可测试的最小实验。
 - **斯特金定律** `sturgeons-law` [principle]：「任何领域的 90% 都是平庸垃圾」：用来建立健康的筛选预期，把精力放在建立高信噪比过滤器，而非惊叹于平庸内容之多。
-- **OODA 循环（观察-调整-决策-行动）** `ooda-loop` [mechanism]：美国空军博伊德上校提出的动态决策闭环（Observe → Orient → Decide → Act）：在高速变化的竞争中，谁的迭代闭环转得更快…
+- **OODA 循环（观察-调整-决策-行动）** `ooda-loop` [mechanism]：美国空军博伊德上校提出的动态决策闭环（Observe → Orient → Decide → Act）：在高速变化的竞争中，谁的迭代闭环转得更快更准，谁就掌控节奏。
 - **可逆性决策检验（单向门 vs 双向门）** `reversibility-test-one-way-vs-two-way-doors` [verification]：区分「不可逆的高风险单向门决策（慢决策、重论证）」与「可随时回滚的双向门决策（快决策、速试错）」，避免把双向门当单向门拖死效率。
 - **加权决策矩阵** `decision-matrix` [pattern]：把多个候选方案放在同一套明确维度与权重下量化打分，消除「最后听到的意见占上风」或情绪偏好，让复杂权衡透明可复盘。
-- **MECE 原则（相互独立、完全穷尽）** `mece-principle` [principle]：麦肯锡结构化拆解金标准（Mutually Exclusive, Collectively Exhaustive）：拆解问题或市场维度时做到不重不…
+- **MECE 原则（相互独立、完全穷尽）** `mece-principle` [principle]：麦肯锡结构化拆解金标准（Mutually Exclusive, Collectively Exhaustive）：拆解问题或市场维度时做到不重不漏，避免逻辑重叠与盲区遗漏。
 - **5 Why 根因分析法** `5-whys-root-cause-analysis` [verification]：面对表层故障或业务异常时，连续追问五次「为什么」，层层剥离表面症状直到挖出真正可修复的系统性根因。
 - **约束理论（瓶颈理论）** `theory-of-constraints-toc` [mechanism]：任何复杂系统的整体吞吐量，完全由最窄的那一个瓶颈环节决定；优化非瓶颈环节纯属浪费，必须先集中火力识别并拓宽核心瓶颈。
 - **红队对抗演练** `red-teaming` [verification]：专门组建或让 AI 扮演「敌对红队」，站在最狡猾的对手/黑客/竞争者视角全力攻击自己的方案、产品或论证，提前暴露致命弱点。
 - **发明问题解决理论（TRIZ）** `triz` [pattern]：基于海量专利提炼的系统化创新方法论：不靠拍脑袋头脑风暴，而是先明确技术/物理矛盾，再套用 40 条发明原理定向破局。
-- **SCAMPER 创意奔依法** `scamper` [pattern]：七维度产品与创意重构清单：替代（Substitute）、合并（Combine）、改造（Adapt）、修改（Modify）、挪作他用（Put to…
+- **SCAMPER 创意奔依法** `scamper` [pattern]：七维度产品与创意重构清单：替代（Substitute）、合并（Combine）、改造（Adapt）、修改（Modify）、挪作他用（Put to other uses）、消…
 - **蓝海战略** `blue-ocean-strategy` [pattern]：跳出同质化血拼的「红海」存量竞争，通过「剔除-减少-增加-创造」四步重构价值曲线，开创没有直接对手的新需求空间。
 - **纳什均衡与囚徒困境** `nash-equilibrium-and-prisoners-dilemma` [mechanism]：博弈论核心模型：当每个参与者都选择对自己局部最有利的策略，最终可能锁死在集体次优的僵局（如恶性价格战）；破局需改变博弈规则或引入重复博弈。
 - **谢林点（聚点效应）** `schelling-point-focal-point` [mechanism]：博弈双方无法沟通时，会不约而同默契汇合的天然默认选项（如约定在纽约碰面默认选中央车站、定价默认 99）；在协议、标准与品牌心智占位中极有威力。
@@ -71,12 +71,12 @@
 - **信息不对称** `information-asymmetry` [mechanism]：交易或谈判一方比另一方掌握更多关键信息，容易引发逆向选择（劣币驱逐良币）与道德风险；高信任产品通过透明机制和信号担保打破不对称。
 - **边际收益递减定律** `law-of-diminishing-returns` [principle]：在固定条件下持续追加单一要素投入，跨过拐点后每多投入一单位带来的新增产出越来越少，甚至变为负收益；提醒我们及时切换杠杆而非死磕内卷。
 - **苏格拉底提问法** `socratic-questioning` [pattern]：不直接灌输答案，而是通过层层追问定义、前提、证据、反例与推论，逼出隐藏假设与逻辑漏洞，引导深度独立思考。
-- **六顶思考帽** `six-thinking-hats` [pattern]：爱德华·德博诺提出的多视角平行思考法：白（事实数据）、红（情绪直觉）、黑（风险批判）、黄（乐观价值）、绿（创意替代）、蓝（流程统筹），避免会议吵…
+- **六顶思考帽** `six-thinking-hats` [pattern]：爱德华·德博诺提出的多视角平行思考法：白（事实数据）、红（情绪直觉）、黑（风险批判）、黄（乐观价值）、绿（创意替代）、蓝（流程统筹），避免会议吵成一锅粥。
 - **金字塔原理** `pyramid-principle` [pattern]：芭芭拉·明托提出的表达与写作结构：结论先行、以上统下、归类分组、逻辑递进，让听众或决策者在 10 秒内抓住核心主张与支撑骨架。
 - **艾森豪威尔矩阵（四象限法则）** `eisenhower-matrix` [pattern]：按「重要」与「紧急」两个维度将任务划分为四象限：立即做、规划做、委派做、直接删，防止被「紧急但不重要」的杂事绑架一整天。
 - **费曼学习法** `feynman-technique` [verification]：用最简单的大白话把复杂概念讲给完全外行的新手听；凡是讲卡壳、被迫搬出黑话的地方，就是自己还没真懂的知识漏洞，立刻回炉补齐。
 - **黑格尔辩证法（正反合三段论）** `hegelian-dialectic-thesis-antithesis-synthesis` [pattern]：先立正面主张（正），再构造最强有力的对立命题（反），最终在更高维度提炼融合二者精华、超越二元对立的新方案（合）。
-- **黄金圈法则（Why-How-What）** `golden-circle-why-how-what` [pattern]：西蒙·斯涅克提出的说服与品牌框架：平庸表达从外向内讲 What（做什么），顶尖叙事从内向外先讲 Why（为什么存在/信念），再讲 How 与 W…
+- **黄金圈法则（Why-How-What）** `golden-circle-why-how-what` [pattern]：西蒙·斯涅克提出的说服与品牌框架：平庸表达从外向内讲 What（做什么），顶尖叙事从内向外先讲 Why（为什么存在/信念），再讲 How 与 What。
 - **认知失调** `cognitive-dissonance` [mechanism]：当人的新行为或新事实与原有信念冲突时产生的心理不适感；人们往往会下意识扭曲事实来自圆其说，而非诚实修正错误信念。
 - **归因理论** `attribution-theory` [mechanism]：解释人们如何给行为找原因（内部性格归因 vs 外部环境归因）；常见陷阱是「基本归因错误」——把别人失误归咎于人品差，把自己失误归咎于环境不好。
 - **最佳替代方案（谈判底牌）** `batna-best-alternative-to-a-negotiated-agreement` [principle]：哈佛谈判学核心概念：如果当前这场谈判谈崩了，你手里立刻可执行的最好备选方案；你的真正议价筹码取决于 BATNA 有多硬，而非嗓门有多大。
@@ -84,7 +84,8 @@
 - **战术同理心** `tactical-empathy` [pattern]：前 FBI 首席人质谈判专家克里斯·沃斯提出：不是盲目赞同对方，而是精准识别并大声说出对方的情绪、顾虑与视角（标注/镜像），瞬间瓦解防御心理。
 - **波特五力模型** `porters-five-forces` [pattern]：迈克尔·波特提出的行业结构与盈利能力分析框架：从现有竞争者、新进入者威胁、替代品威胁、买方议价力与供应商议价力五个维度穿透行业护城河。
 - **安索夫增长矩阵** `ansoff-matrix` [pattern]：按「现有/新产品」×「现有/新市场」将企业增长路径分为四象限：市场渗透、市场开发、产品开发与多元化，帮助清晰评估风险递增阶梯。
-- **PESTEL 宏观环境分析** `pestel-analysis` [pattern]：从政治（Political）、经济（Economic）、社会（Social）、技术（Technological）、环境（Environmenta…
-- **VRIO 竞争优势框架** `vrio-framework` [verification]：逐层检验一项核心资源能否构成持久护城河：有价值（Valuable）、稀缺（Rare）、难以模仿（Inimitable）且组织可落地变现（Orga…
-- **麦肯锡 7S 组织模型** `mckinsey-7-s-model` [pattern]：从硬件 3S（战略 Strategy、结构 Structure、制度 Systems）与软件 4S（共同价值观、风格、人员、技能）七维度诊断组织…
-- **机会解决方案树** `opportunity-solution-tree` [pattern]：产品探索大师 Teresa Torres 提出的可视化决策树：顶层锚定单一业务结果，向下拆解真实用户痛点（机会），再平行发散多个候选方案与最小实…
+- **PESTEL 宏观环境分析** `pestel-analysis` [pattern]：从政治（Political）、经济（Economic）、社会（Social）、技术（Technological）、环境（Environmental）与法律（Legal）六维…
+- **VRIO 竞争优势框架** `vrio-framework` [verification]：逐层检验一项核心资源能否构成持久护城河：有价值（Valuable）、稀缺（Rare）、难以模仿（Inimitable）且组织可落地变现（Organized）。
+- **麦肯锡 7S 组织模型** `mckinsey-7-s-model` [pattern]：从硬件 3S（战略 Strategy、结构 Structure、制度 Systems）与软件 4S（共同价值观、风格、人员、技能）七维度诊断组织战略落地为何卡壳。
+- **机会解决方案树** `opportunity-solution-tree` [pattern]：产品探索大师 Teresa Torres 提出的可视化决策树：顶层锚定单一业务结果，向下拆解真实用户痛点（机会），再平行发散多个候选方案与最小实验，避免拍脑袋做功能。
+- **遗憾最小化框架** `regret-minimization-framework` [principle]：把自己投射到 80 岁回望当下，评估「做了但失败」与「没做而错过」哪种遗憾更大，从而剥离短期噪音与面子顾虑，做出高确定性的长期选择。

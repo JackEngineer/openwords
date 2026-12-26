@@ -1,6 +1,6 @@
 # OpenWords (Full Reference)
 
-> 覆盖 14 大领域、5 种概念类型、463 个专业术语、16 个场景配方与 2315 条实战提示词。
+> 覆盖 14 大领域、5 种概念类型、464 个专业术语、16 个场景配方与 2320 条实战提示词。
 
 ## 场景配方
 
@@ -2056,7 +2056,7 @@ CSS 现代排版属性：balance 让多行标题各行长度尽量匀称，prett
 - 执行：规范项目 secrets management：移除所有硬编码凭证、接入密钥管理服务，并在 CI 中加入防密钥误提交扫描。 避免：阻止硬编码提交仓库；改为：环境变量安全轮换。
 - 验收：对照 diff 确认已消除「阻止硬编码提交仓库」，并落地「环境变量安全轮换」。
 
-## 思维模型与决策框架 (Mental Models & Decision Frameworks, 85 词)
+## 思维模型与决策框架 (Mental Models & Decision Frameworks, 86 词)
 
 用跨学科思维模型、哲学剃刀、博弈论、谈判与商业战略框架直接武装 AI 推理深度。
 
@@ -2569,6 +2569,12 @@ CSS 现代排版属性：balance 让多行标题各行长度尽量匀称，prett
 - 触发：产品探索、实验验证、用户痛点、机会解决方案树、Opportunity solution tree
 - 执行：请按 Opportunity Solution Tree 把「提升次月留存 5%」拆解为 3 个核心用户机会分支，每个机会下给出 2 个低成本验证实验。 参考基准：防止拍脑袋堆功能。
 - 验收：检查模块边界与状态流转是否符合 Opportunity solution tree，无平行状态或临时补丁。
+
+### 遗憾最小化框架 (Regret minimization framework) — `regret-minimization-framework` · `principle` · 剥离噪音
+把自己投射到 80 岁回望当下，评估「做了但失败」与「没做而错过」哪种遗憾更大，从而剥离短期噪音与面子顾虑，做出高确定性的长期选择。
+- 触发：长期决策、逆向视角、人生选择、遗憾最小化框架、Regret minimization framework
+- 执行：我正纠结 [选项 A vs 选项 B]，请用 regret minimization framework（遗憾最小化框架）带我站在十年与 80 岁视角分别评估后悔成本、可逆性与关键未知数。 参考基准：剥离噪音。
+- 验收：复盘最终方案，指出至少一处体现 Regret minimization framework 的具体取舍或可观测证据。
 
 ## 逻辑谬误与认知偏误 (Logical Fallacies & Cognitive Biases, 35 词)
 

@@ -1,7 +1,7 @@
 ---
 name: openwords
 description: |
-  Retrieves precise cross-domain mechanisms, mental models, design laws, engineering patterns, and verification checklists from OpenWords (463 terms, 16 recipes) before you build or review.
+  Retrieves precise cross-domain mechanisms, mental models, design laws, engineering patterns, and verification checklists from OpenWords (464 terms, 16 recipes) before you build or review.
   MANDATORY: Run BEFORE implementing non-trivial UI/interaction/dialog/popover/typography, game feel/movement/combat/netcode, distributed systems/idempotency/state machines/testing, AI agent context/retrieval/evals, 3D lighting/editing/audio mixing, industrial CMF, strategic reasoning/bias review, security boundaries, or high-retention writing.
   DO NOT trigger for: typo edits, single-line renames, dependency version bumps, git chores, env config tweaks, or pure Q&A.
 ---

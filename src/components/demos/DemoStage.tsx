@@ -11,6 +11,7 @@ export interface DemoRenderProps {
   playing: boolean;
   cycle: number;
   locale: 'zh' | 'en';
+  inView?: boolean;
 }
 
 interface DemoStageProps {
@@ -80,7 +81,7 @@ export function DemoStage({
         aria-label={label}
         style={{ ...stageStyle, height: stageHeight }}
       >
-        {children({ mode, accent, playing, cycle, locale })}
+        {children({ mode, accent, playing, cycle, locale, inView })}
       </div>
     );
   }
@@ -135,7 +136,7 @@ export function DemoStage({
       </div>
 
       <div className="stage-grid relative flex min-h-[272px] w-full items-center justify-center p-5 sm:p-7">
-        {children({ mode, accent, playing, cycle, locale })}
+        {children({ mode, accent, playing, cycle, locale, inView })}
       </div>
     </div>
   );

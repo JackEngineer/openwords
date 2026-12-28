@@ -45,19 +45,21 @@ export const TermCard = memo(function TermCard({
 
   return (
     <article className="ow-specimen-card group flex flex-col rounded-[14px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]">
-      <div
-        onClick={() => onOpen(term)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            onOpen(term);
-          }
-        }}
-        className="relative cursor-pointer overflow-hidden rounded-t-[13px] focus-visible:outline-offset-[-2px]"
-      >
-        <TermDemo term={term} accent={accent} mode="card" locale={locale} />
+      <div className="relative overflow-hidden rounded-t-[13px]">
+        <div
+          onClick={() => onOpen(term)}
+          className="cursor-pointer"
+        >
+          <TermDemo term={term} accent={accent} mode="card" locale={locale} />
+        </div>
+        {isCustomLab && (
+          <span
+            className="pointer-events-none absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-secondary)] opacity-90 group-hover:opacity-100 transition-opacity"
+          >
+            <Sparkles className="h-2.5 w-2.5" style={{ color: accent }} aria-hidden="true" />
+            <span>{locale === 'zh' ? '实验室' : 'Lab'}</span>
+          </span>
+        )}
         {onToggleBasket && (
           <button
             type="button"
@@ -72,8 +74,7 @@ export const TermCard = memo(function TermCard({
                   : `Add ${termName} to basket`
             }
             onClick={handleToggleBasket}
-            onKeyDown={(event) => event.stopPropagation()}
-            className={`absolute left-2.5 top-2.5 z-10 inline-flex h-6 items-center gap-1 rounded-full border px-2 text-[10.5px] font-medium backdrop-blur-xs transition-all cursor-pointer active:scale-95 ${
+            className={`absolute right-2.5 top-2.5 z-10 inline-flex h-6 items-center gap-1 rounded-full border px-2 text-[10.5px] font-medium backdrop-blur-xs transition-all cursor-pointer active:scale-95 ${
               inBasket
                 ? 'border-transparent bg-[var(--accent-brand)] text-white shadow-xs'
                 : 'border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-surface)_90%,transparent)] text-[var(--ink-secondary)] opacity-90 hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] group-hover:opacity-100'
@@ -91,14 +92,6 @@ export const TermCard = memo(function TermCard({
               </>
             )}
           </button>
-        )}
-        {isCustomLab && (
-          <span
-            className="pointer-events-none absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-secondary)] opacity-90 group-hover:opacity-100 transition-opacity"
-          >
-            <Sparkles className="h-2.5 w-2.5" style={{ color: accent }} aria-hidden="true" />
-            <span>{locale === 'zh' ? '实验室' : 'Lab'}</span>
-          </span>
         )}
       </div>
 

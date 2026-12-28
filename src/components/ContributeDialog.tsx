@@ -238,15 +238,20 @@ function buildPreviewDemo(engine: EngineOption, slug: string, title: string, loc
   }
 }
 
+/** 使用 POSIX 单引号安全包裹 CLI 参数，防止 $() / 反引号 / 变量被 shell 展开 */
+export function quotePosixShellArg(value: string): string {
+  return `'${value.replaceAll("'", "'\\''")}'`;
+}
+
 export function ContributeDialog({ open, locale, onClose }: ContributeDialogProps) {
   const isZh = locale === 'zh';
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [en, setEn] = useState('Zero-trust boundary');
-  const [zh, setZh] = useState<string>(DEFAULT_SAMPLE.zh.zhName);
+  const [zh, setZh] = useState<string>(DEFAULT_SAMPLE[locale].zhName);
   const [domain, setDomain] = useState<DomainId>('software-engineering');
   const [kind, setKind] = useState<KindId>('pattern');
-  const [summary, setSummary] = useState<string>(DEFAULT_SAMPLE.zh.summary);
-  const [promptExample, setPromptExample] = useState<string>(DEFAULT_SAMPLE.zh.promptExample);
+  const [summary, setSummary] = useState<string>(DEFAULT_SAMPLE[locale].summary);
+  const [promptExample, setPromptExample] = useState<string>(DEFAULT_SAMPLE[locale].promptExample);
   const [sourceUrl, setSourceUrl] = useState('');
   const [engine, setEngine] = useState<EngineOption>('mental-model');
   const { copy, getStatus, lastEvent, reset: resetCopy } = useCopyFeedback();
@@ -350,9 +355,11 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
   }, [issueTitle, en, zh, domainOptionText, kindOptionText, summary, promptExample, sourceUrl, candidate.tags, jsonText]);
 
   const cliCommand = useMemo(() => {
-    const esc = (v: string) => v.replaceAll('"', '\\"');
-    const urlFlag = sourceUrl.trim() ? ` --url "${esc(sourceUrl.trim())}"` : '';
-    return `pnpm add:term --en "${esc(en.trim())}" --zh "${esc(zh.trim() || en.trim())}" --domain ${domain} --kind ${kind} --engine ${engine}${urlFlag}`;
+    const trimmedEn = en.trim();
+    const trimmedZh = zh.trim() || trimmedEn;
+    const trimmedUrl = sourceUrl.trim();
+    const urlFlag = trimmedUrl ? ` --url ${quotePosixShellArg(trimmedUrl)}` : '';
+    return `pnpm add:term --en ${quotePosixShellArg(trimmedEn)} --zh ${quotePosixShellArg(trimmedZh)} --domain ${domain} --kind ${kind} --engine ${engine}${urlFlag}`;
   }, [en, zh, domain, kind, engine, sourceUrl]);
 
   const handleCopy = async () => {

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, type RefObject } from 'react';
 import { AlertCircle, Check, Copy, Layers, Trash2, X } from 'lucide-react';
 import { DOMAIN_MAP } from '@/data/catalog';
 import { BASKET_MAX_ITEMS, buildBasketPrompt } from '@/lib/basket';
@@ -14,6 +14,7 @@ interface BasketDockProps {
   onRemoveTerm: (slug: string) => void;
   onClear: () => void;
   onHeightChange?: (height: number) => void;
+  fallbackFocusRef?: RefObject<HTMLElement | null>;
 }
 
 const FALLBACK_DOCK_OFFSET = 96;
@@ -28,13 +29,45 @@ export function BasketDock({
   onRemoveTerm,
   onClear,
   onHeightChange,
+  fallbackFocusRef,
 }: BasketDockProps) {
   const dockRef = useRef<HTMLElement>(null);
+  const hadFocusInDockRef = useRef(false);
+  const prevLengthRef = useRef(terms.length);
   const { copy, status: copyState, reset: resetCopy } = useCopyFeedback({
     successDurationMs: 1800,
     failureDurationMs: 2600,
   });
   const isZh = locale === 'zh';
+
+  const focusFallbackTarget = useCallback(() => {
+    const target =
+      fallbackFocusRef?.current ??
+      document.querySelector<HTMLElement>('input[type="search"]');
+    target?.focus();
+  }, [fallbackFocusRef]);
+
+  const restoreFocusBeforeUnmount = useCallback(() => {
+    const active = document.activeElement;
+    const focusInsideDock = Boolean(active && dockRef.current?.contains(active));
+    if (focusInsideDock || hadFocusInDockRef.current || active === document.body || active === null) {
+      hadFocusInDockRef.current = false;
+      focusFallbackTarget();
+    }
+  }, [focusFallbackTarget]);
+
+  // 当浮条因外部变更（如跨标签页清空）从有到无卸载时，若焦点曾位于浮条内则优雅回退
+  useEffect(() => {
+    const prevLength = prevLengthRef.current;
+    prevLengthRef.current = terms.length;
+    if (prevLength > 0 && terms.length === 0 && hadFocusInDockRef.current) {
+      hadFocusInDockRef.current = false;
+      const active = document.activeElement;
+      if (active === document.body || active === null) {
+        focusFallbackTarget();
+      }
+    }
+  }, [terms.length, focusFallbackTarget]);
 
   useEffect(() => {
     resetCopy();
@@ -76,6 +109,18 @@ export function BasketDock({
     await copy(buildBasketPrompt(terms, locale));
   };
 
+  const handleRemove = (slug: string) => {
+    if (terms.length <= 1) {
+      restoreFocusBeforeUnmount();
+    }
+    onRemoveTerm(slug);
+  };
+
+  const handleClear = () => {
+    restoreFocusBeforeUnmount();
+    onClear();
+  };
+
   const copied = copyState === 'copied';
   const failed = copyState === 'failed';
   const copyFailedNotice = failed
@@ -96,6 +141,14 @@ export function BasketDock({
     <aside
       ref={dockRef}
       aria-label={isZh ? '词囊拼装篮' : 'Term Basket'}
+      onFocusCapture={() => {
+        hadFocusInDockRef.current = true;
+      }}
+      onBlurCapture={(event) => {
+        if (!dockRef.current?.contains(event.relatedTarget as Node | null)) {
+          hadFocusInDockRef.current = false;
+        }
+      }}
       className="pointer-events-none fixed inset-x-0 bottom-4 z-30 px-3 sm:px-6"
     >
       <div className="mx-auto flex max-w-4xl flex-col gap-2">
@@ -160,7 +213,7 @@ export function BasketDock({
                   </button>
                   <button
                     type="button"
-                    onClick={() => onRemoveTerm(term.slug)}
+                    onClick={() => handleRemove(term.slug)}
                     aria-label={isZh ? `移除 ${label}` : `Remove ${label}`}
                     className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
                   >
@@ -174,7 +227,7 @@ export function BasketDock({
           <div className="ml-auto flex shrink-0 items-center gap-1.5">
             <button
               type="button"
-              onClick={onClear}
+              onClick={handleClear}
               className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />

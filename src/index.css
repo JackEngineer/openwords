@@ -85,6 +85,14 @@ dialog::backdrop {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* 高精密光学标本舞台：细微坐标网 + 顶部柔和领域聚光漫射 */
 .stage-grid {
   background-color: var(--bg-stage);

@@ -268,6 +268,7 @@ export function FilterBar({
           >
             <button
               type="button"
+              aria-pressed={filter.domain === null}
               onClick={() => onChange({ ...filter, domain: null })}
               className={`inline-flex h-7 shrink-0 items-center rounded-full border px-3 text-xs font-medium transition-all cursor-pointer ${
                 filter.domain === null
@@ -309,6 +310,7 @@ export function FilterBar({
                 <button
                   key={domain.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => onChange({ ...filter, domain: active ? null : domain.id })}
                   className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition-all cursor-pointer ${
                     active
@@ -344,7 +346,7 @@ export function FilterBar({
             <button
               type="button"
               aria-expanded={panelOpen}
-              aria-controls="openwords-filter-panel"
+              aria-controls={panelOpen ? 'openwords-filter-panel' : undefined}
               onClick={() => setPanelOpen((prev) => !prev)}
               className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition-all cursor-pointer ${
                 panelOpen || advancedFilterCount > 0
@@ -396,7 +398,7 @@ export function FilterBar({
             <button
               type="button"
               aria-expanded={recipesOpen}
-              aria-controls="openwords-recipe-workbench"
+              aria-controls={recipesOpen ? 'openwords-recipe-workbench' : undefined}
               onClick={onToggleRecipes}
               className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition-all cursor-pointer ${
                 recipesOpen
@@ -459,6 +461,7 @@ export function FilterBar({
                           <button
                             key={domain.id}
                             type="button"
+                            aria-pressed={active}
                             onClick={() => {
                               onChange({ ...filter, domain: active ? null : domain.id });
                             }}
@@ -503,6 +506,7 @@ export function FilterBar({
                       <button
                         key={kind.id}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => onChange({ ...filter, kind: active ? null : kind.id })}
                         className={`inline-flex h-7 items-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-medium transition-all cursor-pointer ${
                           active

@@ -1,5 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { vi } from 'vitest';
+import { loadEnglishCatalog } from '@/data/catalog';
+import { preloadAllCustomLabs } from '@/components/demos/registry';
 
 // jsdom 环境下提供稳定的 matchMedia 与 IntersectionObserver 替身
 if (!window.matchMedia) {
@@ -96,3 +98,7 @@ if (!navigator.clipboard) {
     },
   });
 }
+
+// 测试环境启动前预热英文懒加载词库与 26 个定制实验室缓存，保证既有同步单测零回归；
+// 专项懒加载单测可通过 __resetEnglishCatalogForTest / __resetCustomLabsForTest 验证冷启动行为。
+await Promise.all([loadEnglishCatalog(), preloadAllCustomLabs()]);

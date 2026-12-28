@@ -13,12 +13,10 @@ export type BasketToggleResult =
   | { status: 'limit-reached'; slugs: readonly string[] }
   | { status: 'invalid'; slugs: readonly string[] };
 
-/** 从 localStorage 安全恢复词囊 slug 列表，自动容错损坏数据、过滤无效 slug 并截断上限 */
-export function readBasketSlugs(validSlugs: ReadonlySet<string>): string[] {
-  if (typeof window === 'undefined') return [];
+/** 解析并清洗存储的词囊 JSON 字符串，自动容错损坏数据、过滤无效 slug 并截断上限 */
+export function parseBasketSlugs(raw: string | null, validSlugs: ReadonlySet<string>): string[] {
+  if (!raw) return [];
   try {
-    const raw = window.localStorage.getItem(BASKET_STORAGE_KEY);
-    if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
     const seen = new Set<string>();
@@ -35,6 +33,31 @@ export function readBasketSlugs(validSlugs: ReadonlySet<string>): string[] {
   } catch {
     return [];
   }
+}
+
+/** 从 localStorage 安全恢复词囊 slug 列表，自动容错损坏数据、过滤无效 slug 并截断上限 */
+export function readBasketSlugs(validSlugs: ReadonlySet<string>): string[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    return parseBasketSlugs(window.localStorage.getItem(BASKET_STORAGE_KEY), validSlugs);
+  } catch {
+    return [];
+  }
+}
+
+/** 监听跨标签页 storage 事件，实时同步词囊内容 */
+export function subscribeBasketStorage(
+  validSlugs: ReadonlySet<string>,
+  onSync: (slugs: string[]) => void,
+): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const onStorage = (event: StorageEvent) => {
+    if (event.key !== BASKET_STORAGE_KEY && event.key !== null) return;
+    const next = event.key === null ? [] : parseBasketSlugs(event.newValue, validSlugs);
+    onSync(next);
+  };
+  window.addEventListener('storage', onStorage);
+  return () => window.removeEventListener('storage', onStorage);
 }
 
 /** 持久化词囊 slug 列表到 localStorage（隐私模式或配额异常时静默降级） */

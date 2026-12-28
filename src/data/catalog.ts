@@ -23,7 +23,7 @@ export const DOMAINS: readonly Domain[] = domainsJson.map((item) => DomainSchema
 /** 经边界解析后的只读概念类型列表 */
 export const KINDS: readonly Kind[] = kindsJson.map((item) => KindSchema.parse(item));
 
-/** 经边界解析后的只读场景配方列表（16 套高频跨词条配方） */
+/** 经边界解析后的只读场景配方列表（20 套高频跨词条配方） */
 export const RECIPES: readonly Recipe[] = recipesJson.map((item) => RecipeSchema.parse(item));
 
 export const RECIPE_BY_ID: ReadonlyMap<string, Recipe> = new Map(RECIPES.map((r) => [r.id, r]));

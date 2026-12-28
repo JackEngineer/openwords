@@ -15,7 +15,7 @@ import { buildRecipePrompt, resolveRecipeTerms } from '@/lib/recipes';
 import type { Recipe, Term } from '@/schema/term';
 
 interface RecipeWorkbenchProps {
-  /** 全部 16 套场景配方 */
+  /** 全部场景配方 */
   recipes: readonly Recipe[];
   /** 当前顶部搜索命中的场景配方 */
   matchedRecipes: readonly Recipe[];

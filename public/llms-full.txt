@@ -1,6 +1,6 @@
 # OpenWords (Full Reference)
 
-> 覆盖 18 大领域、5 种概念类型、574 个专业术语、16 个场景配方与 2870 条实战提示词。
+> 覆盖 18 大领域、5 种概念类型、574 个专业术语、20 个场景配方与 2870 条实战提示词。
 
 ## 场景配方
 
@@ -83,6 +83,26 @@
 - 症状：开头铺垫太长读者划走、段落平铺直叙没有推进力，或者同一份规则散落多处难维护。
 - 组合词条：`open-loop`、`but-therefore-storytelling`、`inverted-pyramid`、`information-gain`、`topic-based-authoring`
 - 验收：仅读标题和每段首句检查能否完整复述结论；核查所有数字、案例与操作步骤均为真实可验证增量信息。
+
+### 故事开篇拉张力与伏笔回收 (high-tension-story-opening)
+- 症状：AI 写的故事开头平淡慢热、设定说明味太重，读到中段没抓手，结尾靠强行反转收场。
+- 组合词条：`in-medias-res`、`show-dont-tell`、`plant-and-payoff`、`chekhovs-gun`、`subtext`
+- 验收：重读前 150 字能立刻看出谁在面对什么危机；全文找不到直白说教句，且结局关键转折在前文都有可回溯的伏笔。
+
+### 商业模式算账与护城河压力测试 (unit-economics-moat-audit)
+- 症状：商业分析只会空喊蓝海和增长飞轮，算不清单客赚钱还是亏钱，也说不清竞品抄袭后靠什么守住。
+- 组合词条：`unit-economics`、`customer-acquisition-cost-cac`、`customer-lifetime-value-ltv`、`churn`、`moat`、`switching-costs`
+- 验收：结论里同时给出可核验的 LTV/CAC 与回本周期区间、最致命的流失假设，以及至少一项竞品 12 个月内难以低成本复制的壁垒。
+
+### 数据结论排雷与变化归因图表 (data-fallacy-visual-audit)
+- 症状：汇总报表和实验结论看着很亮眼，但按渠道或人群一拆趋势反转，图表也看不清增长到底由哪段贡献。
+- 组合词条：`simpsons-paradox`、`confounding-variables`、`regression-to-the-mean`、`cohort-analysis`、`waterfall-chart`
+- 验收：每个核心结论都附带分层核验结果与混杂因子排查，且归因图表中各分项增减之和精确等于总变化量。
+
+### AI 生图去塑料感与系列画风锁定 (consistent-ai-art-direction)
+- 症状：让 AI 画品牌插画或系列配图时总漂成光滑塑料 3D 风，同一套图里每张的笔触、材质和构图都不统一。
+- 组合词条：`line-art`、`halftone`、`paper-cut-art`、`woodcut`、`ink-wash`
+- 验收：连续生成 3 张不同主体的配图并排对比，线条粗细、媒介肌理和色板一眼像出自同一位画师，且无泛油 3D 塑料感。
 
 ## 全部术语
 

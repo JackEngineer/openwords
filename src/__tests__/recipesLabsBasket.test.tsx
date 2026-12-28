@@ -24,8 +24,8 @@ describe('场景配方工作台、精选实验室筛选与词囊拼装篮', () =
   });
 
   describe('场景配方痛点检索与展开交互', () => {
-    it('痛点检索纯函数准确命中「子菜单」「模板味」「假绿测试」及英文痛点', () => {
-      expect(RECIPES).toHaveLength(16);
+    it('痛点检索纯函数准确命中「子菜单」「模板味」「假绿测试」及新领域痛点与英文痛点', () => {
+      expect(RECIPES).toHaveLength(20);
 
       const submenuHits = matchRecipes(RECIPES, '子菜单');
       expect(submenuHits.length).toBeGreaterThan(0);
@@ -38,6 +38,11 @@ describe('场景配方工作台、精选实验室筛选与词囊拼装篮', () =
       const vacuousHits = matchRecipes(RECIPES, '假绿测试');
       expect(vacuousHits.length).toBeGreaterThan(0);
       expect(vacuousHits[0]?.id).toBe('anti-slop-test-verification');
+
+      expect(matchRecipes(RECIPES, '伏笔回收')[0]?.id).toBe('high-tension-story-opening');
+      expect(matchRecipes(RECIPES, '护城河')[0]?.id).toBe('unit-economics-moat-audit');
+      expect(matchRecipes(RECIPES, '辛普森悖论')[0]?.id).toBe('data-fallacy-visual-audit');
+      expect(matchRecipes(RECIPES, '塑料感')[0]?.id).toBe('consistent-ai-art-direction');
 
       const enHits = matchRecipes(RECIPES, 'double-charge');
       expect(enHits[0]?.id).toBe('financial-ledger-consistency');
@@ -88,17 +93,17 @@ describe('场景配方工作台、精选实验室筛选与词囊拼装篮', () =
       expect(within(dialog).getByText('直接这样问 AI')).toBeInTheDocument();
     });
 
-    it('支持通过入口打开全部 16 套场景配方，并在英文模式下保持零汉字', async () => {
+    it('支持通过入口打开全部 20 套场景配方，并在英文模式下保持零汉字', async () => {
       const { container } = render(<App />);
 
       // 切到英文
       fireEvent.click(screen.getByRole('button', { name: '切换为英文界面' }));
 
-      const recipesBtn = screen.getByRole('button', { name: /Recipes\s*16/ });
+      const recipesBtn = screen.getByRole('button', { name: /Recipes\s*20/ });
       fireEvent.click(recipesBtn);
 
       const workbench = screen.getByRole('region', { name: 'Scenario Recipes Workbench' });
-      expect(within(workbench).getByText('Scenario Recipes (16)')).toBeInTheDocument();
+      expect(within(workbench).getByText('Scenario Recipes (20)')).toBeInTheDocument();
 
       // 展开一套配方
       fireEvent.click(

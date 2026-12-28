@@ -494,5 +494,129 @@
     ],
     "verifyZh": "仅读标题和每段首句检查能否完整复述结论；核查所有数字、案例与操作步骤均为真实可验证增量信息。",
     "verifyEn": "Read only headings and first sentences to confirm the core conclusion stands alone; verify each claim adds concrete, checkable information."
+  },
+  {
+    "id": "high-tension-story-opening",
+    "titleZh": "故事开篇拉张力与伏笔回收",
+    "titleEn": "High-Tension Story Opening & Payoff",
+    "symptomZh": "AI 写的故事开头平淡慢热、设定说明味太重，读到中段没抓手，结尾靠强行反转收场。",
+    "symptomEn": "AI-written stories open with flat exposition dumps, lose momentum mid-scene, and rely on contrived twists at the end.",
+    "domains": ["narrative-rhetoric", "content-growth"],
+    "terms": ["in-medias-res", "show-dont-tell", "plant-and-payoff", "chekhovs-gun", "subtext"],
+    "analogies": [
+      {
+        "slug": "open-loop",
+        "fromDomain": "content-growth",
+        "bridgeZh": "两者都是在开场尽早抛出未解悬念，迫使读者在答案揭晓前保持注意力。",
+        "bridgeEn": "Both open an unresolved question early so the audience stays engaged until it closes.",
+        "limitZh": "短视频悬念环偏即时情绪拉扯，叙事埋线则要求道具或台词在结构上合理回收。",
+        "limitEn": "Short-form open loops optimize for immediate curiosity, whereas narrative plants must pay off logically within the plot."
+      }
+    ],
+    "stepsZh": [
+      "删掉前两段世界观铺垫，用 In Medias Res 直接切入冲突正在发生的瞬间，并设定明确的时间或利益压力。",
+      "把形容情绪和人设的抽象句子改写成具体动作、感官细节与带 Subtext 的对话，严格执行 Show, Don't Tell。",
+      "在前半段自然埋入 1-2 个关键细节或道具作为 Chekhov's Gun，确保高潮或结局通过 Plant and Payoff 回收而非临时空降解法。"
+    ],
+    "stepsEn": [
+      "Cut opening lore dumps and start In Medias Res at the exact moment conflict or stakes collide.",
+      "Replace abstract emotion labels with concrete actions, sensory details, and dialogue carrying Subtext to enforce Show, Don't Tell.",
+      "Plant 1-2 seemingly ordinary details early as a Chekhov's Gun and resolve the climax via Plant and Payoff rather than a last-minute convenience."
+    ],
+    "verifyZh": "重读前 150 字能立刻看出谁在面对什么危机；全文找不到直白说教句，且结局关键转折在前文都有可回溯的伏笔。",
+    "verifyEn": "The first 150 words establish who faces what immediate conflict, abstract exposition is gone, and the final turn traces back to an earlier plant."
+  },
+  {
+    "id": "unit-economics-moat-audit",
+    "titleZh": "商业模式算账与护城河压力测试",
+    "titleEn": "Unit Economics & Moat Stress Test",
+    "symptomZh": "商业分析只会空喊蓝海和增长飞轮，算不清单客赚钱还是亏钱，也说不清竞品抄袭后靠什么守住。",
+    "symptomEn": "Business plans rely on vague growth buzzwords without proving per-customer profitability or why competitors cannot copy the advantage.",
+    "domains": ["business-strategy", "mental-models"],
+    "terms": ["unit-economics", "customer-acquisition-cost-cac", "customer-lifetime-value-ltv", "churn", "moat", "switching-costs"],
+    "analogies": [
+      {
+        "slug": "margin-of-safety",
+        "fromDomain": "mental-models",
+        "bridgeZh": "健康的单位经济模型与护城河本质上都是在给增长模型留出抗波动的安全冗余。",
+        "bridgeEn": "Sound unit economics and a real moat act as structural buffer when acquisition costs rise or rivals cut prices.",
+        "limitZh": "安全边际偏静态估值折价，而单位经济与转换成本会随规模、留存和竞品反击动态变化。",
+        "limitEn": "Margin of safety is a static valuation buffer, whereas unit economics and switching costs shift dynamically with retention and competition."
+      }
+    ],
+    "stepsZh": [
+      "先拆清 Unit economics：列出单客获客成本（CAC）、毛利口径的客户终身价值（LTV）、回本周期和月/年 Churn 假设，标出最敏感变量。",
+      "把流失率上调 50% 或获客成本翻倍做压力测试，检查模型是否仍在资金跑道内健康运转。",
+      "逐项拷问 Moat 来源，优先量化真实的 Switching costs、数据积累或供给侧壁垒，剔除「体验更好」「先发优势」这类弱理由。"
+    ],
+    "stepsEn": [
+      "Break down Unit economics with explicit CAC, gross-margin LTV, payback period, and Churn assumptions, highlighting the most sensitive driver.",
+      "Stress-test the model under 2x CAC or 1.5x churn to verify whether payback and cash runway remain viable.",
+      "Audit the Moat by naming concrete Switching costs or structural advantages, stripping out generic claims like better UX or first-mover advantage."
+    ],
+    "verifyZh": "结论里同时给出可核验的 LTV/CAC 与回本周期区间、最致命的流失假设，以及至少一项竞品 12 个月内难以低成本复制的壁垒。",
+    "verifyEn": "The output states verifiable LTV/CAC and payback ranges, names the break-even churn threshold, and identifies at least one hard-to-copy barrier."
+  },
+  {
+    "id": "data-fallacy-visual-audit",
+    "titleZh": "数据结论排雷与变化归因图表",
+    "titleEn": "Statistical Fallacy Audit & Attribution Charts",
+    "symptomZh": "汇总报表和实验结论看着很亮眼，但按渠道或人群一拆趋势反转，图表也看不清增长到底由哪段贡献。",
+    "symptomEn": "Aggregate dashboards look convincing until segmented subgroups reverse the trend, and the charts fail to show what actually drove the change.",
+    "domains": ["data-statistics", "cognitive-biases"],
+    "terms": ["simpsons-paradox", "confounding-variables", "regression-to-the-mean", "cohort-analysis", "waterfall-chart"],
+    "analogies": [
+      {
+        "slug": "base-rate-neglect-base-rate-fallacy",
+        "fromDomain": "mental-models",
+        "bridgeZh": "两者都是因为忽略了底层样本结构与先验分布，导致表面比率误导决策。",
+        "bridgeEn": "Both errors arise when underlying population mix or prior distributions are ignored in favor of a headline rate.",
+        "limitZh": "基率忽视多发生在单次概率判断，辛普森悖论则是分组权重变化造成汇总方向与分组方向完全相反。",
+        "limitEn": "Base rate neglect distorts single-event odds, while Simpson's paradox reverses an aggregate trend due to shifting subgroup weights."
+      }
+    ],
+    "stepsZh": [
+      "先对汇总指标按关键维度分层复核，排查 Simpson's paradox 与核心 Confounding variables，避免把流量结构变化错当成策略生效。",
+      "对比异常高峰前后的自然回落幅度，检查是否属于 Regression to the mean，并用 Cohort analysis 区分新老用户留存趋势。",
+      "用 Waterfall chart 把期初到期末的净变化拆解为正向拉动项与负向拖累项，让归因一目了然。"
+    ],
+    "stepsEn": [
+      "Stratify headline metrics across key segments to check for Simpson's paradox and Confounding variables before crediting any intervention.",
+      "Inspect extreme spikes against historical variance to rule out Regression to the mean, and use Cohort analysis to separate new-user mix from true retention.",
+      "Present the net delta from start to end in a Waterfall chart so positive drivers and negative drags sum cleanly to the final number."
+    ],
+    "verifyZh": "每个核心结论都附带分层核验结果与混杂因子排查，且归因图表中各分项增减之和精确等于总变化量。",
+    "verifyEn": "Every headline claim is backed by a stratified check for confounders, and the attribution chart's increments sum exactly to the net change."
+  },
+  {
+    "id": "consistent-ai-art-direction",
+    "titleZh": "AI 生图去塑料感与系列画风锁定",
+    "titleEn": "Anti-Generic AI Art Direction & Style Lock",
+    "symptomZh": "让 AI 画品牌插画或系列配图时总漂成光滑塑料 3D 风，同一套图里每张的笔触、材质和构图都不统一。",
+    "symptomEn": "AI image outputs drift toward glossy generic 3D renders, and multi-asset series lose consistent line weight, texture, and visual identity.",
+    "domains": ["art-styles", "visual-design"],
+    "terms": ["line-art", "halftone", "paper-cut-art", "woodcut", "ink-wash"],
+    "analogies": [
+      {
+        "slug": "golden-testing",
+        "fromDomain": "software-engineering",
+        "bridgeZh": "视觉定调图与固定画风锁定段就像黄金快照基准，用来约束后续每一张图不发生风格漂移。",
+        "bridgeEn": "A locked style frame and reusable art-direction clause act like a golden snapshot that prevents visual drift across outputs.",
+        "limitZh": "黄金测试可以逐字节比对回归，生图画风锁定则依赖明确的媒介、材质与负面约束词来收敛方差。",
+        "limitEn": "Golden tests assert exact deterministic output, whereas image style locks narrow generative variance through explicit medium and negative constraints."
+      }
+    ],
+    "stepsZh": [
+      "先选定单一主媒介词（如 Line art、Woodcut、Paper cut art 或 Ink wash），禁止在一条提示词里混堆互相冲突的材质与写实渲染词。",
+      "围绕所选媒介补全可观测的物理细节：例如线稿的统一线宽与留白、Halftone 的网点密度，或纸艺的层叠投影与配色上限。",
+      "抽出一份可复用的画风锁定前缀与负面提示词（排除 3D render、plastic gloss、photorealistic 等），先出 1 张定调图再批量生成同系列画面。"
+    ],
+    "stepsEn": [
+      "Commit to one primary medium term (such as Line art, Woodcut, Paper cut art, or Ink wash) instead of mixing conflicting render styles in one prompt.",
+      "Specify observable craft traits for that medium: consistent stroke weight, Halftone dot density, paper layer shadows, and a bounded color palette.",
+      "Extract a reusable style-lock block plus negative terms excluding glossy 3D or photorealistic drift, validate one style frame, then reuse it across the series."
+    ],
+    "verifyZh": "连续生成 3 张不同主体的配图并排对比，线条粗细、媒介肌理和色板一眼像出自同一位画师，且无泛油 3D 塑料感。",
+    "verifyEn": "Three generated assets with different subjects sit side by side with matching stroke weight, texture, and palette, free of glossy 3D drift."
   }
 ]

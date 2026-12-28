@@ -8,6 +8,7 @@ export interface FilterState {
   kind: KindId | null;
   query: string;
   sort: SortMode;
+  customLabOnly: boolean;
 }
 
 export const INITIAL_FILTER: FilterState = {
@@ -15,6 +16,7 @@ export const INITIAL_FILTER: FilterState = {
   kind: null,
   query: '',
   sort: 'id',
+  customLabOnly: false,
 };
 
 /** 组合筛选与排序纯函数 */
@@ -22,6 +24,7 @@ export function filterTerms(terms: readonly Term[], state: FilterState): Term[] 
   const q = state.query.trim().toLowerCase();
 
   const filtered = terms.filter((term) => {
+    if (state.customLabOnly && term.demo.engine !== 'custom') return false;
     if (state.domain && term.domain !== state.domain) return false;
     if (state.kind && term.kind !== state.kind) return false;
     if (q) {
@@ -45,7 +48,7 @@ export function filterTerms(terms: readonly Term[], state: FilterState): Term[] 
   return sorted;
 }
 
-/** 计算给定领域下满足当前其他筛选条件（类型/关键词）的词数 */
+/** 计算给定领域下满足当前其他筛选条件（类型/关键词/精选实验室）的词数 */
 export function countByDomain(terms: readonly Term[], state: FilterState): Map<DomainId, number> {
   const counts = new Map<DomainId, number>();
   const subset = filterTerms(terms, { ...state, domain: null });
@@ -55,7 +58,7 @@ export function countByDomain(terms: readonly Term[], state: FilterState): Map<D
   return counts;
 }
 
-/** 计算给定类型下满足当前其他筛选条件（领域/关键词）的词数 */
+/** 计算给定类型下满足当前其他筛选条件（领域/关键词/精选实验室）的词数 */
 export function countByKind(terms: readonly Term[], state: FilterState): Map<KindId, number> {
   const counts = new Map<KindId, number>();
   const subset = filterTerms(terms, { ...state, kind: null });
@@ -63,6 +66,11 @@ export function countByKind(terms: readonly Term[], state: FilterState): Map<Kin
     counts.set(term.kind, (counts.get(term.kind) ?? 0) + 1);
   }
   return counts;
+}
+
+/** 计算满足当前其他筛选条件（领域/类型/关键词）的定制交互实验室数量 */
+export function countCustomLabs(terms: readonly Term[], state: FilterState): number {
+  return filterTerms(terms, { ...state, customLabOnly: true }).length;
 }
 
 /** 从 URL query 读取初始筛选与打开词条 */
@@ -78,6 +86,7 @@ export function readUrlState(): {
   const kindParsed = KindIdSchema.safeParse(params.get('kind'));
   const sortParam = params.get('sort');
   const sort: SortMode = sortParam === 'alpha' ? 'alpha' : 'id';
+  const customLabOnly = params.get('lab') === '1';
 
   return {
     filter: {
@@ -85,6 +94,7 @@ export function readUrlState(): {
       kind: kindParsed.success ? kindParsed.data : null,
       query: params.get('q') || '',
       sort,
+      customLabOnly,
     },
     termSlug: params.get('term') || null,
   };
@@ -99,6 +109,7 @@ export function writeUrlState(
   const params = new URLSearchParams();
   if (filter.domain) params.set('domain', filter.domain);
   if (filter.kind) params.set('kind', filter.kind);
+  if (filter.customLabOnly) params.set('lab', '1');
   if (filter.query.trim()) params.set('q', filter.query.trim());
   if (filter.sort !== 'id') params.set('sort', filter.sort);
   if (termSlug) params.set('term', termSlug);

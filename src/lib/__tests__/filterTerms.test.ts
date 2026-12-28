@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { TERMS } from '@/data/catalog';
-import { countByDomain, countByKind, filterTerms, INITIAL_FILTER } from '../filterTerms';
+import {
+  countByDomain,
+  countByKind,
+  countCustomLabs,
+  filterTerms,
+  INITIAL_FILTER,
+  readUrlState,
+  writeUrlState,
+} from '../filterTerms';
 
 describe('filterTerms 纯函数行为验证', () => {
   it('默认状态下返回全部术语并按编号升序排列', () => {
@@ -46,5 +54,31 @@ describe('filterTerms 纯函数行为验证', () => {
     const kCounts = countByKind(TERMS, { ...INITIAL_FILTER, domain: 'audio-design' });
     const sum = Array.from(kCounts.values()).reduce((a, b) => a + b, 0);
     expect(sum).toBe(dCounts.get('audio-design'));
+  });
+
+  it('精选实验室筛选精准命中全部 26 个定制交互 Demo 且支持与 URL ?lab=1 往返同步', () => {
+    const labs = filterTerms(TERMS, { ...INITIAL_FILTER, customLabOnly: true });
+    expect(labs).toHaveLength(26);
+    expect(labs.every((item) => item.demo.engine === 'custom')).toBe(true);
+    expect(countCustomLabs(TERMS, INITIAL_FILTER)).toBe(26);
+
+    const gameLabs = filterTerms(TERMS, {
+      ...INITIAL_FILTER,
+      domain: 'game-feel',
+      customLabOnly: true,
+    });
+    expect(gameLabs).toHaveLength(7);
+    expect(countCustomLabs(TERMS, { ...INITIAL_FILTER, domain: 'game-feel' })).toBe(7);
+
+    writeUrlState({ ...INITIAL_FILTER, customLabOnly: true, domain: 'ui-ux' }, null);
+    expect(window.location.search).toContain('lab=1');
+    expect(window.location.search).toContain('domain=ui-ux');
+
+    const restored = readUrlState();
+    expect(restored.filter.customLabOnly).toBe(true);
+    expect(restored.filter.domain).toBe('ui-ux');
+
+    writeUrlState(INITIAL_FILTER, null);
+    expect(window.location.search).toBe('');
   });
 });

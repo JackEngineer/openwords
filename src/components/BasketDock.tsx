@@ -1,0 +1,150 @@
+import { useEffect, useState } from 'react';
+import { Check, Copy, Layers, Trash2, X } from 'lucide-react';
+import { DOMAIN_MAP } from '@/data/catalog';
+import { BASKET_MAX_ITEMS, buildBasketPrompt } from '@/lib/basket';
+import type { Term } from '@/schema/term';
+
+interface BasketDockProps {
+  terms: readonly Term[];
+  locale: 'zh' | 'en';
+  notice: string | null;
+  onDismissNotice: () => void;
+  onOpenTerm: (term: Term) => void;
+  onRemoveTerm: (slug: string) => void;
+  onClear: () => void;
+}
+
+export function BasketDock({
+  terms,
+  locale,
+  notice,
+  onDismissNotice,
+  onOpenTerm,
+  onRemoveTerm,
+  onClear,
+}: BasketDockProps) {
+  const [copied, setCopied] = useState(false);
+  const isZh = locale === 'zh';
+
+  useEffect(() => {
+    setCopied(false);
+  }, [locale, terms.length]);
+
+  if (terms.length === 0) return null;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(buildBasketPrompt(terms, locale));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // 忽略剪贴板受限环境
+    }
+  };
+
+  return (
+    <aside
+      aria-label={isZh ? '词囊拼装篮' : 'Term Basket'}
+      className="pointer-events-none fixed inset-x-0 bottom-4 z-30 px-3 sm:px-6"
+    >
+      <div className="mx-auto flex max-w-4xl flex-col gap-2">
+        {notice && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="pointer-events-auto mx-auto flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--accent-warn)_45%,var(--border-subtle))] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] shadow-md"
+          >
+            <span>{notice}</span>
+            <button
+              type="button"
+              onClick={onDismissNotice}
+              aria-label={isZh ? '关闭提示' : 'Dismiss notice'}
+              className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
+            >
+              <X className="h-3 w-3" aria-hidden="true" />
+            </button>
+          </div>
+        )}
+
+        <div className="pointer-events-auto flex flex-wrap items-center gap-2.5 rounded-2xl border border-[var(--border-strong)] bg-[color-mix(in_srgb,var(--bg-elevated)_94%,transparent)] px-3.5 py-2.5 backdrop-blur-md shadow-[0_12px_36px_-12px_rgba(0,0,0,0.28)] sm:flex-nowrap">
+          <div className="flex shrink-0 items-center gap-1.5">
+            <Layers className="h-4 w-4 text-[var(--accent-brand)]" aria-hidden="true" />
+            <span className="text-xs font-semibold text-[var(--ink-primary)]">
+              {isZh ? '词囊' : 'Basket'}
+            </span>
+            <span className="rounded-md bg-[var(--bg-subtle)] px-1.5 py-0.5 font-code text-[11px] font-medium text-[var(--ink-secondary)]">
+              {terms.length}/{BASKET_MAX_ITEMS}
+            </span>
+          </div>
+
+          <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+            {terms.map((term) => {
+              const accent = DOMAIN_MAP.get(term.domain)?.accent ?? '#161618';
+              const label = isZh ? term.zh : term.en;
+              return (
+                <span
+                  key={term.slug}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-2 pr-1 py-0.5 text-[11.5px] font-medium text-[var(--ink-primary)]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => onOpenTerm(term)}
+                    className="inline-flex items-center gap-1.5 hover:text-[var(--accent-brand)] transition-colors cursor-pointer"
+                  >
+                    <span
+                      className="h-1.5 w-1.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: accent }}
+                      aria-hidden="true"
+                    />
+                    <span className="max-w-[128px] truncate">{label}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onRemoveTerm(term.slug)}
+                    aria-label={isZh ? `移除 ${label}` : `Remove ${label}`}
+                    className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+                  >
+                    <X className="h-2.5 w-2.5" aria-hidden="true" />
+                  </button>
+                </span>
+              );
+            })}
+          </div>
+
+          <div className="ml-auto flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onClear}
+              className="inline-flex h-8 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+            >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{isZh ? '清空' : 'Clear'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-all cursor-pointer active:scale-95"
+              style={{
+                backgroundColor: copied ? 'var(--accent-ok)' : 'var(--accent-brand)',
+                color: '#FFFFFF',
+              }}
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{isZh ? '已复制' : 'Copied'}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{isZh ? '一键复制组合 Prompt' : 'Copy Combo Prompt'}</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}

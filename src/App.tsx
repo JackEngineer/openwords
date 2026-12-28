@@ -1,16 +1,26 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { BasketDock } from '@/components/BasketDock';
 import { FilterBar } from '@/components/FilterBar';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
+import { RecipeWorkbench } from '@/components/RecipeWorkbench';
 import { TermCard, TermTableRow } from '@/components/TermCard';
 import { TermDialog } from '@/components/TermDialog';
 import { ContributeDialog } from '@/components/ContributeDialog';
 import { AgentEquipDialog } from '@/components/AgentEquipDialog';
-import { getTerms, TERM_BY_SLUG } from '@/data/catalog';
+import { getTerms, RECIPES, TERM_BY_SLUG, TERM_EN_BY_SLUG } from '@/data/catalog';
+import {
+  BASKET_MAX_ITEMS,
+  readBasketSlugs,
+  removeBasketSlug,
+  toggleBasketSlug,
+  writeBasketSlugs,
+} from '@/lib/basket';
 import {
   countByDomain,
   countByKind,
+  countCustomLabs,
   filterTerms,
   INITIAL_FILTER,
   readUrlState,
@@ -18,12 +28,14 @@ import {
   type FilterState,
   type ViewMode,
 } from '@/lib/filterTerms';
+import { matchRecipes } from '@/lib/recipes';
 import { subscribeColorSchemeStorage } from '@/lib/theme';
 import { registerOpenWordsWebMcp } from '@/lib/webmcp';
 import type { Term } from '@/schema/term';
 
 const INITIAL_VISIBLE = 48;
 const LOAD_MORE_STEP = 48;
+const VALID_SLUGS = new Set(TERM_BY_SLUG.keys());
 
 export default function App() {
   const initial = useMemo(() => readUrlState(), []);
@@ -36,16 +48,48 @@ export default function App() {
   );
   const [contributeOpen, setContributeOpen] = useState(false);
   const [equipAiOpen, setEquipAiOpen] = useState(false);
+  const [recipesOpen, setRecipesOpen] = useState(false);
+  const [basketSlugs, setBasketSlugs] = useState<string[]>(() => readBasketSlugs(VALID_SLUGS));
+  const [basketLimitReached, setBasketLimitReached] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
   const localeRef = useRef(locale);
+  const basketSlugsRef = useRef(basketSlugs);
+  const basketNoticeTimerRef = useRef<number | null>(null);
   localeRef.current = locale;
+  basketSlugsRef.current = basketSlugs;
 
   const terms = useMemo(() => getTerms(locale), [locale]);
   const activeTerm = useMemo(
     () => (activeSlug ? terms.find((t) => t.slug === activeSlug) ?? null : null),
     [activeSlug, terms],
+  );
+  const basketSlugSet = useMemo(() => new Set(basketSlugs), [basketSlugs]);
+  const basketTerms = useMemo(() => {
+    const lookup = locale === 'en' ? TERM_EN_BY_SLUG : TERM_BY_SLUG;
+    return basketSlugs
+      .map((slug) => lookup.get(slug))
+      .filter((term): term is Term => Boolean(term));
+  }, [basketSlugs, locale]);
+  const basketNotice = basketLimitReached
+    ? locale === 'zh'
+      ? `词囊最多加入 ${BASKET_MAX_ITEMS} 个词，请先移除后再添加。`
+      : `Basket limit reached (max ${BASKET_MAX_ITEMS} terms). Remove one before adding more.`
+    : null;
+
+  // 持久化词囊到 localStorage
+  useEffect(() => {
+    writeBasketSlugs(basketSlugs);
+  }, [basketSlugs]);
+
+  useEffect(
+    () => () => {
+      if (basketNoticeTimerRef.current !== null) {
+        window.clearTimeout(basketNoticeTimerRef.current);
+      }
+    },
+    [],
   );
 
   // 同步文档 lang 与标题
@@ -103,11 +147,25 @@ export default function App() {
   const filteredTerms = useMemo(() => filterTerms(terms, deferredFilter), [terms, deferredFilter]);
   const domainCounts = useMemo(() => countByDomain(terms, deferredFilter), [terms, deferredFilter]);
   const kindCounts = useMemo(() => countByKind(terms, deferredFilter), [terms, deferredFilter]);
+  const customLabCount = useMemo(
+    () => countCustomLabs(terms, deferredFilter),
+    [terms, deferredFilter],
+  );
+  const matchedRecipes = useMemo(
+    () => matchRecipes(RECIPES, deferredFilter.query),
+    [deferredFilter.query],
+  );
 
   // 筛选条件变化时回到首屏批次，避免挂载过多历史卡片
   useEffect(() => {
     setVisibleCount(INITIAL_VISIBLE);
-  }, [deferredFilter.domain, deferredFilter.kind, deferredFilter.query, deferredFilter.sort]);
+  }, [
+    deferredFilter.domain,
+    deferredFilter.kind,
+    deferredFilter.customLabOnly,
+    deferredFilter.query,
+    deferredFilter.sort,
+  ]);
 
   const visibleTerms = useMemo(
     () => (viewMode === 'list' ? filteredTerms : filteredTerms.slice(0, visibleCount)),
@@ -136,6 +194,37 @@ export default function App() {
   const handleToggleLocale = useCallback(() => setLocale((l) => (l === 'zh' ? 'en' : 'zh')), []);
   const handleOpenContribute = useCallback(() => setContributeOpen(true), []);
   const handleOpenEquipAi = useCallback(() => setEquipAiOpen(true), []);
+  const handleToggleRecipes = useCallback(() => setRecipesOpen((prev) => !prev), []);
+
+  const handleToggleBasket = useCallback((slug: string) => {
+    const result = toggleBasketSlug(basketSlugsRef.current, slug, VALID_SLUGS);
+    if (result.status === 'limit-reached') {
+      setBasketLimitReached(true);
+      if (basketNoticeTimerRef.current !== null) {
+        window.clearTimeout(basketNoticeTimerRef.current);
+      }
+      basketNoticeTimerRef.current = window.setTimeout(() => {
+        setBasketLimitReached(false);
+        basketNoticeTimerRef.current = null;
+      }, 3200);
+      return;
+    }
+    if (result.status === 'added' || result.status === 'removed') {
+      setBasketLimitReached(false);
+      basketSlugsRef.current = result.slugs;
+      setBasketSlugs(result.slugs);
+    }
+  }, []);
+
+  const handleRemoveBasketTerm = useCallback((slug: string) => {
+    setBasketLimitReached(false);
+    setBasketSlugs((prev) => removeBasketSlug(prev, slug));
+  }, []);
+
+  const handleClearBasket = useCallback(() => {
+    setBasketLimitReached(false);
+    setBasketSlugs([]);
+  }, []);
 
   const handleOpenTerm = useCallback((term: Term) => {
     const update = () => setActiveSlug(term.slug);
@@ -171,7 +260,7 @@ export default function App() {
         onOpenEquipAi={handleOpenEquipAi}
       />
 
-      <main className="flex-1">
+      <main className={`flex-1 ${basketTerms.length > 0 ? 'pb-24' : ''}`}>
         <Hero locale={locale} onOpenTerm={handleOpenTerm} />
         <FilterBar
           filter={filter}
@@ -179,6 +268,10 @@ export default function App() {
           onReset={handleResetFilter}
           domainCounts={domainCounts}
           kindCounts={kindCounts}
+          customLabCount={customLabCount}
+          recipeCount={RECIPES.length}
+          recipesOpen={recipesOpen}
+          onToggleRecipes={handleToggleRecipes}
           resultCount={filteredTerms.length}
           viewMode={viewMode}
           onViewModeChange={setViewMode}
@@ -187,6 +280,16 @@ export default function App() {
         />
 
         <section className="mx-auto max-w-[1440px] px-4 py-7 sm:px-6 lg:px-8">
+          <RecipeWorkbench
+            recipes={RECIPES}
+            matchedRecipes={matchedRecipes}
+            query={deferredFilter.query}
+            open={recipesOpen}
+            onClose={() => setRecipesOpen(false)}
+            locale={locale}
+            onOpenTerm={handleOpenTerm}
+          />
+
           {filteredTerms.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-surface)] py-16 px-4 text-center">
               <p className="font-editorial text-lg font-semibold text-[var(--ink-primary)]">
@@ -209,7 +312,14 @@ export default function App() {
             <>
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {visibleTerms.map((term) => (
-                  <TermCard key={term.id} term={term} locale={locale} onOpen={handleOpenTerm} />
+                  <TermCard
+                    key={term.id}
+                    term={term}
+                    locale={locale}
+                    onOpen={handleOpenTerm}
+                    inBasket={basketSlugSet.has(term.slug)}
+                    onToggleBasket={handleToggleBasket}
+                  />
                 ))}
               </div>
               {hasMore && (
@@ -247,6 +357,16 @@ export default function App() {
 
       <Footer locale={locale} />
 
+      <BasketDock
+        terms={basketTerms}
+        locale={locale}
+        notice={basketNotice}
+        onDismissNotice={() => setBasketLimitReached(false)}
+        onOpenTerm={handleOpenTerm}
+        onRemoveTerm={handleRemoveBasketTerm}
+        onClear={handleClearBasket}
+      />
+
       <TermDialog
         term={activeTerm}
         locale={locale}
@@ -254,6 +374,9 @@ export default function App() {
         onSelectTerm={(term) => setActiveSlug(term.slug)}
         onPrev={handlePrevTerm}
         onNext={handleNextTerm}
+        inBasket={activeTerm ? basketSlugSet.has(activeTerm.slug) : false}
+        onToggleBasket={handleToggleBasket}
+        basketNotice={basketNotice}
       />
 
       <ContributeDialog

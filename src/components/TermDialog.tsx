@@ -6,6 +6,7 @@ import {
   Check,
   Copy,
   Link2,
+  Plus,
   X,
 } from 'lucide-react';
 import { DOMAIN_MAP, getRelatedTerms, KIND_MAP, REPO_URL } from '@/data/catalog';
@@ -22,6 +23,9 @@ interface TermDialogProps {
   onSelectTerm: (term: Term) => void;
   onPrev: () => void;
   onNext: () => void;
+  inBasket?: boolean;
+  onToggleBasket?: (slug: string) => void;
+  basketNotice?: string | null;
 }
 
 export function TermDialog({
@@ -31,6 +35,9 @@ export function TermDialog({
   onSelectTerm,
   onPrev,
   onNext,
+  inBasket = false,
+  onToggleBasket,
+  basketNotice = null,
 }: TermDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
@@ -179,6 +186,30 @@ export function TermDialog({
             </div>
 
             <div className="flex items-center gap-1.5">
+              {onToggleBasket && (
+                <button
+                  type="button"
+                  aria-pressed={inBasket}
+                  onClick={() => onToggleBasket(term.slug)}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors cursor-pointer ${
+                    inBasket
+                      ? 'border-transparent bg-[var(--accent-brand)] text-white shadow-xs hover:opacity-92'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)]'
+                  }`}
+                >
+                  {inBasket ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{locale === 'zh' ? '已加入词囊' : 'In basket'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{locale === 'zh' ? '加入词囊' : 'Add to basket'}</span>
+                    </>
+                  )}
+                </button>
+              )}
               <button
                 type="button"
                 onClick={copyLink}
@@ -210,6 +241,17 @@ export function TermDialog({
               </form>
             </div>
           </div>
+
+          {/* 词囊上限轻提示（保证原生 dialog Top Layer 内可见） */}
+          {basketNotice && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="border-b border-[color-mix(in_srgb,var(--accent-warn)_35%,var(--border-subtle))] bg-[color-mix(in_srgb,var(--accent-warn)_10%,var(--bg-surface))] px-5 py-2 text-xs font-medium text-[var(--ink-primary)] sm:px-7"
+            >
+              {basketNotice}
+            </div>
+          )}
 
           {/* 主体 */}
           <div className="space-y-6 p-5 sm:p-7">

@@ -522,6 +522,11 @@ export function VisualShaderEngine({
       case 'color-rule-603010':
       case 'tinted-neutrals':
       case 'vertical-rhythm':
+      case 'x-height':
+      case 'small-caps':
+      case 'font-pairing':
+      case 'weight-contrast':
+      case 'ragged-right':
         return <TypographyColorCanvas spec={spec} playing={playing} cycle={cycle} isDetail={isDetail} />;
 
       case 'bento-grid':

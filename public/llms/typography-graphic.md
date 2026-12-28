@@ -1,6 +1,6 @@
 # 字体排版与平面设计 (Typography & Graphic Design)
 
-> 掌控字偶距、字阶、等宽数字与 OKLCH 色彩体系，告别粗糙排版。 共 14 词。
+> 掌控字偶距、字阶、等宽数字与 OKLCH 色彩体系，告别粗糙排版。 共 19 词。
 
 返回索引：[llms.txt](../llms.txt) · JSON：[typography-graphic.json](../api/domains/typography-graphic.json)
 ### 字偶距调整 (Kerning) — `kerning` · `visual-style` · Logo 与大标题精修
@@ -58,3 +58,23 @@ CSS 现代排版属性：balance 让多行标题各行长度尽量匀称，prett
 ### 垂直韵律 (Vertical rhythm) — `vertical-rhythm` · `pattern` · 对齐 8pt 垂直基线
 所有段落间距、标题上下留白与组件高度都对齐同一基准网格步长（如 8pt），让整页排版具备音乐般的秩序感。
 - 执行：按 8pt 基准网格统一全页 vertical rhythm，规范标题与正文、卡片与模块间的垂直间距比例。
+
+### x字高 (X-height) — `x-height` · `visual-style` · x-height 越高小字越清晰
+小写字母如 a、e、o、x 的主体高度。同样的字号下，x-height 更大的字体看起来更大、更易读；它解释了为什么标称字号相同，视觉大小却不同。
+- 执行：请比较这两款字体的 X-height：同样字号下哪一款小写字母更高，正文阅读应如何调整字号。
+
+### 小型大写字母 (Small caps) — `small-caps` · `visual-style` · font-variant: small-caps
+外形像大写、但高度接近小写字母的字母形式。适合标签、缩写和需要强调但不想用全大写那么抢眼的文字。最好使用字体自带的小型大写，而不是把大写字母直接缩小。
+- 执行：请把 [标签/缩写] 改成 Small caps：使用字体真正的小型大写，不要简单缩小普通大写字母。
+
+### 字体搭配 (Font pairing) — `font-pairing` · `visual-style` · 气质呼应 × 角色分明
+为标题、正文和辅助文字选择能够互相配合的字体。好的搭配通常在风格上有联系，在角色上有对比，避免两款字体过于相似却又互相冲突。
+- 执行：请为 [品牌/页面] 做 Font pairing：指定标题字体和正文字体，并说明它们为什么协调、层级如何区分。
+
+### 字重对比 (Weight contrast) — `weight-contrast` · `visual-style` · 跨档字重立清主次
+通过粗体与细体、重字重与轻字重之间的差别建立层级。对比足够时，读者不用依赖颜色也能看出主次；对比太弱时，标题和正文会糊成一片。
+- 执行：请用 Weight contrast 拉开 [标题] 和正文的层级：指定两者字重，并说明对比是否足够。
+
+### 右缘参差 (Ragged right) — `ragged-right` · `visual-style` · 词距均匀易扫读
+文本左对齐、右边缘不强制对齐，因此每行结尾自然参差。它能避免两端对齐造成的过大词间距，但需要控制行尾，避免出现很难看的长短变化。
+- 执行：请把这段正文改为 Ragged right：保持左对齐，不要两端对齐，并检查右缘参差是否过于剧烈。

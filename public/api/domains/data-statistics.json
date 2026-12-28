@@ -1,0 +1,706 @@
+{
+  "domain": {
+    "id": "data-statistics",
+    "nameZh": "数据可视化与统计方法",
+    "nameEn": "Data Visualization & Statistics",
+    "accent": "#0369A1",
+    "descriptionZh": "用辛普森悖论、均值回归、队列分析、瀑布图、子弹图与热力图识破数据陷阱并高效呈现洞见。",
+    "descriptionEn": "Avoid statistical traps like Simpson's paradox and regression to the mean while communicating clearly with waterfalls, bullets, and heatmaps.",
+    "expectedCount": 12
+  },
+  "count": 12,
+  "terms": [
+    {
+      "id": 545,
+      "slug": "simpsons-paradox",
+      "en": "Simpson's paradox",
+      "zh": "辛普森悖论",
+      "domain": "data-statistics",
+      "kind": "verification",
+      "summary": "分组里都成立的趋势，合并之后可能消失甚至反转。原因常常是各组的样本量或构成不同。看汇总数字之前，需要先拆开分组，确认分母和构成有没有变化。",
+      "promptExample": "请检查这组数据是否有 Simpson's paradox：分别看分组趋势和合并趋势，并说明构成比例是否导致结论反转。",
+      "mentions": 2,
+      "authors": [
+        "@EA_ForexLAB",
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/EA_ForexLAB/status/2135393854962483645",
+      "tags": [
+        "辛普森悖论",
+        "分组反转",
+        "分母构成"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "simpsons-paradox",
+        "chartType": "paradox",
+        "labels": [
+          "分组上升",
+          "合并反转",
+          "拆解分母"
+        ],
+        "palette": [
+          "#0369A1",
+          "#0D9488"
+        ],
+        "annotation": "分组 vs 汇总",
+        "metric": "先拆分组再下结论"
+      },
+      "agentSpec": {
+        "triggers": [
+          "辛普森悖论",
+          "分组反转",
+          "分母构成",
+          "Simpson's paradox"
+        ],
+        "directive": "请检查这组数据是否有 Simpson's paradox：分别看分组趋势和合并趋势，并说明构成比例是否导致结论反转。 参考基准：先拆分组再下结论。",
+        "check": "为 Simpson's paradox 编写会因真实缺陷而失败的断言或检查，并确认在修复前红、修复后绿。",
+        "metric": "先拆分组再下结论"
+      },
+      "enSpec": {
+        "triggers": [
+          "Simpson’s paradox",
+          "Subgroup flip",
+          "Composition",
+          "Simpson's paradox"
+        ],
+        "directive": "Check this dataset for Simpson’s paradox: compare subgroup trends against the pooled aggregate and inspect whether shifting group weights flipped the conclusion. Target benchmark: Disaggregate first.",
+        "check": "Add a check for Simpson's paradox that fails on a real defect and passes only after the fix.",
+        "metric": "Disaggregate first"
+      }
+    },
+    {
+      "id": 546,
+      "slug": "regression-to-the-mean",
+      "en": "Regression to the mean",
+      "zh": "均值回归",
+      "domain": "data-statistics",
+      "kind": "principle",
+      "summary": "一次特别好或特别差的结果之后，后续结果往往会回到更平常的水平，其中一部分只是波动，不一定是干预造成的。看到极端表现后立刻改变策略，容易把自然回落误判为措施有效或无效。",
+      "promptExample": "请判断这次回落是不是 Regression to the mean：比较极端值前后的表现，不要把自然回到平常水平直接归因于干预。",
+      "mentions": 2,
+      "authors": [
+        "@EA_ForexLAB",
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/EA_ForexLAB/status/2135393854962483645",
+      "tags": [
+        "均值回归",
+        "极端回落",
+        "防误归因"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "regression-to-the-mean",
+        "chartType": "distribution",
+        "labels": [
+          "极端峰值",
+          "自然回落",
+          "随机波动"
+        ],
+        "palette": [
+          "#0369A1",
+          "#64748B"
+        ],
+        "annotation": "波动回归均值",
+        "metric": "勿把回落当干预效果"
+      },
+      "agentSpec": {
+        "triggers": [
+          "均值回归",
+          "极端回落",
+          "防误归因",
+          "Regression to the mean"
+        ],
+        "directive": "请判断这次回落是不是 Regression to the mean：比较极端值前后的表现，不要把自然回到平常水平直接归因于干预。 参考基准：勿把回落当干预效果。",
+        "check": "复盘最终方案，指出至少一处体现 Regression to the mean 的具体取舍或可观测证据。",
+        "metric": "勿把回落当干预效果"
+      },
+      "enSpec": {
+        "triggers": [
+          "Mean reversion",
+          "Extreme bounce",
+          "False cause",
+          "Regression to the mean"
+        ],
+        "directive": "Check whether this drop is regression to the mean: compare pre- and post-extreme measurements against a control before crediting the intervention. Target benchmark: Separate noise from cause.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Regression to the mean.",
+        "metric": "Separate noise from cause"
+      }
+    },
+    {
+      "id": 547,
+      "slug": "multiple-testing",
+      "en": "Multiple testing",
+      "zh": "多重检验",
+      "domain": "data-statistics",
+      "kind": "verification",
+      "summary": "同时检验很多假设、参数或分组时，即使全都没有真实效果，也更容易偶然出现“显著”结果。检验次数越多，越需要记录尝试次数，并对偶然发现保持怀疑。",
+      "promptExample": "请检查这次分析做了多少次 Multiple testing：列出尝试过的指标和分组，并说明偶然显著的风险。",
+      "mentions": 1,
+      "authors": [
+        "@EA_ForexLAB"
+      ],
+      "sourceUrl": "https://x.com/EA_ForexLAB/status/2135393854962483645",
+      "tags": [
+        "多重检验",
+        "假阳性膨胀",
+        "校正阈值"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "multiple-testing",
+        "chartType": "distribution",
+        "labels": [
+          "N 次检验",
+          "偶然显著",
+          "多重校正"
+        ],
+        "palette": [
+          "#DC2626",
+          "#0369A1"
+        ],
+        "annotation": "1 - (1-α)^m",
+        "metric": "记录全部尝试次数"
+      },
+      "agentSpec": {
+        "triggers": [
+          "多重检验",
+          "假阳性膨胀",
+          "校正阈值",
+          "Multiple testing"
+        ],
+        "directive": "请检查这次分析做了多少次 Multiple testing：列出尝试过的指标和分组，并说明偶然显著的风险。 参考基准：记录全部尝试次数。",
+        "check": "为 Multiple testing 编写会因真实缺陷而失败的断言或检查，并确认在修复前红、修复后绿。",
+        "metric": "记录全部尝试次数"
+      },
+      "enSpec": {
+        "triggers": [
+          "Multiple testing",
+          "False positives",
+          "P-hacking"
+        ],
+        "directive": "Audit this analysis for multiple testing: count every metric and segment tested and account for the false-positive risk before declaring significance. Target benchmark: Adjust for trials run.",
+        "check": "Add a check for Multiple testing that fails on a real defect and passes only after the fix.",
+        "metric": "Adjust for trials run"
+      }
+    },
+    {
+      "id": 548,
+      "slug": "berksons-paradox",
+      "en": "Berkson's paradox",
+      "zh": "伯克森悖论",
+      "domain": "data-statistics",
+      "kind": "verification",
+      "summary": "如果样本是按某个共同条件筛选出来的，原本无关甚至方向不同的两个因素，可能在入选样本里显得相关。只分析被选中的对象，会看到被筛选制造出来的关系。",
+      "promptExample": "请检查这个相关性是否来自 Berkson's paradox：样本是如何被筛选进来的，筛选条件是否同时涉及这两个因素。",
+      "mentions": 1,
+      "authors": [
+        "@EA_ForexLAB"
+      ],
+      "sourceUrl": "https://x.com/EA_ForexLAB/status/2135393854962483645",
+      "tags": [
+        "伯克森悖论",
+        "筛选偏倚",
+        "虚假负相关"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "berksons-paradox",
+        "chartType": "paradox",
+        "labels": [
+          "联合筛选",
+          "入选样本",
+          "虚假相关"
+        ],
+        "palette": [
+          "#9333EA",
+          "#0369A1"
+        ],
+        "annotation": "对撞筛选制造相关",
+        "metric": "查清入选门槛"
+      },
+      "agentSpec": {
+        "triggers": [
+          "伯克森悖论",
+          "筛选偏倚",
+          "虚假负相关",
+          "Berkson's paradox"
+        ],
+        "directive": "请检查这个相关性是否来自 Berkson's paradox：样本是如何被筛选进来的，筛选条件是否同时涉及这两个因素。 参考基准：查清入选门槛。",
+        "check": "为 Berkson's paradox 编写会因真实缺陷而失败的断言或检查，并确认在修复前红、修复后绿。",
+        "metric": "查清入选门槛"
+      },
+      "enSpec": {
+        "triggers": [
+          "Berkson’s paradox",
+          "Selection bias",
+          "Collider",
+          "Berkson's paradox"
+        ],
+        "directive": "Check whether this correlation stems from Berkson’s paradox: trace how records entered the sample and whether the selection gate depends on both variables. Target benchmark: Audit sample gating.",
+        "check": "Add a check for Berkson's paradox that fails on a real defect and passes only after the fix.",
+        "metric": "Audit sample gating"
+      }
+    },
+    {
+      "id": 549,
+      "slug": "bootstrap-resampling",
+      "en": "Bootstrap resampling",
+      "zh": "自助重抽样",
+      "domain": "data-statistics",
+      "kind": "verification",
+      "summary": "从已有样本中有放回地反复抽样，用这些重抽样结果估计指标的不确定性，例如利润、转化率或回撤的波动范围。样本之间不独立时，需要按块重抽样，而不是打散每一条记录。",
+      "promptExample": "请对 [指标] 做 Bootstrap resampling：说明抽样次数、是否有放回，以及如果数据有时间依赖是否改用分块重抽样。",
+      "mentions": 1,
+      "authors": [
+        "@EA_ForexLAB"
+      ],
+      "sourceUrl": "https://x.com/EA_ForexLAB/status/2135393854962483645",
+      "tags": [
+        "自助重抽样",
+        "置信区间",
+        "分块抽样"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "bootstrap-resampling",
+        "chartType": "distribution",
+        "labels": [
+          "有放回抽样",
+          "分布估计",
+          "置信区间"
+        ],
+        "palette": [
+          "#0284C7",
+          "#0F766E"
+        ],
+        "annotation": "B=1000 次重抽样",
+        "metric": "量化指标不确定性"
+      },
+      "agentSpec": {
+        "triggers": [
+          "自助重抽样",
+          "置信区间",
+          "分块抽样",
+          "Bootstrap resampling"
+        ],
+        "directive": "请对 [指标] 做 Bootstrap resampling：说明抽样次数、是否有放回，以及如果数据有时间依赖是否改用分块重抽样。 参考基准：量化指标不确定性。",
+        "check": "为 Bootstrap resampling 编写会因真实缺陷而失败的断言或检查，并确认在修复前红、修复后绿。",
+        "metric": "量化指标不确定性"
+      },
+      "enSpec": {
+        "triggers": [
+          "Bootstrap",
+          "Confidence interval",
+          "Resampling",
+          "Bootstrap resampling"
+        ],
+        "directive": "Run bootstrap resampling on [metric]: specify draw count, replacement rules, and whether time-ordered data requires block resampling. Target benchmark: Quantify uncertainty.",
+        "check": "Add a check for Bootstrap resampling that fails on a real defect and passes only after the fix.",
+        "metric": "Quantify uncertainty"
+      }
+    },
+    {
+      "id": 550,
+      "slug": "confounding-variables",
+      "en": "Confounding variables",
+      "zh": "混杂变量",
+      "domain": "data-statistics",
+      "kind": "verification",
+      "summary": "一个隐藏因素同时影响原因和结果，让两者看起来有因果关系，实际上关系被这个第三方因素扭曲了。分析时需要找出这些混杂变量，并通过分组、对照或实验把它们隔开。",
+      "promptExample": "请找出 [结论] 里可能的 Confounding variables：哪个隐藏因素同时影响了我们以为的原因和结果。",
+      "mentions": 1,
+      "authors": [
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/ethan041101/status/2130988404816879868",
+      "tags": [
+        "混杂变量",
+        "隐藏第三因",
+        "伪因果"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "confounding-variables",
+        "chartType": "paradox",
+        "labels": [
+          "第三变量 Z",
+          "同时影响 X/Y",
+          "分层隔离"
+        ],
+        "palette": [
+          "#D97706",
+          "#0369A1"
+        ],
+        "annotation": "X ← Z → Y",
+        "metric": "控制混杂防伪因果"
+      },
+      "agentSpec": {
+        "triggers": [
+          "混杂变量",
+          "隐藏第三因",
+          "伪因果",
+          "Confounding variables"
+        ],
+        "directive": "请找出 [结论] 里可能的 Confounding variables：哪个隐藏因素同时影响了我们以为的原因和结果。 参考基准：控制混杂防伪因果。",
+        "check": "为 Confounding variables 编写会因真实缺陷而失败的断言或检查，并确认在修复前红、修复后绿。",
+        "metric": "控制混杂防伪因果"
+      },
+      "enSpec": {
+        "triggers": [
+          "Confounders",
+          "Hidden cause",
+          "Causal check",
+          "Confounding variables"
+        ],
+        "directive": "Identify plausible confounding variables behind [claim]: name hidden factors influencing both the putative cause and effect, and propose how to control for them. Target benchmark: Isolate confounders.",
+        "check": "Add a check for Confounding variables that fails on a real defect and passes only after the fix.",
+        "metric": "Isolate confounders"
+      }
+    },
+    {
+      "id": 551,
+      "slug": "cohort-analysis",
+      "en": "Cohort analysis",
+      "zh": "队列分析",
+      "domain": "data-statistics",
+      "kind": "pattern",
+      "summary": "按用户开始使用的时间或其他共同起点分组，再追踪各组随后的留存、复购或价值。它能看出新用户是否比老用户表现更好，避免一个总体平均数把不同批次的差异藏起来。",
+      "promptExample": "请对 [产品] 做 Cohort analysis：按注册月份分组，追踪各组后续留存，比较新队列和旧队列。",
+      "mentions": 1,
+      "authors": [
+        "@rarerealness"
+      ],
+      "sourceUrl": "https://x.com/rarerealness/status/2128889569051656359",
+      "tags": [
+        "队列分析",
+        "同期群留存",
+        "去平均掩盖"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "cohort-analysis",
+        "chartType": "cohort",
+        "labels": [
+          "按起点分组",
+          "逐期追踪",
+          "新老对比"
+        ],
+        "palette": [
+          "#0369A1",
+          "#38BDF8"
+        ],
+        "annotation": "M0 → M4 留存矩阵",
+        "metric": "看清每批用户变化"
+      },
+      "agentSpec": {
+        "triggers": [
+          "队列分析",
+          "同期群留存",
+          "去平均掩盖",
+          "Cohort analysis"
+        ],
+        "directive": "请对 [产品] 做 Cohort analysis：按注册月份分组，追踪各组后续留存，比较新队列和旧队列。 参考基准：看清每批用户变化。",
+        "check": "检查模块边界与状态流转是否符合 Cohort analysis，无平行状态或临时补丁。",
+        "metric": "看清每批用户变化"
+      },
+      "enSpec": {
+        "triggers": [
+          "Cohort analysis",
+          "Retention grid",
+          "Time slices"
+        ],
+        "directive": "Run a cohort analysis on [product]: group users by signup month, track retention across subsequent months, and compare recent cohorts against older ones. Target benchmark: Expose batch shifts.",
+        "check": "Verify module boundaries and state flow follow Cohort analysis with no duplicate state.",
+        "metric": "Expose batch shifts"
+      }
+    },
+    {
+      "id": 552,
+      "slug": "waterfall-chart",
+      "en": "Waterfall chart",
+      "zh": "瀑布图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "用依次上升和下降的柱子，展示一个总量如何被各项增减一步步推到最终结果。适合解释利润、收入或人数从起点到终点之间，每一项贡献了多少。",
+      "promptExample": "请把 [指标] 从起点到终点的增减画成 Waterfall chart，标出每一项增加或减少了多少。",
+      "mentions": 1,
+      "authors": [
+        "@ObsidianOtaku"
+      ],
+      "sourceUrl": "https://x.com/ObsidianOtaku/status/2128779584028237946",
+      "tags": [
+        "瀑布图",
+        "增减拆解",
+        "起止桥接"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "waterfall-chart",
+        "chartType": "waterfall",
+        "labels": [
+          "期初值",
+          "正负增减",
+          "期末汇总"
+        ],
+        "palette": [
+          "#0369A1",
+          "#334155"
+        ],
+        "annotation": "Start + Δ = End",
+        "metric": "逐项拆解总量变化"
+      },
+      "agentSpec": {
+        "triggers": [
+          "瀑布图",
+          "增减拆解",
+          "起止桥接",
+          "Waterfall chart"
+        ],
+        "directive": "请把 [指标] 从起点到终点的增减画成 Waterfall chart，标出每一项增加或减少了多少。 参考基准：逐项拆解总量变化。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「逐项拆解总量变化」。",
+        "metric": "逐项拆解总量变化"
+      },
+      "enSpec": {
+        "triggers": [
+          "Waterfall chart",
+          "Bridge view",
+          "Net delta"
+        ],
+        "directive": "Build a waterfall chart bridging [metric] from start to finish, labeling every positive addition and negative deduction. Target benchmark: Bridge net change.",
+        "check": "Inspect both themes or target viewports and confirm \"Bridge net change\" holds.",
+        "metric": "Bridge net change"
+      }
+    },
+    {
+      "id": 553,
+      "slug": "bullet-graph",
+      "en": "Bullet graph",
+      "zh": "子弹图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "用一条实际值横条，叠在目标刻度和表现区间上，用来一眼比较实际与目标。它比仪表盘更省空间，适合在汇报里并排放多个指标的达成情况。",
+      "promptExample": "请用 Bullet graph 展示 [指标] 的实际值和目标值，并标出表现区间，让人一眼看出是否达标。",
+      "mentions": 1,
+      "authors": [
+        "@ObsidianOtaku"
+      ],
+      "sourceUrl": "https://x.com/ObsidianOtaku/status/2128779584028237946",
+      "tags": [
+        "子弹图",
+        "目标达标",
+        "高密度仪表"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "bullet-graph",
+        "chartType": "bullet",
+        "labels": [
+          "实际值",
+          "目标刻度",
+          "表现区间"
+        ],
+        "palette": [
+          "#0369A1",
+          "#64748B"
+        ],
+        "annotation": "Actual vs Target",
+        "metric": "比仪表盘省空间 4x"
+      },
+      "agentSpec": {
+        "triggers": [
+          "子弹图",
+          "目标达标",
+          "高密度仪表",
+          "Bullet graph"
+        ],
+        "directive": "请用 Bullet graph 展示 [指标] 的实际值和目标值，并标出表现区间，让人一眼看出是否达标。 参考基准：比仪表盘省空间 4x。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「比仪表盘省空间 4x」。",
+        "metric": "比仪表盘省空间 4x"
+      },
+      "enSpec": {
+        "triggers": [
+          "Bullet graph",
+          "Target marker",
+          "Compact KPI"
+        ],
+        "directive": "Present [metric] as a bullet graph overlaying the actual bar, target marker, and poor/ok/good range bands for instant status scanning. Target benchmark: Compact KPI scan.",
+        "check": "Inspect both themes or target viewports and confirm \"Compact KPI scan\" holds.",
+        "metric": "Compact KPI scan"
+      }
+    },
+    {
+      "id": 554,
+      "slug": "choropleth-map",
+      "en": "Choropleth map",
+      "zh": "分级统计地图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "按地区填色，用颜色深浅表示比率、密度或比例。它适合看地理差异，但要用比率而不是简单总量，否则面积大或人口多的地区会显得更严重。",
+      "promptExample": "请用 Choropleth map 展示各地区的 [比率]，按比率而不是总量填色，并说明分级方式。",
+      "mentions": 1,
+      "authors": [
+        "@ObsidianOtaku"
+      ],
+      "sourceUrl": "https://x.com/ObsidianOtaku/status/2128779584028237946",
+      "tags": [
+        "分级地图",
+        "比率填色",
+        "地理分布"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "choropleth-map",
+        "chartType": "choropleth",
+        "labels": [
+          "地理分区",
+          "按比率着色",
+          "分级图例"
+        ],
+        "palette": [
+          "#0369A1",
+          "#BAE6FD"
+        ],
+        "annotation": "Rate / Density",
+        "metric": "必须按比率而非总量"
+      },
+      "agentSpec": {
+        "triggers": [
+          "分级地图",
+          "比率填色",
+          "地理分布",
+          "分级统计地图",
+          "Choropleth map"
+        ],
+        "directive": "请用 Choropleth map 展示各地区的 [比率]，按比率而不是总量填色，并说明分级方式。 参考基准：必须按比率而非总量。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「必须按比率而非总量」。",
+        "metric": "必须按比率而非总量"
+      },
+      "enSpec": {
+        "triggers": [
+          "Choropleth map",
+          "Rate shading",
+          "Geo pattern"
+        ],
+        "directive": "Create a choropleth map of regional [rate], normalizing by rate instead of raw count and stating the color binning method. Target benchmark: Normalize by rate.",
+        "check": "Inspect both themes or target viewports and confirm \"Normalize by rate\" holds.",
+        "metric": "Normalize by rate"
+      }
+    },
+    {
+      "id": 555,
+      "slug": "treemap",
+      "en": "Treemap",
+      "zh": "矩形树图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "用嵌套矩形的面积表示部分与整体的规模，面积越大代表占比或数值越大。适合展示构成，但矩形太多或面积差异很小时，精确比较会变难。",
+      "promptExample": "请用 Treemap 展示 [整体] 的构成，矩形面积对应 [数值]，并控制类别数量以便比较。",
+      "mentions": 1,
+      "authors": [
+        "@ObsidianOtaku"
+      ],
+      "sourceUrl": "https://x.com/ObsidianOtaku/status/2128779584028237946",
+      "tags": [
+        "矩形树图",
+        "面积占比",
+        "层级构成"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "treemap",
+        "chartType": "treemap",
+        "labels": [
+          "嵌套矩形",
+          "面积即规模",
+          "控制类目数"
+        ],
+        "palette": [
+          "#0369A1",
+          "#0D9488"
+        ],
+        "annotation": "Area = Share",
+        "metric": "紧凑展示层级构成"
+      },
+      "agentSpec": {
+        "triggers": [
+          "矩形树图",
+          "面积占比",
+          "层级构成",
+          "Treemap"
+        ],
+        "directive": "请用 Treemap 展示 [整体] 的构成，矩形面积对应 [数值]，并控制类别数量以便比较。 参考基准：紧凑展示层级构成。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「紧凑展示层级构成」。",
+        "metric": "紧凑展示层级构成"
+      },
+      "enSpec": {
+        "triggers": [
+          "Treemap",
+          "Area share",
+          "Hierarchy"
+        ],
+        "directive": "Visualize the composition of [total] as a treemap where rectangle area represents [value], capping top-level categories so proportions remain readable. Target benchmark: Part-to-whole layout.",
+        "check": "Inspect both themes or target viewports and confirm \"Part-to-whole layout\" holds.",
+        "metric": "Part-to-whole layout"
+      }
+    },
+    {
+      "id": 556,
+      "slug": "heatmap",
+      "en": "Heatmap",
+      "zh": "热力图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "用颜色深浅表示二维表格或平面上数值的高低，适合发现集中区域、周期规律和异常格子。颜色必须对应明确的数值含义，否则深浅容易被看成装饰。",
+      "promptExample": "请用 Heatmap 展示 [行维度] 和 [列维度] 交叉后的 [指标]，用颜色深浅表示高低，并附上图例。",
+      "mentions": 1,
+      "authors": [
+        "@ObsidianOtaku"
+      ],
+      "sourceUrl": "https://x.com/ObsidianOtaku/status/2128779584028237946",
+      "tags": [
+        "热力图",
+        "二维密度",
+        "周期热点"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "heatmap",
+        "chartType": "heatmap",
+        "labels": [
+          "二维交叉",
+          "色阶映射",
+          "异常热点"
+        ],
+        "palette": [
+          "#EA580C",
+          "#0369A1"
+        ],
+        "annotation": "Color = Magnitude",
+        "metric": "秒看集中与周期规律"
+      },
+      "agentSpec": {
+        "triggers": [
+          "热力图",
+          "二维密度",
+          "周期热点",
+          "Heatmap"
+        ],
+        "directive": "请用 Heatmap 展示 [行维度] 和 [列维度] 交叉后的 [指标]，用颜色深浅表示高低，并附上图例。 参考基准：秒看集中与周期规律。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「秒看集中与周期规律」。",
+        "metric": "秒看集中与周期规律"
+      },
+      "enSpec": {
+        "triggers": [
+          "Heatmap",
+          "2D intensity",
+          "Hotspot scan"
+        ],
+        "directive": "Plot [metric] across [row dimension] and [column dimension] as a heatmap with a perceptual color scale and explicit numeric legend. Target benchmark: Instant pattern scan.",
+        "check": "Inspect both themes or target viewports and confirm \"Instant pattern scan\" holds.",
+        "metric": "Instant pattern scan"
+      }
+    }
+  ]
+}

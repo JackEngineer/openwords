@@ -1,0 +1,264 @@
+{
+  "unit-economics": {
+    "summary": "Evaluating revenue and direct costs on a single customer or transaction basis rather than aggregate revenue to test whether scaling actually amplifies profit or losses.",
+    "promptExample": "Break down the unit economics of [business]: calculate per-customer revenue, variable costs, and contribution margin to test whether growth stays profitable at scale.",
+    "tags": [
+      "Unit economics",
+      "Per-unit margin",
+      "Scalability"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "unit-economics",
+      "shape": "balance",
+      "nodes": [
+        "Unit Rev",
+        "Unit Cost"
+      ],
+      "formula": "Contribution = Unit Rev - Variable Cost",
+      "metric": "Positive before scale"
+    }
+  },
+  "customer-acquisition-cost-cac": {
+    "summary": "The average sales and marketing spend required to acquire one new paying customer, meaningful only when compared against the customer’s downstream lifetime value.",
+    "promptExample": "Calculate CAC for [channel]: divide fully loaded channel spend by new paying customers and compare it against downstream customer contribution.",
+    "tags": [
+      "CAC",
+      "Channel ROI",
+      "Acquisition"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "customer-acquisition-cost-cac",
+      "shape": "bars",
+      "nodes": [
+        "Marketing",
+        "Sales",
+        "New Users",
+        "Unit CAC"
+      ],
+      "formula": "CAC = (Sales + Marketing) / New Customers",
+      "metric": "Pair with LTV"
+    }
+  },
+  "customer-lifetime-value-ltv": {
+    "summary": "The total revenue or gross profit a customer is expected to generate over their entire relationship, driven by order size, frequency, retention, and margin.",
+    "promptExample": "Estimate LTV for [segment]: state your ARPU, purchase frequency, retention, and gross margin assumptions, then compare LTV against CAC.",
+    "tags": [
+      "LTV",
+      "Retention value",
+      "Margin"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "customer-lifetime-value-ltv",
+      "shape": "curve",
+      "nodes": [
+        "ARPU",
+        "Freq",
+        "Tenure",
+        "Margin"
+      ],
+      "formula": "LTV = ARPU x Freq x Tenure x Margin",
+      "metric": "Target LTV/CAC >= 3x"
+    }
+  },
+  "churn": {
+    "summary": "The share of customers or subscribers who cancel or leave within a given period—a core retention health metric that headline acquisition numbers can easily mask.",
+    "promptExample": "Calculate churn for [product]: define the window, denominator, and churn event clearly, separating voluntary cancellations from failed renewals.",
+    "tags": [
+      "Churn rate",
+      "Retention leak",
+      "Subscription"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "churn",
+      "shape": "funnel",
+      "nodes": [
+        "Start base",
+        "Retained",
+        "Cancelled",
+        "Lapsed"
+      ],
+      "formula": "Churn = Lost Customers / Start Customers",
+      "metric": "Plug leaks early"
+    }
+  },
+  "burn-rate": {
+    "summary": "The speed at which a company spends net cash each month—distinguishing gross burn from net burn—to verify whether top-line growth is financially sustainable.",
+    "promptExample": "Compute the burn rate for [company]: subtract monthly cash inflows from outflows and clearly separate gross burn from net burn.",
+    "tags": [
+      "Burn rate",
+      "Net cash flow",
+      "Cash discipline"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "burn-rate",
+      "shape": "bars",
+      "nodes": [
+        "Gross Out",
+        "Cash In",
+        "Net Burn",
+        "Guardrail"
+      ],
+      "formula": "Net Burn = Monthly Outflow - Inflow",
+      "metric": "Cash outflow pace"
+    }
+  },
+  "runway": {
+    "summary": "The number of months a company can operate before running out of cash at its current net burn rate, guiding fundraising, profitability, and cost-cutting deadlines.",
+    "promptExample": "Calculate runway for [company]: divide available cash by monthly net burn rate and include a conservative downside scenario.",
+    "tags": [
+      "Runway",
+      "Cash horizon",
+      "Survival months"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "runway",
+      "shape": "stair",
+      "nodes": [
+        "Cash on hand",
+        "Net burn",
+        "Months left",
+        "Raise trigger"
+      ],
+      "formula": "Runway = Available Cash / Monthly Net Burn",
+      "metric": "Plan downside buffer"
+    }
+  },
+  "product-market-fit": {
+    "summary": "The state where a product satisfies a strong market demand so well that users retain organically and recommend it without constant subsidies—the prerequisite to scaling spend.",
+    "promptExample": "Evaluate whether [product] has reached product-market fit using cohort retention, organic usage, and user disappointment if the product disappeared—not raw signups.",
+    "tags": [
+      "PMF",
+      "Organic pull",
+      "Scale gate"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "product-market-fit",
+      "shape": "lens",
+      "nodes": [
+        "Paid push",
+        "Core PMF",
+        "Organic pull"
+      ],
+      "formula": "Flat retention + Pull => PMF",
+      "metric": "Gate before scaling"
+    }
+  },
+  "moat": {
+    "summary": "A structural competitive advantage—such as network effects, switching costs, scale economies, or proprietary assets—that protects long-term margins even when rivals copy features.",
+    "promptExample": "Analyze the moat of [company]: pinpoint its structural source, estimate the cost for rivals to replicate it, and judge whether it widens or erodes over time.",
+    "tags": [
+      "Economic moat",
+      "Defensibility",
+      "Long-term margin"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "moat",
+      "shape": "orbit",
+      "nodes": [
+        "Core Margin",
+        "Network",
+        "Switching",
+        "Scale",
+        "Brand"
+      ],
+      "formula": "Copy cost >> Feature parity",
+      "metric": "Compounding barrier"
+    }
+  },
+  "switching-costs": {
+    "summary": "The total financial, time, data-migration, retraining, and workflow disruption cost a customer pays to switch to an alternative—explaining why users stay even when rivals look better.",
+    "promptExample": "Audit switching costs for leaving [product]: separate data migration, retraining, workflow rewiring, and integration risks.",
+    "tags": [
+      "Switching costs",
+      "Migration friction",
+      "Lock-in"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "switching-costs",
+      "shape": "stair",
+      "nodes": [
+        "Data move",
+        "Workflows",
+        "Relearning",
+        "Risk"
+      ],
+      "formula": "Switch iff Gain > Total Cost",
+      "metric": "Retention friction"
+    }
+  },
+  "network-effects": {
+    "summary": "A compounding mechanism where each additional participant increases the product’s value for existing users, creating a powerful flywheel once the cold-start hurdle is cleared.",
+    "promptExample": "Assess whether [product] has genuine network effects: verify if each new user increases value for existing users and pinpoint which side blocks cold start.",
+    "tags": [
+      "Network effects",
+      "Flywheel",
+      "Cold start"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "network-effects",
+      "shape": "loop",
+      "nodes": [
+        "More users",
+        "More value",
+        "Attract side",
+        "Deeper moat"
+      ],
+      "formula": "Value grows with network density",
+      "metric": "Solve cold start first"
+    }
+  },
+  "moral-hazard": {
+    "summary": "Post-agreement behavior shift where a party shielded from the full cost of failure takes greater risks because someone else bears the downside.",
+    "promptExample": "Audit [policy/contract] for moral hazard: identify who is protected, who bears the downside, and how behavior shifts once protection applies.",
+    "tags": [
+      "Moral hazard",
+      "Post-deal risk",
+      "Incentives"
+    ],
+    "demo": {
+      "engine": "bias-lens",
+      "variant": "moral-hazard",
+      "pattern": "shift",
+      "claimLabel": "Insulated downside -> reckless risk",
+      "rebutLabel": "Co-pay & skin-in-the-game align incentives",
+      "cues": [
+        "Post-deal",
+        "Hidden action",
+        "Incentive"
+      ],
+      "metric": "Align post-deal risk"
+    }
+  },
+  "adverse-selection": {
+    "summary": "Pre-agreement information asymmetry where the less-informed side disproportionately attracts higher-risk or lower-quality counterparties, driving good participants out.",
+    "promptExample": "Check [market/hiring funnel] for adverse selection: identify which side holds hidden information and why higher-risk candidates self-select in.",
+    "tags": [
+      "Adverse selection",
+      "Asymmetric info",
+      "Screening"
+    ],
+    "demo": {
+      "engine": "bias-lens",
+      "variant": "adverse-selection",
+      "pattern": "filter",
+      "claimLabel": "Hidden traits -> high-risk pool joins",
+      "rebutLabel": "Pre-deal screening & tiered pricing",
+      "cues": [
+        "Pre-deal",
+        "Hidden info",
+        "Pool quality"
+      ],
+      "metric": "Pre-deal screening"
+    }
+  }
+}

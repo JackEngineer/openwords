@@ -197,7 +197,7 @@ function buildDomainMarkdown(domain, list, locale) {
       }
       return `${head.trimEnd()}…`;
     };
-    for (const maxLen of [86, 76, 68, 60]) {
+    for (const maxLen of [86, 76, 68, 60, 52, 46]) {
       const ultraTightBody = list
         .map((term) => {
           const summary = trimSummaryClean(term.summary, maxLen);

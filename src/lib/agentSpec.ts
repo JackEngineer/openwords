@@ -110,6 +110,21 @@ export function extractDemoInsight(demo: DemoSpec): DemoInsight {
         metric: demo.metric,
         stages: [...demo.labels, demo.finishSpec],
       };
+    case 'art-style':
+      return {
+        metric: demo.metric,
+        stages: [...demo.labels, demo.strokeSpec],
+      };
+    case 'story-arc':
+      return {
+        metric: demo.metric,
+        stages: [...demo.beats, demo.turningPoint],
+      };
+    case 'data-chart':
+      return {
+        metric: demo.metric,
+        stages: [...demo.labels, demo.annotation],
+      };
   }
 }
 

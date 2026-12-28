@@ -5,11 +5,11 @@
   "repository": "https://github.com/JackEngineer/openwords",
   "license": "MIT",
   "counts": {
-    "terms": 464,
-    "domains": 14,
+    "terms": 574,
+    "domains": 18,
     "kinds": 5,
     "recipes": 16,
-    "prompts": 2320
+    "prompts": 2870
   },
   "domains": [
     {
@@ -28,7 +28,7 @@
       "accent": "#2B4C7E",
       "descriptionZh": "消除并发死锁、假测试与脆弱架构，把约束左移到编译与测试期。",
       "descriptionEn": "Prevent race conditions, vacuous tests, and brittle architecture by shifting checks left.",
-      "expectedCount": 55
+      "expectedCount": 62
     },
     {
       "id": "ai-agent",
@@ -37,7 +37,7 @@
       "accent": "#0E7490",
       "descriptionZh": "提升上下文工程、检索、评测、护栏与多 Agent 编排的工业级可靠性。",
       "descriptionEn": "Improve reliability across context engineering, RAG, evals, guardrails, and orchestration.",
-      "expectedCount": 24
+      "expectedCount": 28
     },
     {
       "id": "ui-ux",
@@ -91,7 +91,7 @@
       "accent": "#0F766E",
       "descriptionZh": "通过空间音频、遮挡、闪避与动态配乐补齐听觉沉浸感。",
       "descriptionEn": "Add spatial depth, occlusion, ducking, and adaptive music for audio clarity.",
-      "expectedCount": 15
+      "expectedCount": 17
     },
     {
       "id": "typography-graphic",
@@ -100,7 +100,7 @@
       "accent": "#BE185D",
       "descriptionZh": "掌控字偶距、字阶、等宽数字与 OKLCH 色彩体系，告别粗糙排版。",
       "descriptionEn": "Master kerning, type scales, tabular numerals, and OKLCH color harmony.",
-      "expectedCount": 14
+      "expectedCount": 19
     },
     {
       "id": "security-privacy",
@@ -109,7 +109,7 @@
       "accent": "#991B1B",
       "descriptionZh": "用零信任、纵深防御、威胁建模与 OWASP 防护体系堵死安全漏洞。",
       "descriptionEn": "Harden systems with zero trust, defense in depth, threat modeling, and OWASP guards.",
-      "expectedCount": 10
+      "expectedCount": 14
     },
     {
       "id": "mental-models",
@@ -118,7 +118,7 @@
       "accent": "#4338CA",
       "descriptionZh": "用跨学科思维模型、哲学剃刀、博弈论、谈判与商业战略框架直接武装 AI 推理深度。",
       "descriptionEn": "Sharpen AI reasoning with cross-disciplinary models, philosophical razors, game theory, and strategy frameworks.",
-      "expectedCount": 85
+      "expectedCount": 93
     },
     {
       "id": "cognitive-biases",
@@ -137,6 +137,42 @@
       "descriptionZh": "用阳极氧化铝、CNC 倒角、长虹玻璃、悬挑与亲生物设计精准控制工业与空间质感。",
       "descriptionEn": "Direct industrial finishes and spatial geometry with anodized metal, chamfers, fluted glass, and cantilevers.",
       "expectedCount": 22
+    },
+    {
+      "id": "art-styles",
+      "nameZh": "画风与视觉美学",
+      "nameEn": "Art Styles & Visual Aesthetics",
+      "accent": "#1D4ED8",
+      "descriptionZh": "用线稿、水墨、像素、浮世绘、赛璐璐与蒸汽波等画风关键词，精准锁定 AI 生图与视觉设计美学。",
+      "descriptionEn": "Direct AI image generation and art direction with line art, pixel art, ink wash, ukiyo-e, cel shading, and more.",
+      "expectedCount": 41
+    },
+    {
+      "id": "narrative-rhetoric",
+      "nameZh": "叙事写作与修辞手法",
+      "nameEn": "Narrative Craft & Rhetoric",
+      "accent": "#9D174D",
+      "descriptionZh": "用高概念、中段切入、契诃夫之枪、潜台词与起承转结等叙事技法，直接掌控故事节奏与张力。",
+      "descriptionEn": "Command pacing, setup-payoff, subtext, and structural arcs with high concept, in medias res, Chekhov's gun, and kishotenketsu.",
+      "expectedCount": 16
+    },
+    {
+      "id": "business-strategy",
+      "nameZh": "商业战略与博弈论",
+      "nameEn": "Business Strategy & Game Theory",
+      "accent": "#047857",
+      "descriptionZh": "用单位经济、LTV/CAC、资金跑道、商业护城河、网络效应与逆向选择精准拆解商业成败。",
+      "descriptionEn": "Analyze unit economics, LTV/CAC, runway, moats, network effects, moral hazard, and adverse selection with precision.",
+      "expectedCount": 12
+    },
+    {
+      "id": "data-statistics",
+      "nameZh": "数据可视化与统计方法",
+      "nameEn": "Data Visualization & Statistics",
+      "accent": "#0369A1",
+      "descriptionZh": "用辛普森悖论、均值回归、队列分析、瀑布图、子弹图与热力图识破数据陷阱并高效呈现洞见。",
+      "descriptionEn": "Avoid statistical traps like Simpson's paradox and regression to the mean while communicating clearly with waterfalls, bullets, and heatmaps.",
+      "expectedCount": 12
     }
   ],
   "kinds": [
@@ -271,11 +307,12 @@
       "kind": "mechanism",
       "summary": "在落地前或前摇/后摇结束前提前按键，系统短暂记住指令并在可执行瞬间自动触发，消除手感发粘。",
       "promptExample": "为跳跃和闪避加上 150ms 的 input buffering，落地前提前按键也能无缝触发。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -298,10 +335,11 @@
       "kind": "mechanism",
       "summary": "联机射击延迟补偿策略：只要开枪者本地屏幕上瞄准命中，服务器即判定命中，减少延迟带来的空枪感。",
       "promptExample": "多人射击的命中判定采用 favor the shooter 策略并配合回溯校验，减少高延迟空枪。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -331,11 +369,12 @@
       "kind": "mechanism",
       "summary": "准星轻微偏离目标时，子弹轨迹在极小角度内自动向敌人微调吸附，提升快节奏或手柄射击爽感。",
       "promptExample": "给手柄和快节奏射击模式加入轻微 bullet magnetism，让边缘擦过的子弹更易命中。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -358,10 +397,11 @@
       "kind": "mechanism",
       "summary": "攻击命中瞬间叠加准星变色/扩散、清脆音效、伤害跳字与受击闪白等多感官反馈。",
       "promptExample": "补齐 hit confirmation 反馈链：命中时准星变红跳动、触发清脆音效并弹出伤害数字。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -392,11 +432,12 @@
       "kind": "mechanism",
       "summary": "角色起跳滞空时仍允许微调方向甚至借力加速，提升跑酷与动作游戏的操作上限。",
       "promptExample": "优化跳跃物理，加入平滑的 air strafing 空中控制，避免起跳后轨迹完全锁死。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -426,11 +467,12 @@
       "kind": "mechanism",
       "summary": "在跳跃、滑铲、钩索、冲刺等动作切换时保留原有速度惯性，不生硬归零，让连招行云流水。",
       "promptExample": "滑铲接跳跃时做好 momentum preservation，保留滑铲初速度而不是重置水平速度。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -460,10 +502,11 @@
       "kind": "mechanism",
       "summary": "加速、刹车、急停或转向时模拟物理重心前倾/后仰/侧倾，消除角色或载具像纸片飘的塑料感。",
       "promptExample": "给赛车和角色急停加入 weight transfer 物理反馈，刹车时车头下沉、过弯时车身侧倾。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -493,10 +536,11 @@
       "kind": "mechanism",
       "summary": "街机赛车过弯漂移时在底层平滑修正车身角度与抓地力，防打滑失控，兼顾帅气与易上手。",
       "promptExample": "调整赛车物理并加入 drift forgiveness，过弯角度略大时自动辅助回正而不是直接撞墙。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -526,11 +570,12 @@
       "kind": "mechanism",
       "summary": "角色受击或跌倒时，物理引擎模拟的同时骨骼仍会主动发力撑地或保持平衡，比纯软塌塌倒地真实得多。",
       "promptExample": "受击倒地效果改用 active ragdolls，角色被撞飞后会尝试伸手撑地并顺势翻滚起身。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -561,11 +606,12 @@
       "kind": "pattern",
       "summary": "不靠脚本写死剧情，而是给物体赋予火、水、电、风等底层属性，让规则自由组合涌现玩法。",
       "promptExample": "用 systemic interactions 设计场景道具：火可点燃木箱、水可导电并灭火，让规则自然组合。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -595,10 +641,11 @@
       "kind": "visual-style",
       "summary": "即使把角色涂成纯黑只看轮廓，玩家依然能一眼分辨敌我、职业与武器类型。",
       "promptExample": "优化角色与敌人造型以提高 silhouette readability，混战中仅靠轮廓就能区分近战与远程怪。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -627,11 +674,12 @@
       "kind": "principle",
       "summary": "玩家朝任意方向探索时，每隔约 40 秒视野中就应出现新的兴趣点、事件或地标，避免跑图枯燥。",
       "promptExample": "按 the 40 second rule 排布地图兴趣点密度，确保玩家跑图不到 40 秒就能看到新目标。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -661,11 +709,12 @@
       "kind": "principle",
       "summary": "在远处放置醒目地标（高塔、发光巨树、废墟），不画任务箭头也能自然吸引玩家前往探索。",
       "promptExample": "在主线终点放置一座发光高塔作为 visual weenie，不用小地图箭头也能自然引导玩家方向。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -694,10 +743,11 @@
       "kind": "principle",
       "summary": "通过建筑与地形刻意控制视野走廊，既防止狙击点通杀全图，又能制造转角遇奇观的构图震撼。",
       "promptExample": "重新规划关卡 sightlines，避免出生点被远距离直接架枪，并在转角处留出地标全景视野。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -726,11 +776,12 @@
       "kind": "visual-style",
       "summary": "把血条、弹药、地图等状态融进世界内的真实物体（如背甲光条、枪身屏幕），告别遮挡画面的悬浮贴片。",
       "promptExample": "撤掉屏幕四角的 HUD 面板，改用 diegetic UI：把余弹数显示在枪身侧面，血量用背甲光条表示。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -759,11 +810,12 @@
       "kind": "principle",
       "summary": "不弹烦人的新手引导弹窗，通过安全可控的关卡地形布局让玩家在尝试中自然学会核心操作。",
       "promptExample": "删掉开场文字教学弹窗，设计一段 invisible tutorial 关卡，让玩家跳过小沟自然掌握冲刺跳。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -792,10 +844,11 @@
       "kind": "pattern",
       "summary": "掉落物按稀有度分级（白/绿/蓝/紫/橙）并搭配递进光效与音效，持续给玩家变强的阶梯感。",
       "promptExample": "为掉落装备设计清晰的 loot gradient，不同稀有度配差异化光柱、音效与属性词条数量。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -826,11 +879,12 @@
       "kind": "principle",
       "summary": "以不可预测的随机概率发放高价值奖励，比固定次数必得更能维持长期探索与刷图动力。",
       "promptExample": "宝箱掉落采用 variable ratio rewards 机制，搭配稀缺惊喜掉落提升重复游玩吸引力。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -861,10 +915,11 @@
       "kind": "mechanism",
       "summary": "记录玩家连续未获得高稀有度奖励的次数，达到阈值时强制出货，防止极端非酋体验导致弃坑。",
       "promptExample": "给抽卡和 Boss 掉落加上 pity timer 保底机制，连续 30 次未出稀有物品后概率递升直至必出。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -894,10 +949,11 @@
       "kind": "pattern",
       "summary": "设计修理费、洗词条、交易税等货币消耗池吸收多余金币，防止游戏后期货币贬值与通胀崩盘。",
       "promptExample": "在游戏经济系统里加入装备强化和交易税等 economy sink，平衡后期金币产出与消耗。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -927,10 +983,11 @@
       "kind": "mechanism",
       "summary": "通过背包重量或容量限制，迫使玩家在「贪心多捡」与「轻装保命撤离」之间做策略取舍。",
       "promptExample": "为搜打撤玩法引入 encumbrance 负重系统，超重后移速递减并增加耐力消耗。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -960,11 +1017,12 @@
       "kind": "mechanism",
       "summary": "在竞速/竞技中动态收窄领先与落后方的差距以保持全程胶着；在网络语境下也指延迟校正导致的瞬移回弹。",
       "promptExample": "给竞速 AI 加入轻度 rubber banding 保持赛程胶着，同时避免过于明显让玩家觉得作弊。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -993,10 +1051,11 @@
       "kind": "mechanism",
       "summary": "玩家处于健康高血量状态吃到秒杀级伤害时，强制保留 1 点血并给短暂无敌帧，避免莫名暴毙。",
       "promptExample": "加入 oneshot protection：血量高于 80% 时受到致命伤强制留 1 HP 并触发 0.5 秒无敌。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -1026,10 +1085,11 @@
       "kind": "pattern",
       "summary": "后台实时监测玩家血量、弹药与紧张度，动态调控刷怪节奏与补给投放，制造张弛有度的心流体验。",
       "promptExample": "实现一个轻量化 AI director，根据玩家剩余血量与击杀效率动态调节下一波敌人强度与补给。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -1816,9 +1876,10 @@
       "kind": "principle",
       "summary": "用户在理解界面与做决策时消耗的心智带宽；减少无关装饰、合并选项、提供合理默认值可显著降低认知负荷。",
       "promptExample": "审计这个表单的 cognitive load：删掉重复说明、提供智能默认值，把 12 个字段分组压缩为 3 步。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@imaddotmd"
+        "@imaddotmd",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
       "tags": [
@@ -2741,9 +2802,10 @@
       "kind": "principle",
       "summary": "把原本在上线后或人工审查才发现的错误，前移到类型系统、Lint、本地单测与开发早期自动拦截。",
       "promptExample": "以后别让我手动发现这类 bug，请 shift left：把这条约束写成类型校验或 CI 自动化检查。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@poteto"
+        "@poteto",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2134680206749352047",
       "tags": [
@@ -3486,10 +3548,11 @@
       "kind": "verification",
       "summary": "不手写死几个用例，而是声明系统必须恒成立的数学/业务不变量，由框架自动生成成百上千组边界输入暴力验证。",
       "promptExample": "给序列化和金额分摊函数加上 property-based testing，随机生成 1000 组输入验证总额守恒与编解码可逆。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@yunhaojiao",
-        "@ziwenxu_"
+        "@ziwenxu_",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/yunhaojiao/status/2128540832974410088",
       "tags": [
@@ -4962,11 +5025,12 @@
       "kind": "mechanism",
       "summary": "当声源与听者之间隔着墙壁或障碍物时，自动应用低通滤波让声音变闷衰减，实现真实的听声辨位沉浸感。",
       "promptExample": "给空间音效加上 sound occlusion：敌人隔墙开火或走动时自动做低通滤波，穿过门洞时再恢复清脆。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -4989,11 +5053,12 @@
       "kind": "mechanism",
       "summary": "同屏爆发几十个音效时优先保留关键提示音（大招预警、近处脚步、人声），自动裁剪次要杂音防止爆音糊成一团。",
       "promptExample": "实现 audio prioritization 混音策略：高优先级保住警报和近身交互音，超过 16 路并发时自动淡出远处环境音。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -5023,10 +5088,11 @@
       "kind": "mechanism",
       "summary": "当人声旁白、语音对话或重要系统提示出现时，自动平滑压低背景音乐音量，播完后再自然恢复。",
       "promptExample": "为语音播报和视频配音加上 audio ducking：人声触发时背景音乐自动在 200ms 内压低 12dB，结束平滑回升。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -5205,9 +5271,10 @@
       "kind": "pattern",
       "summary": "省去自我介绍和寒暄，第一秒直接抛出最具冲击力的冲突、结果或高能画面，瞬间锁住前 3 秒留存。",
       "promptExample": "删掉「大家好欢迎来到本期视频」的废话，改成 5 秒内的 cold open，直接展示改词前后的惊人对比。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@BentoBoiNFT"
+        "@BentoBoiNFT",
+        "@Shawnlee2good"
       ],
       "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
       "tags": [
@@ -5236,9 +5303,10 @@
       "kind": "pattern",
       "summary": "在内容前段埋下一个未解答的问题或承诺，拖到中后段才揭晓答案（Payoff），显著拉长完播率与停留时长。",
       "promptExample": "在文章和脚本开头埋一个 open loop，先预告最致命的常见错误，讲完核心方法后再揭晓并给完整解法。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@BentoBoiNFT"
+        "@BentoBoiNFT",
+        "@tuanle"
       ],
       "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
       "tags": [
@@ -5268,9 +5336,10 @@
       "kind": "principle",
       "summary": "避免流水账式的「然后…然后…」，用「但是（转折冲突）→ 因此（引发行动）」串联每一段，让叙事张力拉满。",
       "promptExample": "用 but/therefore storytelling 重构这篇案例复盘，把平铺直叙的时间线改成「遇到瓶颈→但是→因此」的紧凑推进。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@BentoBoiNFT"
+        "@BentoBoiNFT",
+        "@tuanle"
       ],
       "sourceUrl": "https://x.com/BentoBoiNFT/status/2133191665066390010",
       "tags": [
@@ -5929,10 +5998,11 @@
       "kind": "visual-style",
       "summary": "针对特定相邻字母组合（如 AV、To）单独微调间距，消除视觉疏密不均，大标题与 Logo 必备工艺。",
       "promptExample": "Hero 超大标题和 Logo 启用光学 kerning 并微调紧字距，消除大字号下字母间距松散的廉价感。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@chris_bgp",
-        "@sharmavaishal10"
+        "@sharmavaishal10",
+        "@saluiux"
       ],
       "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
       "tags": [
@@ -5963,10 +6033,11 @@
       "kind": "visual-style",
       "summary": "对整段或整行文字均匀增减字符间距：大写眉标需放宽字距显精致，大号展示标题宜略微收紧显紧凑。",
       "promptExample": "全大写小号分类标签增加 +0.08em 的 tracking，主标题使用 -0.025em 紧字距提升现代感。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@chris_bgp",
-        "@sharmavaishal10"
+        "@sharmavaishal10",
+        "@saluiux"
       ],
       "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
       "tags": [
@@ -5997,10 +6068,11 @@
       "kind": "visual-style",
       "summary": "相邻两行文字基线之间的垂直距离：正文行高通常 1.5-1.7 保证易读，大标题行高收紧至 1.05-1.2 显凝聚力。",
       "promptExample": "规范全站 leading：正文行高 1.65 保证长文呼吸感，大号 H1 标题行高收紧至 1.1。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@chris_bgp",
-        "@sharmavaishal10"
+        "@sharmavaishal10",
+        "@saluiux"
       ],
       "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
       "tags": [
@@ -6031,9 +6103,10 @@
       "kind": "pattern",
       "summary": "按固定数学比率（如 1.25 大三度或 1.333 完四度）定义从注释到主标题的字号阶梯，让层级和谐统一。",
       "promptExample": "按 1.25 modular type scale 重构整站字号体系，彻底清理散落各处的随意 px 字号。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@chris_bgp"
+        "@chris_bgp",
+        "@saluiux"
       ],
       "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
       "tags": [
@@ -6064,9 +6137,10 @@
       "kind": "principle",
       "summary": "一段正文每行的最佳阅读宽度（英文约 45-75 字符，中文约 28-40 字），过宽会导致换行迷失视线。",
       "promptExample": "限制文章正文容器的 measure 为 max-w-[65ch]，确保大屏下阅读视线轻松不疲劳。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@chris_bgp"
+        "@chris_bgp",
+        "@saluiux"
       ],
       "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
       "tags": [
@@ -6097,12 +6171,13 @@
       "kind": "mechanism",
       "summary": "让 0-9 每个数字占据完全相同宽度，倒计时、股价、表格金额动态跳动时数字不再左右抖动错位。",
       "promptExample": "所有价格、KPI 计数器和倒计时组件加上 CSS font-variant-numeric: tabular-nums，防止数值刷新时跳动。",
-      "mentions": 4,
+      "mentions": 5,
       "authors": [
         "@chris_bgp",
         "@chenchengpro",
         "@EXM7777",
-        "@ZhengHaoQVQ"
+        "@ZhengHaoQVQ",
+        "@saluiux"
       ],
       "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
       "tags": [
@@ -6133,9 +6208,10 @@
       "kind": "visual-style",
       "summary": "可变字体根据显示字号自动调整笔画粗细与字怀开口：小字号更宽厚易读，大标题更锐利优雅。",
       "promptExample": "引入支持 optical sizing 的可变字体并开启 font-optical-sizing: auto，兼顾小字清晰度与大标题精致度。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@chris_bgp"
+        "@chris_bgp",
+        "@saluiux"
       ],
       "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
       "tags": [
@@ -6166,9 +6242,10 @@
       "kind": "mechanism",
       "summary": "单个字体文件内连续无级调节字重、字宽与倾斜度，减少网络请求同时支持极细腻的排版层级与交互动效。",
       "promptExample": "用单一 variable font 替换多份静态字重文件，并在悬停导航时用微弱字重过渡替代生硬加粗。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@chris_bgp"
+        "@chris_bgp",
+        "@saluiux"
       ],
       "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
       "tags": [
@@ -6199,9 +6276,10 @@
       "kind": "visual-style",
       "summary": "CSS 现代排版属性：balance 让多行标题各行长度尽量匀称，pretty 避免段落最后一行只落单一个孤零零的词。",
       "promptExample": "所有标题加上 text-wrap: balance，正文段落加上 text-wrap: pretty，消灭难看的最后一行孤字。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@chris_bgp"
+        "@chris_bgp",
+        "@saluiux"
       ],
       "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
       "tags": [
@@ -6232,9 +6310,10 @@
       "kind": "principle",
       "summary": "段落首行孤零零留在页底（孤行）或末行单独落在下一页顶（寡行），是长文与 PDF 排版最常见的瑕疵。",
       "promptExample": "在长文打印和 PDF 导出样式中设置 widows: 3; orphans: 3，避免分页处出现难看的单行文字。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@chris_bgp"
+        "@chris_bgp",
+        "@saluiux"
       ],
       "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
       "tags": [
@@ -6365,9 +6444,10 @@
       "kind": "pattern",
       "summary": "所有段落间距、标题上下留白与组件高度都对齐同一基准网格步长（如 8pt），让整页排版具备音乐般的秩序感。",
       "promptExample": "按 8pt 基准网格统一全页 vertical rhythm，规范标题与正文、卡片与模块间的垂直间距比例。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@chris_bgp"
+        "@chris_bgp",
+        "@saluiux"
       ],
       "sourceUrl": "https://x.com/chris_bgp/status/2129467125962027048",
       "tags": [
@@ -9081,11 +9161,12 @@
       "kind": "principle",
       "summary": "人们做价值判断时高度依赖最先看到的第一个参考数字（锚）；先展示高价值基准或年省金额能让后续定价显得极其划算。",
       "promptExample": "在报价页应用 anchoring bias：先量化对比传统人工外包成本或旗舰定制档，再呈现标准 SaaS 订阅价。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@pxrkvr_",
         "@theprasad_",
-        "@GeniusGTX"
+        "@GeniusGTX",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/pxrkvr_/status/1897755198442946867",
       "tags": [
@@ -9114,9 +9195,10 @@
       "kind": "principle",
       "summary": "人类对「失去已有东西」的痛苦感约为「获得同等东西」快乐感的两倍；强调「不行动会错失/浪费什么」往往比空谈收益更有力。",
       "promptExample": "改写这组落地页痛点文案，运用 loss aversion 具体量化用户每周因低效流程白白浪费的小时数与流失客户。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@pxrkvr_"
+        "@pxrkvr_",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/pxrkvr_/status/1897755198442946867",
       "tags": [
@@ -9542,7 +9624,7 @@
       "kind": "principle",
       "summary": "剥掉一切行业惯例与隐形默认前提，将问题拆解到不可再分的物理/人性基本事实与原子成本，再站在当下新工具上从零重构最优解。",
       "promptExample": "不要用行业类比套模板，请用 first principles thinking 把这个业务拆到不可再分的底层事实与原子成本，列出我们默认了但其实已经过时的 5 个隐形假设。",
-      "mentions": 11,
+      "mentions": 12,
       "authors": [
         "@Stanleysobest",
         "@readswithravi",
@@ -9553,7 +9635,8 @@
         "@smratitiwa86867",
         "@_elenajoseph_",
         "@0xcryptowizard",
-        "@yzn_apple"
+        "@yzn_apple",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -9584,7 +9667,7 @@
       "kind": "principle",
       "summary": "不只看眼前立竿见影的一阶好处，而是多追问两次「然后呢？」，提前预判连锁反应、激励反噬与长期跨期代价，避开「当下极爽、长期有毒」的选项。",
       "promptExample": "请用 second-order thinking 推演这项策略：除了立竿见影的一阶效果外，3 个月和 1 年后会引发哪些二阶/三阶连锁反应与隐性代价？",
-      "mentions": 7,
+      "mentions": 8,
       "authors": [
         "@Stanleysobest",
         "@Humanoholic",
@@ -9592,7 +9675,8 @@
         "@BetterYouSkills",
         "@_elenajoseph_",
         "@Ayde_Sol_Jedi",
-        "@yzn_apple"
+        "@yzn_apple",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -9690,13 +9774,14 @@
       "kind": "principle",
       "summary": "查理·芒格最推崇的工具：与其苦想「怎么才能成功」，不如反过来问「做什么一定会让我彻底完蛋」，列出避蠢黑名单并坚决绕开所有死路。",
       "promptExample": "请用 inversion 逆向思维分析这个项目：列出 8 个最有可能导致它彻底失败的动作，然后逐条反推出必须守住的底线红线。",
-      "mentions": 7,
+      "mentions": 8,
       "authors": [
         "@Stanleysobest",
         "@readswithravi",
         "@Humanoholic",
         "@ShenyuanNext",
-        "@yzn_apple"
+        "@yzn_apple",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -9763,12 +9848,13 @@
       "kind": "principle",
       "summary": "不仅指钱生钱，知识、信任、口碑、代码与习惯都遵循前期平缓「冰块期」、跨过拐点后指数爆发的曲线；第一铁律是绝不中断、绝不乘以 0。",
       "promptExample": "帮我用 compounding 视角盘点当前每周投入：哪些任务属于可叠加的复利资产（stackable work），哪些是每天清零的纯消耗杂活？",
-      "mentions": 4,
+      "mentions": 5,
       "authors": [
         "@Stanleysobest",
         "@Humanoholic",
         "@ShenyuanNext",
-        "@0xcryptowizard"
+        "@0xcryptowizard",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -9832,10 +9918,11 @@
       "kind": "principle",
       "summary": "塔勒布提出的三态演进：脆弱怕冲击、强韧抗冲击，而反脆弱像肌肉和免疫系统一样，能在适度压力、波动与小成本试错中越折腾越强壮。",
       "promptExample": "请用 antifragility 视角重构我们的产品与营收结构：如何把外部波动和用户吐槽转化为让系统自动变强的养分？",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@Stanleysobest",
-        "@readswithravi"
+        "@readswithravi",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -9933,10 +10020,11 @@
       "kind": "verification",
       "summary": "假设自己的估算和前提大概率有误差，在资金、产能、工期与现金流上刻意预留 20% 缓冲冗余，确保黑天鹅来临时不下牌桌。",
       "promptExample": "审查这份上线排期和预算方案，指出哪里把资源绷到了 100%，并按 margin of safety 原则补上关键节点的缓冲冗余。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@Stanleysobest",
-        "@0xCheshire"
+        "@0xCheshire",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -10000,7 +10088,7 @@
       "kind": "principle",
       "summary": "「如无必要，勿增实体」：在多个都能解释现象或解决问题的方案里，优先选择假设最少、结构最简、环节最少的那个，避免过度设计与脑补阴谋论。",
       "promptExample": "用 Occam's razor 审视这份技术方案和故障归因：剔除多余假设与非必要中间件，给出环节最少、最可靠的极简解法。",
-      "mentions": 10,
+      "mentions": 11,
       "authors": [
         "@Stanleysobest",
         "@readswithravi",
@@ -10011,7 +10099,8 @@
         "@sam_stoffel",
         "@OGCrimsonJester",
         "@Ayde_Sol_Jedi",
-        "@yzn_apple"
+        "@yzn_apple",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -10081,13 +10170,14 @@
       "kind": "principle",
       "summary": "选择 A 的真实代价不是账面花了多少钱，而是把同样的时间、注意力与资金投入次优选项 B 本可获得的价值；警惕「免费但极耗时间」与「70 分鸡肋陷阱」。",
       "promptExample": "请用 opportunity cost 框架评估这个新需求：如果团队把这 3 周投入进去，我们实际放弃了哪项更高价值的次优机会？",
-      "mentions": 5,
+      "mentions": 6,
       "authors": [
         "@Stanleysobest",
         "@Humanoholic",
         "@ShenyuanNext",
         "@0xcryptowizard",
-        "@0xCheshire"
+        "@0xCheshire",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -10117,11 +10207,12 @@
       "kind": "verification",
       "summary": "不死守非黑即白的立场，而是先看大盘先验概率（基础概率），给判断标上置信度（如 65%），一旦出现新证据尤其是反面证据，立刻客观动态修正胜率。",
       "promptExample": "请用 Bayesian updating 帮我评估这个商业判断：先给出行业基础概率（prior），再根据我提供的 3 条新用户数据动态更新胜率，并告诉我最值得花小成本去测的证伪实验。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@Stanleysobest",
         "@_elenajoseph_",
-        "@alexchou_x"
+        "@alexchou_x",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -10152,12 +10243,14 @@
       "kind": "verification",
       "summary": "判断成功率时被生动的个案故事带偏，忽略了大盘统计上的基础存活率/发生率（如餐厅首年存活率），导致严重高估胜算。",
       "promptExample": "检查我的商业计划书是否犯了 base rate neglect：先拉出同赛道的行业大盘基础成功率，再客观审视我自认的差异化优势是否真能跑赢基率。",
-      "mentions": 4,
+      "mentions": 6,
       "authors": [
         "@Stanleysobest",
         "@Humanoholic",
         "@ShenyuanNext",
-        "@Ayde_Sol_Jedi"
+        "@Ayde_Sol_Jedi",
+        "@ethan041101",
+        "@EA_ForexLAB"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -10188,12 +10281,13 @@
       "kind": "verification",
       "summary": "大脑天生偏爱搜集、记住并放大支持自己既有观点的证据，而自动过滤反面证据；破解之道是刻意读空头报告、找差评与主动寻求证伪。",
       "promptExample": "帮我对抗 confirmation bias：站在最严厉的反对者立场，列出 5 条最有可能推翻我当前核心判断的反面证据和反例。",
-      "mentions": 4,
+      "mentions": 5,
       "authors": [
         "@Stanleysobest",
         "@0xcryptowizard",
         "@theprasad_",
-        "@GeniusGTX"
+        "@GeniusGTX",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -10258,10 +10352,11 @@
       "kind": "mechanism",
       "summary": "复杂系统由「越滚越大的增强回路（飞轮/黑洞）」与「维持稳态的调节回路（自动刹车）」共同驱动，并伴随「时间延迟」；高阶解法是改系统规则与杠杆点，而非局部止痛。",
       "promptExample": "请画出我们这个增长系统的 feedback loops：标出核心增强回路（飞轮）、隐性调节回路（增长天花板）、时间延迟节点以及四两拨千斤的系统杠杆点。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@Stanleysobest",
-        "@0xcryptowizard"
+        "@0xcryptowizard",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -10361,13 +10456,14 @@
       "kind": "pattern",
       "summary": "约 80% 的核心结果往往由 20% 的关键少数因素驱动；资源有限时应果断识别并重仓那 20% 的高杠杆动作，砍掉 80% 的琐碎消耗。",
       "promptExample": "请用 Pareto principle (80/20 rule) 帮我筛查这份 15 项待办清单：挑出最能撬动 80% 核心目标的 3 件事，其余标出可延后或删除项。",
-      "mentions": 6,
+      "mentions": 7,
       "authors": [
         "@readswithravi",
         "@BetterYouSkills",
         "@sam_stoffel",
         "@Ayde_Sol_Jedi",
-        "@yzn_apple"
+        "@yzn_apple",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/readswithravi/status/1965973878422831127",
       "tags": [
@@ -10434,13 +10530,14 @@
       "kind": "principle",
       "summary": "因为舍不得过去已经投入且无法收回的时间、金钱或面子，而继续向注定失败的项目或关系追加投入；理性决策只应看未来边际收益。",
       "promptExample": "帮我用 sunk cost fallacy 视角剥离历史投入情绪：假设今天是第一天，从零开始看，我还会选择继续投入这个项目吗？",
-      "mentions": 5,
+      "mentions": 6,
       "authors": [
         "@readswithravi",
         "@Humanoholic",
         "@ShenyuanNext",
         "@theprasad_",
-        "@maverickli_me"
+        "@maverickli_me",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/readswithravi/status/1965973878422831127",
       "tags": [
@@ -10572,12 +10669,13 @@
       "kind": "verification",
       "summary": "只看到经过筛选后活下来的成功样本，却忽略了大量沉默的失败样本，从而把运气误判为必然规律。",
       "promptExample": "帮我检查这篇竞品成功复盘里的 survivorship bias：哪些看似高明的动作，其实在无数倒闭的同行身上也做过？",
-      "mentions": 4,
+      "mentions": 5,
       "authors": [
         "@pronounced_kyle",
         "@Humanoholic",
         "@ShenyuanNext",
-        "@theprasad_"
+        "@theprasad_",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
       "tags": [
@@ -10710,13 +10808,14 @@
       "kind": "mechanism",
       "summary": "「当一个衡量指标变成考核目标时，它就不再是一个好指标」：一旦把单一数字（如代码行数、点击率、工单数）当 KPI，人们就会刷数据扭曲真实目标。",
       "promptExample": "用 Goodhart's law 审查我们这套团队 OKR 指标：列出最容易被「刷分变形」的 3 个 KPI，并设计对应的制衡护栏指标（guardrail metrics）。",
-      "mentions": 5,
+      "mentions": 6,
       "authors": [
         "@pronounced_kyle",
         "@Humanoholic",
         "@ShenyuanNext",
         "@sam_stoffel",
-        "@OGCrimsonJester"
+        "@OGCrimsonJester",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
       "tags": [
@@ -10747,12 +10846,13 @@
       "kind": "verification",
       "summary": "在你彻底搞清楚「当初为什么在这里立起这道栅栏」之前，绝不要贸然把它拆掉；适用于重构祖传代码、改革旧制度与废除历史规则。",
       "promptExample": "按 Chesterton's fence 原则，在动手删掉这段看似冗余的历史校验逻辑/审批流程前，先帮我推演它当初可能是为了防什么极端边界事故而建的。",
-      "mentions": 4,
+      "mentions": 5,
       "authors": [
         "@pronounced_kyle",
         "@sam_stoffel",
         "@OGCrimsonJester",
-        "@Ayde_Sol_Jedi"
+        "@Ayde_Sol_Jedi",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
       "tags": [
@@ -10914,9 +11014,10 @@
       "kind": "mechanism",
       "summary": "当代理人（员工、管理层、外包方、中介）替委托人（老板、股东、客户）做决策但双方利益不完全一致且信息不对称时，代理人会优先最大化自身利益。",
       "promptExample": "用 principal-agent problem 审视我们的渠道代理和外包管理机制：哪里存在利益错位，该如何通过透明验收与分润机制对齐利益？",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@pronounced_kyle"
+        "@pronounced_kyle",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
       "tags": [
@@ -11078,9 +11179,10 @@
       "kind": "pattern",
       "summary": "即使一方在所有领域都更强，双方仍应各自专注自己「机会成本最低、相对优势最大」的环节并交换协作，从而让总产出最大化。",
       "promptExample": "用 comparative advantage 重新分配我们团队成员与 AI Agent 的分工：各自专注相对优势最大的环节，把低效交叉消耗降到最低。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@pronounced_kyle"
+        "@pronounced_kyle",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
       "tags": [
@@ -11522,9 +11624,10 @@
       "kind": "mechanism",
       "summary": "任何复杂系统的整体吞吐量，完全由最窄的那一个瓶颈环节决定；优化非瓶颈环节纯属浪费，必须先集中火力识别并拓宽核心瓶颈。",
       "promptExample": "用 Theory of Constraints 诊断我们从获客到成交的全链路：哪一个单一环节是当前的绝对瓶颈？列出集中突破该瓶颈的 3 个动作。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@_elenajoseph_"
+        "@_elenajoseph_",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/_elenajoseph_/status/2106135635668959412",
       "tags": [
@@ -11555,9 +11658,10 @@
       "kind": "verification",
       "summary": "专门组建或让 AI 扮演「敌对红队」，站在最狡猾的对手/黑客/竞争者视角全力攻击自己的方案、产品或论证，提前暴露致命弱点。",
       "promptExample": "请对我的商业计划书/系统架构执行一次严格的 red teaming：扮演资源充足的头号竞争对手，设计一套最致命的打击策略来瓦解我们的护城河。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@_elenajoseph_"
+        "@_elenajoseph_",
+        "@Shawnlee2good"
       ],
       "sourceUrl": "https://x.com/_elenajoseph_/status/2106135635668959412",
       "tags": [
@@ -11687,10 +11791,11 @@
       "kind": "mechanism",
       "summary": "博弈论核心模型：当每个参与者都选择对自己局部最有利的策略，最终可能锁死在集体次优的僵局（如恶性价格战）；破局需改变博弈规则或引入重复博弈。",
       "promptExample": "用 Nash equilibrium 和 Prisoner's dilemma 分析我们行业当前的价格战：为什么大家都不敢先涨价？如何改变规则跳出双输均衡？",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@pronounced_kyle",
-        "@Ayde_Sol_Jedi"
+        "@Ayde_Sol_Jedi",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Ayde_Sol_Jedi/status/1986367833534554566",
       "tags": [
@@ -11787,9 +11892,10 @@
       "kind": "mechanism",
       "summary": "交易或谈判一方比另一方掌握更多关键信息，容易引发逆向选择（劣币驱逐良币）与道德风险；高信任产品通过透明机制和信号担保打破不对称。",
       "promptExample": "用 information asymmetry 分析我们产品在成交前的信任阻碍：买家最担心哪些不透明风险？如何设计可验证的信任信号来消除顾虑？",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@Ayde_Sol_Jedi"
+        "@Ayde_Sol_Jedi",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Ayde_Sol_Jedi/status/1986367833534554566",
       "tags": [
@@ -11820,10 +11926,11 @@
       "kind": "principle",
       "summary": "在固定条件下持续追加单一要素投入，跨过拐点后每多投入一单位带来的新增产出越来越少，甚至变为负收益；提醒我们及时切换杠杆而非死磕内卷。",
       "promptExample": "用 law of diminishing returns 审视我们当前在这条投放渠道/功能优化上的投入：是否已经越过收益拐点？下一步该把增量预算切去哪里？",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@Ayde_Sol_Jedi",
-        "@0xCheshire"
+        "@0xCheshire",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Ayde_Sol_Jedi/status/1986367833534554566",
       "tags": [
@@ -12188,11 +12295,12 @@
       "kind": "principle",
       "summary": "稻草人谬误的正面解药：在反驳对手前，先替对方把观点补强成最严谨、最合理、最具说服力的最强版本，再展开攻防，极大提升思辨质量。",
       "promptExample": "不要直接附和我的观点，请先用 steelman argument 为反对派构造出最强有力、证据最扎实的反方论证，然后再帮我逐一拆解。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@PeterPerthWA",
         "@uTobian",
-        "@piyushnp"
+        "@piyushnp",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/PeterPerthWA/status/2091028113996058977",
       "tags": [
@@ -12369,11 +12477,12 @@
       "kind": "verification",
       "summary": "在讨论陷入被动时，故意抛出一个情绪性或看似相关但实则偏离核心的新议题，把听众注意力从原问题引开。",
       "promptExample": "复盘这次会议纪要，指出哪些争论属于偏离主线的 red herring，帮我把讨论拉回真正需要拍板的核心问题。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@xinhuoke",
         "@Rococo90933671",
-        "@jeff_t918"
+        "@jeff_t918",
+        "@Shawnlee2good"
       ],
       "sourceUrl": "https://x.com/xinhuoke/status/2117824248224092212",
       "tags": [
@@ -12848,12 +12957,13 @@
       "kind": "principle",
       "summary": "同一组客观事实仅改变表达方式（如「90% 成功率」vs「10% 失败率」），就会显著改变人们的风险偏好与最终决策。",
       "promptExample": "请用 framing effect 为我们的付费转化页设计 3 种不同叙事框架（收益框架、止损框架、时间节省框架），供 A/B 测试对比。",
-      "mentions": 4,
+      "mentions": 5,
       "authors": [
         "@stacy_muur",
         "@thebarrywenger",
         "@tangjiawen10",
-        "@FalcnStormChase"
+        "@FalcnStormChase",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/stacy_muur/status/2047366404555608212",
       "tags": [
@@ -14844,9 +14954,10 @@
       "kind": "visual-style",
       "summary": "把多组同维度数据放在统一坐标标尺下并排展示成一组迷你图表矩阵，比把 10 条折线挤成一团「意大利面图」清晰十倍。",
       "promptExample": "不要把 8 个大区的营收曲线全叠在一张图里，改用 small multiples 小多图矩阵统一 Y 轴刻度并排对比，一眼看穿区域分化。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@VaneAILab"
+        "@VaneAILab",
+        "@ObsidianOtaku"
       ],
       "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
       "tags": [
@@ -14912,9 +15023,10 @@
       "kind": "visual-style",
       "summary": "用流动线条的宽度精确映射流量、资金、能量或用户漏斗在多节点间的分流与损耗比例，极适合展示转化路径与预算去向。",
       "promptExample": "把我们从广告渠道到注册、激活、付费与流失的全链路转化改画成 Sankey diagram 桑基流向图，直观暴露最大流失分叉口。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@VaneAILab"
+        "@VaneAILab",
+        "@ObsidianOtaku"
       ],
       "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
       "tags": [
@@ -15256,6 +15368,3750 @@
         ],
         "formula": "min(未来遗憾) > 短期风险",
         "metric": "剥离噪音"
+      }
+    },
+    {
+      "id": 465,
+      "slug": "line-art",
+      "en": "Line art",
+      "zh": "线稿",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "只用干净的轮廓线条勾勒形体、不上色或极少上色的画法，线条粗细统一、背景留白，适合图标、涂色页与简洁品牌图形。",
+      "promptExample": "吉祥物图标改成 line art 线稿：统一 3px 黑色轮廓线，去掉填色与阴影，背景纯白。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "轮廓线",
+        "极简插画",
+        "无填色"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "line-art",
+        "medium": "line",
+        "labels": [
+          "均粗线条",
+          "纯白留白",
+          "去阴影"
+        ],
+        "palette": [
+          "#111827",
+          "#1D4ED8"
+        ],
+        "strokeSpec": "3px · Monochrome Ink",
+        "metric": "纯净轮廓线稿"
+      }
+    },
+    {
+      "id": 466,
+      "slug": "pixel-art",
+      "en": "Pixel art",
+      "zh": "像素艺术",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "以可见的方形像素为最小单位作画，受限于低分辨率与有限调色板，边缘呈阶梯状，带有 8-bit/16-bit 复古游戏质感。",
+      "promptExample": "角色头像做成 pixel art 像素艺术：32×32 像素网格、16 色调色板、阶梯状边缘，不要抗锯齿。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "像素网格",
+        "复古游戏",
+        "有限色盘"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "pixel-art",
+        "medium": "pixel",
+        "labels": [
+          "可见像素",
+          "阶梯边缘",
+          "无抗锯齿"
+        ],
+        "palette": [
+          "#2563EB",
+          "#F59E0B"
+        ],
+        "strokeSpec": "32x32 · 16-Color",
+        "metric": "8-bit/16-bit 复古质感"
+      }
+    },
+    {
+      "id": 467,
+      "slug": "low-poly",
+      "en": "Low poly",
+      "zh": "低多边形",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用少量大块平面多边形拼出形体，每个面是单一纯色或简单渐变，棱角分明，呈现几何化的 3D 或扁平立体感。",
+      "promptExample": "产品展示图改成 low poly 低多边形风格：大块三角面、每面单色、棱角清晰，背景用同色系几何渐变。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "几何面片",
+        "硬棱角",
+        "扁平立体"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "low-poly",
+        "medium": "retro",
+        "labels": [
+          "三角面片",
+          "单色着色",
+          "锐利棱角"
+        ],
+        "palette": [
+          "#0284C7",
+          "#6366F1"
+        ],
+        "strokeSpec": "Low-Count Triangles",
+        "metric": "低面数几何立体"
+      }
+    },
+    {
+      "id": 468,
+      "slug": "halftone",
+      "en": "Halftone",
+      "zh": "网点",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用大小或疏密不同的圆点模拟明暗过渡，源自印刷制版，常见于漫画、波普海报与复古报纸印刷。",
+      "promptExample": "海报阴影部分用 halftone 网点处理：圆点由密到疏过渡，单色黑点配米白纸底，带轻微印刷颗粒。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "印刷网点",
+        "波普漫画",
+        "颗粒明暗"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "halftone",
+        "medium": "print",
+        "labels": [
+          "疏密圆点",
+          "单色印刷",
+          "纸底颗粒"
+        ],
+        "palette": [
+          "#18181B",
+          "#E11D48"
+        ],
+        "strokeSpec": "45° Screen · Dot Matrix",
+        "metric": "圆点疏密过渡明暗"
+      }
+    },
+    {
+      "id": 469,
+      "slug": "paper-cut-art",
+      "en": "Paper cut art",
+      "zh": "剪纸",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟多层彩色纸张剪裁后叠放的效果，每层边缘有细微投影，形体简化为剪影色块，有手工纸艺的层次感。",
+      "promptExample": "节日主视觉做成 paper cut art 剪纸风格：4–5 层彩色纸叠加、层间柔和投影、简化剪影造型。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "多层叠纸",
+        "剪影层次",
+        "柔和投影"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "paper-cut-art",
+        "medium": "craft",
+        "labels": [
+          "彩色纸层",
+          "边缘投影",
+          "手工剪影"
+        ],
+        "palette": [
+          "#E11D48",
+          "#FB923C"
+        ],
+        "strokeSpec": "5-Layer Cutout Depth",
+        "metric": "多层立体纸艺景深"
+      }
+    },
+    {
+      "id": 470,
+      "slug": "cross-hatching",
+      "en": "Cross-hatching",
+      "zh": "排线素描",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用一组组平行线或交叉线的疏密来表现明暗与体积，常见于钢笔素描、铜版画与复古书籍插图。",
+      "promptExample": "人物插画用 cross-hatching 排线素描：暗部交叉排线加密，亮部只留少量平行线，黑白钢笔质感。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "交叉排线",
+        "钢笔素描",
+        "光影密度"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "cross-hatching",
+        "medium": "line",
+        "labels": [
+          "暗部加密",
+          "亮部留白",
+          "钢笔质感"
+        ],
+        "palette": [
+          "#1F2937",
+          "#6B7280"
+        ],
+        "strokeSpec": "Parallel + Cross Strokes",
+        "metric": "线网疏密塑造体积"
+      }
+    },
+    {
+      "id": 471,
+      "slug": "ink-wash",
+      "en": "Ink wash",
+      "zh": "水墨",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "以墨的浓淡干湿与水的晕染表现意境，讲究留白与笔触飞白，源自东亚水墨画传统。",
+      "promptExample": "茶品牌海报用水墨 ink wash 风格：浓淡墨色晕染山峦、大量留白、局部飞白笔触，只点缀一枚红色印章。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "浓淡晕染",
+        "留白意境",
+        "飞白笔触"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "ink-wash",
+        "medium": "paint",
+        "labels": [
+          "墨分五色",
+          "大面积留白",
+          "飞白笔意"
+        ],
+        "palette": [
+          "#1E293B",
+          "#94A3B8"
+        ],
+        "strokeSpec": "Wet-on-Xuan · Sumi",
+        "metric": "东方水墨留白意境"
+      }
+    },
+    {
+      "id": 472,
+      "slug": "neon",
+      "en": "Neon",
+      "zh": "霓虹",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "以发光的霓虹灯管线条为主体，高饱和荧光色在深色背景上产生光晕，营造夜生活与都市夜景氛围。",
+      "promptExample": "酒吧活动海报用 neon 霓虹风格：深色砖墙背景、粉蓝霓虹灯管勾勒标题字形、灯管周围柔和光晕。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "荧光灯管",
+        "夜景光晕",
+        "高饱和暗底"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "neon",
+        "medium": "retro",
+        "labels": [
+          "发光管线",
+          "暗色背景",
+          "霓虹光晕"
+        ],
+        "palette": [
+          "#EC4899",
+          "#06B6D4"
+        ],
+        "strokeSpec": "Fluorescent Tube Glow",
+        "metric": "高对比荧光夜景氛围"
+      }
+    },
+    {
+      "id": 473,
+      "slug": "continuous-line-drawing",
+      "en": "Continuous line drawing",
+      "zh": "一笔画",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用一条不间断的线条一气呵成勾勒主体，线条简洁流动，常用于极简人物肖像、Logo 与婚礼请柬。",
+      "promptExample": "品牌 Logo 用 continuous line drawing 一笔画：一条连续不断的细线勾出侧脸轮廓，线条粗细一致，背景留白。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "一笔连贯",
+        "极简轮廓",
+        "流畅线条"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "continuous-line-drawing",
+        "medium": "line",
+        "labels": [
+          "永不断笔",
+          "流动轮廓",
+          "极简留白"
+        ],
+        "palette": [
+          "#0F172A",
+          "#B45309"
+        ],
+        "strokeSpec": "1 Unbroken Path",
+        "metric": "一气呵成单线造型"
+      }
+    },
+    {
+      "id": 474,
+      "slug": "woodcut",
+      "en": "Woodcut",
+      "zh": "木刻版画",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟在木板上刻去空白后凸版印刷的效果，刀痕粗犷有力，黑白对比强烈，保留木纹与手工刻痕。",
+      "promptExample": "书籍封面用 woodcut 木刻版画风格：粗犷黑色刀刻线条、强烈黑白对比、可见木纹与手工刻痕。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "粗犷刀痕",
+        "强黑白对比",
+        "版画肌理"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "woodcut",
+        "medium": "print",
+        "labels": [
+          "粗犷刻线",
+          "强烈黑白",
+          "木纹留痕"
+        ],
+        "palette": [
+          "#18181B",
+          "#78350F"
+        ],
+        "strokeSpec": "Relief Block · Wood Grain",
+        "metric": "手工木刻凸版力度"
+      }
+    },
+    {
+      "id": 475,
+      "slug": "watercolor",
+      "en": "Watercolor",
+      "zh": "水彩",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "以透明水色层层叠加，颜料在湿纸上自然晕染、边缘出现水痕与沉淀，画面轻盈通透。",
+      "promptExample": "婚礼请柬插画用水彩 watercolor：透明水色晕染花束、边缘水痕与颜料沉淀、纸张纹理清晰。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "透明水色",
+        "湿画晕染",
+        "水痕纸纹"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "watercolor",
+        "medium": "paint",
+        "labels": [
+          "透明叠色",
+          "边缘水痕",
+          "颜料沉淀"
+        ],
+        "palette": [
+          "#38BDF8",
+          "#F472B6"
+        ],
+        "strokeSpec": "Wet-on-Wet · Cold Press",
+        "metric": "轻盈通透水彩肌理"
+      }
+    },
+    {
+      "id": 476,
+      "slug": "building-blocks",
+      "en": "Building blocks",
+      "zh": "积木",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用玩具积木颗粒或拼插块堆叠出主体，表面是光滑塑料，可见圆柱凸点与拼接缝，造型可爱且立体。",
+      "promptExample": "儿童产品电商图用 building blocks 积木风格：主体由彩色塑料积木拼成、可见圆柱凸点与拼接缝、柔和棚拍光。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "拼插积木",
+        "塑料光泽",
+        "圆柱凸点"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "building-blocks",
+        "medium": "craft",
+        "labels": [
+          "圆柱凸点",
+          "拼接缝隙",
+          "棚拍光泽"
+        ],
+        "palette": [
+          "#EF4444",
+          "#FACC15"
+        ],
+        "strokeSpec": "Modular ABS Bricks",
+        "metric": "模块化玩具拼搭质感"
+      }
+    },
+    {
+      "id": 477,
+      "slug": "plush",
+      "en": "Plush",
+      "zh": "毛绒",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "把主体表现为毛绒玩具或毛毡玩偶，表面覆盖柔软绒毛纤维，边缘蓬松，配色柔和，触感温暖。",
+      "promptExample": "App 吉祥物做成 plush 毛绒风格：短绒毛纤维清晰可见、边缘蓬松、缝线细节、柔和暖光。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "毛绒纤维",
+        "蓬松边缘",
+        "温暖缝线"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "plush",
+        "medium": "craft",
+        "labels": [
+          "柔软短绒",
+          "蓬松轮廓",
+          "缝线细节"
+        ],
+        "palette": [
+          "#F472B6",
+          "#FDE68A"
+        ],
+        "strokeSpec": "Short Pile · Felt Seam",
+        "metric": "治愈温暖毛绒触感"
+      }
+    },
+    {
+      "id": 478,
+      "slug": "op-art",
+      "en": "Op art",
+      "zh": "欧普艺术",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "利用黑白或高对比几何线条、波纹与错位排列制造视觉振动、波纹与空间错觉的抽象艺术流派。",
+      "promptExample": "音乐节海报用 op art 欧普艺术：黑白同心波纹与错位网格制造视觉振动，中心放置活动标题。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "视觉错觉",
+        "几何波纹",
+        "高对比振动"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "op-art",
+        "medium": "print",
+        "labels": [
+          "错位网格",
+          "黑白波纹",
+          "视错动势"
+        ],
+        "palette": [
+          "#111827",
+          "#F8FAFC"
+        ],
+        "strokeSpec": "Concentric Phase Shift",
+        "metric": "几何排列诱发视错振动"
+      }
+    },
+    {
+      "id": 479,
+      "slug": "stained-glass",
+      "en": "Stained glass",
+      "zh": "彩色玻璃",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟教堂彩色玻璃窗：黑色铅条分割出不规则色块，色块半透明并透光，色彩浓郁。",
+      "promptExample": "品牌故事插画用 stained glass 彩色玻璃风格：黑色铅条分割、半透明浓郁色块、逆光透亮效果。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "黑色铅条",
+        "半透色块",
+        "逆光透亮"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "stained-glass",
+        "medium": "craft",
+        "labels": [
+          "铅条分割",
+          "浓郁彩玻",
+          "背光透射"
+        ],
+        "palette": [
+          "#2563EB",
+          "#E11D48"
+        ],
+        "strokeSpec": "Leaded Mosaic · Backlit",
+        "metric": "教堂彩窗逆光瑰丽感"
+      }
+    },
+    {
+      "id": 480,
+      "slug": "wireframe",
+      "en": "Wireframe",
+      "zh": "线框",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "只显示三维模型的网格线与顶点，不渲染表面材质，常见于科技感界面、产品概念与赛博视觉。",
+      "promptExample": "科技产品发布页主视觉用 wireframe 线框风格：发光网格线勾勒产品外形、深色背景、节点高亮。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "三维网格",
+        "发光顶点",
+        "科技概念"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "wireframe",
+        "medium": "line",
+        "labels": [
+          "拓扑线框",
+          "高亮节点",
+          "无表面材质"
+        ],
+        "palette": [
+          "#22D3EE",
+          "#0F172A"
+        ],
+        "strokeSpec": "Polygon Edge + Vertices",
+        "metric": "赛博三维结构线框"
+      }
+    },
+    {
+      "id": 481,
+      "slug": "chalk-drawing",
+      "en": "Chalk drawing",
+      "zh": "粉笔",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟粉笔在黑板或粗糙纸面上的粉质笔触，边缘有粉尘颗粒，颜色柔和，带手写涂鸦的亲切感。",
+      "promptExample": "咖啡店菜单插画用 chalk drawing 粉笔风格：深绿色黑板底、白色与彩色粉笔线条、粉尘颗粒质感。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "黑板粉笔",
+        "粉尘颗粒",
+        "手写亲和"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "chalk-drawing",
+        "medium": "paint",
+        "labels": [
+          "深色黑板",
+          "粉质颗粒",
+          "柔和彩线"
+        ],
+        "palette": [
+          "#F8FAFC",
+          "#FBBF24"
+        ],
+        "strokeSpec": "Dry Chalk · Slate Board",
+        "metric": "温暖手绘黑板粉笔感"
+      }
+    },
+    {
+      "id": 482,
+      "slug": "bas-relief",
+      "en": "Bas-relief",
+      "zh": "浮雕",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "主体从平面上微微凸起或凹入，依靠侧光形成的明暗表现体积，常为单色石雕、石膏或纸雕质感。",
+      "promptExample": "品牌墙面视觉用 bas-relief 浮雕风格：单色石膏材质、主体浅浅凸起、侧光投下柔和阴影。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "浅浮雕",
+        "侧光明暗",
+        "石膏质感"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "bas-relief",
+        "medium": "craft",
+        "labels": [
+          "微凸形体",
+          "侧光投影",
+          "单色石雕"
+        ],
+        "palette": [
+          "#E2E8F0",
+          "#94A3B8"
+        ],
+        "strokeSpec": "Shallow Sculpt · Side Light",
+        "metric": "单色侧光浅浮雕体积"
+      }
+    },
+    {
+      "id": 483,
+      "slug": "ascii-art",
+      "en": "ASCII art",
+      "zh": "字符画",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用字母、数字与符号的疏密和明暗排列组成图像，源自早期计算机终端与电传打字机，带极客复古感。",
+      "promptExample": "开发者社区海报用 ASCII art 字符画：用 @ # % * . 等字符的疏密组成吉祥物轮廓，等宽字体，黑底绿字。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "字符矩阵",
+        "等宽终端",
+        "极客复古"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "ascii-art",
+        "medium": "pixel",
+        "labels": [
+          "符号灰度",
+          "等宽字体",
+          "黑底终端"
+        ],
+        "palette": [
+          "#22C55E",
+          "#09090B"
+        ],
+        "strokeSpec": "Monospace Glyph Density",
+        "metric": "符号疏密映射明暗"
+      }
+    },
+    {
+      "id": 484,
+      "slug": "origami",
+      "en": "Origami",
+      "zh": "折纸",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟纸张折叠形成的几何造型，可见清晰折痕、尖角平面与纸张边缘，形体简洁立体。",
+      "promptExample": "环保活动主视觉用 origami 折纸风格：主体由折叠纸面构成、清晰折痕与尖角平面、柔和纸面投影。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "纸面折痕",
+        "尖角几何",
+        "纸艺立体"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "origami",
+        "medium": "craft",
+        "labels": [
+          "清晰折痕",
+          "尖角平面",
+          "柔和纸影"
+        ],
+        "palette": [
+          "#0EA5E9",
+          "#38BDF8"
+        ],
+        "strokeSpec": "Creased Paper Facets",
+        "metric": "折叠纸艺几何造型"
+      }
+    },
+    {
+      "id": 485,
+      "slug": "clay-style",
+      "en": "Clay style",
+      "zh": "黏土",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "把主体表现为手工黏土或软陶捏塑的样子，表面圆润哑光、略带指纹与捏痕，造型圆胖可爱。",
+      "promptExample": "儿童教育 App 插画用 clay style 黏土风格：圆润哑光的软陶造型、轻微指纹痕迹、柔和棚拍光与浅投影。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "手工黏土",
+        "圆润哑光",
+        "微指纹肌理"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "clay-style",
+        "medium": "craft",
+        "labels": [
+          "软陶哑光",
+          "圆胖造型",
+          "手工捏痕"
+        ],
+        "palette": [
+          "#FB923C",
+          "#F472B6"
+        ],
+        "strokeSpec": "Soft Matte · Sculpted",
+        "metric": "圆润亲和软陶手感"
+      }
+    },
+    {
+      "id": 486,
+      "slug": "glitch-art",
+      "en": "Glitch art",
+      "zh": "故障艺术",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟数字信号错误：画面错位撕裂、RGB 通道分离、扫描线与像素块错乱，营造电子失真与赛博感。",
+      "promptExample": "电子音乐封面用 glitch art 故障艺术：横向错位撕裂、RGB 通道分离、扫描线与数据块错乱。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "信号错位",
+        "RGB分离",
+        "赛博失真"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "glitch-art",
+        "medium": "retro",
+        "labels": [
+          "横向撕裂",
+          "色道分离",
+          "数据错乱"
+        ],
+        "palette": [
+          "#EF4444",
+          "#06B6D4"
+        ],
+        "strokeSpec": "Scanline + Channel Shift",
+        "metric": "数字故障失真美学"
+      }
+    },
+    {
+      "id": 487,
+      "slug": "pointillism",
+      "en": "Pointillism",
+      "zh": "点彩",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用许多纯色小圆点并置，让观者的眼睛在视觉上混合出颜色与明暗，源自新印象派，画面明亮且有颗粒节奏。",
+      "promptExample": "公园活动插画用 pointillism 点彩风格：纯色小圆点并置构成景物、明亮色彩、点与点之间留有呼吸感。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "纯色点彩",
+        "光学混色",
+        "颗粒节奏"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "pointillism",
+        "medium": "paint",
+        "labels": [
+          "纯色小点",
+          "视觉混色",
+          "呼吸节奏"
+        ],
+        "palette": [
+          "#2563EB",
+          "#F59E0B"
+        ],
+        "strokeSpec": "Juxtaposed Pure Pigment Dots",
+        "metric": "新印象派视觉混色"
+      }
+    },
+    {
+      "id": 488,
+      "slug": "double-exposure",
+      "en": "Double exposure",
+      "zh": "双重曝光",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "将两张图像叠加在同一画面中，常见做法是在人物剪影内嵌入风景或城市，形成梦幻叙事感。",
+      "promptExample": "人物专访封面用 double exposure 双重曝光：人物侧脸剪影内叠加城市夜景，边缘自然融合，背景简洁。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "剪影叠影",
+        "梦幻叙事",
+        "光影融合"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "double-exposure",
+        "medium": "retro",
+        "labels": [
+          "主体剪影",
+          "内嵌景致",
+          "边缘融合"
+        ],
+        "palette": [
+          "#312E81",
+          "#F59E0B"
+        ],
+        "strokeSpec": "Two-Frame Optical Blend",
+        "metric": "双画面叠加叙事张力"
+      }
+    },
+    {
+      "id": 489,
+      "slug": "cross-stitch",
+      "en": "Cross-stitch",
+      "zh": "十字绣",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟在网格布上用 X 形针脚绣出图案，图像被分解为规则方格，可见布纹与针脚纹理。",
+      "promptExample": "文创周边图案用 cross-stitch 十字绣风格：规则方格 X 形针脚、可见网格布纹、有限绣线配色。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "X形针脚",
+        "方格布纹",
+        "手工绣艺"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "cross-stitch",
+        "medium": "pixel",
+        "labels": [
+          "规则方格",
+          "交叉绣线",
+          "织布底纹"
+        ],
+        "palette": [
+          "#DC2626",
+          "#16A34A"
+        ],
+        "strokeSpec": "Aida Grid · X-Thread",
+        "metric": "网格方格手工刺绣感"
+      }
+    },
+    {
+      "id": 490,
+      "slug": "charcoal-drawing",
+      "en": "Charcoal drawing",
+      "zh": "炭笔",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用炭条或炭笔绘制，笔触粗粝、黑色深沉，可大面积涂抹并用橡皮提出高光，具有表现力强的手绘感。",
+      "promptExample": "人物海报用 charcoal drawing 炭笔风格：粗粝炭笔笔触、深沉黑色、涂抹阴影与擦提高光、素描纸纹理。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "粗粝炭笔",
+        "深沉黑阶",
+        "涂抹高光"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "charcoal-drawing",
+        "medium": "paint",
+        "labels": [
+          "深沉黑调",
+          "涂抹阴影",
+          "橡皮提亮"
+        ],
+        "palette": [
+          "#18181B",
+          "#71717A"
+        ],
+        "strokeSpec": "Compressed Charcoal · Smudge",
+        "metric": "强表现力炭笔素描"
+      }
+    },
+    {
+      "id": 491,
+      "slug": "knit-texture",
+      "en": "Knit texture",
+      "zh": "针织",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "把主体表现为毛线针织或毛线编织物，可见一针针线圈纹理与毛线纤维，配色温暖，具有冬日手工感。",
+      "promptExample": "冬季促销海报用 knit texture 针织风格：主体由毛线针织而成、清晰线圈纹理、温暖配色、柔和光线。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "毛线线圈",
+        "冬日编织",
+        "温暖绒感"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "knit-texture",
+        "medium": "craft",
+        "labels": [
+          "针织线圈",
+          "毛线纤维",
+          "冬日暖色"
+        ],
+        "palette": [
+          "#D97706",
+          "#991B1B"
+        ],
+        "strokeSpec": "Interlocked Wool Loops",
+        "metric": "手工毛线编织温度"
+      }
+    },
+    {
+      "id": 492,
+      "slug": "cubism",
+      "en": "Cubism",
+      "zh": "立体主义",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "将对象拆解为多个几何切面，并从多个视角同时呈现，形体被重构为交错的平面，源自毕加索与布拉克。",
+      "promptExample": "艺术展海报用 cubism 立体主义：人物面部拆解为多视角几何切面、交错平面、低饱和土色与灰蓝色。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "多视角切面",
+        "几何重构",
+        "现代艺术"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "cubism",
+        "medium": "retro",
+        "labels": [
+          "几何拆解",
+          "多维视角",
+          "交错平面"
+        ],
+        "palette": [
+          "#9A3412",
+          "#334155"
+        ],
+        "strokeSpec": "Fractured Multi-View Planes",
+        "metric": "多视角几何平面重构"
+      }
+    },
+    {
+      "id": 493,
+      "slug": "voxel-art",
+      "en": "Voxel art",
+      "zh": "体素艺术",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用三维立方体小方块堆叠构成物体，类似立体像素，边缘呈方块阶梯，常用于游戏场景与微缩世界。",
+      "promptExample": "游戏宣传图用 voxel art 体素艺术：三维小方块堆叠场景、方块阶梯边缘、明快配色、微缩世界视角。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "三维体素",
+        "微缩世界",
+        "方块阶梯"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "voxel-art",
+        "medium": "pixel",
+        "labels": [
+          "立方体块",
+          "阶梯立体",
+          "微缩视角"
+        ],
+        "palette": [
+          "#10B981",
+          "#0284C7"
+        ],
+        "strokeSpec": "3D Cubic Grid · Isometric",
+        "metric": "三维立体像素微缩景"
+      }
+    },
+    {
+      "id": 494,
+      "slug": "rubber-stamp",
+      "en": "Rubber stamp",
+      "zh": "印章",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟橡皮章或印章蘸墨盖印的效果，单色或双色，边缘残缺、墨色不均，带有手工盖印的粗糙质感。",
+      "promptExample": "包装标签图形用 rubber stamp 印章风格：单色红色印泥、边缘残缺与墨色不均、手工盖印质感。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "单色印泥",
+        "残缺边缘",
+        "手工盖印"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "rubber-stamp",
+        "medium": "print",
+        "labels": [
+          "墨色不均",
+          "边缘微残",
+          "复古印迹"
+        ],
+        "palette": [
+          "#B91C1C",
+          "#7F1D1D"
+        ],
+        "strokeSpec": "Worn Ink Pad · Monochrome",
+        "metric": "粗糙手工橡皮章印迹"
+      }
+    },
+    {
+      "id": 495,
+      "slug": "mosaic",
+      "en": "Mosaic",
+      "zh": "马赛克",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用小块瓷砖、玻璃或石片拼贴成图像，块与块之间有缝隙，色彩由小块并置构成，具有装饰艺术感。",
+      "promptExample": "餐厅墙面装饰画用 mosaic 马赛克风格：小块彩色瓷砖拼贴、块间缝隙、色彩并置、装饰感强。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "瓷砖拼贴",
+        "块间缝隙",
+        "装饰并置"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "mosaic",
+        "medium": "pixel",
+        "labels": [
+          "小块瓷片",
+          "清晰填缝",
+          "色彩并置"
+        ],
+        "palette": [
+          "#0D9488",
+          "#F59E0B"
+        ],
+        "strokeSpec": "Tesserae Tiles + Grout",
+        "metric": "拼贴瓷片装饰节奏"
+      }
+    },
+    {
+      "id": 496,
+      "slug": "oil-painting",
+      "en": "Oil painting",
+      "zh": "油画",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟油画颜料的厚重覆盖与笔触，色彩层次丰富，可见画布纹理与笔刷走向，具有古典或印象派绘画质感。",
+      "promptExample": "品牌周年海报用 oil painting 油画风格：厚重颜料覆盖、清晰笔刷走向、丰富色彩层次、画布纹理。",
+      "mentions": 2,
+      "authors": [
+        "@awe0_io",
+        "@AnnaAitech01"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "厚重油彩",
+        "画布肌理",
+        "丰富笔触"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "oil-painting",
+        "medium": "paint",
+        "labels": [
+          "颜料覆盖",
+          "笔刷走向",
+          "画布纹理"
+        ],
+        "palette": [
+          "#1D4ED8",
+          "#D97706"
+        ],
+        "strokeSpec": "Layered Oil · Linen Canvas",
+        "metric": "古典与印象派油画层次"
+      }
+    },
+    {
+      "id": 497,
+      "slug": "copperplate-engraving",
+      "en": "Copperplate engraving",
+      "zh": "铜版画",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用极细密的刻线与排线表现明暗，线条精致严谨，常见于古典书籍插图、纸币与复古标签。",
+      "promptExample": "高端酒标设计用 copperplate engraving 铜版画风格：极细密刻线与排线、精致严谨、黑墨印在米白纸上。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "极细刻线",
+        "古典雕版",
+        "复古酒标"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "copperplate-engraving",
+        "medium": "line",
+        "labels": [
+          "精密排线",
+          "古典严谨",
+          "黑墨米纸"
+        ],
+        "palette": [
+          "#1E293B",
+          "#475569"
+        ],
+        "strokeSpec": "Intaglio Fine Linework",
+        "metric": "雕版纸币级精致刻线"
+      }
+    },
+    {
+      "id": 498,
+      "slug": "embroidery",
+      "en": "Embroidery",
+      "zh": "刺绣",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟针线在织物上绣出的图案，可见丝线光泽、针脚走向与布料底纹，具有手工艺温度与立体触感。",
+      "promptExample": "文创帆布袋图案用 embroidery 刺绣风格：丝线光泽、清晰针脚走向、织物底纹、局部立体凸起。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "丝线光泽",
+        "针脚走向",
+        "立体织物"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "embroidery",
+        "medium": "craft",
+        "labels": [
+          "丝线反光",
+          "立体凸起",
+          "布料底纹"
+        ],
+        "palette": [
+          "#BE185D",
+          "#F59E0B"
+        ],
+        "strokeSpec": "Satin Stitch · Woven Base",
+        "metric": "立体丝线刺绣工艺感"
+      }
+    },
+    {
+      "id": 499,
+      "slug": "ukiyo-e",
+      "en": "Ukiyo-e",
+      "zh": "浮世绘",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "日本江户时代的木版画风格：流畅的墨线轮廓、大面积平涂色块、装饰性波浪与云纹，色彩雅致，构图平面化。",
+      "promptExample": "旅行海报用 ukiyo-e 浮世绘风格：流畅墨线轮廓、平涂色块、装饰性海浪纹样、平面化构图。",
+      "mentions": 3,
+      "authors": [
+        "@promptsref",
+        "@AnnaAitech01"
+      ],
+      "sourceUrl": "https://x.com/promptsref/status/2127885669766725986",
+      "tags": [
+        "江户木版",
+        "墨线平涂",
+        "装饰海浪"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "ukiyo-e",
+        "medium": "print",
+        "labels": [
+          "流畅墨线",
+          "平涂色块",
+          "平面构图"
+        ],
+        "palette": [
+          "#1E3A8A",
+          "#C84B31"
+        ],
+        "strokeSpec": "Sumi Outline + Flat Block",
+        "metric": "江户浮世绘木版美学"
+      }
+    },
+    {
+      "id": 500,
+      "slug": "art-nouveau",
+      "en": "Art Nouveau",
+      "zh": "新艺术风格",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "19 世纪末的装饰艺术风格：流动的曲线、藤蔓与花卉等自然母题、优雅的女性形象与装饰性边框。",
+      "promptExample": "香水包装用 art nouveau 新艺术风格：流动曲线藤蔓边框、花卉母题、优雅女性侧影、柔和金绿配色。",
+      "mentions": 2,
+      "authors": [
+        "@promptsref"
+      ],
+      "sourceUrl": "https://x.com/promptsref/status/2127885669766725986",
+      "tags": [
+        "流动曲线",
+        "藤蔓花卉",
+        "装饰边框"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "art-nouveau",
+        "medium": "retro",
+        "labels": [
+          "藤蔓曲线",
+          "自然母题",
+          "金绿典雅"
+        ],
+        "palette": [
+          "#0F766E",
+          "#CA8A04"
+        ],
+        "strokeSpec": "Organic Sinuous Flourish",
+        "metric": "19 世纪末自然装饰美学"
+      }
+    },
+    {
+      "id": 501,
+      "slug": "pop-art",
+      "en": "Pop art",
+      "zh": "波普艺术",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "以大众文化图像为题材，使用高饱和原色、粗黑轮廓、网点与重复排列，画面大胆直接，源自安迪·沃霍尔等人。",
+      "promptExample": "潮牌联名海报用 pop art 波普艺术：高饱和原色、粗黑轮廓、halftone 网点、同一图像四宫格换色重复。",
+      "mentions": 1,
+      "authors": [
+        "@promptsref"
+      ],
+      "sourceUrl": "https://x.com/promptsref/status/2127885669766725986",
+      "tags": [
+        "高饱和原色",
+        "粗黑轮廓",
+        "重复网格"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "pop-art",
+        "medium": "print",
+        "labels": [
+          "原色撞击",
+          "粗黑勾边",
+          "四宫格换色"
+        ],
+        "palette": [
+          "#E11D48",
+          "#2563EB"
+        ],
+        "strokeSpec": "Bold Primary · 2x2 Repeat",
+        "metric": "波普大众文化视觉冲击"
+      }
+    },
+    {
+      "id": 502,
+      "slug": "cel-shading",
+      "en": "Cel shading",
+      "zh": "赛璐璐上色",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "动画中用平涂色块加硬边阴影表现体积的上色方式，明暗分界清晰、没有柔和渐变，是日式动画的典型画风。",
+      "promptExample": "游戏角色立绘用 cel shading 赛璐璐上色：平涂色块、硬边两阶阴影、清晰描边、无柔和渐变。",
+      "mentions": 1,
+      "authors": [
+        "@hvt2ju"
+      ],
+      "sourceUrl": "https://x.com/hvt2ju/status/2128384575713976684",
+      "tags": [
+        "平涂色块",
+        "硬边阴影",
+        "日式动画"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "cel-shading",
+        "medium": "paint",
+        "labels": [
+          "清晰描边",
+          "两阶明暗",
+          "无柔渐变"
+        ],
+        "palette": [
+          "#3B82F6",
+          "#1E3A8A"
+        ],
+        "strokeSpec": "2-Tone Hard Shadow Cut",
+        "metric": "动画赛璐璐硬边分层"
+      }
+    },
+    {
+      "id": 503,
+      "slug": "impasto",
+      "en": "Impasto",
+      "zh": "厚涂",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用厚重颜料堆叠出立体笔触，或在数字绘画中用厚实笔触层层覆盖塑造体积，色彩浓郁、笔触感强烈。",
+      "promptExample": "角色概念图用 impasto 厚涂风格：厚实笔触层层覆盖、强烈笔触肌理、浓郁色彩、体积塑造明确。",
+      "mentions": 1,
+      "authors": [
+        "@hvt2ju"
+      ],
+      "sourceUrl": "https://x.com/hvt2ju/status/2128384575713976684",
+      "tags": [
+        "厚重堆叠",
+        "立体笔触",
+        "浓郁油彩"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "impasto",
+        "medium": "paint",
+        "labels": [
+          "厚涂肌理",
+          "颜料堆叠",
+          "强烈体量"
+        ],
+        "palette": [
+          "#EA580C",
+          "#1D4ED8"
+        ],
+        "strokeSpec": "Palette Knife · Heavy Ridge",
+        "metric": "颜料堆叠立体笔触感"
+      }
+    },
+    {
+      "id": 504,
+      "slug": "vaporwave",
+      "en": "Vaporwave",
+      "zh": "蒸汽波",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "融合 80–90 年代消费电子、古希腊罗马雕塑、棕榈树与粉紫青色调的网络美学，常带故障、网格与怀旧数码感。",
+      "promptExample": "复古歌单封面用 vaporwave 蒸汽波风格：粉紫青色调、古希腊雕塑半身像、棕榈树剪影、网格地面与故障效果。",
+      "mentions": 1,
+      "authors": [
+        "@RockGrokAI"
+      ],
+      "sourceUrl": "https://x.com/RockGrokAI/status/2132137468602507489",
+      "tags": [
+        "粉紫青调",
+        "古典雕塑",
+        "怀旧数码"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "vaporwave",
+        "medium": "retro",
+        "labels": [
+          "雕塑剪影",
+          "粉青渐变",
+          "复古网格"
+        ],
+        "palette": [
+          "#F472B6",
+          "#22D3EE"
+        ],
+        "strokeSpec": "Pastel Grid · 90s Nostalgia",
+        "metric": "90 年代怀旧数码梦境"
+      }
+    },
+    {
+      "id": 505,
+      "slug": "synthwave",
+      "en": "Synthwave",
+      "zh": "合成波",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "以 80 年代合成器音乐文化为灵感的视觉风格：霓虹落日、透视网格地面、镀铬字体与紫红色夜空，也常称 Outrun。",
+      "promptExample": "赛车游戏主视觉用 synthwave 合成波风格：条纹霓虹落日、透视网格公路、镀铬标题字、紫红色夜空。",
+      "mentions": 1,
+      "authors": [
+        "@RockGrokAI"
+      ],
+      "sourceUrl": "https://x.com/RockGrokAI/status/2132137468602507489",
+      "tags": [
+        "霓虹落日",
+        "透视网格",
+        "80年代复古"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "synthwave",
+        "medium": "retro",
+        "labels": [
+          "条纹落日",
+          "透视公路",
+          "镀铬标题"
+        ],
+        "palette": [
+          "#F97316",
+          "#A855F7"
+        ],
+        "strokeSpec": "Striped Sun · Outrun Grid",
+        "metric": "80 年代 Outrun 合成器美学"
+      }
+    },
+    {
+      "id": 506,
+      "slug": "empirical",
+      "en": "Empirical",
+      "zh": "实证验证",
+      "domain": "ai-agent",
+      "kind": "verification",
+      "summary": "要求 Agent 不凭「应该没问题」下结论，而是实际运行代码、启动程序或测量数据，用可复现的运行结果和证据证明结论成立。",
+      "promptExample": "别只说修好了，请 empirical 地验证：实际启动服务，复现原 bug 的步骤并贴出修复前后的日志与截图。",
+      "mentions": 1,
+      "authors": [
+        "@vineerpasam"
+      ],
+      "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+      "tags": [
+        "实证验证",
+        "实测取证",
+        "拒绝猜测"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "empirical",
+        "stages": [
+          "运行复现",
+          "采集日志",
+          "比对指标",
+          "证据闭环"
+        ],
+        "goodLabel": "实测日志与指标佐证",
+        "badLabel": "口头推断「应该没问题」",
+        "metric": "证据先行"
+      }
+    },
+    {
+      "id": 507,
+      "slug": "restate-in-your-own-words",
+      "en": "Restate in your own words",
+      "zh": "用自己的话复述",
+      "domain": "ai-agent",
+      "kind": "pattern",
+      "summary": "让 Agent 在动手前先用自己的话复述需求、约束和完成标准，把理解偏差暴露在写代码之前，避免它自信地解决了另一个问题。",
+      "promptExample": "动手前先 restate in your own words：用你自己的话说明这个退款流程的触发条件、边界情况和验收标准，我确认后再开始改。",
+      "mentions": 1,
+      "authors": [
+        "@vineerpasam"
+      ],
+      "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+      "tags": [
+        "需求对齐",
+        "前置复述",
+        "防跑偏"
+      ],
+      "demo": {
+        "engine": "context-window",
+        "variant": "restate-in-your-own-words",
+        "slots": [
+          "原始需求",
+          "Agent复述",
+          "边界确认",
+          "开始编码"
+        ],
+        "highlightSlot": 1,
+        "metric": "零偏差对齐"
+      }
+    },
+    {
+      "id": 508,
+      "slug": "implicit-invariants",
+      "en": "Implicit invariants",
+      "zh": "隐含不变量",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "代码里没有写明、但系统必须始终成立的规则（如余额不为负、库存不超卖、ID 唯一）。让 Agent 先找出并写明这些隐含不变量，再证明或给出反例，能提前拦住破坏规则的改动。",
+      "promptExample": "修改订单模块前，先找出其中所有 implicit invariants（如金额守恒、状态只能单向流转），逐条说明由哪段代码保证，并尝试找出反例。",
+      "mentions": 1,
+      "authors": [
+        "@vineerpasam"
+      ],
+      "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+      "tags": [
+        "不变量",
+        "隐藏约束",
+        "防破环"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "implicit-invariants",
+        "inputLabel": "业务变更",
+        "gateLabel": "显式不变量",
+        "safeLabel": "余额非负且守恒",
+        "blockedLabel": "发现反例并拦截"
+      }
+    },
+    {
+      "id": 509,
+      "slug": "implicit-state-machines",
+      "en": "Implicit state machines",
+      "zh": "隐式状态机",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "由多个布尔值、状态字段、时间戳或空值组合出来、却没有被明确定义的状态流转逻辑。这类隐藏状态容易出现非法组合和遗漏分支，找出后通常应改写成显式状态机。",
+      "promptExample": "找出这个应用里所有 implicit state machines：由 is_paid、is_cancelled、refunded_at 等字段组合出来的订单状态，列出所有可能组合与非法组合，并给出改成显式状态机的方案。",
+      "mentions": 1,
+      "authors": [
+        "@vineerpasam"
+      ],
+      "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+      "tags": [
+        "隐式状态",
+        "布尔组合",
+        "显式迁移"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "implicit-state-machines",
+        "inputLabel": "多布尔字段",
+        "gateLabel": "显式状态机",
+        "safeLabel": "合法状态单向迁移",
+        "blockedLabel": "非法组合状态归零"
+      }
+    },
+    {
+      "id": 510,
+      "slug": "lint-rule",
+      "en": "Lint rule",
+      "zh": "Lint 规则",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "把团队约定或反复出现的错误写成静态检查规则，在编码和 CI 阶段自动报错或自动修复，让同一类问题不再依赖人工反复提醒 Agent。",
+      "promptExample": "我们总是要提醒 Agent 不要直接调用 fetch，请把这条约束写成自定义 lint rule，违规时直接报错并提示改用统一的请求封装。",
+      "mentions": 1,
+      "authors": [
+        "@vineerpasam"
+      ],
+      "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+      "tags": [
+        "静态检查",
+        "CI 门禁",
+        "规则固化"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "lint-rule",
+        "inputLabel": "提交代码",
+        "gateLabel": "AST Lint 规则",
+        "safeLabel": "统一封装合规通过",
+        "blockedLabel": "违规调用自动报错"
+      }
+    },
+    {
+      "id": 511,
+      "slug": "deterministic-checks",
+      "en": "Deterministic checks",
+      "zh": "确定性检查",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "结果可重复、不依赖人或模型主观判断的自动检查，如类型检查、编译、单元测试和脚本校验。相同输入永远得到相同结论，适合作为 Agent 产出是否合格的硬门槛。",
+      "promptExample": "不要只在提示词里重复要求，请为这条规则加上 deterministic checks：类型约束加一个 CI 脚本，任何违反都会让构建失败。",
+      "mentions": 1,
+      "authors": [
+        "@vineerpasam"
+      ],
+      "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+      "tags": [
+        "确定性门禁",
+        "自动验收",
+        "可复现"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "deterministic-checks",
+        "stages": [
+          "类型检查",
+          "静态编译",
+          "单元测试",
+          "脚本门禁"
+        ],
+        "goodLabel": "同输入恒得同判定",
+        "badLabel": "依赖主观口头检查",
+        "metric": "100% 可复现"
+      }
+    },
+    {
+      "id": 512,
+      "slug": "formal-verification",
+      "en": "Formal verification",
+      "zh": "形式化验证",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "用数学方法证明程序在所有可能输入和执行路径下都满足规格，而不是只靠抽样测试。常用于并发协议、权限逻辑和关键算法，也可让 Agent 找出反例。",
+      "promptExample": "对这段分布式锁逻辑做 formal verification：写出规格，证明互斥性与无死锁在所有交错执行下都成立，若无法证明请给出反例。",
+      "mentions": 1,
+      "authors": [
+        "@vineerpasam"
+      ],
+      "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+      "tags": [
+        "形式化证明",
+        "全路径规格",
+        "反例搜索"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "formal-verification",
+        "stages": [
+          "形式规格",
+          "状态空间",
+          "路径穷举",
+          "证明/反例"
+        ],
+        "goodLabel": "全交错路径均满足规格",
+        "badLabel": "仅靠抽样漏掉并发竞态",
+        "metric": "数学级证明"
+      }
+    },
+    {
+      "id": 513,
+      "slug": "fuzzing",
+      "en": "Fuzzing",
+      "zh": "模糊测试",
+      "domain": "software-engineering",
+      "kind": "verification",
+      "summary": "向程序持续输入大量随机、畸形或边界数据，观察是否崩溃、卡死、越界或产生错误结果。适合发现解析器、接口和游戏逻辑中人工用例覆盖不到的问题。",
+      "promptExample": "对这个文件解析器做 fuzzing：持续输入随机和畸形文件，记录所有崩溃与超时样本，并把每个崩溃样本加入回归测试。",
+      "mentions": 1,
+      "authors": [
+        "@vineerpasam"
+      ],
+      "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+      "tags": [
+        "随机语料",
+        "畸形输入",
+        "崩溃回归"
+      ],
+      "demo": {
+        "engine": "test-probe",
+        "variant": "fuzzing",
+        "stages": [
+          "变异语料",
+          "畸形注入",
+          "异常捕获",
+          "回归固化"
+        ],
+        "goodLabel": "捕获崩溃并沉淀回归用例",
+        "badLabel": "仅测手工构造的正常样例",
+        "metric": "海量边界探索"
+      }
+    },
+    {
+      "id": 514,
+      "slug": "code-gardening",
+      "en": "Code gardening",
+      "zh": "代码园艺（持续整理代码库）",
+      "domain": "software-engineering",
+      "kind": "pattern",
+      "summary": "像照料花园一样定期、小步地整理代码库：删除死代码、统一写法、补齐检查、降低复杂度，让代码库更确定、更易验证，也更适合 Agent 理解和修改。源自 @poteto 所说的 gardening of your code。",
+      "promptExample": "每周安排一次 code gardening：找出未使用的导出、重复实现和缺失的检查，每次只提交小范围整理，并保证所有测试通过。",
+      "mentions": 1,
+      "authors": [
+        "@vineerpasam"
+      ],
+      "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+      "tags": [
+        "持续整理",
+        "清理死代码",
+        "Agent 友好"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "code-gardening",
+        "shape": "loop",
+        "nodes": [
+          "清死代码",
+          "统一写法",
+          "补齐检查",
+          "降低熵增"
+        ],
+        "formula": "小步整理 × 持续回归",
+        "metric": "低熵易维护"
+      }
+    },
+    {
+      "id": 515,
+      "slug": "swarm-it",
+      "en": "Swarm it",
+      "zh": "蜂群并行探索",
+      "domain": "ai-agent",
+      "kind": "pattern",
+      "summary": "同时派出大量 Agent 或多个并行任务，分别尝试不同方案、跑大量对局或探索大量输入，再比较结果、保留最好的方案，用并行规模换取覆盖面和发现概率。",
+      "promptExample": "这个问题 swarm it：同时启动 8 个 Agent 分别尝试不同的缓存方案，统一基准测试后保留效果最好的一个，其余删除。",
+      "mentions": 1,
+      "authors": [
+        "@vineerpasam"
+      ],
+      "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+      "tags": [
+        "并行蜂群",
+        "多方案赛马",
+        "择优收敛"
+      ],
+      "demo": {
+        "engine": "network-flow",
+        "variant": "swarm-it",
+        "nodes": [
+          "总控任务",
+          "方案 A",
+          "方案 B",
+          "方案 C"
+        ],
+        "edgeLabel": "并行探索 · 统一基准择优",
+        "metric": "8x 并行覆盖"
+      }
+    },
+    {
+      "id": 516,
+      "slug": "maximum-entropy",
+      "en": "Maximum entropy",
+      "zh": "最大熵探索",
+      "domain": "ai-agent",
+      "kind": "principle",
+      "summary": "刻意让 Agent 避开最常见、最默认的做法，生成彼此差异尽可能大的多个粗略方案，从中发现常规思路之外的新方向，再挑选有潜力的方案继续打磨。",
+      "promptExample": "请用 maximum entropy 的方式探索：先列出 [X] 最常见的 10 种设计并全部排除，再做 5 个彼此差异最大的粗略原型，放在同一个切换器里供我挑选。",
+      "mentions": 1,
+      "authors": [
+        "@vineerpasam"
+      ],
+      "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+      "tags": [
+        "最大熵发散",
+        "避开平庸",
+        "多原型探索"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "maximum-entropy",
+        "shape": "tree",
+        "nodes": [
+          "排除常规解",
+          "极简结构",
+          "交互颠覆",
+          "空间隐喻"
+        ],
+        "formula": "max(方案差异度) → 择优收敛",
+        "metric": "跳出默认收敛"
+      }
+    },
+    {
+      "id": 517,
+      "slug": "high-concept",
+      "en": "High Concept",
+      "zh": "高概念",
+      "domain": "narrative-rhetoric",
+      "kind": "principle",
+      "summary": "不用铺陈复杂背景，听众只凭一句设定就能立刻脑补出冲突、反差和看点的创意。适合用来检验故事、广告或产品叙事是否一眼能懂、一眼想看。",
+      "promptExample": "把这个故事改成 High Concept：用一句设定同时交代反差、冲突和爽点，不要先解释世界观。",
+      "mentions": 1,
+      "authors": [
+        "@Shawnlee2good"
+      ],
+      "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+      "tags": [
+        "高概念",
+        "一句看点",
+        "反差冲突"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "high-concept",
+        "pattern": "hook",
+        "beats": [
+          "反差设定",
+          "核心冲突",
+          "一眼看点"
+        ],
+        "turningPoint": "一句立住冲突",
+        "metric": "1 句即懂"
+      }
+    },
+    {
+      "id": 518,
+      "slug": "logline",
+      "en": "Logline",
+      "zh": "一句话梗概",
+      "domain": "narrative-rhetoric",
+      "kind": "pattern",
+      "summary": "用一两句话概括主角是谁、遭遇什么危机、要达成什么目标，以及失败会付出什么代价。常用于项目介绍、简介和合作沟通，比长篇企划更快让人判断故事是否成立。",
+      "promptExample": "请为这个故事写一条 Logline：包含主角、危机、目标和失败代价，控制在两句话以内。",
+      "mentions": 1,
+      "authors": [
+        "@Shawnlee2good"
+      ],
+      "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+      "tags": [
+        "一句梗概",
+        "主角危机",
+        "失败代价"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "logline",
+        "pattern": "hook",
+        "beats": [
+          "主角",
+          "危机",
+          "目标",
+          "代价"
+        ],
+        "turningPoint": "四要素压缩",
+        "metric": "≤ 2 句成案"
+      }
+    },
+    {
+      "id": 519,
+      "slug": "in-medias-res",
+      "en": "In Medias Res",
+      "zh": "中段切入",
+      "domain": "narrative-rhetoric",
+      "kind": "pattern",
+      "summary": "拉丁语意为“进入事情中间”。故事不从起因和铺垫讲起，而是直接从冲突已经爆发的时刻开场，再回头补必要信息，用来加快进入状态。",
+      "promptExample": "请用 In Medias Res 重写开头：直接从危机爆发的那一秒开始，穿越原因和日常铺垫先不要写。",
+      "mentions": 2,
+      "authors": [
+        "@Shawnlee2good",
+        "@tuanle"
+      ],
+      "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+      "tags": [
+        "中段切入",
+        "冲突开场",
+        "后补前情"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "in-medias-res",
+        "pattern": "hook",
+        "beats": [
+          "危机爆发",
+          "悬念钩住",
+          "回补前情"
+        ],
+        "turningPoint": "直入冲突点",
+        "metric": "0 秒入戏"
+      }
+    },
+    {
+      "id": 520,
+      "slug": "ticking-clock",
+      "en": "Ticking Clock",
+      "zh": "倒计时悬念",
+      "domain": "narrative-rhetoric",
+      "kind": "mechanism",
+      "summary": "给主角一个看得见的时间死线，让冲突随着时间流逝不断加压。倒计时可以是一场截止、一次倒计时装置或多层期限叠在一起。",
+      "promptExample": "给这场戏加上 Ticking Clock：明确死线、剩余时间和超时后果，让每一场都比上一场更紧。",
+      "mentions": 1,
+      "authors": [
+        "@Shawnlee2good"
+      ],
+      "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+      "tags": [
+        "时间死线",
+        "递增压力",
+        "紧迫感"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "ticking-clock",
+        "pattern": "tension",
+        "beats": [
+          "亮出死线",
+          "余时递减",
+          "超时后果"
+        ],
+        "turningPoint": "时间压缩张力",
+        "metric": "逐场加压"
+      }
+    },
+    {
+      "id": 521,
+      "slug": "midpoint",
+      "en": "Midpoint",
+      "zh": "中点反转",
+      "domain": "narrative-rhetoric",
+      "kind": "pattern",
+      "summary": "故事进行到大约一半时，局势突然改变：主角从被动转为主动，或遭遇一次让目标改写的重大危机。它负责把前半段的铺垫翻成后半段的新方向。",
+      "promptExample": "请检查这个大纲的 Midpoint：在 50%–60% 处安排一次局势剧变，让主角从被动转为主动。",
+      "mentions": 1,
+      "authors": [
+        "@Shawnlee2good"
+      ],
+      "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+      "tags": [
+        "中点反转",
+        "被动转主动",
+        "目标改写"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "midpoint",
+        "pattern": "arc",
+        "beats": [
+          "前半被动",
+          "中点剧变",
+          "目标重写",
+          "主动反击"
+        ],
+        "turningPoint": "50% 局势翻转",
+        "metric": "中轴转向"
+      }
+    },
+    {
+      "id": 522,
+      "slug": "cliffhanger",
+      "en": "Cliffhanger",
+      "zh": "悬念断章",
+      "domain": "narrative-rhetoric",
+      "kind": "mechanism",
+      "summary": "在最吊胃口的瞬间切断叙事，让问题尚未揭晓，从而推动读者或观众进入下一段、下一集或下一章。关键是断在未完成的动作或刚出现的新信息上。",
+      "promptExample": "请把这一集结尾改成 Cliffhanger：停在答案揭晓前的一瞬间，并写明下一集必须立刻回应的问题。",
+      "mentions": 1,
+      "authors": [
+        "@Shawnlee2good"
+      ],
+      "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+      "tags": [
+        "悬念断章",
+        "未决瞬间",
+        "跨集追更"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "cliffhanger",
+        "pattern": "tension",
+        "beats": [
+          "逼近答案",
+          "瞬间切断",
+          "驱动下集"
+        ],
+        "turningPoint": "揭晓前骤停",
+        "metric": "强追更钩子"
+      }
+    },
+    {
+      "id": 523,
+      "slug": "fair-play-mystery",
+      "en": "Fair-Play Mystery",
+      "zh": "公平推理",
+      "domain": "narrative-rhetoric",
+      "kind": "principle",
+      "summary": "解谜所需的关键线索必须提前、公平地交给观众或读者，不能在结尾突然拿出从未出现过的设定来揭晓答案。它约束作者，让反转经得起回看。",
+      "promptExample": "请按 Fair-Play Mystery 检查这个推理故事：列出揭晓所需的全部线索，标出哪些已经提前给到观众，哪些是结尾才凭空出现的。",
+      "mentions": 1,
+      "authors": [
+        "@Shawnlee2good"
+      ],
+      "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+      "tags": [
+        "公平推理",
+        "前置线索",
+        "经得起回看"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "fair-play-mystery",
+        "pattern": "setup-payoff",
+        "beats": [
+          "明面埋线",
+          "观众同视",
+          "逻辑收束"
+        ],
+        "turningPoint": "线索提前公开",
+        "metric": "零作弊反转"
+      }
+    },
+    {
+      "id": 524,
+      "slug": "plant-and-payoff",
+      "en": "Plant and Payoff",
+      "zh": "埋线与回收",
+      "domain": "narrative-rhetoric",
+      "kind": "pattern",
+      "summary": "前面看似不经意地种下一个细节（Plant），后面让它派上关键用场（Payoff）。它强调伏笔要先被看见，回收时要改变局势，而不是只被口头提起。",
+      "promptExample": "请为这个细节设计 Plant and Payoff：先安排一次不抢戏的埋线，再在后文让它真正改变结果。",
+      "mentions": 1,
+      "authors": [
+        "@Shawnlee2good"
+      ],
+      "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+      "tags": [
+        "埋线回收",
+        "自然伏笔",
+        "改变局势"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "plant-and-payoff",
+        "pattern": "setup-payoff",
+        "beats": [
+          "自然埋线",
+          "视线移开",
+          "关键回收"
+        ],
+        "turningPoint": "伏笔改写结局",
+        "metric": "前后呼应"
+      }
+    },
+    {
+      "id": 525,
+      "slug": "chekhovs-gun",
+      "en": "Chekhov's Gun",
+      "zh": "契诃夫之枪",
+      "domain": "narrative-rhetoric",
+      "kind": "principle",
+      "summary": "如果第一幕墙上挂着一把枪，后面它就应该开火。被刻意展示的异常细节必须在后文发挥作用，否则就不该被强调。它用来删掉无效铺垫，或补上应有的回收。",
+      "promptExample": "请按 Chekhov's Gun 检查剧本：列出被镜头或文字刻意强调的细节，标出哪些后来没有发挥作用。",
+      "mentions": 1,
+      "authors": [
+        "@Shawnlee2good"
+      ],
+      "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+      "tags": [
+        "契诃夫之枪",
+        "删除冗余",
+        "必有回响"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "chekhovs-gun",
+        "pattern": "setup-payoff",
+        "beats": [
+          "特写展示",
+          "中段蓄势",
+          "后文击发"
+        ],
+        "turningPoint": "强调必回收",
+        "metric": "零无效特写"
+      }
+    },
+    {
+      "id": 526,
+      "slug": "deus-ex-machina",
+      "en": "Deus Ex Machina",
+      "zh": "机械降神",
+      "domain": "narrative-rhetoric",
+      "kind": "verification",
+      "summary": "角色陷入死局时，突然出现毫无铺垫的巧合、外力或新设定强行救场。它会让前面的努力失去意义，是写作时需要主动避开的解围方式。",
+      "promptExample": "请检查结局是否落入 Deus Ex Machina：救场力量有没有提前铺垫，如果没有，请改成由已有线索和人物选择解决。",
+      "mentions": 1,
+      "authors": [
+        "@Shawnlee2good"
+      ],
+      "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+      "tags": [
+        "机械降神",
+        "反模式",
+        "防强行救场"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "deus-ex-machina",
+        "pattern": "setup-payoff",
+        "beats": [
+          "角色绝境",
+          "无铺垫外力",
+          "因果断裂"
+        ],
+        "turningPoint": "警惕空降救场",
+        "metric": "拒绝外挂结局"
+      }
+    },
+    {
+      "id": 527,
+      "slug": "show-dont-tell",
+      "en": "Show, Don't Tell",
+      "zh": "展示而非告知",
+      "domain": "narrative-rhetoric",
+      "kind": "principle",
+      "summary": "不要让角色或旁白直接说出情绪、性格和结论，而是用动作、选择、物件和画面把它们演出来。读者通过看见的行为自己得出判断。",
+      "promptExample": "把“他很紧张”改成 Show, Don't Tell：用动作和细节表现紧张，不要直接说出情绪词。",
+      "mentions": 1,
+      "authors": [
+        "@Shawnlee2good"
+      ],
+      "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+      "tags": [
+        "展示非告知",
+        "动作演情绪",
+        "具象细节"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "show-dont-tell",
+        "pattern": "layers",
+        "beats": [
+          "抽象标签：他很紧张",
+          "具象动作：指节发白反复看表"
+        ],
+        "turningPoint": "以行代评",
+        "metric": "画面感 ×3"
+      }
+    },
+    {
+      "id": 528,
+      "slug": "subtext",
+      "en": "Subtext",
+      "zh": "潜台词",
+      "domain": "narrative-rhetoric",
+      "kind": "mechanism",
+      "summary": "角色嘴上说的是一层意思，真正想表达或隐瞒的是另一层意思。潜台词让对白有张力，观众需要从语气、停顿和情境里听出没说出口的内容。",
+      "promptExample": "请给这段对白加上 Subtext：表面在谈 [话题]，真正的意图是 [意图]，但不要让角色把真实意图说破。",
+      "mentions": 1,
+      "authors": [
+        "@Shawnlee2good"
+      ],
+      "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+      "tags": [
+        "潜台词",
+        "言外之意",
+        "对白张力"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "subtext",
+        "pattern": "layers",
+        "beats": [
+          "表层台词：今晚雨真大",
+          "真实意图：别走，留下来"
+        ],
+        "turningPoint": "言在此意在彼",
+        "metric": "双层对白张力"
+      }
+    },
+    {
+      "id": 529,
+      "slug": "kishotenketsu",
+      "en": "Kishōtenketsu",
+      "zh": "起承转结",
+      "domain": "narrative-rhetoric",
+      "kind": "pattern",
+      "summary": "源自古典诗文的四段结构：起（引入）、承（展开）、转（出现意外转折）、结（把前后连起来）。转折不一定靠正面对抗，适合没有反派、但仍需要意外和收束的故事。",
+      "promptExample": "请按 Kishōtenketsu 重排这个故事：起、承、转、结各写一段，转折要带来意外，结尾要把看似无关的内容连起来。",
+      "mentions": 1,
+      "authors": [
+        "@tuanle"
+      ],
+      "sourceUrl": "https://x.com/tuanle/status/2136226957159542928",
+      "tags": [
+        "起承转结",
+        "无反派转折",
+        "四段收束"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "kishotenketsu",
+        "pattern": "arc",
+        "beats": [
+          "起·引入",
+          "承·展开",
+          "转·意外",
+          "结·贯通"
+        ],
+        "turningPoint": "以「转」破题",
+        "metric": "四段式节奏"
+      }
+    },
+    {
+      "id": 530,
+      "slug": "story-spine",
+      "en": "Story Spine",
+      "zh": "故事脊柱",
+      "domain": "narrative-rhetoric",
+      "kind": "pattern",
+      "summary": "用一组固定句式搭出故事骨架，常见顺序是：从前……每天……直到有一天……因为这样……因为这样……直到最后……从此以后……。它用来快速检查故事是否有起因、连锁反应和改变。",
+      "promptExample": "请用 Story Spine 重写这个故事：按“从前、每天、直到有一天、因为这样、直到最后、从此以后”填出骨架。",
+      "mentions": 1,
+      "authors": [
+        "@tuanle"
+      ],
+      "sourceUrl": "https://x.com/tuanle/status/2136226957159542928",
+      "tags": [
+        "故事脊柱",
+        "因果链条",
+        "皮克斯骨架"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "story-spine",
+        "pattern": "arc",
+        "beats": [
+          "从前",
+          "直到某天",
+          "因为这样",
+          "直到最后",
+          "从此以后"
+        ],
+        "turningPoint": "强因果串联",
+        "metric": "6 句骨架自检"
+      }
+    },
+    {
+      "id": 531,
+      "slug": "heros-journey",
+      "en": "Hero's Journey",
+      "zh": "英雄之旅",
+      "domain": "narrative-rhetoric",
+      "kind": "pattern",
+      "summary": "约瑟夫·坎贝尔总结的叙事路径：人物离开日常世界，接受召唤、经历考验、获得转变，再带着变化回到原来的世界。适合人物成长和品牌把用户写成经历转变的主角。",
+      "promptExample": "请按 Hero's Journey 拆这个故事：标出日常世界、召唤、考验、转变和回归，并指出缺失的阶段。",
+      "mentions": 1,
+      "authors": [
+        "@tuanle"
+      ],
+      "sourceUrl": "https://x.com/tuanle/status/2136226957159542928",
+      "tags": [
+        "英雄之旅",
+        "跨越边界",
+        "成长蜕变"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "heros-journey",
+        "pattern": "arc",
+        "beats": [
+          "日常世界",
+          "召唤启程",
+          "试炼蜕变",
+          "携宝回归"
+        ],
+        "turningPoint": "穿越非凡世界",
+        "metric": "成长闭环"
+      }
+    },
+    {
+      "id": 532,
+      "slug": "freytags-pyramid",
+      "en": "Freytag's Pyramid",
+      "zh": "弗莱塔格金字塔",
+      "domain": "narrative-rhetoric",
+      "kind": "pattern",
+      "summary": "古斯塔夫·弗莱塔格提出的戏剧结构：铺垫、上升动作、高潮、下降动作、结局。经典戏剧在高潮后回落收束；短内容往往没有空间慢慢下降，需要在高潮附近结束。",
+      "promptExample": "请按 Freytag's Pyramid 标出这个故事的铺垫、上升、高潮、下降和结局，并判断短视频版本是否应该在高潮处结束。",
+      "mentions": 1,
+      "authors": [
+        "@tuanle"
+      ],
+      "sourceUrl": "https://x.com/tuanle/status/2136226957159542928",
+      "tags": [
+        "戏剧金字塔",
+        "高潮收束",
+        "五幕结构"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "freytags-pyramid",
+        "pattern": "arc",
+        "beats": [
+          "铺垫",
+          "上升",
+          "高潮",
+          "下降",
+          "结局"
+        ],
+        "turningPoint": "顶点高潮对称",
+        "metric": "五段戏剧张力"
+      }
+    },
+    {
+      "id": 533,
+      "slug": "unit-economics",
+      "en": "Unit economics",
+      "zh": "单位经济模型",
+      "domain": "business-strategy",
+      "kind": "principle",
+      "summary": "看每一单、每一个客户或每一个产品单元到底是赚钱还是亏钱，而不是只看总收入。它把获客、履约、毛利和留存放到同一个单位上比较，用来判断规模扩大后是否仍然成立。",
+      "promptExample": "请按 Unit economics 拆 [业务]：算出单个客户的收入、成本和贡献利润，并判断规模扩大后是否仍然赚钱。",
+      "mentions": 1,
+      "authors": [
+        "@riyaelity"
+      ],
+      "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+      "tags": [
+        "单位经济",
+        "单客盈利",
+        "规模检验"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "unit-economics",
+        "shape": "balance",
+        "nodes": [
+          "单客收入",
+          "获客与履约成本"
+        ],
+        "formula": "贡献毛利 = 单客收入 - 变动成本",
+        "metric": "单点为正再扩张"
+      }
+    },
+    {
+      "id": 534,
+      "slug": "customer-acquisition-cost-cac",
+      "en": "Customer acquisition cost (CAC)",
+      "zh": "获客成本",
+      "domain": "business-strategy",
+      "kind": "verification",
+      "summary": "获得一个新客户平均要花多少钱，通常用一段时间内的销售和营销花费除以新增客户数。它要和客户带来的价值一起看，否则只知道花钱多少，不知道值不值。",
+      "promptExample": "请计算 [渠道] 的 CAC：用该渠道花费除以新增客户数，并和客户后续贡献比较。",
+      "mentions": 1,
+      "authors": [
+        "@riyaelity"
+      ],
+      "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+      "tags": [
+        "获客成本",
+        "渠道效率",
+        "投放回收"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "customer-acquisition-cost-cac",
+        "shape": "bars",
+        "nodes": [
+          "营销花费",
+          "销售成本",
+          "新增客户",
+          "单客CAC"
+        ],
+        "formula": "CAC = (营销 + 销售支出) / 新增客户数",
+        "metric": "须对照 LTV 评估"
+      }
+    },
+    {
+      "id": 535,
+      "slug": "customer-lifetime-value-ltv",
+      "en": "Customer lifetime value (LTV)",
+      "zh": "客户终身价值",
+      "domain": "business-strategy",
+      "kind": "verification",
+      "summary": "一个客户在整个关系周期里预计能贡献的收入或利润。它取决于客单价、购买频率、留存时间和毛利，用来判断获客投入是否值得，以及哪些客户更有长期价值。",
+      "promptExample": "请估算 [客群] 的 LTV：说明客单价、频率、留存和毛利假设，并和获客成本比较。",
+      "mentions": 1,
+      "authors": [
+        "@riyaelity"
+      ],
+      "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+      "tags": [
+        "客户终身价值",
+        "留存复购",
+        "毛利贡献"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "customer-lifetime-value-ltv",
+        "shape": "curve",
+        "nodes": [
+          "客单价",
+          "复购频次",
+          "留存周期",
+          "毛利率"
+        ],
+        "formula": "LTV = 客单 × 频次 × 留存 × 毛利",
+        "metric": "LTV / CAC >= 3x"
+      }
+    },
+    {
+      "id": 536,
+      "slug": "churn",
+      "en": "Churn",
+      "zh": "客户流失率",
+      "domain": "business-strategy",
+      "kind": "verification",
+      "summary": "一段时间内离开的客户或取消订阅的比例。它反映产品是否留得住人。只看新增而不看流失，会把增长看起来很好、实际客户不断离开的情况掩盖掉。",
+      "promptExample": "请计算 [产品] 的 Churn：说明统计周期、流失定义和分母，并区分主动取消与到期未续。",
+      "mentions": 1,
+      "authors": [
+        "@riyaelity"
+      ],
+      "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+      "tags": [
+        "客户流失率",
+        "留存健康",
+        "漏水桶"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "churn",
+        "shape": "funnel",
+        "nodes": [
+          "期初活跃",
+          "留存续费",
+          "主动取消",
+          "到期未续"
+        ],
+        "formula": "月流失率 = 流失客户 / 期初客户",
+        "metric": "先堵漏再拉新"
+      }
+    },
+    {
+      "id": 537,
+      "slug": "burn-rate",
+      "en": "Burn rate",
+      "zh": "烧钱速率",
+      "domain": "business-strategy",
+      "kind": "verification",
+      "summary": "公司每个月净消耗多少现金。它用来衡量花钱速度，并和账上现金一起推算还能支撑多久。收入增长但烧钱更快时，表面上的增长可能并不安全。",
+      "promptExample": "请计算 [公司] 的 Burn rate：用每月现金流出减去流入，说明是毛烧钱还是净烧钱。",
+      "mentions": 1,
+      "authors": [
+        "@riyaelity"
+      ],
+      "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+      "tags": [
+        "烧钱速率",
+        "净现金流",
+        "财务安全"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "burn-rate",
+        "shape": "bars",
+        "nodes": [
+          "毛现金流出",
+          "现金流入",
+          "月净消耗",
+          "警戒阈值"
+        ],
+        "formula": "Net Burn = 月流出 - 月流入",
+        "metric": "现金消耗仪表"
+      }
+    },
+    {
+      "id": 538,
+      "slug": "runway",
+      "en": "Runway",
+      "zh": "资金跑道",
+      "domain": "business-strategy",
+      "kind": "verification",
+      "summary": "按当前烧钱速度，账上现金还能支撑多少个月，通常用现金除以每月净消耗。它帮助团队判断何时必须融资、盈利或削减开支。",
+      "promptExample": "请计算 [公司] 的 Runway：用可用现金除以每月净 Burn rate，并给出保守情景。",
+      "mentions": 1,
+      "authors": [
+        "@riyaelity"
+      ],
+      "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+      "tags": [
+        "资金跑道",
+        "生存月数",
+        "融资窗口"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "runway",
+        "shape": "stair",
+        "nodes": [
+          "可用现金",
+          "净烧钱率",
+          "剩余月数",
+          "融资预警线"
+        ],
+        "formula": "Runway = 账上可用现金 / 月净 Burn",
+        "metric": "保守情景留余量"
+      }
+    },
+    {
+      "id": 539,
+      "slug": "product-market-fit",
+      "en": "Product-market fit",
+      "zh": "产品市场契合",
+      "domain": "business-strategy",
+      "kind": "principle",
+      "summary": "产品真正对上了某一群人的强需求，用户会主动使用、留下并推荐，而不是主要靠推动和补贴才产生使用。它是扩大投放和扩张团队之前要先确认的状态。",
+      "promptExample": "请判断 [产品] 是否达到 Product-market fit：看留存、主动使用和用户是否会因失去产品而失望，而不是只看注册量。",
+      "mentions": 1,
+      "authors": [
+        "@riyaelity"
+      ],
+      "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+      "tags": [
+        "产品市场契合",
+        "自然拉动",
+        "扩张前提"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "product-market-fit",
+        "shape": "lens",
+        "nodes": [
+          "补贴拉新",
+          "强需求契合",
+          "留存与口碑"
+        ],
+        "formula": "自然留存 + 主动推荐 => PMF",
+        "metric": "扩张前硬门槛"
+      }
+    },
+    {
+      "id": 540,
+      "slug": "moat",
+      "en": "Moat",
+      "zh": "商业护城河",
+      "domain": "business-strategy",
+      "kind": "pattern",
+      "summary": "让竞争对手难以复制、从而保护长期利润的结构性优势，例如网络效应、转换成本、品牌、成本优势或独占资源。它不是一次性的功能领先，而是别人追上来仍然很难抢走用户的原因。",
+      "promptExample": "请分析 [公司] 的 Moat：优势来自哪里，竞争对手复制需要付出什么代价，这个优势会随时间变宽还是变窄。",
+      "mentions": 1,
+      "authors": [
+        "@riyaelity"
+      ],
+      "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+      "tags": [
+        "商业护城河",
+        "结构壁垒",
+        "长期利润"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "moat",
+        "shape": "orbit",
+        "nodes": [
+          "核心利润",
+          "网络效应",
+          "转换成本",
+          "规模壁垒",
+          "品牌心智"
+        ],
+        "formula": "复制代价 >> 短期功能追赶",
+        "metric": "随时间变宽才有效"
+      }
+    },
+    {
+      "id": 541,
+      "slug": "switching-costs",
+      "en": "Switching costs",
+      "zh": "转换成本",
+      "domain": "business-strategy",
+      "kind": "mechanism",
+      "summary": "用户从现有产品换到替代品时要付出的代价，包括金钱、时间、数据迁移、学习成本和关系中断。转换成本高时，即使出现更好的替代品，用户也可能继续留下。",
+      "promptExample": "请分析用户离开 [产品] 的 Switching costs：迁移数据、重新学习和替换流程分别要付出什么。",
+      "mentions": 1,
+      "authors": [
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/ethan041101/status/2130988404816879868",
+      "tags": [
+        "转换成本",
+        "迁移阻力",
+        "客户锁定"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "switching-costs",
+        "shape": "stair",
+        "nodes": [
+          "数据迁移",
+          "流程重构",
+          "重新学习",
+          "关系中断"
+        ],
+        "formula": "替代收益 > 转换代价 才触发迁移",
+        "metric": "多维迁移壁垒"
+      }
+    },
+    {
+      "id": 542,
+      "slug": "network-effects",
+      "en": "Network effects",
+      "zh": "网络效应",
+      "domain": "business-strategy",
+      "kind": "mechanism",
+      "summary": "使用的人越多，产品对每个用户越有价值，例如更多买家吸引更多卖家。它能形成增长飞轮，但早期用户太少时价值不足，需要先解决冷启动。",
+      "promptExample": "请判断 [产品] 是否有 Network effects：新增用户是否让原有用户获得更多价值，并指出冷启动卡在哪一侧。",
+      "mentions": 1,
+      "authors": [
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/ethan041101/status/2130988404816879868",
+      "tags": [
+        "网络效应",
+        "双边飞轮",
+        "冷启动"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "network-effects",
+        "shape": "loop",
+        "nodes": [
+          "新增节点",
+          "价值提升",
+          "吸引对侧",
+          "壁垒加深"
+        ],
+        "formula": "价值随参与规模超线性增长",
+        "metric": "先破冷启动瓶颈"
+      }
+    },
+    {
+      "id": 543,
+      "slug": "moral-hazard",
+      "en": "Moral hazard",
+      "zh": "道德风险",
+      "domain": "business-strategy",
+      "kind": "principle",
+      "summary": "一方在受到保护、不必承担全部后果之后，行为变得更冒险或更不谨慎。它发生在约定之后：因为损失主要由别人承担，激励被改变了。",
+      "promptExample": "请检查 [制度/合同] 是否制造 Moral hazard：谁被保护、谁承担后果，保护之后行为会怎样变化。",
+      "mentions": 1,
+      "authors": [
+        "@MasteringMHAMBA"
+      ],
+      "sourceUrl": "https://x.com/MasteringMHAMBA/status/2128519710631452874",
+      "tags": [
+        "道德风险",
+        "事后激励",
+        "风险转嫁"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "moral-hazard",
+        "pattern": "shift",
+        "claimLabel": "损失有人兜底 → 事后更冒险",
+        "rebutLabel": "共担风险与免赔额对齐激励",
+        "cues": [
+          "签约后",
+          "风险外溢",
+          "激励错位"
+        ],
+        "metric": "防范事后冒险"
+      }
+    },
+    {
+      "id": 544,
+      "slug": "adverse-selection",
+      "en": "Adverse selection",
+      "zh": "逆向选择",
+      "domain": "business-strategy",
+      "kind": "principle",
+      "summary": "在签约或交易之前，信息较少的一方更容易吸引到风险更高、质量更差的对象。隐藏信息发生在事前，导致好的参与者退出，留下的样本变差。",
+      "promptExample": "请检查 [市场/招募] 是否存在 Adverse selection：哪一方隐藏了信息，为什么高风险对象更愿意加入。",
+      "mentions": 1,
+      "authors": [
+        "@MasteringMHAMBA"
+      ],
+      "sourceUrl": "https://x.com/MasteringMHAMBA/status/2128519710631452874",
+      "tags": [
+        "逆向选择",
+        "信息不对称",
+        "事前筛选"
+      ],
+      "demo": {
+        "engine": "bias-lens",
+        "variant": "adverse-selection",
+        "pattern": "filter",
+        "claimLabel": "信息不透明 → 高风险者涌入",
+        "rebutLabel": "事前核验与分层定价筛除劣币",
+        "cues": [
+          "签约前",
+          "隐藏信息",
+          "劣币驱良币"
+        ],
+        "metric": "事前甄别机制"
+      }
+    },
+    {
+      "id": 545,
+      "slug": "simpsons-paradox",
+      "en": "Simpson's paradox",
+      "zh": "辛普森悖论",
+      "domain": "data-statistics",
+      "kind": "verification",
+      "summary": "分组里都成立的趋势，合并之后可能消失甚至反转。原因常常是各组的样本量或构成不同。看汇总数字之前，需要先拆开分组，确认分母和构成有没有变化。",
+      "promptExample": "请检查这组数据是否有 Simpson's paradox：分别看分组趋势和合并趋势，并说明构成比例是否导致结论反转。",
+      "mentions": 2,
+      "authors": [
+        "@EA_ForexLAB",
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/EA_ForexLAB/status/2135393854962483645",
+      "tags": [
+        "辛普森悖论",
+        "分组反转",
+        "分母构成"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "simpsons-paradox",
+        "chartType": "paradox",
+        "labels": [
+          "分组上升",
+          "合并反转",
+          "拆解分母"
+        ],
+        "palette": [
+          "#0369A1",
+          "#0D9488"
+        ],
+        "annotation": "分组 vs 汇总",
+        "metric": "先拆分组再下结论"
+      }
+    },
+    {
+      "id": 546,
+      "slug": "regression-to-the-mean",
+      "en": "Regression to the mean",
+      "zh": "均值回归",
+      "domain": "data-statistics",
+      "kind": "principle",
+      "summary": "一次特别好或特别差的结果之后，后续结果往往会回到更平常的水平，其中一部分只是波动，不一定是干预造成的。看到极端表现后立刻改变策略，容易把自然回落误判为措施有效或无效。",
+      "promptExample": "请判断这次回落是不是 Regression to the mean：比较极端值前后的表现，不要把自然回到平常水平直接归因于干预。",
+      "mentions": 2,
+      "authors": [
+        "@EA_ForexLAB",
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/EA_ForexLAB/status/2135393854962483645",
+      "tags": [
+        "均值回归",
+        "极端回落",
+        "防误归因"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "regression-to-the-mean",
+        "chartType": "distribution",
+        "labels": [
+          "极端峰值",
+          "自然回落",
+          "随机波动"
+        ],
+        "palette": [
+          "#0369A1",
+          "#64748B"
+        ],
+        "annotation": "波动回归均值",
+        "metric": "勿把回落当干预效果"
+      }
+    },
+    {
+      "id": 547,
+      "slug": "multiple-testing",
+      "en": "Multiple testing",
+      "zh": "多重检验",
+      "domain": "data-statistics",
+      "kind": "verification",
+      "summary": "同时检验很多假设、参数或分组时，即使全都没有真实效果，也更容易偶然出现“显著”结果。检验次数越多，越需要记录尝试次数，并对偶然发现保持怀疑。",
+      "promptExample": "请检查这次分析做了多少次 Multiple testing：列出尝试过的指标和分组，并说明偶然显著的风险。",
+      "mentions": 1,
+      "authors": [
+        "@EA_ForexLAB"
+      ],
+      "sourceUrl": "https://x.com/EA_ForexLAB/status/2135393854962483645",
+      "tags": [
+        "多重检验",
+        "假阳性膨胀",
+        "校正阈值"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "multiple-testing",
+        "chartType": "distribution",
+        "labels": [
+          "N 次检验",
+          "偶然显著",
+          "多重校正"
+        ],
+        "palette": [
+          "#DC2626",
+          "#0369A1"
+        ],
+        "annotation": "1 - (1-α)^m",
+        "metric": "记录全部尝试次数"
+      }
+    },
+    {
+      "id": 548,
+      "slug": "berksons-paradox",
+      "en": "Berkson's paradox",
+      "zh": "伯克森悖论",
+      "domain": "data-statistics",
+      "kind": "verification",
+      "summary": "如果样本是按某个共同条件筛选出来的，原本无关甚至方向不同的两个因素，可能在入选样本里显得相关。只分析被选中的对象，会看到被筛选制造出来的关系。",
+      "promptExample": "请检查这个相关性是否来自 Berkson's paradox：样本是如何被筛选进来的，筛选条件是否同时涉及这两个因素。",
+      "mentions": 1,
+      "authors": [
+        "@EA_ForexLAB"
+      ],
+      "sourceUrl": "https://x.com/EA_ForexLAB/status/2135393854962483645",
+      "tags": [
+        "伯克森悖论",
+        "筛选偏倚",
+        "虚假负相关"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "berksons-paradox",
+        "chartType": "paradox",
+        "labels": [
+          "联合筛选",
+          "入选样本",
+          "虚假相关"
+        ],
+        "palette": [
+          "#9333EA",
+          "#0369A1"
+        ],
+        "annotation": "对撞筛选制造相关",
+        "metric": "查清入选门槛"
+      }
+    },
+    {
+      "id": 549,
+      "slug": "bootstrap-resampling",
+      "en": "Bootstrap resampling",
+      "zh": "自助重抽样",
+      "domain": "data-statistics",
+      "kind": "verification",
+      "summary": "从已有样本中有放回地反复抽样，用这些重抽样结果估计指标的不确定性，例如利润、转化率或回撤的波动范围。样本之间不独立时，需要按块重抽样，而不是打散每一条记录。",
+      "promptExample": "请对 [指标] 做 Bootstrap resampling：说明抽样次数、是否有放回，以及如果数据有时间依赖是否改用分块重抽样。",
+      "mentions": 1,
+      "authors": [
+        "@EA_ForexLAB"
+      ],
+      "sourceUrl": "https://x.com/EA_ForexLAB/status/2135393854962483645",
+      "tags": [
+        "自助重抽样",
+        "置信区间",
+        "分块抽样"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "bootstrap-resampling",
+        "chartType": "distribution",
+        "labels": [
+          "有放回抽样",
+          "分布估计",
+          "置信区间"
+        ],
+        "palette": [
+          "#0284C7",
+          "#0F766E"
+        ],
+        "annotation": "B=1000 次重抽样",
+        "metric": "量化指标不确定性"
+      }
+    },
+    {
+      "id": 550,
+      "slug": "confounding-variables",
+      "en": "Confounding variables",
+      "zh": "混杂变量",
+      "domain": "data-statistics",
+      "kind": "verification",
+      "summary": "一个隐藏因素同时影响原因和结果，让两者看起来有因果关系，实际上关系被这个第三方因素扭曲了。分析时需要找出这些混杂变量，并通过分组、对照或实验把它们隔开。",
+      "promptExample": "请找出 [结论] 里可能的 Confounding variables：哪个隐藏因素同时影响了我们以为的原因和结果。",
+      "mentions": 1,
+      "authors": [
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/ethan041101/status/2130988404816879868",
+      "tags": [
+        "混杂变量",
+        "隐藏第三因",
+        "伪因果"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "confounding-variables",
+        "chartType": "paradox",
+        "labels": [
+          "第三变量 Z",
+          "同时影响 X/Y",
+          "分层隔离"
+        ],
+        "palette": [
+          "#D97706",
+          "#0369A1"
+        ],
+        "annotation": "X ← Z → Y",
+        "metric": "控制混杂防伪因果"
+      }
+    },
+    {
+      "id": 551,
+      "slug": "cohort-analysis",
+      "en": "Cohort analysis",
+      "zh": "队列分析",
+      "domain": "data-statistics",
+      "kind": "pattern",
+      "summary": "按用户开始使用的时间或其他共同起点分组，再追踪各组随后的留存、复购或价值。它能看出新用户是否比老用户表现更好，避免一个总体平均数把不同批次的差异藏起来。",
+      "promptExample": "请对 [产品] 做 Cohort analysis：按注册月份分组，追踪各组后续留存，比较新队列和旧队列。",
+      "mentions": 1,
+      "authors": [
+        "@rarerealness"
+      ],
+      "sourceUrl": "https://x.com/rarerealness/status/2128889569051656359",
+      "tags": [
+        "队列分析",
+        "同期群留存",
+        "去平均掩盖"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "cohort-analysis",
+        "chartType": "cohort",
+        "labels": [
+          "按起点分组",
+          "逐期追踪",
+          "新老对比"
+        ],
+        "palette": [
+          "#0369A1",
+          "#38BDF8"
+        ],
+        "annotation": "M0 → M4 留存矩阵",
+        "metric": "看清每批用户变化"
+      }
+    },
+    {
+      "id": 552,
+      "slug": "waterfall-chart",
+      "en": "Waterfall chart",
+      "zh": "瀑布图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "用依次上升和下降的柱子，展示一个总量如何被各项增减一步步推到最终结果。适合解释利润、收入或人数从起点到终点之间，每一项贡献了多少。",
+      "promptExample": "请把 [指标] 从起点到终点的增减画成 Waterfall chart，标出每一项增加或减少了多少。",
+      "mentions": 1,
+      "authors": [
+        "@ObsidianOtaku"
+      ],
+      "sourceUrl": "https://x.com/ObsidianOtaku/status/2128779584028237946",
+      "tags": [
+        "瀑布图",
+        "增减拆解",
+        "起止桥接"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "waterfall-chart",
+        "chartType": "waterfall",
+        "labels": [
+          "期初值",
+          "正负增减",
+          "期末汇总"
+        ],
+        "palette": [
+          "#0369A1",
+          "#334155"
+        ],
+        "annotation": "Start + Δ = End",
+        "metric": "逐项拆解总量变化"
+      }
+    },
+    {
+      "id": 553,
+      "slug": "bullet-graph",
+      "en": "Bullet graph",
+      "zh": "子弹图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "用一条实际值横条，叠在目标刻度和表现区间上，用来一眼比较实际与目标。它比仪表盘更省空间，适合在汇报里并排放多个指标的达成情况。",
+      "promptExample": "请用 Bullet graph 展示 [指标] 的实际值和目标值，并标出表现区间，让人一眼看出是否达标。",
+      "mentions": 1,
+      "authors": [
+        "@ObsidianOtaku"
+      ],
+      "sourceUrl": "https://x.com/ObsidianOtaku/status/2128779584028237946",
+      "tags": [
+        "子弹图",
+        "目标达标",
+        "高密度仪表"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "bullet-graph",
+        "chartType": "bullet",
+        "labels": [
+          "实际值",
+          "目标刻度",
+          "表现区间"
+        ],
+        "palette": [
+          "#0369A1",
+          "#64748B"
+        ],
+        "annotation": "Actual vs Target",
+        "metric": "比仪表盘省空间 4x"
+      }
+    },
+    {
+      "id": 554,
+      "slug": "choropleth-map",
+      "en": "Choropleth map",
+      "zh": "分级统计地图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "按地区填色，用颜色深浅表示比率、密度或比例。它适合看地理差异，但要用比率而不是简单总量，否则面积大或人口多的地区会显得更严重。",
+      "promptExample": "请用 Choropleth map 展示各地区的 [比率]，按比率而不是总量填色，并说明分级方式。",
+      "mentions": 1,
+      "authors": [
+        "@ObsidianOtaku"
+      ],
+      "sourceUrl": "https://x.com/ObsidianOtaku/status/2128779584028237946",
+      "tags": [
+        "分级地图",
+        "比率填色",
+        "地理分布"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "choropleth-map",
+        "chartType": "choropleth",
+        "labels": [
+          "地理分区",
+          "按比率着色",
+          "分级图例"
+        ],
+        "palette": [
+          "#0369A1",
+          "#BAE6FD"
+        ],
+        "annotation": "Rate / Density",
+        "metric": "必须按比率而非总量"
+      }
+    },
+    {
+      "id": 555,
+      "slug": "treemap",
+      "en": "Treemap",
+      "zh": "矩形树图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "用嵌套矩形的面积表示部分与整体的规模，面积越大代表占比或数值越大。适合展示构成，但矩形太多或面积差异很小时，精确比较会变难。",
+      "promptExample": "请用 Treemap 展示 [整体] 的构成，矩形面积对应 [数值]，并控制类别数量以便比较。",
+      "mentions": 1,
+      "authors": [
+        "@ObsidianOtaku"
+      ],
+      "sourceUrl": "https://x.com/ObsidianOtaku/status/2128779584028237946",
+      "tags": [
+        "矩形树图",
+        "面积占比",
+        "层级构成"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "treemap",
+        "chartType": "treemap",
+        "labels": [
+          "嵌套矩形",
+          "面积即规模",
+          "控制类目数"
+        ],
+        "palette": [
+          "#0369A1",
+          "#0D9488"
+        ],
+        "annotation": "Area = Share",
+        "metric": "紧凑展示层级构成"
+      }
+    },
+    {
+      "id": 556,
+      "slug": "heatmap",
+      "en": "Heatmap",
+      "zh": "热力图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "用颜色深浅表示二维表格或平面上数值的高低，适合发现集中区域、周期规律和异常格子。颜色必须对应明确的数值含义，否则深浅容易被看成装饰。",
+      "promptExample": "请用 Heatmap 展示 [行维度] 和 [列维度] 交叉后的 [指标]，用颜色深浅表示高低，并附上图例。",
+      "mentions": 1,
+      "authors": [
+        "@ObsidianOtaku"
+      ],
+      "sourceUrl": "https://x.com/ObsidianOtaku/status/2128779584028237946",
+      "tags": [
+        "热力图",
+        "二维密度",
+        "周期热点"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "heatmap",
+        "chartType": "heatmap",
+        "labels": [
+          "二维交叉",
+          "色阶映射",
+          "异常热点"
+        ],
+        "palette": [
+          "#EA580C",
+          "#0369A1"
+        ],
+        "annotation": "Color = Magnitude",
+        "metric": "秒看集中与周期规律"
+      }
+    },
+    {
+      "id": 557,
+      "slug": "spaced-repetition",
+      "en": "Spaced repetition",
+      "zh": "间隔重复",
+      "domain": "mental-models",
+      "kind": "mechanism",
+      "summary": "把复习安排在逐渐拉开的时间间隔上，而不是一次学完或临时抱佛脚。快要遗忘时再提取一次，有助于把知识留得更久。",
+      "promptExample": "请为 [内容] 制定 Spaced repetition 计划：安排首次学习和之后逐渐拉开的复习时间，并说明每次复习要主动回忆什么。",
+      "mentions": 1,
+      "authors": [
+        "@Marlin_Moves"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "间隔重复",
+        "遗忘曲线",
+        "长期记忆"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "spaced-repetition",
+        "shape": "curve",
+        "nodes": [
+          "第1天",
+          "第3天",
+          "第7天",
+          "第21天"
+        ],
+        "formula": "拉大复习间隔 × 临界点提取",
+        "metric": "对抗遗忘曲线"
+      }
+    },
+    {
+      "id": 558,
+      "slug": "retrieval-practice",
+      "en": "Retrieval practice",
+      "zh": "提取练习",
+      "domain": "mental-models",
+      "kind": "mechanism",
+      "summary": "不先重读材料，而是先尝试从记忆中把答案提取出来，再核对。这种主动回忆比反复阅读更能暴露真正不会的地方，也更有利于记住。",
+      "promptExample": "请把这次复习改成 Retrieval practice：先合上材料作答，再对照原文找出提取失败的地方。",
+      "mentions": 2,
+      "authors": [
+        "@Marlin_Moves",
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "提取练习",
+        "主动回忆",
+        "暴露盲区"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "retrieval-practice",
+        "shape": "loop",
+        "nodes": [
+          "合上材料",
+          "主动提取",
+          "核对原文",
+          "修补盲区"
+        ],
+        "formula": "主动提取 >> 被动重读",
+        "metric": "以测代学"
+      }
+    },
+    {
+      "id": 559,
+      "slug": "interleaving",
+      "en": "Interleaving",
+      "zh": "交错练习",
+      "domain": "mental-models",
+      "kind": "pattern",
+      "summary": "把不同但相关的题型或技能混合练习，而不是把同一种题连续做完。交错会让当下感觉更难，但能训练辨别该用哪种方法，而不是只会套刚刚练过的那一种。",
+      "promptExample": "请把 [练习] 改成 Interleaving：混合不同题型，让学习者先判断该用哪种方法，而不是按题型整块练习。",
+      "mentions": 1,
+      "authors": [
+        "@Marlin_Moves"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "交错练习",
+        "混合题型",
+        "策略辨别"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "interleaving",
+        "shape": "matrix",
+        "nodes": [
+          "题型 A",
+          "题型 B",
+          "题型 C",
+          "先辨再解"
+        ],
+        "formula": "ABCBAC 交错 > AABBCC 整块",
+        "metric": "训练选法判断力"
+      }
+    },
+    {
+      "id": 560,
+      "slug": "scaffolding",
+      "en": "Scaffolding",
+      "zh": "脚手架式教学",
+      "domain": "mental-models",
+      "kind": "pattern",
+      "summary": "先提供提示、示范或分解步骤，帮助学习者完成目前独立做不到的任务，再随着能力提高逐步撤掉这些支持。关键是支持要可撤除，而不是一直代替学习者完成。",
+      "promptExample": "请为 [任务] 设计 Scaffolding：先给哪些提示和示范，达到什么表现后逐步撤掉支持。",
+      "mentions": 1,
+      "authors": [
+        "@Marlin_Moves"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "脚手架教学",
+        "渐进撤扶",
+        "独立掌握"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "scaffolding",
+        "shape": "stair",
+        "nodes": [
+          "示范拆解",
+          "提示辅助",
+          "逐步撤架",
+          "独立完成"
+        ],
+        "formula": "临时支架 → 能力内化 → 撤除支持",
+        "metric": "支持必须可撤除"
+      }
+    },
+    {
+      "id": 561,
+      "slug": "metacognition",
+      "en": "Metacognition",
+      "zh": "元认知",
+      "domain": "mental-models",
+      "kind": "principle",
+      "summary": "对自己的思考过程进行观察和调节：知道自己会什么、不会什么、为什么卡住，以及下一步该换什么策略。它关注的是学习方法本身，而不只是题目答案。",
+      "promptExample": "请用 Metacognition 复盘这次学习：我以为自己会什么、实际卡在哪里、下一步该调整哪种策略。",
+      "mentions": 2,
+      "authors": [
+        "@Marlin_Moves",
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "元认知",
+        "监控思考",
+        "策略调优"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "metacognition",
+        "shape": "lens",
+        "nodes": [
+          "盲目刷题",
+          "觉察思考",
+          "切换策略"
+        ],
+        "formula": "思考自己的思考过程",
+        "metric": "及时发现卡点"
+      }
+    },
+    {
+      "id": 562,
+      "slug": "deliberate-practice",
+      "en": "Deliberate practice",
+      "zh": "刻意练习",
+      "domain": "mental-models",
+      "kind": "pattern",
+      "summary": "针对具体弱点，在刚好超出当前能力的难度上反复练习，并获得及时反馈后修正。它不是单纯增加练习时长，而是有目标、有反馈、有调整的练习。",
+      "promptExample": "请为 [技能] 设计 Deliberate practice：指出当前弱点、练习难度、反馈方式和下一轮如何调整。",
+      "mentions": 2,
+      "authors": [
+        "@Marlin_Moves",
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "刻意练习",
+        "针对弱点",
+        "即时反馈"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "deliberate-practice",
+        "shape": "stair",
+        "nodes": [
+          "锁定弱点",
+          "略超舒适区",
+          "即时反馈",
+          "微调重练"
+        ],
+        "formula": "目标弱点 × 边界难度 × 反馈迭代",
+        "metric": "告别低水平重复"
+      }
+    },
+    {
+      "id": 563,
+      "slug": "zone-of-proximal-development",
+      "en": "Zone of proximal development",
+      "zh": "最近发展区",
+      "domain": "mental-models",
+      "kind": "principle",
+      "summary": "学习者独立完成不了、但在适当帮助下能够完成的难度区间。教学应落在这个区间：太容易没有提升，太难又无法借助支持完成。",
+      "promptExample": "请判断 [任务] 是否落在学习者的 Zone of proximal development：独立能否完成，加上什么帮助后能够完成。",
+      "mentions": 1,
+      "authors": [
+        "@Marlin_Moves"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "最近发展区",
+        "适度挑战",
+        "有效助力"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "zone-of-proximal-development",
+        "shape": "orbit",
+        "nodes": [
+          "独立区",
+          "最近发展区",
+          "脚手架",
+          "挫败区"
+        ],
+        "formula": "独立做不到 ∧ 借助引导能完成",
+        "metric": "精准校准教学难度"
+      }
+    },
+    {
+      "id": 564,
+      "slug": "x-height",
+      "en": "X-height",
+      "zh": "x字高",
+      "domain": "typography-graphic",
+      "kind": "visual-style",
+      "summary": "小写字母如 a、e、o、x 的主体高度。同样的字号下，x-height 更大的字体看起来更大、更易读；它解释了为什么标称字号相同，视觉大小却不同。",
+      "promptExample": "请比较这两款字体的 X-height：同样字号下哪一款小写字母更高，正文阅读应如何调整字号。",
+      "mentions": 1,
+      "authors": [
+        "@saluiux"
+      ],
+      "sourceUrl": "https://x.com/saluiux/status/2137171643369709578",
+      "tags": [
+        "x字高",
+        "视觉字号",
+        "正文易读性"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "x-height",
+        "labels": [
+          "小写主体高",
+          "同号不同视感"
+        ],
+        "metric": "x-height 越高小字越清晰",
+        "palette": [
+          "#BE185D",
+          "#0EA5E9"
+        ]
+      }
+    },
+    {
+      "id": 565,
+      "slug": "small-caps",
+      "en": "Small caps",
+      "zh": "小型大写字母",
+      "domain": "typography-graphic",
+      "kind": "visual-style",
+      "summary": "外形像大写、但高度接近小写字母的字母形式。适合标签、缩写和需要强调但不想用全大写那么抢眼的文字。最好使用字体自带的小型大写，而不是把大写字母直接缩小。",
+      "promptExample": "请把 [标签/缩写] 改成 Small caps：使用字体真正的小型大写，不要简单缩小普通大写字母。",
+      "mentions": 1,
+      "authors": [
+        "@saluiux"
+      ],
+      "sourceUrl": "https://x.com/saluiux/status/2137171643369709578",
+      "tags": [
+        "小型大写",
+        "优雅缩写",
+        "拒绝伪缩放"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "small-caps",
+        "labels": [
+          "真小型大写",
+          "避免伪缩小"
+        ],
+        "metric": "font-variant: small-caps",
+        "palette": [
+          "#BE185D",
+          "#4338CA"
+        ]
+      }
+    },
+    {
+      "id": 566,
+      "slug": "font-pairing",
+      "en": "Font pairing",
+      "zh": "字体搭配",
+      "domain": "typography-graphic",
+      "kind": "visual-style",
+      "summary": "为标题、正文和辅助文字选择能够互相配合的字体。好的搭配通常在风格上有联系，在角色上有对比，避免两款字体过于相似却又互相冲突。",
+      "promptExample": "请为 [品牌/页面] 做 Font pairing：指定标题字体和正文字体，并说明它们为什么协调、层级如何区分。",
+      "mentions": 1,
+      "authors": [
+        "@saluiux"
+      ],
+      "sourceUrl": "https://x.com/saluiux/status/2137171643369709578",
+      "tags": [
+        "字体搭配",
+        "角色对比",
+        "版式和谐"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "font-pairing",
+        "labels": [
+          "衬线标题",
+          "无衬线正文"
+        ],
+        "metric": "气质呼应 × 角色分明",
+        "palette": [
+          "#BE185D",
+          "#0F766E"
+        ]
+      }
+    },
+    {
+      "id": 567,
+      "slug": "weight-contrast",
+      "en": "Weight contrast",
+      "zh": "字重对比",
+      "domain": "typography-graphic",
+      "kind": "visual-style",
+      "summary": "通过粗体与细体、重字重与轻字重之间的差别建立层级。对比足够时，读者不用依赖颜色也能看出主次；对比太弱时，标题和正文会糊成一片。",
+      "promptExample": "请用 Weight contrast 拉开 [标题] 和正文的层级：指定两者字重，并说明对比是否足够。",
+      "mentions": 1,
+      "authors": [
+        "@saluiux"
+      ],
+      "sourceUrl": "https://x.com/saluiux/status/2137171643369709578",
+      "tags": [
+        "字重对比",
+        "层级拉开",
+        "去颜色依赖"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "weight-contrast",
+        "labels": [
+          "800 重标题",
+          "400 轻正文"
+        ],
+        "metric": "跨档字重立清主次",
+        "palette": [
+          "#BE185D",
+          "#1E293B"
+        ]
+      }
+    },
+    {
+      "id": 568,
+      "slug": "ragged-right",
+      "en": "Ragged right",
+      "zh": "右缘参差",
+      "domain": "typography-graphic",
+      "kind": "visual-style",
+      "summary": "文本左对齐、右边缘不强制对齐，因此每行结尾自然参差。它能避免两端对齐造成的过大词间距，但需要控制行尾，避免出现很难看的长短变化。",
+      "promptExample": "请把这段正文改为 Ragged right：保持左对齐，不要两端对齐，并检查右缘参差是否过于剧烈。",
+      "mentions": 1,
+      "authors": [
+        "@saluiux"
+      ],
+      "sourceUrl": "https://x.com/saluiux/status/2137171643369709578",
+      "tags": [
+        "右缘参差",
+        "左对齐",
+        "消灭词间河流"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "ragged-right",
+        "labels": [
+          "自然右缘",
+          "告别两端河流"
+        ],
+        "metric": "词距均匀易扫读",
+        "palette": [
+          "#BE185D",
+          "#2D6A4F"
+        ]
+      }
+    },
+    {
+      "id": 569,
+      "slug": "sbom-software-bill-of-materials",
+      "en": "SBOM (Software Bill of Materials)",
+      "zh": "软件物料清单",
+      "domain": "security-privacy",
+      "kind": "verification",
+      "summary": "一份列出软件包含哪些组件、版本和依赖关系的清单。出了漏洞时，可以用它快速判断自己是否用到了受影响的组件，也是软件供应链安全管理的基础资料。",
+      "promptExample": "请为 [项目] 生成或审查 SBOM：列出直接依赖和传递依赖、版本，以及如何用它核对已知漏洞。",
+      "mentions": 2,
+      "authors": [
+        "@Mudassir338",
+        "@KitPloit"
+      ],
+      "sourceUrl": "https://x.com/Mudassir338/status/2136063085475770627",
+      "tags": [
+        "软件物料清单",
+        "依赖溯源",
+        "供应链安全"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "sbom",
+        "inputLabel": "构建产物",
+        "gateLabel": "SBOM 物料清单",
+        "safeLabel": "全量传递依赖可溯源",
+        "blockedLabel": "黑盒依赖盲区告警"
+      }
+    },
+    {
+      "id": 570,
+      "slug": "vex-vulnerability-exploitability-exchange",
+      "en": "VEX (Vulnerability Exploitability eXchange)",
+      "zh": "漏洞可利用性交换",
+      "domain": "security-privacy",
+      "kind": "verification",
+      "summary": "用来说明某个已知漏洞在特定产品里是否真的可被利用的信息交换格式。组件清单显示“包含某组件”时，VEX 可以补充说明该漏洞在当前产品中是否受影响，减少无效告警。",
+      "promptExample": "请结合 SBOM 和 VEX 判断 [漏洞] 在 [产品] 中是否实际受影响，并写明状态和理由。",
+      "mentions": 1,
+      "authors": [
+        "@KitPloit"
+      ],
+      "sourceUrl": "https://x.com/KitPloit/status/2131539599402951007",
+      "tags": [
+        "VEX",
+        "漏洞可达性",
+        "降噪告警"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "vex",
+        "inputLabel": "CVE 扫描告警",
+        "gateLabel": "VEX 可利用性判定",
+        "safeLabel": "未受影响自动降噪",
+        "blockedLabel": "确认可利用立即阻断"
+      }
+    },
+    {
+      "id": 571,
+      "slug": "non-root-containers",
+      "en": "Non-root containers",
+      "zh": "非 root 容器",
+      "domain": "security-privacy",
+      "kind": "pattern",
+      "summary": "让容器内进程不以 root 身份运行，从而在容器被攻破时降低对宿主机和其他资源的影响。它是容器镜像和运行配置中的一项基础加固要求。",
+      "promptExample": "请检查 [镜像/部署] 是否以非 root 运行，并改成 Non-root containers：指定用户、文件权限和启动方式。",
+      "mentions": 1,
+      "authors": [
+        "@Mudassir338"
+      ],
+      "sourceUrl": "https://x.com/Mudassir338/status/2136063085475770627",
+      "tags": [
+        "非 root 容器",
+        "最小权限",
+        "容器加固"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "non-root-containers",
+        "inputLabel": "容器启动配置",
+        "gateLabel": "非 root UID 门禁",
+        "safeLabel": "UID 1001 隔离运行",
+        "blockedLabel": "拦截 UID 0 提权风险"
+      }
+    },
+    {
+      "id": 572,
+      "slug": "image-signing",
+      "en": "Image signing",
+      "zh": "镜像签名",
+      "domain": "security-privacy",
+      "kind": "verification",
+      "summary": "对容器镜像进行签名，并在部署前验证签名，用来确认镜像来自可信构建、内容没有被替换。它把“这个镜像是谁产出的、有没有被改过”变成可检查的条件。",
+      "promptExample": "请为 [镜像] 设计 Image signing 流程：谁签名、部署前如何验证、验证失败时如何阻止发布。",
+      "mentions": 1,
+      "authors": [
+        "@Mudassir338"
+      ],
+      "sourceUrl": "https://x.com/Mudassir338/status/2136063085475770627",
+      "tags": [
+        "镜像签名",
+        "来源验证",
+        "防篡改发布"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "image-signing",
+        "inputLabel": "容器镜像拉取",
+        "gateLabel": "签名验真门禁",
+        "safeLabel": "可信构建签名通过",
+        "blockedLabel": "未签名或篡改镜像拦截"
+      }
+    },
+    {
+      "id": 573,
+      "slug": "room-tone",
+      "en": "Room tone",
+      "zh": "室内环境底噪",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "一个空间在没有对白和动作声时仍然存在的持续底噪，例如空调、房间反射和远处环境声。剪辑和混音时铺上匹配的 room tone，可以避免片段之间突然变成死寂。",
+      "promptExample": "请为这段剪辑补上匹配的 Room tone：说明它应来自同一空间，并保持在对白之下，填补片段之间的死寂。",
+      "mentions": 1,
+      "authors": [
+        "@beanrenders"
+      ],
+      "sourceUrl": "https://x.com/beanrenders/status/2133985654304612676",
+      "tags": [
+        "室内底噪",
+        "填补死寂",
+        "剪辑衔接"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "room-tone",
+        "channels": [
+          "对白片段",
+          "匹配底噪",
+          "自然衔接"
+        ],
+        "metric": "消除剪辑死寂断层",
+        "note": "同空间底噪轻铺对白之下，无缝抹平剪辑切口"
+      }
+    },
+    {
+      "id": 574,
+      "slug": "lufs",
+      "en": "LUFS",
+      "zh": "响度单位",
+      "domain": "audio-design",
+      "kind": "verification",
+      "summary": "衡量节目整体响度的单位，用来让不同内容在不同设备和平台上听起来的响度更一致。它关注的是感知响度，而不只是峰值有没有超标。成片常按目标平台的 LUFS 标准交付。",
+      "promptExample": "请把 [成片] 的整体响度调整到目标 LUFS，并同时检查峰值，避免只看峰值而忽略听感响度。",
+      "mentions": 1,
+      "authors": [
+        "@beanrenders"
+      ],
+      "sourceUrl": "https://x.com/beanrenders/status/2133985654304612676",
+      "tags": [
+        "响度单位",
+        "感知响度",
+        "平台交付标准"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "lufs",
+        "channels": [
+          "节目主轨",
+          "-14 LUFS 基准",
+          "真峰值限幅"
+        ],
+        "metric": "统一感知响度标准",
+        "note": "按目标平台 LUFS 校平响度并监控 True Peak 防削波"
       }
     }
   ]

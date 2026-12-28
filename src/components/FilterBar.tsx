@@ -33,7 +33,7 @@ const TOP_DOMAIN_IDS: readonly DomainId[] = [
   'graphics-cinema',
 ];
 
-/** 展开面板按 4 大语义簇分组（覆盖全部 14 个领域），消除平铺长列表扫描负担 */
+/** 展开面板按 4 大语义簇分组（覆盖全部 18 个领域），消除平铺长列表扫描负担 */
 const DOMAIN_GROUPS: readonly {
   id: string;
   labelZh: string;
@@ -42,27 +42,27 @@ const DOMAIN_GROUPS: readonly {
 }[] = [
   {
     id: 'engineering',
-    labelZh: '工程与安全',
-    labelEn: 'Engineering & Security',
-    ids: ['software-engineering', 'ai-agent', 'security-privacy'],
+    labelZh: '工程与数据',
+    labelEn: 'Engineering & Data',
+    ids: ['software-engineering', 'ai-agent', 'security-privacy', 'data-statistics'],
   },
   {
     id: 'design',
     labelZh: '交互与视觉',
     labelEn: 'Interaction & Design',
-    ids: ['ui-ux', 'game-feel', 'visual-design', 'typography-graphic'],
+    ids: ['ui-ux', 'game-feel', 'visual-design', 'art-styles', 'typography-graphic'],
   },
   {
     id: 'media',
-    labelZh: '视听与空间',
-    labelEn: 'Media & Space',
-    ids: ['graphics-cinema', 'cmf-architecture', 'audio-design', 'product-docs', 'content-growth'],
+    labelZh: '视听与叙事',
+    labelEn: 'Media & Narrative',
+    ids: ['graphics-cinema', 'cmf-architecture', 'audio-design', 'narrative-rhetoric', 'product-docs', 'content-growth'],
   },
   {
     id: 'thinking',
-    labelZh: '思维与认知',
-    labelEn: 'Thinking & Cognition',
-    ids: ['mental-models', 'cognitive-biases'],
+    labelZh: '思维与商业',
+    labelEn: 'Thinking & Strategy',
+    ids: ['mental-models', 'cognitive-biases', 'business-strategy'],
   },
 ];
 

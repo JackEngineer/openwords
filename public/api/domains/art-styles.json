@@ -1,0 +1,2435 @@
+{
+  "domain": {
+    "id": "art-styles",
+    "nameZh": "画风与视觉美学",
+    "nameEn": "Art Styles & Visual Aesthetics",
+    "accent": "#1D4ED8",
+    "descriptionZh": "用线稿、水墨、像素、浮世绘、赛璐璐与蒸汽波等画风关键词，精准锁定 AI 生图与视觉设计美学。",
+    "descriptionEn": "Direct AI image generation and art direction with line art, pixel art, ink wash, ukiyo-e, cel shading, and more.",
+    "expectedCount": 41
+  },
+  "count": 41,
+  "terms": [
+    {
+      "id": 465,
+      "slug": "line-art",
+      "en": "Line art",
+      "zh": "线稿",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "只用干净的轮廓线条勾勒形体、不上色或极少上色的画法，线条粗细统一、背景留白，适合图标、涂色页与简洁品牌图形。",
+      "promptExample": "吉祥物图标改成 line art 线稿：统一 3px 黑色轮廓线，去掉填色与阴影，背景纯白。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "轮廓线",
+        "极简插画",
+        "无填色"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "line-art",
+        "medium": "line",
+        "labels": [
+          "均粗线条",
+          "纯白留白",
+          "去阴影"
+        ],
+        "palette": [
+          "#111827",
+          "#1D4ED8"
+        ],
+        "strokeSpec": "3px · Monochrome Ink",
+        "metric": "纯净轮廓线稿"
+      },
+      "agentSpec": {
+        "triggers": [
+          "轮廓线",
+          "极简插画",
+          "无填色",
+          "线稿",
+          "Line art"
+        ],
+        "directive": "吉祥物图标改成 line art 线稿：统一 3px 黑色轮廓线，去掉填色与阴影，背景纯白。 参考基准：纯净轮廓线稿。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「纯净轮廓线稿」。",
+        "metric": "纯净轮廓线稿"
+      },
+      "enSpec": {
+        "triggers": [
+          "Outline",
+          "Minimalist",
+          "Unfilled",
+          "Line art"
+        ],
+        "directive": "Redesign this mascot icon in clean line art: uniform 3px black outlines, no color fill or drop shadows, on a pure white background. Target benchmark: Clean contour linework.",
+        "check": "Inspect both themes or target viewports and confirm \"Clean contour linework\" holds.",
+        "metric": "Clean contour linework"
+      }
+    },
+    {
+      "id": 466,
+      "slug": "pixel-art",
+      "en": "Pixel art",
+      "zh": "像素艺术",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "以可见的方形像素为最小单位作画，受限于低分辨率与有限调色板，边缘呈阶梯状，带有 8-bit/16-bit 复古游戏质感。",
+      "promptExample": "角色头像做成 pixel art 像素艺术：32×32 像素网格、16 色调色板、阶梯状边缘，不要抗锯齿。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "像素网格",
+        "复古游戏",
+        "有限色盘"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "pixel-art",
+        "medium": "pixel",
+        "labels": [
+          "可见像素",
+          "阶梯边缘",
+          "无抗锯齿"
+        ],
+        "palette": [
+          "#2563EB",
+          "#F59E0B"
+        ],
+        "strokeSpec": "32x32 · 16-Color",
+        "metric": "8-bit/16-bit 复古质感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "像素网格",
+          "复古游戏",
+          "有限色盘",
+          "像素艺术",
+          "Pixel art"
+        ],
+        "directive": "角色头像做成 pixel art 像素艺术：32×32 像素网格、16 色调色板、阶梯状边缘，不要抗锯齿。 参考基准：8-bit/16-bit 复古质感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「8-bit/16-bit 复古质感」。",
+        "metric": "8-bit/16-bit 复古质感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Pixel grid",
+          "Retro game",
+          "Limited palette",
+          "Pixel art"
+        ],
+        "directive": "Create a character avatar in pixel art: 32x32 pixel grid, 16-color palette, crisp stair-stepped edges, and zero anti-aliasing. Target benchmark: 8-bit / 16-bit crisp grid.",
+        "check": "Inspect both themes or target viewports and confirm \"8-bit / 16-bit crisp grid\" holds.",
+        "metric": "8-bit / 16-bit crisp grid"
+      }
+    },
+    {
+      "id": 467,
+      "slug": "low-poly",
+      "en": "Low poly",
+      "zh": "低多边形",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用少量大块平面多边形拼出形体，每个面是单一纯色或简单渐变，棱角分明，呈现几何化的 3D 或扁平立体感。",
+      "promptExample": "产品展示图改成 low poly 低多边形风格：大块三角面、每面单色、棱角清晰，背景用同色系几何渐变。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "几何面片",
+        "硬棱角",
+        "扁平立体"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "low-poly",
+        "medium": "retro",
+        "labels": [
+          "三角面片",
+          "单色着色",
+          "锐利棱角"
+        ],
+        "palette": [
+          "#0284C7",
+          "#6366F1"
+        ],
+        "strokeSpec": "Low-Count Triangles",
+        "metric": "低面数几何立体"
+      },
+      "agentSpec": {
+        "triggers": [
+          "几何面片",
+          "硬棱角",
+          "扁平立体",
+          "低多边形",
+          "Low poly"
+        ],
+        "directive": "产品展示图改成 low poly 低多边形风格：大块三角面、每面单色、棱角清晰，背景用同色系几何渐变。 参考基准：低面数几何立体。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「低面数几何立体」。",
+        "metric": "低面数几何立体"
+      },
+      "enSpec": {
+        "triggers": [
+          "Faceted mesh",
+          "Hard edges",
+          "Geometric 3D",
+          "Low poly"
+        ],
+        "directive": "Render this product showcase in low poly style: large triangular facets, flat per-face shading, crisp edges, against a tonal geometric gradient backdrop. Target benchmark: Faceted geometric volume.",
+        "check": "Inspect both themes or target viewports and confirm \"Faceted geometric volume\" holds.",
+        "metric": "Faceted geometric volume"
+      }
+    },
+    {
+      "id": 468,
+      "slug": "halftone",
+      "en": "Halftone",
+      "zh": "网点",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用大小或疏密不同的圆点模拟明暗过渡，源自印刷制版，常见于漫画、波普海报与复古报纸印刷。",
+      "promptExample": "海报阴影部分用 halftone 网点处理：圆点由密到疏过渡，单色黑点配米白纸底，带轻微印刷颗粒。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "印刷网点",
+        "波普漫画",
+        "颗粒明暗"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "halftone",
+        "medium": "print",
+        "labels": [
+          "疏密圆点",
+          "单色印刷",
+          "纸底颗粒"
+        ],
+        "palette": [
+          "#18181B",
+          "#E11D48"
+        ],
+        "strokeSpec": "45° Screen · Dot Matrix",
+        "metric": "圆点疏密过渡明暗"
+      },
+      "agentSpec": {
+        "triggers": [
+          "印刷网点",
+          "波普漫画",
+          "颗粒明暗",
+          "网点",
+          "Halftone"
+        ],
+        "directive": "海报阴影部分用 halftone 网点处理：圆点由密到疏过渡，单色黑点配米白纸底，带轻微印刷颗粒。 参考基准：圆点疏密过渡明暗。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「圆点疏密过渡明暗」。",
+        "metric": "圆点疏密过渡明暗"
+      },
+      "enSpec": {
+        "triggers": [
+          "Print dots",
+          "Comic shading",
+          "Screen tone",
+          "Halftone"
+        ],
+        "directive": "Shade the poster shadows using halftone dots: dense-to-sparse black dot gradient on warm off-white paper with subtle print grain. Target benchmark: Dot-density tonal ramp.",
+        "check": "Inspect both themes or target viewports and confirm \"Dot-density tonal ramp\" holds.",
+        "metric": "Dot-density tonal ramp"
+      }
+    },
+    {
+      "id": 469,
+      "slug": "paper-cut-art",
+      "en": "Paper cut art",
+      "zh": "剪纸",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟多层彩色纸张剪裁后叠放的效果，每层边缘有细微投影，形体简化为剪影色块，有手工纸艺的层次感。",
+      "promptExample": "节日主视觉做成 paper cut art 剪纸风格：4–5 层彩色纸叠加、层间柔和投影、简化剪影造型。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "多层叠纸",
+        "剪影层次",
+        "柔和投影"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "paper-cut-art",
+        "medium": "craft",
+        "labels": [
+          "彩色纸层",
+          "边缘投影",
+          "手工剪影"
+        ],
+        "palette": [
+          "#E11D48",
+          "#FB923C"
+        ],
+        "strokeSpec": "5-Layer Cutout Depth",
+        "metric": "多层立体纸艺景深"
+      },
+      "agentSpec": {
+        "triggers": [
+          "多层叠纸",
+          "剪影层次",
+          "柔和投影",
+          "剪纸",
+          "Paper cut art"
+        ],
+        "directive": "节日主视觉做成 paper cut art 剪纸风格：4–5 层彩色纸叠加、层间柔和投影、简化剪影造型。 参考基准：多层立体纸艺景深。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「多层立体纸艺景深」。",
+        "metric": "多层立体纸艺景深"
+      },
+      "enSpec": {
+        "triggers": [
+          "Layered paper",
+          "Silhouettes",
+          "Drop shadow",
+          "Paper cut art"
+        ],
+        "directive": "Design a festive hero visual in paper cut art: 4 to 5 stacked colored paper layers, soft inter-layer shadows, and simplified silhouette shapes. Target benchmark: Multi-layer paper depth.",
+        "check": "Inspect both themes or target viewports and confirm \"Multi-layer paper depth\" holds.",
+        "metric": "Multi-layer paper depth"
+      }
+    },
+    {
+      "id": 470,
+      "slug": "cross-hatching",
+      "en": "Cross-hatching",
+      "zh": "排线素描",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用一组组平行线或交叉线的疏密来表现明暗与体积，常见于钢笔素描、铜版画与复古书籍插图。",
+      "promptExample": "人物插画用 cross-hatching 排线素描：暗部交叉排线加密，亮部只留少量平行线，黑白钢笔质感。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "交叉排线",
+        "钢笔素描",
+        "光影密度"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "cross-hatching",
+        "medium": "line",
+        "labels": [
+          "暗部加密",
+          "亮部留白",
+          "钢笔质感"
+        ],
+        "palette": [
+          "#1F2937",
+          "#6B7280"
+        ],
+        "strokeSpec": "Parallel + Cross Strokes",
+        "metric": "线网疏密塑造体积"
+      },
+      "agentSpec": {
+        "triggers": [
+          "交叉排线",
+          "钢笔素描",
+          "光影密度",
+          "排线素描",
+          "Cross-hatching"
+        ],
+        "directive": "人物插画用 cross-hatching 排线素描：暗部交叉排线加密，亮部只留少量平行线，黑白钢笔质感。 参考基准：线网疏密塑造体积。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「线网疏密塑造体积」。",
+        "metric": "线网疏密塑造体积"
+      },
+      "enSpec": {
+        "triggers": [
+          "Hatch lines",
+          "Pen sketch",
+          "Tonal density",
+          "Cross-hatching"
+        ],
+        "directive": "Illustrate this portrait with cross-hatching: dense intersecting ink lines in shadows, sparse parallel strokes in highlights, classic monochrome pen texture. Target benchmark: Crossed-line volume.",
+        "check": "Inspect both themes or target viewports and confirm \"Crossed-line volume\" holds.",
+        "metric": "Crossed-line volume"
+      }
+    },
+    {
+      "id": 471,
+      "slug": "ink-wash",
+      "en": "Ink wash",
+      "zh": "水墨",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "以墨的浓淡干湿与水的晕染表现意境，讲究留白与笔触飞白，源自东亚水墨画传统。",
+      "promptExample": "茶品牌海报用水墨 ink wash 风格：浓淡墨色晕染山峦、大量留白、局部飞白笔触，只点缀一枚红色印章。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "浓淡晕染",
+        "留白意境",
+        "飞白笔触"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "ink-wash",
+        "medium": "paint",
+        "labels": [
+          "墨分五色",
+          "大面积留白",
+          "飞白笔意"
+        ],
+        "palette": [
+          "#1E293B",
+          "#94A3B8"
+        ],
+        "strokeSpec": "Wet-on-Xuan · Sumi",
+        "metric": "东方水墨留白意境"
+      },
+      "agentSpec": {
+        "triggers": [
+          "浓淡晕染",
+          "留白意境",
+          "飞白笔触",
+          "水墨",
+          "Ink wash"
+        ],
+        "directive": "茶品牌海报用水墨 ink wash 风格：浓淡墨色晕染山峦、大量留白、局部飞白笔触，只点缀一枚红色印章。 参考基准：东方水墨留白意境。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「东方水墨留白意境」。",
+        "metric": "东方水墨留白意境"
+      },
+      "enSpec": {
+        "triggers": [
+          "Ink diffusion",
+          "Negative space",
+          "Dry brush",
+          "Ink wash"
+        ],
+        "directive": "Create a tea brand poster in ink wash style: misty mountains in layered ink washes, generous negative space, dry-brush accents, and a single red seal stamp. Target benchmark: East Asian wash atmosphere.",
+        "check": "Inspect both themes or target viewports and confirm \"East Asian wash atmosphere\" holds.",
+        "metric": "East Asian wash atmosphere"
+      }
+    },
+    {
+      "id": 472,
+      "slug": "neon",
+      "en": "Neon",
+      "zh": "霓虹",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "以发光的霓虹灯管线条为主体，高饱和荧光色在深色背景上产生光晕，营造夜生活与都市夜景氛围。",
+      "promptExample": "酒吧活动海报用 neon 霓虹风格：深色砖墙背景、粉蓝霓虹灯管勾勒标题字形、灯管周围柔和光晕。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "荧光灯管",
+        "夜景光晕",
+        "高饱和暗底"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "neon",
+        "medium": "retro",
+        "labels": [
+          "发光管线",
+          "暗色背景",
+          "霓虹光晕"
+        ],
+        "palette": [
+          "#EC4899",
+          "#06B6D4"
+        ],
+        "strokeSpec": "Fluorescent Tube Glow",
+        "metric": "高对比荧光夜景氛围"
+      },
+      "agentSpec": {
+        "triggers": [
+          "荧光灯管",
+          "夜景光晕",
+          "高饱和暗底",
+          "霓虹",
+          "Neon"
+        ],
+        "directive": "酒吧活动海报用 neon 霓虹风格：深色砖墙背景、粉蓝霓虹灯管勾勒标题字形、灯管周围柔和光晕。 参考基准：高对比荧光夜景氛围。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「高对比荧光夜景氛围」。",
+        "metric": "高对比荧光夜景氛围"
+      },
+      "enSpec": {
+        "triggers": [
+          "Glowing tubes",
+          "Night bloom",
+          "Dark backdrop",
+          "Neon"
+        ],
+        "directive": "Design a nightlife event poster in neon style: dark brick wall background, pink and cyan glowing neon tube lettering with realistic ambient light spill. Target benchmark: Luminous neon night glow.",
+        "check": "Inspect both themes or target viewports and confirm \"Luminous neon night glow\" holds.",
+        "metric": "Luminous neon night glow"
+      }
+    },
+    {
+      "id": 473,
+      "slug": "continuous-line-drawing",
+      "en": "Continuous line drawing",
+      "zh": "一笔画",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用一条不间断的线条一气呵成勾勒主体，线条简洁流动，常用于极简人物肖像、Logo 与婚礼请柬。",
+      "promptExample": "品牌 Logo 用 continuous line drawing 一笔画：一条连续不断的细线勾出侧脸轮廓，线条粗细一致，背景留白。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "一笔连贯",
+        "极简轮廓",
+        "流畅线条"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "continuous-line-drawing",
+        "medium": "line",
+        "labels": [
+          "永不断笔",
+          "流动轮廓",
+          "极简留白"
+        ],
+        "palette": [
+          "#0F172A",
+          "#B45309"
+        ],
+        "strokeSpec": "1 Unbroken Path",
+        "metric": "一气呵成单线造型"
+      },
+      "agentSpec": {
+        "triggers": [
+          "一笔连贯",
+          "极简轮廓",
+          "流畅线条",
+          "一笔画",
+          "Continuous line drawing"
+        ],
+        "directive": "品牌 Logo 用 continuous line drawing 一笔画：一条连续不断的细线勾出侧脸轮廓，线条粗细一致，背景留白。 参考基准：一气呵成单线造型。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「一气呵成单线造型」。",
+        "metric": "一气呵成单线造型"
+      },
+      "enSpec": {
+        "triggers": [
+          "Single stroke",
+          "Minimal line",
+          "Fluid contour",
+          "Continuous line drawing"
+        ],
+        "directive": "Draw a brand mark using continuous line drawing: one unbroken fine line forming a side profile, consistent stroke weight, ample white space. Target benchmark: Single unbroken contour.",
+        "check": "Inspect both themes or target viewports and confirm \"Single unbroken contour\" holds.",
+        "metric": "Single unbroken contour"
+      }
+    },
+    {
+      "id": 474,
+      "slug": "woodcut",
+      "en": "Woodcut",
+      "zh": "木刻版画",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟在木板上刻去空白后凸版印刷的效果，刀痕粗犷有力，黑白对比强烈，保留木纹与手工刻痕。",
+      "promptExample": "书籍封面用 woodcut 木刻版画风格：粗犷黑色刀刻线条、强烈黑白对比、可见木纹与手工刻痕。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "粗犷刀痕",
+        "强黑白对比",
+        "版画肌理"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "woodcut",
+        "medium": "print",
+        "labels": [
+          "粗犷刻线",
+          "强烈黑白",
+          "木纹留痕"
+        ],
+        "palette": [
+          "#18181B",
+          "#78350F"
+        ],
+        "strokeSpec": "Relief Block · Wood Grain",
+        "metric": "手工木刻凸版力度"
+      },
+      "agentSpec": {
+        "triggers": [
+          "粗犷刀痕",
+          "强黑白对比",
+          "版画肌理",
+          "木刻版画",
+          "Woodcut"
+        ],
+        "directive": "书籍封面用 woodcut 木刻版画风格：粗犷黑色刀刻线条、强烈黑白对比、可见木纹与手工刻痕。 参考基准：手工木刻凸版力度。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「手工木刻凸版力度」。",
+        "metric": "手工木刻凸版力度"
+      },
+      "enSpec": {
+        "triggers": [
+          "Carved gouges",
+          "High contrast",
+          "Relief print",
+          "Woodcut"
+        ],
+        "directive": "Design a book cover in woodcut print style: bold hand-carved black gouge lines, stark black-and-white contrast, and authentic wood grain texture. Target benchmark: Bold carved relief contrast.",
+        "check": "Inspect both themes or target viewports and confirm \"Bold carved relief contrast\" holds.",
+        "metric": "Bold carved relief contrast"
+      }
+    },
+    {
+      "id": 475,
+      "slug": "watercolor",
+      "en": "Watercolor",
+      "zh": "水彩",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "以透明水色层层叠加，颜料在湿纸上自然晕染、边缘出现水痕与沉淀，画面轻盈通透。",
+      "promptExample": "婚礼请柬插画用水彩 watercolor：透明水色晕染花束、边缘水痕与颜料沉淀、纸张纹理清晰。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "透明水色",
+        "湿画晕染",
+        "水痕纸纹"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "watercolor",
+        "medium": "paint",
+        "labels": [
+          "透明叠色",
+          "边缘水痕",
+          "颜料沉淀"
+        ],
+        "palette": [
+          "#38BDF8",
+          "#F472B6"
+        ],
+        "strokeSpec": "Wet-on-Wet · Cold Press",
+        "metric": "轻盈通透水彩肌理"
+      },
+      "agentSpec": {
+        "triggers": [
+          "透明水色",
+          "湿画晕染",
+          "水痕纸纹",
+          "水彩",
+          "Watercolor"
+        ],
+        "directive": "婚礼请柬插画用水彩 watercolor：透明水色晕染花束、边缘水痕与颜料沉淀、纸张纹理清晰。 参考基准：轻盈通透水彩肌理。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「轻盈通透水彩肌理」。",
+        "metric": "轻盈通透水彩肌理"
+      },
+      "enSpec": {
+        "triggers": [
+          "Translucent wash",
+          "Wet bleed",
+          "Paper texture",
+          "Watercolor"
+        ],
+        "directive": "Paint a wedding invitation floral illustration in watercolor: translucent layered washes, natural wet edges, pigment granulation, and cold-press paper grain. Target benchmark: Airy translucent pigment.",
+        "check": "Inspect both themes or target viewports and confirm \"Airy translucent pigment\" holds.",
+        "metric": "Airy translucent pigment"
+      }
+    },
+    {
+      "id": 476,
+      "slug": "building-blocks",
+      "en": "Building blocks",
+      "zh": "积木",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用玩具积木颗粒或拼插块堆叠出主体，表面是光滑塑料，可见圆柱凸点与拼接缝，造型可爱且立体。",
+      "promptExample": "儿童产品电商图用 building blocks 积木风格：主体由彩色塑料积木拼成、可见圆柱凸点与拼接缝、柔和棚拍光。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "拼插积木",
+        "塑料光泽",
+        "圆柱凸点"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "building-blocks",
+        "medium": "craft",
+        "labels": [
+          "圆柱凸点",
+          "拼接缝隙",
+          "棚拍光泽"
+        ],
+        "palette": [
+          "#EF4444",
+          "#FACC15"
+        ],
+        "strokeSpec": "Modular ABS Bricks",
+        "metric": "模块化玩具拼搭质感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "拼插积木",
+          "塑料光泽",
+          "圆柱凸点",
+          "积木",
+          "Building blocks"
+        ],
+        "directive": "儿童产品电商图用 building blocks 积木风格：主体由彩色塑料积木拼成、可见圆柱凸点与拼接缝、柔和棚拍光。 参考基准：模块化玩具拼搭质感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「模块化玩具拼搭质感」。",
+        "metric": "模块化玩具拼搭质感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Interlocking bricks",
+          "Glossy plastic",
+          "Stud grid",
+          "Building blocks"
+        ],
+        "directive": "Render a kids product visual in building blocks style: subject built from colorful glossy plastic bricks with visible studs, seams, and soft studio lighting. Target benchmark: Modular toy brick build.",
+        "check": "Inspect both themes or target viewports and confirm \"Modular toy brick build\" holds.",
+        "metric": "Modular toy brick build"
+      }
+    },
+    {
+      "id": 477,
+      "slug": "plush",
+      "en": "Plush",
+      "zh": "毛绒",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "把主体表现为毛绒玩具或毛毡玩偶，表面覆盖柔软绒毛纤维，边缘蓬松，配色柔和，触感温暖。",
+      "promptExample": "App 吉祥物做成 plush 毛绒风格：短绒毛纤维清晰可见、边缘蓬松、缝线细节、柔和暖光。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "毛绒纤维",
+        "蓬松边缘",
+        "温暖缝线"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "plush",
+        "medium": "craft",
+        "labels": [
+          "柔软短绒",
+          "蓬松轮廓",
+          "缝线细节"
+        ],
+        "palette": [
+          "#F472B6",
+          "#FDE68A"
+        ],
+        "strokeSpec": "Short Pile · Felt Seam",
+        "metric": "治愈温暖毛绒触感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "毛绒纤维",
+          "蓬松边缘",
+          "温暖缝线",
+          "毛绒",
+          "Plush"
+        ],
+        "directive": "App 吉祥物做成 plush 毛绒风格：短绒毛纤维清晰可见、边缘蓬松、缝线细节、柔和暖光。 参考基准：治愈温暖毛绒触感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「治愈温暖毛绒触感」。",
+        "metric": "治愈温暖毛绒触感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Soft fibers",
+          "Fluffy edges",
+          "Stitched seams",
+          "Plush"
+        ],
+        "directive": "Turn the app mascot into a plush toy style: visible short-pile fleece fibers, fluffy silhouette, subtle stitched seams, lit with warm soft light. Target benchmark: Warm tactile plush feel.",
+        "check": "Inspect both themes or target viewports and confirm \"Warm tactile plush feel\" holds.",
+        "metric": "Warm tactile plush feel"
+      }
+    },
+    {
+      "id": 478,
+      "slug": "op-art",
+      "en": "Op art",
+      "zh": "欧普艺术",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "利用黑白或高对比几何线条、波纹与错位排列制造视觉振动、波纹与空间错觉的抽象艺术流派。",
+      "promptExample": "音乐节海报用 op art 欧普艺术：黑白同心波纹与错位网格制造视觉振动，中心放置活动标题。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "视觉错觉",
+        "几何波纹",
+        "高对比振动"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "op-art",
+        "medium": "print",
+        "labels": [
+          "错位网格",
+          "黑白波纹",
+          "视错动势"
+        ],
+        "palette": [
+          "#111827",
+          "#F8FAFC"
+        ],
+        "strokeSpec": "Concentric Phase Shift",
+        "metric": "几何排列诱发视错振动"
+      },
+      "agentSpec": {
+        "triggers": [
+          "视觉错觉",
+          "几何波纹",
+          "高对比振动",
+          "欧普艺术",
+          "Op art"
+        ],
+        "directive": "音乐节海报用 op art 欧普艺术：黑白同心波纹与错位网格制造视觉振动，中心放置活动标题。 参考基准：几何排列诱发视错振动。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「几何排列诱发视错振动」。",
+        "metric": "几何排列诱发视错振动"
+      },
+      "enSpec": {
+        "triggers": [
+          "Optical illusion",
+          "Wave grid",
+          "Visual vibration",
+          "Op art"
+        ],
+        "directive": "Create a music festival poster in op art style: black-and-white concentric ripples and phase-shifted grids creating optical vibration around a bold center title. Target benchmark: Geometric optical motion.",
+        "check": "Inspect both themes or target viewports and confirm \"Geometric optical motion\" holds.",
+        "metric": "Geometric optical motion"
+      }
+    },
+    {
+      "id": 479,
+      "slug": "stained-glass",
+      "en": "Stained glass",
+      "zh": "彩色玻璃",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟教堂彩色玻璃窗：黑色铅条分割出不规则色块，色块半透明并透光，色彩浓郁。",
+      "promptExample": "品牌故事插画用 stained glass 彩色玻璃风格：黑色铅条分割、半透明浓郁色块、逆光透亮效果。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "黑色铅条",
+        "半透色块",
+        "逆光透亮"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "stained-glass",
+        "medium": "craft",
+        "labels": [
+          "铅条分割",
+          "浓郁彩玻",
+          "背光透射"
+        ],
+        "palette": [
+          "#2563EB",
+          "#E11D48"
+        ],
+        "strokeSpec": "Leaded Mosaic · Backlit",
+        "metric": "教堂彩窗逆光瑰丽感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "黑色铅条",
+          "半透色块",
+          "逆光透亮",
+          "彩色玻璃",
+          "Stained glass"
+        ],
+        "directive": "品牌故事插画用 stained glass 彩色玻璃风格：黑色铅条分割、半透明浓郁色块、逆光透亮效果。 参考基准：教堂彩窗逆光瑰丽感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「教堂彩窗逆光瑰丽感」。",
+        "metric": "教堂彩窗逆光瑰丽感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Lead came",
+          "Translucent glass",
+          "Backlit glow",
+          "Stained glass"
+        ],
+        "directive": "Illustrate a brand origin story in stained glass style: thick black lead contours, jewel-toned translucent glass shards, and luminous backlit rays. Target benchmark: Backlit jewel-tone glass.",
+        "check": "Inspect both themes or target viewports and confirm \"Backlit jewel-tone glass\" holds.",
+        "metric": "Backlit jewel-tone glass"
+      }
+    },
+    {
+      "id": 480,
+      "slug": "wireframe",
+      "en": "Wireframe",
+      "zh": "线框",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "只显示三维模型的网格线与顶点，不渲染表面材质，常见于科技感界面、产品概念与赛博视觉。",
+      "promptExample": "科技产品发布页主视觉用 wireframe 线框风格：发光网格线勾勒产品外形、深色背景、节点高亮。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "三维网格",
+        "发光顶点",
+        "科技概念"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "wireframe",
+        "medium": "line",
+        "labels": [
+          "拓扑线框",
+          "高亮节点",
+          "无表面材质"
+        ],
+        "palette": [
+          "#22D3EE",
+          "#0F172A"
+        ],
+        "strokeSpec": "Polygon Edge + Vertices",
+        "metric": "赛博三维结构线框"
+      },
+      "agentSpec": {
+        "triggers": [
+          "三维网格",
+          "发光顶点",
+          "科技概念",
+          "线框",
+          "Wireframe"
+        ],
+        "directive": "科技产品发布页主视觉用 wireframe 线框风格：发光网格线勾勒产品外形、深色背景、节点高亮。 参考基准：赛博三维结构线框。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「赛博三维结构线框」。",
+        "metric": "赛博三维结构线框"
+      },
+      "enSpec": {
+        "triggers": [
+          "3D mesh",
+          "Glowing nodes",
+          "Tech blueprint",
+          "Wireframe"
+        ],
+        "directive": "Build a product launch hero visual in wireframe style: glowing cyan mesh lines outlining the hardware on a deep navy background with highlighted vertices. Target benchmark: Structural 3D wireframe.",
+        "check": "Inspect both themes or target viewports and confirm \"Structural 3D wireframe\" holds.",
+        "metric": "Structural 3D wireframe"
+      }
+    },
+    {
+      "id": 481,
+      "slug": "chalk-drawing",
+      "en": "Chalk drawing",
+      "zh": "粉笔",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟粉笔在黑板或粗糙纸面上的粉质笔触，边缘有粉尘颗粒，颜色柔和，带手写涂鸦的亲切感。",
+      "promptExample": "咖啡店菜单插画用 chalk drawing 粉笔风格：深绿色黑板底、白色与彩色粉笔线条、粉尘颗粒质感。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "黑板粉笔",
+        "粉尘颗粒",
+        "手写亲和"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "chalk-drawing",
+        "medium": "paint",
+        "labels": [
+          "深色黑板",
+          "粉质颗粒",
+          "柔和彩线"
+        ],
+        "palette": [
+          "#F8FAFC",
+          "#FBBF24"
+        ],
+        "strokeSpec": "Dry Chalk · Slate Board",
+        "metric": "温暖手绘黑板粉笔感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "黑板粉笔",
+          "粉尘颗粒",
+          "手写亲和",
+          "粉笔",
+          "Chalk drawing"
+        ],
+        "directive": "咖啡店菜单插画用 chalk drawing 粉笔风格：深绿色黑板底、白色与彩色粉笔线条、粉尘颗粒质感。 参考基准：温暖手绘黑板粉笔感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「温暖手绘黑板粉笔感」。",
+        "metric": "温暖手绘黑板粉笔感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Chalkboard",
+          "Dusty grain",
+          "Hand-drawn",
+          "Chalk drawing"
+        ],
+        "directive": "Create a cafe menu illustration in chalk drawing style: dark green chalkboard background, white and pastel chalk strokes, with authentic powdery dust texture. Target benchmark: Dusty hand-drawn chalkboard.",
+        "check": "Inspect both themes or target viewports and confirm \"Dusty hand-drawn chalkboard\" holds.",
+        "metric": "Dusty hand-drawn chalkboard"
+      }
+    },
+    {
+      "id": 482,
+      "slug": "bas-relief",
+      "en": "Bas-relief",
+      "zh": "浮雕",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "主体从平面上微微凸起或凹入，依靠侧光形成的明暗表现体积，常为单色石雕、石膏或纸雕质感。",
+      "promptExample": "品牌墙面视觉用 bas-relief 浮雕风格：单色石膏材质、主体浅浅凸起、侧光投下柔和阴影。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "浅浮雕",
+        "侧光明暗",
+        "石膏质感"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "bas-relief",
+        "medium": "craft",
+        "labels": [
+          "微凸形体",
+          "侧光投影",
+          "单色石雕"
+        ],
+        "palette": [
+          "#E2E8F0",
+          "#94A3B8"
+        ],
+        "strokeSpec": "Shallow Sculpt · Side Light",
+        "metric": "单色侧光浅浮雕体积"
+      },
+      "agentSpec": {
+        "triggers": [
+          "浅浮雕",
+          "侧光明暗",
+          "石膏质感",
+          "浮雕",
+          "Bas-relief"
+        ],
+        "directive": "品牌墙面视觉用 bas-relief 浮雕风格：单色石膏材质、主体浅浅凸起、侧光投下柔和阴影。 参考基准：单色侧光浅浮雕体积。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「单色侧光浅浮雕体积」。",
+        "metric": "单色侧光浅浮雕体积"
+      },
+      "enSpec": {
+        "triggers": [
+          "Low relief",
+          "Raking light",
+          "Plaster tone",
+          "Bas-relief"
+        ],
+        "directive": "Render a brand feature wall in bas-relief style: monochrome matte plaster surface, subtly raised motif, sculpted by soft directional side lighting. Target benchmark: Monochrome raking-light relief.",
+        "check": "Inspect both themes or target viewports and confirm \"Monochrome raking-light relief\" holds.",
+        "metric": "Monochrome raking-light relief"
+      }
+    },
+    {
+      "id": 483,
+      "slug": "ascii-art",
+      "en": "ASCII art",
+      "zh": "字符画",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用字母、数字与符号的疏密和明暗排列组成图像，源自早期计算机终端与电传打字机，带极客复古感。",
+      "promptExample": "开发者社区海报用 ASCII art 字符画：用 @ # % * . 等字符的疏密组成吉祥物轮廓，等宽字体，黑底绿字。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "字符矩阵",
+        "等宽终端",
+        "极客复古"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "ascii-art",
+        "medium": "pixel",
+        "labels": [
+          "符号灰度",
+          "等宽字体",
+          "黑底终端"
+        ],
+        "palette": [
+          "#22C55E",
+          "#09090B"
+        ],
+        "strokeSpec": "Monospace Glyph Density",
+        "metric": "符号疏密映射明暗"
+      },
+      "agentSpec": {
+        "triggers": [
+          "字符矩阵",
+          "等宽终端",
+          "极客复古",
+          "字符画",
+          "ASCII art"
+        ],
+        "directive": "开发者社区海报用 ASCII art 字符画：用 @ # % * . 等字符的疏密组成吉祥物轮廓，等宽字体，黑底绿字。 参考基准：符号疏密映射明暗。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「符号疏密映射明暗」。",
+        "metric": "符号疏密映射明暗"
+      },
+      "enSpec": {
+        "triggers": [
+          "Text matrix",
+          "Monospace",
+          "Terminal retro",
+          "ASCII art"
+        ],
+        "directive": "Create a developer community poster in ASCII art: form the mascot silhouette using @ # % * . character density in monospace green text on a black terminal background. Target benchmark: Character-density luminance.",
+        "check": "Inspect both themes or target viewports and confirm \"Character-density luminance\" holds.",
+        "metric": "Character-density luminance"
+      }
+    },
+    {
+      "id": 484,
+      "slug": "origami",
+      "en": "Origami",
+      "zh": "折纸",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟纸张折叠形成的几何造型，可见清晰折痕、尖角平面与纸张边缘，形体简洁立体。",
+      "promptExample": "环保活动主视觉用 origami 折纸风格：主体由折叠纸面构成、清晰折痕与尖角平面、柔和纸面投影。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "纸面折痕",
+        "尖角几何",
+        "纸艺立体"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "origami",
+        "medium": "craft",
+        "labels": [
+          "清晰折痕",
+          "尖角平面",
+          "柔和纸影"
+        ],
+        "palette": [
+          "#0EA5E9",
+          "#38BDF8"
+        ],
+        "strokeSpec": "Creased Paper Facets",
+        "metric": "折叠纸艺几何造型"
+      },
+      "agentSpec": {
+        "triggers": [
+          "纸面折痕",
+          "尖角几何",
+          "纸艺立体",
+          "折纸",
+          "Origami"
+        ],
+        "directive": "环保活动主视觉用 origami 折纸风格：主体由折叠纸面构成、清晰折痕与尖角平面、柔和纸面投影。 参考基准：折叠纸艺几何造型。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「折叠纸艺几何造型」。",
+        "metric": "折叠纸艺几何造型"
+      },
+      "enSpec": {
+        "triggers": [
+          "Crisp creases",
+          "Folded planes",
+          "Paper geometry",
+          "Origami"
+        ],
+        "directive": "Design an eco-campaign hero visual in origami style: subject formed from folded paper planes with crisp crease lines, sharp corners, and soft paper shadows. Target benchmark: Folded-paper crisp geometry.",
+        "check": "Inspect both themes or target viewports and confirm \"Folded-paper crisp geometry\" holds.",
+        "metric": "Folded-paper crisp geometry"
+      }
+    },
+    {
+      "id": 485,
+      "slug": "clay-style",
+      "en": "Clay style",
+      "zh": "黏土",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "把主体表现为手工黏土或软陶捏塑的样子，表面圆润哑光、略带指纹与捏痕，造型圆胖可爱。",
+      "promptExample": "儿童教育 App 插画用 clay style 黏土风格：圆润哑光的软陶造型、轻微指纹痕迹、柔和棚拍光与浅投影。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "手工黏土",
+        "圆润哑光",
+        "微指纹肌理"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "clay-style",
+        "medium": "craft",
+        "labels": [
+          "软陶哑光",
+          "圆胖造型",
+          "手工捏痕"
+        ],
+        "palette": [
+          "#FB923C",
+          "#F472B6"
+        ],
+        "strokeSpec": "Soft Matte · Sculpted",
+        "metric": "圆润亲和软陶手感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "手工黏土",
+          "圆润哑光",
+          "微指纹肌理",
+          "黏土",
+          "Clay style"
+        ],
+        "directive": "儿童教育 App 插画用 clay style 黏土风格：圆润哑光的软陶造型、轻微指纹痕迹、柔和棚拍光与浅投影。 参考基准：圆润亲和软陶手感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「圆润亲和软陶手感」。",
+        "metric": "圆润亲和软陶手感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Polymer clay",
+          "Matte roundness",
+          "Handmade feel",
+          "Clay style"
+        ],
+        "directive": "Illustrate a children learning app scene in clay style: plump matte polymer-clay characters with subtle fingerprint texture, soft studio lighting, and gentle shadows. Target benchmark: Soft matte sculpted charm.",
+        "check": "Inspect both themes or target viewports and confirm \"Soft matte sculpted charm\" holds.",
+        "metric": "Soft matte sculpted charm"
+      }
+    },
+    {
+      "id": 486,
+      "slug": "glitch-art",
+      "en": "Glitch art",
+      "zh": "故障艺术",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟数字信号错误：画面错位撕裂、RGB 通道分离、扫描线与像素块错乱，营造电子失真与赛博感。",
+      "promptExample": "电子音乐封面用 glitch art 故障艺术：横向错位撕裂、RGB 通道分离、扫描线与数据块错乱。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "信号错位",
+        "RGB分离",
+        "赛博失真"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "glitch-art",
+        "medium": "retro",
+        "labels": [
+          "横向撕裂",
+          "色道分离",
+          "数据错乱"
+        ],
+        "palette": [
+          "#EF4444",
+          "#06B6D4"
+        ],
+        "strokeSpec": "Scanline + Channel Shift",
+        "metric": "数字故障失真美学"
+      },
+      "agentSpec": {
+        "triggers": [
+          "信号错位",
+          "RGB分离",
+          "赛博失真",
+          "故障艺术",
+          "Glitch art"
+        ],
+        "directive": "电子音乐封面用 glitch art 故障艺术：横向错位撕裂、RGB 通道分离、扫描线与数据块错乱。 参考基准：数字故障失真美学。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「数字故障失真美学」。",
+        "metric": "数字故障失真美学"
+      },
+      "enSpec": {
+        "triggers": [
+          "Signal tear",
+          "RGB split",
+          "Cyber distortion",
+          "Glitch art"
+        ],
+        "directive": "Design an electronic album cover in glitch art style: horizontal frame tearing, RGB channel separation, CRT scanlines, and corrupted data blocks. Target benchmark: Digital signal distortion.",
+        "check": "Inspect both themes or target viewports and confirm \"Digital signal distortion\" holds.",
+        "metric": "Digital signal distortion"
+      }
+    },
+    {
+      "id": 487,
+      "slug": "pointillism",
+      "en": "Pointillism",
+      "zh": "点彩",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用许多纯色小圆点并置，让观者的眼睛在视觉上混合出颜色与明暗，源自新印象派，画面明亮且有颗粒节奏。",
+      "promptExample": "公园活动插画用 pointillism 点彩风格：纯色小圆点并置构成景物、明亮色彩、点与点之间留有呼吸感。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "纯色点彩",
+        "光学混色",
+        "颗粒节奏"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "pointillism",
+        "medium": "paint",
+        "labels": [
+          "纯色小点",
+          "视觉混色",
+          "呼吸节奏"
+        ],
+        "palette": [
+          "#2563EB",
+          "#F59E0B"
+        ],
+        "strokeSpec": "Juxtaposed Pure Pigment Dots",
+        "metric": "新印象派视觉混色"
+      },
+      "agentSpec": {
+        "triggers": [
+          "纯色点彩",
+          "光学混色",
+          "颗粒节奏",
+          "点彩",
+          "Pointillism"
+        ],
+        "directive": "公园活动插画用 pointillism 点彩风格：纯色小圆点并置构成景物、明亮色彩、点与点之间留有呼吸感。 参考基准：新印象派视觉混色。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「新印象派视觉混色」。",
+        "metric": "新印象派视觉混色"
+      },
+      "enSpec": {
+        "triggers": [
+          "Pure dots",
+          "Optical mix",
+          "Luminous grain",
+          "Pointillism"
+        ],
+        "directive": "Illustrate a park festival scene in pointillism style: juxtaposed pure color dots forming trees and sunlight with bright vibrancy and breathing room between dots. Target benchmark: Neo-Impressionist dot blend.",
+        "check": "Inspect both themes or target viewports and confirm \"Neo-Impressionist dot blend\" holds.",
+        "metric": "Neo-Impressionist dot blend"
+      }
+    },
+    {
+      "id": 488,
+      "slug": "double-exposure",
+      "en": "Double exposure",
+      "zh": "双重曝光",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "将两张图像叠加在同一画面中，常见做法是在人物剪影内嵌入风景或城市，形成梦幻叙事感。",
+      "promptExample": "人物专访封面用 double exposure 双重曝光：人物侧脸剪影内叠加城市夜景，边缘自然融合，背景简洁。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "剪影叠影",
+        "梦幻叙事",
+        "光影融合"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "double-exposure",
+        "medium": "retro",
+        "labels": [
+          "主体剪影",
+          "内嵌景致",
+          "边缘融合"
+        ],
+        "palette": [
+          "#312E81",
+          "#F59E0B"
+        ],
+        "strokeSpec": "Two-Frame Optical Blend",
+        "metric": "双画面叠加叙事张力"
+      },
+      "agentSpec": {
+        "triggers": [
+          "剪影叠影",
+          "梦幻叙事",
+          "光影融合",
+          "双重曝光",
+          "Double exposure"
+        ],
+        "directive": "人物专访封面用 double exposure 双重曝光：人物侧脸剪影内叠加城市夜景，边缘自然融合，背景简洁。 参考基准：双画面叠加叙事张力。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「双画面叠加叙事张力」。",
+        "metric": "双画面叠加叙事张力"
+      },
+      "enSpec": {
+        "triggers": [
+          "Silhouette blend",
+          "Dreamy story",
+          "Layered light",
+          "Double exposure"
+        ],
+        "directive": "Create an editorial interview cover using double exposure: blend a glowing city skyline inside a human side-profile silhouette with seamless edges and a clean backdrop. Target benchmark: Layered silhouette storytelling.",
+        "check": "Inspect both themes or target viewports and confirm \"Layered silhouette storytelling\" holds.",
+        "metric": "Layered silhouette storytelling"
+      }
+    },
+    {
+      "id": 489,
+      "slug": "cross-stitch",
+      "en": "Cross-stitch",
+      "zh": "十字绣",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟在网格布上用 X 形针脚绣出图案，图像被分解为规则方格，可见布纹与针脚纹理。",
+      "promptExample": "文创周边图案用 cross-stitch 十字绣风格：规则方格 X 形针脚、可见网格布纹、有限绣线配色。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "X形针脚",
+        "方格布纹",
+        "手工绣艺"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "cross-stitch",
+        "medium": "pixel",
+        "labels": [
+          "规则方格",
+          "交叉绣线",
+          "织布底纹"
+        ],
+        "palette": [
+          "#DC2626",
+          "#16A34A"
+        ],
+        "strokeSpec": "Aida Grid · X-Thread",
+        "metric": "网格方格手工刺绣感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "X形针脚",
+          "方格布纹",
+          "手工绣艺",
+          "十字绣",
+          "Cross-stitch"
+        ],
+        "directive": "文创周边图案用 cross-stitch 十字绣风格：规则方格 X 形针脚、可见网格布纹、有限绣线配色。 参考基准：网格方格手工刺绣感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「网格方格手工刺绣感」。",
+        "metric": "网格方格手工刺绣感"
+      },
+      "enSpec": {
+        "triggers": [
+          "X-stitches",
+          "Aida grid",
+          "Needlecraft",
+          "Cross-stitch"
+        ],
+        "directive": "Design a merchandise motif in cross-stitch style: crisp X-shaped stitches aligned on a visible woven Aida cloth grid with a limited cozy thread palette. Target benchmark: Gridded X-stitch craft.",
+        "check": "Inspect both themes or target viewports and confirm \"Gridded X-stitch craft\" holds.",
+        "metric": "Gridded X-stitch craft"
+      }
+    },
+    {
+      "id": 490,
+      "slug": "charcoal-drawing",
+      "en": "Charcoal drawing",
+      "zh": "炭笔",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用炭条或炭笔绘制，笔触粗粝、黑色深沉，可大面积涂抹并用橡皮提出高光，具有表现力强的手绘感。",
+      "promptExample": "人物海报用 charcoal drawing 炭笔风格：粗粝炭笔笔触、深沉黑色、涂抹阴影与擦提高光、素描纸纹理。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "粗粝炭笔",
+        "深沉黑阶",
+        "涂抹高光"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "charcoal-drawing",
+        "medium": "paint",
+        "labels": [
+          "深沉黑调",
+          "涂抹阴影",
+          "橡皮提亮"
+        ],
+        "palette": [
+          "#18181B",
+          "#71717A"
+        ],
+        "strokeSpec": "Compressed Charcoal · Smudge",
+        "metric": "强表现力炭笔素描"
+      },
+      "agentSpec": {
+        "triggers": [
+          "粗粝炭笔",
+          "深沉黑阶",
+          "涂抹高光",
+          "炭笔",
+          "Charcoal drawing"
+        ],
+        "directive": "人物海报用 charcoal drawing 炭笔风格：粗粝炭笔笔触、深沉黑色、涂抹阴影与擦提高光、素描纸纹理。 参考基准：强表现力炭笔素描。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「强表现力炭笔素描」。",
+        "metric": "强表现力炭笔素描"
+      },
+      "enSpec": {
+        "triggers": [
+          "Rough charcoal",
+          "Deep blacks",
+          "Smudged light",
+          "Charcoal drawing"
+        ],
+        "directive": "Create a dramatic portrait poster in charcoal drawing style: gritty dark strokes, rich velvety blacks, smudged shadows, erased highlights, and textured paper grain. Target benchmark: Expressive charcoal drama.",
+        "check": "Inspect both themes or target viewports and confirm \"Expressive charcoal drama\" holds.",
+        "metric": "Expressive charcoal drama"
+      }
+    },
+    {
+      "id": 491,
+      "slug": "knit-texture",
+      "en": "Knit texture",
+      "zh": "针织",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "把主体表现为毛线针织或毛线编织物，可见一针针线圈纹理与毛线纤维，配色温暖，具有冬日手工感。",
+      "promptExample": "冬季促销海报用 knit texture 针织风格：主体由毛线针织而成、清晰线圈纹理、温暖配色、柔和光线。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "毛线线圈",
+        "冬日编织",
+        "温暖绒感"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "knit-texture",
+        "medium": "craft",
+        "labels": [
+          "针织线圈",
+          "毛线纤维",
+          "冬日暖色"
+        ],
+        "palette": [
+          "#D97706",
+          "#991B1B"
+        ],
+        "strokeSpec": "Interlocked Wool Loops",
+        "metric": "手工毛线编织温度"
+      },
+      "agentSpec": {
+        "triggers": [
+          "毛线线圈",
+          "冬日编织",
+          "温暖绒感",
+          "针织",
+          "Knit texture"
+        ],
+        "directive": "冬季促销海报用 knit texture 针织风格：主体由毛线针织而成、清晰线圈纹理、温暖配色、柔和光线。 参考基准：手工毛线编织温度。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「手工毛线编织温度」。",
+        "metric": "手工毛线编织温度"
+      },
+      "enSpec": {
+        "triggers": [
+          "Yarn loops",
+          "Winter knit",
+          "Cozy textile",
+          "Knit texture"
+        ],
+        "directive": "Design a winter promo poster in knit texture style: main visual formed from knitted wool with distinct yarn loops, soft fuzz, warm colors, and gentle lighting. Target benchmark: Cozy knitted wool tactility.",
+        "check": "Inspect both themes or target viewports and confirm \"Cozy knitted wool tactility\" holds.",
+        "metric": "Cozy knitted wool tactility"
+      }
+    },
+    {
+      "id": 492,
+      "slug": "cubism",
+      "en": "Cubism",
+      "zh": "立体主义",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "将对象拆解为多个几何切面，并从多个视角同时呈现，形体被重构为交错的平面，源自毕加索与布拉克。",
+      "promptExample": "艺术展海报用 cubism 立体主义：人物面部拆解为多视角几何切面、交错平面、低饱和土色与灰蓝色。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "多视角切面",
+        "几何重构",
+        "现代艺术"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "cubism",
+        "medium": "retro",
+        "labels": [
+          "几何拆解",
+          "多维视角",
+          "交错平面"
+        ],
+        "palette": [
+          "#9A3412",
+          "#334155"
+        ],
+        "strokeSpec": "Fractured Multi-View Planes",
+        "metric": "多视角几何平面重构"
+      },
+      "agentSpec": {
+        "triggers": [
+          "多视角切面",
+          "几何重构",
+          "现代艺术",
+          "立体主义",
+          "Cubism"
+        ],
+        "directive": "艺术展海报用 cubism 立体主义：人物面部拆解为多视角几何切面、交错平面、低饱和土色与灰蓝色。 参考基准：多视角几何平面重构。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「多视角几何平面重构」。",
+        "metric": "多视角几何平面重构"
+      },
+      "enSpec": {
+        "triggers": [
+          "Multi-angle",
+          "Faceted planes",
+          "Modernist",
+          "Cubism"
+        ],
+        "directive": "Create an art exhibition poster in cubism style: fragment a portrait into multi-perspective interlocking geometric planes with muted ochre and slate-blue tones. Target benchmark: Multi-perspective plane shift.",
+        "check": "Inspect both themes or target viewports and confirm \"Multi-perspective plane shift\" holds.",
+        "metric": "Multi-perspective plane shift"
+      }
+    },
+    {
+      "id": 493,
+      "slug": "voxel-art",
+      "en": "Voxel art",
+      "zh": "体素艺术",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用三维立方体小方块堆叠构成物体，类似立体像素，边缘呈方块阶梯，常用于游戏场景与微缩世界。",
+      "promptExample": "游戏宣传图用 voxel art 体素艺术：三维小方块堆叠场景、方块阶梯边缘、明快配色、微缩世界视角。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "三维体素",
+        "微缩世界",
+        "方块阶梯"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "voxel-art",
+        "medium": "pixel",
+        "labels": [
+          "立方体块",
+          "阶梯立体",
+          "微缩视角"
+        ],
+        "palette": [
+          "#10B981",
+          "#0284C7"
+        ],
+        "strokeSpec": "3D Cubic Grid · Isometric",
+        "metric": "三维立体像素微缩景"
+      },
+      "agentSpec": {
+        "triggers": [
+          "三维体素",
+          "微缩世界",
+          "方块阶梯",
+          "体素艺术",
+          "Voxel art"
+        ],
+        "directive": "游戏宣传图用 voxel art 体素艺术：三维小方块堆叠场景、方块阶梯边缘、明快配色、微缩世界视角。 参考基准：三维立体像素微缩景。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「三维立体像素微缩景」。",
+        "metric": "三维立体像素微缩景"
+      },
+      "enSpec": {
+        "triggers": [
+          "3D voxels",
+          "Miniature world",
+          "Blocky grid",
+          "Voxel art"
+        ],
+        "directive": "Render a game promo diorama in voxel art: 3D cubic blocks stacked into a miniature isometric world with crisp stepped edges and vibrant daylight colors. Target benchmark: 3D cubic miniature diorama.",
+        "check": "Inspect both themes or target viewports and confirm \"3D cubic miniature diorama\" holds.",
+        "metric": "3D cubic miniature diorama"
+      }
+    },
+    {
+      "id": 494,
+      "slug": "rubber-stamp",
+      "en": "Rubber stamp",
+      "zh": "印章",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟橡皮章或印章蘸墨盖印的效果，单色或双色，边缘残缺、墨色不均，带有手工盖印的粗糙质感。",
+      "promptExample": "包装标签图形用 rubber stamp 印章风格：单色红色印泥、边缘残缺与墨色不均、手工盖印质感。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "单色印泥",
+        "残缺边缘",
+        "手工盖印"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "rubber-stamp",
+        "medium": "print",
+        "labels": [
+          "墨色不均",
+          "边缘微残",
+          "复古印迹"
+        ],
+        "palette": [
+          "#B91C1C",
+          "#7F1D1D"
+        ],
+        "strokeSpec": "Worn Ink Pad · Monochrome",
+        "metric": "粗糙手工橡皮章印迹"
+      },
+      "agentSpec": {
+        "triggers": [
+          "单色印泥",
+          "残缺边缘",
+          "手工盖印",
+          "印章",
+          "Rubber stamp"
+        ],
+        "directive": "包装标签图形用 rubber stamp 印章风格：单色红色印泥、边缘残缺与墨色不均、手工盖印质感。 参考基准：粗糙手工橡皮章印迹。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「粗糙手工橡皮章印迹」。",
+        "metric": "粗糙手工橡皮章印迹"
+      },
+      "enSpec": {
+        "triggers": [
+          "Ink stamp",
+          "Distressed edge",
+          "Hand-pressed",
+          "Rubber stamp"
+        ],
+        "directive": "Design a packaging badge in rubber stamp style: single-color vermilion ink, distressed broken edges, uneven ink density, and tactile hand-stamped imperfection. Target benchmark: Distressed ink-stamp texture.",
+        "check": "Inspect both themes or target viewports and confirm \"Distressed ink-stamp texture\" holds.",
+        "metric": "Distressed ink-stamp texture"
+      }
+    },
+    {
+      "id": 495,
+      "slug": "mosaic",
+      "en": "Mosaic",
+      "zh": "马赛克",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用小块瓷砖、玻璃或石片拼贴成图像，块与块之间有缝隙，色彩由小块并置构成，具有装饰艺术感。",
+      "promptExample": "餐厅墙面装饰画用 mosaic 马赛克风格：小块彩色瓷砖拼贴、块间缝隙、色彩并置、装饰感强。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "瓷砖拼贴",
+        "块间缝隙",
+        "装饰并置"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "mosaic",
+        "medium": "pixel",
+        "labels": [
+          "小块瓷片",
+          "清晰填缝",
+          "色彩并置"
+        ],
+        "palette": [
+          "#0D9488",
+          "#F59E0B"
+        ],
+        "strokeSpec": "Tesserae Tiles + Grout",
+        "metric": "拼贴瓷片装饰节奏"
+      },
+      "agentSpec": {
+        "triggers": [
+          "瓷砖拼贴",
+          "块间缝隙",
+          "装饰并置",
+          "马赛克",
+          "Mosaic"
+        ],
+        "directive": "餐厅墙面装饰画用 mosaic 马赛克风格：小块彩色瓷砖拼贴、块间缝隙、色彩并置、装饰感强。 参考基准：拼贴瓷片装饰节奏。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「拼贴瓷片装饰节奏」。",
+        "metric": "拼贴瓷片装饰节奏"
+      },
+      "enSpec": {
+        "triggers": [
+          "Tile inlay",
+          "Grout seams",
+          "Decorative",
+          "Mosaic"
+        ],
+        "directive": "Design a restaurant wall mural in mosaic style: small colorful ceramic tesserae tiles separated by crisp grout seams, forming bold decorative patterns. Target benchmark: Grouted tesserae tilework.",
+        "check": "Inspect both themes or target viewports and confirm \"Grouted tesserae tilework\" holds.",
+        "metric": "Grouted tesserae tilework"
+      }
+    },
+    {
+      "id": 496,
+      "slug": "oil-painting",
+      "en": "Oil painting",
+      "zh": "油画",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟油画颜料的厚重覆盖与笔触，色彩层次丰富，可见画布纹理与笔刷走向，具有古典或印象派绘画质感。",
+      "promptExample": "品牌周年海报用 oil painting 油画风格：厚重颜料覆盖、清晰笔刷走向、丰富色彩层次、画布纹理。",
+      "mentions": 2,
+      "authors": [
+        "@awe0_io",
+        "@AnnaAitech01"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "厚重油彩",
+        "画布肌理",
+        "丰富笔触"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "oil-painting",
+        "medium": "paint",
+        "labels": [
+          "颜料覆盖",
+          "笔刷走向",
+          "画布纹理"
+        ],
+        "palette": [
+          "#1D4ED8",
+          "#D97706"
+        ],
+        "strokeSpec": "Layered Oil · Linen Canvas",
+        "metric": "古典与印象派油画层次"
+      },
+      "agentSpec": {
+        "triggers": [
+          "厚重油彩",
+          "画布肌理",
+          "丰富笔触",
+          "油画",
+          "Oil painting"
+        ],
+        "directive": "品牌周年海报用 oil painting 油画风格：厚重颜料覆盖、清晰笔刷走向、丰富色彩层次、画布纹理。 参考基准：古典与印象派油画层次。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「古典与印象派油画层次」。",
+        "metric": "古典与印象派油画层次"
+      },
+      "enSpec": {
+        "triggers": [
+          "Rich oils",
+          "Canvas weave",
+          "Visible brush",
+          "Oil painting"
+        ],
+        "directive": "Create a brand anniversary poster in oil painting style: rich opaque color layers, expressive directional brushwork, deep tonal transitions, and subtle linen canvas texture. Target benchmark: Classical layered brushwork.",
+        "check": "Inspect both themes or target viewports and confirm \"Classical layered brushwork\" holds.",
+        "metric": "Classical layered brushwork"
+      }
+    },
+    {
+      "id": 497,
+      "slug": "copperplate-engraving",
+      "en": "Copperplate engraving",
+      "zh": "铜版画",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用极细密的刻线与排线表现明暗，线条精致严谨，常见于古典书籍插图、纸币与复古标签。",
+      "promptExample": "高端酒标设计用 copperplate engraving 铜版画风格：极细密刻线与排线、精致严谨、黑墨印在米白纸上。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "极细刻线",
+        "古典雕版",
+        "复古酒标"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "copperplate-engraving",
+        "medium": "line",
+        "labels": [
+          "精密排线",
+          "古典严谨",
+          "黑墨米纸"
+        ],
+        "palette": [
+          "#1E293B",
+          "#475569"
+        ],
+        "strokeSpec": "Intaglio Fine Linework",
+        "metric": "雕版纸币级精致刻线"
+      },
+      "agentSpec": {
+        "triggers": [
+          "极细刻线",
+          "古典雕版",
+          "复古酒标",
+          "铜版画",
+          "Copperplate engraving"
+        ],
+        "directive": "高端酒标设计用 copperplate engraving 铜版画风格：极细密刻线与排线、精致严谨、黑墨印在米白纸上。 参考基准：雕版纸币级精致刻线。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「雕版纸币级精致刻线」。",
+        "metric": "雕版纸币级精致刻线"
+      },
+      "enSpec": {
+        "triggers": [
+          "Fine burin",
+          "Intaglio line",
+          "Vintage label",
+          "Copperplate engraving"
+        ],
+        "directive": "Design a reserve wine label in copperplate engraving style: ultra-fine disciplined hatched lines, crisp botanical detail, black ink printed on textured cream paper. Target benchmark: Currency-grade fine engraving.",
+        "check": "Inspect both themes or target viewports and confirm \"Currency-grade fine engraving\" holds.",
+        "metric": "Currency-grade fine engraving"
+      }
+    },
+    {
+      "id": 498,
+      "slug": "embroidery",
+      "en": "Embroidery",
+      "zh": "刺绣",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "模拟针线在织物上绣出的图案，可见丝线光泽、针脚走向与布料底纹，具有手工艺温度与立体触感。",
+      "promptExample": "文创帆布袋图案用 embroidery 刺绣风格：丝线光泽、清晰针脚走向、织物底纹、局部立体凸起。",
+      "mentions": 1,
+      "authors": [
+        "@awe0_io"
+      ],
+      "sourceUrl": "https://x.com/awe0_io/status/2137028971581804583",
+      "tags": [
+        "丝线光泽",
+        "针脚走向",
+        "立体织物"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "embroidery",
+        "medium": "craft",
+        "labels": [
+          "丝线反光",
+          "立体凸起",
+          "布料底纹"
+        ],
+        "palette": [
+          "#BE185D",
+          "#F59E0B"
+        ],
+        "strokeSpec": "Satin Stitch · Woven Base",
+        "metric": "立体丝线刺绣工艺感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "丝线光泽",
+          "针脚走向",
+          "立体织物",
+          "刺绣",
+          "Embroidery"
+        ],
+        "directive": "文创帆布袋图案用 embroidery 刺绣风格：丝线光泽、清晰针脚走向、织物底纹、局部立体凸起。 参考基准：立体丝线刺绣工艺感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「立体丝线刺绣工艺感」。",
+        "metric": "立体丝线刺绣工艺感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Silk thread",
+          "Stitch direction",
+          "Raised textile",
+          "Embroidery"
+        ],
+        "directive": "Design a tote bag graphic in embroidery style: lustrous directional silk thread stitches, slightly raised tactile relief, set on natural woven canvas. Target benchmark: Lustrous stitched embroidery.",
+        "check": "Inspect both themes or target viewports and confirm \"Lustrous stitched embroidery\" holds.",
+        "metric": "Lustrous stitched embroidery"
+      }
+    },
+    {
+      "id": 499,
+      "slug": "ukiyo-e",
+      "en": "Ukiyo-e",
+      "zh": "浮世绘",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "日本江户时代的木版画风格：流畅的墨线轮廓、大面积平涂色块、装饰性波浪与云纹，色彩雅致，构图平面化。",
+      "promptExample": "旅行海报用 ukiyo-e 浮世绘风格：流畅墨线轮廓、平涂色块、装饰性海浪纹样、平面化构图。",
+      "mentions": 3,
+      "authors": [
+        "@promptsref",
+        "@AnnaAitech01"
+      ],
+      "sourceUrl": "https://x.com/promptsref/status/2127885669766725986",
+      "tags": [
+        "江户木版",
+        "墨线平涂",
+        "装饰海浪"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "ukiyo-e",
+        "medium": "print",
+        "labels": [
+          "流畅墨线",
+          "平涂色块",
+          "平面构图"
+        ],
+        "palette": [
+          "#1E3A8A",
+          "#C84B31"
+        ],
+        "strokeSpec": "Sumi Outline + Flat Block",
+        "metric": "江户浮世绘木版美学"
+      },
+      "agentSpec": {
+        "triggers": [
+          "江户木版",
+          "墨线平涂",
+          "装饰海浪",
+          "浮世绘",
+          "Ukiyo-e"
+        ],
+        "directive": "旅行海报用 ukiyo-e 浮世绘风格：流畅墨线轮廓、平涂色块、装饰性海浪纹样、平面化构图。 参考基准：江户浮世绘木版美学。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「江户浮世绘木版美学」。",
+        "metric": "江户浮世绘木版美学"
+      },
+      "enSpec": {
+        "triggers": [
+          "Edo woodblock",
+          "Flat washes",
+          "Stylized wave",
+          "Ukiyo-e"
+        ],
+        "directive": "Create a travel poster in ukiyo-e style: flowing black ink outlines, flat mineral color fills, stylized wave and cloud motifs, and flattened woodblock composition. Target benchmark: Edo woodblock flat composition.",
+        "check": "Inspect both themes or target viewports and confirm \"Edo woodblock flat composition\" holds.",
+        "metric": "Edo woodblock flat composition"
+      }
+    },
+    {
+      "id": 500,
+      "slug": "art-nouveau",
+      "en": "Art Nouveau",
+      "zh": "新艺术风格",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "19 世纪末的装饰艺术风格：流动的曲线、藤蔓与花卉等自然母题、优雅的女性形象与装饰性边框。",
+      "promptExample": "香水包装用 art nouveau 新艺术风格：流动曲线藤蔓边框、花卉母题、优雅女性侧影、柔和金绿配色。",
+      "mentions": 2,
+      "authors": [
+        "@promptsref"
+      ],
+      "sourceUrl": "https://x.com/promptsref/status/2127885669766725986",
+      "tags": [
+        "流动曲线",
+        "藤蔓花卉",
+        "装饰边框"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "art-nouveau",
+        "medium": "retro",
+        "labels": [
+          "藤蔓曲线",
+          "自然母题",
+          "金绿典雅"
+        ],
+        "palette": [
+          "#0F766E",
+          "#CA8A04"
+        ],
+        "strokeSpec": "Organic Sinuous Flourish",
+        "metric": "19 世纪末自然装饰美学"
+      },
+      "agentSpec": {
+        "triggers": [
+          "流动曲线",
+          "藤蔓花卉",
+          "装饰边框",
+          "新艺术风格",
+          "Art Nouveau"
+        ],
+        "directive": "香水包装用 art nouveau 新艺术风格：流动曲线藤蔓边框、花卉母题、优雅女性侧影、柔和金绿配色。 参考基准：19 世纪末自然装饰美学。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「19 世纪末自然装饰美学」。",
+        "metric": "19 世纪末自然装饰美学"
+      },
+      "enSpec": {
+        "triggers": [
+          "Whiplash curve",
+          "Botanical",
+          "Ornate border",
+          "Art Nouveau"
+        ],
+        "directive": "Design perfume packaging in Art Nouveau style: flowing botanical vine border, floral motifs, graceful profile silhouette, muted sage-green and antique gold palette. Target benchmark: Turn-of-century ornate flow.",
+        "check": "Inspect both themes or target viewports and confirm \"Turn-of-century ornate flow\" holds.",
+        "metric": "Turn-of-century ornate flow"
+      }
+    },
+    {
+      "id": 501,
+      "slug": "pop-art",
+      "en": "Pop art",
+      "zh": "波普艺术",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "以大众文化图像为题材，使用高饱和原色、粗黑轮廓、网点与重复排列，画面大胆直接，源自安迪·沃霍尔等人。",
+      "promptExample": "潮牌联名海报用 pop art 波普艺术：高饱和原色、粗黑轮廓、halftone 网点、同一图像四宫格换色重复。",
+      "mentions": 1,
+      "authors": [
+        "@promptsref"
+      ],
+      "sourceUrl": "https://x.com/promptsref/status/2127885669766725986",
+      "tags": [
+        "高饱和原色",
+        "粗黑轮廓",
+        "重复网格"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "pop-art",
+        "medium": "print",
+        "labels": [
+          "原色撞击",
+          "粗黑勾边",
+          "四宫格换色"
+        ],
+        "palette": [
+          "#E11D48",
+          "#2563EB"
+        ],
+        "strokeSpec": "Bold Primary · 2x2 Repeat",
+        "metric": "波普大众文化视觉冲击"
+      },
+      "agentSpec": {
+        "triggers": [
+          "高饱和原色",
+          "粗黑轮廓",
+          "重复网格",
+          "波普艺术",
+          "Pop art"
+        ],
+        "directive": "潮牌联名海报用 pop art 波普艺术：高饱和原色、粗黑轮廓、halftone 网点、同一图像四宫格换色重复。 参考基准：波普大众文化视觉冲击。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「波普大众文化视觉冲击」。",
+        "metric": "波普大众文化视觉冲击"
+      },
+      "enSpec": {
+        "triggers": [
+          "Bold primaries",
+          "Thick ink",
+          "Grid repeat",
+          "Pop art"
+        ],
+        "directive": "Create a streetwear collab poster in pop art style: bold primary colors, thick black comic outlines, halftone dots, and a 2x2 color-swapped repeat grid. Target benchmark: Bold mass-culture punch.",
+        "check": "Inspect both themes or target viewports and confirm \"Bold mass-culture punch\" holds.",
+        "metric": "Bold mass-culture punch"
+      }
+    },
+    {
+      "id": 502,
+      "slug": "cel-shading",
+      "en": "Cel shading",
+      "zh": "赛璐璐上色",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "动画中用平涂色块加硬边阴影表现体积的上色方式，明暗分界清晰、没有柔和渐变，是日式动画的典型画风。",
+      "promptExample": "游戏角色立绘用 cel shading 赛璐璐上色：平涂色块、硬边两阶阴影、清晰描边、无柔和渐变。",
+      "mentions": 1,
+      "authors": [
+        "@hvt2ju"
+      ],
+      "sourceUrl": "https://x.com/hvt2ju/status/2128384575713976684",
+      "tags": [
+        "平涂色块",
+        "硬边阴影",
+        "日式动画"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "cel-shading",
+        "medium": "paint",
+        "labels": [
+          "清晰描边",
+          "两阶明暗",
+          "无柔渐变"
+        ],
+        "palette": [
+          "#3B82F6",
+          "#1E3A8A"
+        ],
+        "strokeSpec": "2-Tone Hard Shadow Cut",
+        "metric": "动画赛璐璐硬边分层"
+      },
+      "agentSpec": {
+        "triggers": [
+          "平涂色块",
+          "硬边阴影",
+          "日式动画",
+          "赛璐璐上色",
+          "Cel shading"
+        ],
+        "directive": "游戏角色立绘用 cel shading 赛璐璐上色：平涂色块、硬边两阶阴影、清晰描边、无柔和渐变。 参考基准：动画赛璐璐硬边分层。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「动画赛璐璐硬边分层」。",
+        "metric": "动画赛璐璐硬边分层"
+      },
+      "enSpec": {
+        "triggers": [
+          "Flat fills",
+          "Hard shadow",
+          "Anime look",
+          "Cel shading"
+        ],
+        "directive": "Render a game character portrait with cel shading: crisp ink outlines, flat local colors, sharp two-tone hard-edged shadows, and no soft airbrushed gradients. Target benchmark: Crisp stepped anime shading.",
+        "check": "Inspect both themes or target viewports and confirm \"Crisp stepped anime shading\" holds.",
+        "metric": "Crisp stepped anime shading"
+      }
+    },
+    {
+      "id": 503,
+      "slug": "impasto",
+      "en": "Impasto",
+      "zh": "厚涂",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "用厚重颜料堆叠出立体笔触，或在数字绘画中用厚实笔触层层覆盖塑造体积，色彩浓郁、笔触感强烈。",
+      "promptExample": "角色概念图用 impasto 厚涂风格：厚实笔触层层覆盖、强烈笔触肌理、浓郁色彩、体积塑造明确。",
+      "mentions": 1,
+      "authors": [
+        "@hvt2ju"
+      ],
+      "sourceUrl": "https://x.com/hvt2ju/status/2128384575713976684",
+      "tags": [
+        "厚重堆叠",
+        "立体笔触",
+        "浓郁油彩"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "impasto",
+        "medium": "paint",
+        "labels": [
+          "厚涂肌理",
+          "颜料堆叠",
+          "强烈体量"
+        ],
+        "palette": [
+          "#EA580C",
+          "#1D4ED8"
+        ],
+        "strokeSpec": "Palette Knife · Heavy Ridge",
+        "metric": "颜料堆叠立体笔触感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "厚重堆叠",
+          "立体笔触",
+          "浓郁油彩",
+          "厚涂",
+          "Impasto"
+        ],
+        "directive": "角色概念图用 impasto 厚涂风格：厚实笔触层层覆盖、强烈笔触肌理、浓郁色彩、体积塑造明确。 参考基准：颜料堆叠立体笔触感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「颜料堆叠立体笔触感」。",
+        "metric": "颜料堆叠立体笔触感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Thick paint",
+          "Sculpted stroke",
+          "Rich pigment",
+          "Impasto"
+        ],
+        "directive": "Paint character concept art in impasto style: thick layered palette-knife strokes, pronounced raised paint texture, rich saturated pigments, and bold volumetric form. Target benchmark: Sculpted thick-paint relief.",
+        "check": "Inspect both themes or target viewports and confirm \"Sculpted thick-paint relief\" holds.",
+        "metric": "Sculpted thick-paint relief"
+      }
+    },
+    {
+      "id": 504,
+      "slug": "vaporwave",
+      "en": "Vaporwave",
+      "zh": "蒸汽波",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "融合 80–90 年代消费电子、古希腊罗马雕塑、棕榈树与粉紫青色调的网络美学，常带故障、网格与怀旧数码感。",
+      "promptExample": "复古歌单封面用 vaporwave 蒸汽波风格：粉紫青色调、古希腊雕塑半身像、棕榈树剪影、网格地面与故障效果。",
+      "mentions": 1,
+      "authors": [
+        "@RockGrokAI"
+      ],
+      "sourceUrl": "https://x.com/RockGrokAI/status/2132137468602507489",
+      "tags": [
+        "粉紫青调",
+        "古典雕塑",
+        "怀旧数码"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "vaporwave",
+        "medium": "retro",
+        "labels": [
+          "雕塑剪影",
+          "粉青渐变",
+          "复古网格"
+        ],
+        "palette": [
+          "#F472B6",
+          "#22D3EE"
+        ],
+        "strokeSpec": "Pastel Grid · 90s Nostalgia",
+        "metric": "90 年代怀旧数码梦境"
+      },
+      "agentSpec": {
+        "triggers": [
+          "粉紫青调",
+          "古典雕塑",
+          "怀旧数码",
+          "蒸汽波",
+          "Vaporwave"
+        ],
+        "directive": "复古歌单封面用 vaporwave 蒸汽波风格：粉紫青色调、古希腊雕塑半身像、棕榈树剪影、网格地面与故障效果。 参考基准：90 年代怀旧数码梦境。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「90 年代怀旧数码梦境」。",
+        "metric": "90 年代怀旧数码梦境"
+      },
+      "enSpec": {
+        "triggers": [
+          "Pastel neon",
+          "Greek bust",
+          "Retro digital",
+          "Vaporwave"
+        ],
+        "directive": "Design a retro playlist cover in vaporwave style: pink, violet, and cyan palette, classical marble bust, palm silhouettes, perspective grid floor, and subtle VHS glitch. Target benchmark: 90s pastel digital nostalgia.",
+        "check": "Inspect both themes or target viewports and confirm \"90s pastel digital nostalgia\" holds.",
+        "metric": "90s pastel digital nostalgia"
+      }
+    },
+    {
+      "id": 505,
+      "slug": "synthwave",
+      "en": "Synthwave",
+      "zh": "合成波",
+      "domain": "art-styles",
+      "kind": "visual-style",
+      "summary": "以 80 年代合成器音乐文化为灵感的视觉风格：霓虹落日、透视网格地面、镀铬字体与紫红色夜空，也常称 Outrun。",
+      "promptExample": "赛车游戏主视觉用 synthwave 合成波风格：条纹霓虹落日、透视网格公路、镀铬标题字、紫红色夜空。",
+      "mentions": 1,
+      "authors": [
+        "@RockGrokAI"
+      ],
+      "sourceUrl": "https://x.com/RockGrokAI/status/2132137468602507489",
+      "tags": [
+        "霓虹落日",
+        "透视网格",
+        "80年代复古"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "synthwave",
+        "medium": "retro",
+        "labels": [
+          "条纹落日",
+          "透视公路",
+          "镀铬标题"
+        ],
+        "palette": [
+          "#F97316",
+          "#A855F7"
+        ],
+        "strokeSpec": "Striped Sun · Outrun Grid",
+        "metric": "80 年代 Outrun 合成器美学"
+      },
+      "agentSpec": {
+        "triggers": [
+          "霓虹落日",
+          "透视网格",
+          "80年代复古",
+          "合成波",
+          "Synthwave"
+        ],
+        "directive": "赛车游戏主视觉用 synthwave 合成波风格：条纹霓虹落日、透视网格公路、镀铬标题字、紫红色夜空。 参考基准：80 年代 Outrun 合成器美学。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「80 年代 Outrun 合成器美学」。",
+        "metric": "80 年代 Outrun 合成器美学"
+      },
+      "enSpec": {
+        "triggers": [
+          "Neon sun",
+          "Grid horizon",
+          "80s Outrun",
+          "Synthwave"
+        ],
+        "directive": "Create a racing game key visual in synthwave style: striped neon sunset, glowing perspective grid highway, chrome retro title lettering, and a purple-magenta night sky. Target benchmark: 80s Outrun horizon energy.",
+        "check": "Inspect both themes or target viewports and confirm \"80s Outrun horizon energy\" holds.",
+        "metric": "80s Outrun horizon energy"
+      }
+    }
+  ]
+}

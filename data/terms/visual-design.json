@@ -1079,9 +1079,10 @@
     "kind": "visual-style",
     "summary": "把多组同维度数据放在统一坐标标尺下并排展示成一组迷你图表矩阵，比把 10 条折线挤成一团「意大利面图」清晰十倍。",
     "promptExample": "不要把 8 个大区的营收曲线全叠在一张图里，改用 small multiples 小多图矩阵统一 Y 轴刻度并排对比，一眼看穿区域分化。",
-    "mentions": 1,
+    "mentions": 2,
     "authors": [
-      "@VaneAILab"
+      "@VaneAILab",
+      "@ObsidianOtaku"
     ],
     "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
     "tags": [
@@ -1147,9 +1148,10 @@
     "kind": "visual-style",
     "summary": "用流动线条的宽度精确映射流量、资金、能量或用户漏斗在多节点间的分流与损耗比例，极适合展示转化路径与预算去向。",
     "promptExample": "把我们从广告渠道到注册、激活、付费与流失的全链路转化改画成 Sankey diagram 桑基流向图，直观暴露最大流失分叉口。",
-    "mentions": 1,
+    "mentions": 2,
     "authors": [
-      "@VaneAILab"
+      "@VaneAILab",
+      "@ObsidianOtaku"
     ],
     "sourceUrl": "https://x.com/VaneAILab/status/2132710528367853891",
     "tags": [

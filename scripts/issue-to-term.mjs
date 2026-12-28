@@ -41,6 +41,9 @@ function parseArgs(argv) {
 function chooseDefaultEngine(domain) {
   if (domain === 'cognitive-biases') return 'bias-lens';
   if (domain === 'cmf-architecture') return 'cmf-material';
+  if (domain === 'art-styles') return 'art-style';
+  if (domain === 'narrative-rhetoric') return 'story-arc';
+  if (domain === 'data-statistics') return 'data-chart';
   return 'mental-model';
 }
 

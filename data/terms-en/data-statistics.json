@@ -1,0 +1,302 @@
+{
+  "simpsons-paradox": {
+    "summary": "A statistical reversal where a trend present inside every subgroup disappears or reverses when groups are pooled due to uneven sample sizes or composition.",
+    "promptExample": "Check this dataset for Simpson’s paradox: compare subgroup trends against the pooled aggregate and inspect whether shifting group weights flipped the conclusion.",
+    "tags": [
+      "Simpson’s paradox",
+      "Subgroup flip",
+      "Composition"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "simpsons-paradox",
+      "chartType": "paradox",
+      "labels": [
+        "Groups up",
+        "Total flips",
+        "Check weights"
+      ],
+      "palette": [
+        "#0369A1",
+        "#0D9488"
+      ],
+      "annotation": "Split vs Pooled",
+      "metric": "Disaggregate first"
+    }
+  },
+  "regression-to-the-mean": {
+    "summary": "After an unusually extreme measurement, subsequent observations naturally tend back toward the average—making reactive interventions look falsely effective or harmful.",
+    "promptExample": "Check whether this drop is regression to the mean: compare pre- and post-extreme measurements against a control before crediting the intervention.",
+    "tags": [
+      "Mean reversion",
+      "Extreme bounce",
+      "False cause"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "regression-to-the-mean",
+      "chartType": "distribution",
+      "labels": [
+        "Outlier peak",
+        "Natural drift",
+        "Noise"
+      ],
+      "palette": [
+        "#0369A1",
+        "#64748B"
+      ],
+      "annotation": "Drift to mean",
+      "metric": "Separate noise from cause"
+    }
+  },
+  "multiple-testing": {
+    "summary": "Running many hypothesis tests, metrics, or slices simultaneously inflates the chance of spurious \"significant\" hits even when no real effect exists.",
+    "promptExample": "Audit this analysis for multiple testing: count every metric and segment tested and account for the false-positive risk before declaring significance.",
+    "tags": [
+      "Multiple testing",
+      "False positives",
+      "P-hacking"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "multiple-testing",
+      "chartType": "distribution",
+      "labels": [
+        "Many tests",
+        "False hits",
+        "Correction"
+      ],
+      "palette": [
+        "#DC2626",
+        "#0369A1"
+      ],
+      "annotation": "1 - (1-a)^m",
+      "metric": "Adjust for trials run"
+    }
+  },
+  "berksons-paradox": {
+    "summary": "A selection-bias illusion where two independent traits appear negatively correlated inside a filtered sample because admission depends on meeting either criterion.",
+    "promptExample": "Check whether this correlation stems from Berkson’s paradox: trace how records entered the sample and whether the selection gate depends on both variables.",
+    "tags": [
+      "Berkson’s paradox",
+      "Selection bias",
+      "Collider"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "berksons-paradox",
+      "chartType": "paradox",
+      "labels": [
+        "Gate filter",
+        "Selected pool",
+        "Spurious tilt"
+      ],
+      "palette": [
+        "#9333EA",
+        "#0369A1"
+      ],
+      "annotation": "Collider bias",
+      "metric": "Audit sample gating"
+    }
+  },
+  "bootstrap-resampling": {
+    "summary": "Repeatedly resampling observed data with replacement to estimate uncertainty intervals for metrics without rigid parametric assumptions—using block bootstrap when time dependence exists.",
+    "promptExample": "Run bootstrap resampling on [metric]: specify draw count, replacement rules, and whether time-ordered data requires block resampling.",
+    "tags": [
+      "Bootstrap",
+      "Confidence interval",
+      "Resampling"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "bootstrap-resampling",
+      "chartType": "distribution",
+      "labels": [
+        "Resample",
+        "Empirical dist",
+        "95% CI"
+      ],
+      "palette": [
+        "#0284C7",
+        "#0F766E"
+      ],
+      "annotation": "B=1000 draws",
+      "metric": "Quantify uncertainty"
+    }
+  },
+  "confounding-variables": {
+    "summary": "An unobserved third variable that drives both the apparent cause and outcome, fabricating or distorting correlation until isolated via stratification, controls, or experiments.",
+    "promptExample": "Identify plausible confounding variables behind [claim]: name hidden factors influencing both the putative cause and effect, and propose how to control for them.",
+    "tags": [
+      "Confounders",
+      "Hidden cause",
+      "Causal check"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "confounding-variables",
+      "chartType": "paradox",
+      "labels": [
+        "Hidden Z",
+        "Drives X & Y",
+        "Stratify"
+      ],
+      "palette": [
+        "#D97706",
+        "#0369A1"
+      ],
+      "annotation": "X <- Z -> Y",
+      "metric": "Isolate confounders"
+    }
+  },
+  "cohort-analysis": {
+    "summary": "Grouping users by a shared starting milestone (such as signup month) and tracking retention or value over time so aggregate averages do not hide cohort improvements or decay.",
+    "promptExample": "Run a cohort analysis on [product]: group users by signup month, track retention across subsequent months, and compare recent cohorts against older ones.",
+    "tags": [
+      "Cohort analysis",
+      "Retention grid",
+      "Time slices"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "cohort-analysis",
+      "chartType": "cohort",
+      "labels": [
+        "Start cohort",
+        "Track period",
+        "Compare rows"
+      ],
+      "palette": [
+        "#0369A1",
+        "#38BDF8"
+      ],
+      "annotation": "M0 -> M4 grid",
+      "metric": "Expose batch shifts"
+    }
+  },
+  "waterfall-chart": {
+    "summary": "A step-by-step bridge chart showing how positive and negative contributions move a starting total to an ending figure—ideal for revenue, margin, or headcount walks.",
+    "promptExample": "Build a waterfall chart bridging [metric] from start to finish, labeling every positive addition and negative deduction.",
+    "tags": [
+      "Waterfall chart",
+      "Bridge view",
+      "Net delta"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "waterfall-chart",
+      "chartType": "waterfall",
+      "labels": [
+        "Start",
+        "Pos/Neg steps",
+        "End total"
+      ],
+      "palette": [
+        "#0369A1",
+        "#334155"
+      ],
+      "annotation": "Start + d = End",
+      "metric": "Bridge net change"
+    }
+  },
+  "bullet-graph": {
+    "summary": "A compact bar chart layering actual performance over qualitative range bands and a crisp target marker—replacing bloated gauges in dense executive dashboards.",
+    "promptExample": "Present [metric] as a bullet graph overlaying the actual bar, target marker, and poor/ok/good range bands for instant status scanning.",
+    "tags": [
+      "Bullet graph",
+      "Target marker",
+      "Compact KPI"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "bullet-graph",
+      "chartType": "bullet",
+      "labels": [
+        "Actual bar",
+        "Target tick",
+        "Qual bands"
+      ],
+      "palette": [
+        "#0369A1",
+        "#64748B"
+      ],
+      "annotation": "Actual vs Target",
+      "metric": "Compact KPI scan"
+    }
+  },
+  "choropleth-map": {
+    "summary": "A thematic map shading geographic regions by normalized rates or densities rather than raw totals so large or populous areas do not visually distort the data.",
+    "promptExample": "Create a choropleth map of regional [rate], normalizing by rate instead of raw count and stating the color binning method.",
+    "tags": [
+      "Choropleth map",
+      "Rate shading",
+      "Geo pattern"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "choropleth-map",
+      "chartType": "choropleth",
+      "labels": [
+        "Regions",
+        "Rate shade",
+        "Class scale"
+      ],
+      "palette": [
+        "#0369A1",
+        "#BAE6FD"
+      ],
+      "annotation": "Rate / Density",
+      "metric": "Normalize by rate"
+    }
+  },
+  "treemap": {
+    "summary": "Displaying hierarchical part-to-whole data as nested rectangles whose area encodes magnitude—compact for big shares, though cluttered if too many tiny categories appear.",
+    "promptExample": "Visualize the composition of [total] as a treemap where rectangle area represents [value], capping top-level categories so proportions remain readable.",
+    "tags": [
+      "Treemap",
+      "Area share",
+      "Hierarchy"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "treemap",
+      "chartType": "treemap",
+      "labels": [
+        "Nested boxes",
+        "Area = value",
+        "Cap buckets"
+      ],
+      "palette": [
+        "#0369A1",
+        "#0D9488"
+      ],
+      "annotation": "Area = Share",
+      "metric": "Part-to-whole layout"
+    }
+  },
+  "heatmap": {
+    "summary": "Encoding values across a two-dimensional grid with color intensity to surface clusters, cyclical rhythms, and outliers—always paired with a clear numeric color legend.",
+    "promptExample": "Plot [metric] across [row dimension] and [column dimension] as a heatmap with a perceptual color scale and explicit numeric legend.",
+    "tags": [
+      "Heatmap",
+      "2D intensity",
+      "Hotspot scan"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "heatmap",
+      "chartType": "heatmap",
+      "labels": [
+        "2D matrix",
+        "Color scale",
+        "Hotspots"
+      ],
+      "palette": [
+        "#EA580C",
+        "#0369A1"
+      ],
+      "annotation": "Color = Magnitude",
+      "metric": "Instant pattern scan"
+    }
+  }
+}

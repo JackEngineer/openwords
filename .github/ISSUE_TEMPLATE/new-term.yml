@@ -35,6 +35,10 @@ body:
         - 思维模型与决策框架 (mental-models)
         - 逻辑谬误与认知偏误 (cognitive-biases)
         - 建筑空间与工业设计 CMF (cmf-architecture)
+        - 画风与视觉美学 (art-styles)
+        - 叙事写作与修辞手法 (narrative-rhetoric)
+        - 商业战略与博弈论 (business-strategy)
+        - 数据可视化与统计方法 (data-statistics)
     validations:
       required: true
   - type: dropdown

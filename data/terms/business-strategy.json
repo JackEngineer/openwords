@@ -1,0 +1,396 @@
+[
+  {
+    "id": 533,
+    "slug": "unit-economics",
+    "en": "Unit economics",
+    "zh": "单位经济模型",
+    "domain": "business-strategy",
+    "kind": "principle",
+    "summary": "看每一单、每一个客户或每一个产品单元到底是赚钱还是亏钱，而不是只看总收入。它把获客、履约、毛利和留存放到同一个单位上比较，用来判断规模扩大后是否仍然成立。",
+    "promptExample": "请按 Unit economics 拆 [业务]：算出单个客户的收入、成本和贡献利润，并判断规模扩大后是否仍然赚钱。",
+    "mentions": 1,
+    "authors": [
+      "@riyaelity"
+    ],
+    "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+    "tags": [
+      "单位经济",
+      "单客盈利",
+      "规模检验"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "unit-economics",
+      "shape": "balance",
+      "nodes": [
+        "单客收入",
+        "获客与履约成本"
+      ],
+      "formula": "贡献毛利 = 单客收入 - 变动成本",
+      "metric": "单点为正再扩张"
+    }
+  },
+  {
+    "id": 534,
+    "slug": "customer-acquisition-cost-cac",
+    "en": "Customer acquisition cost (CAC)",
+    "zh": "获客成本",
+    "domain": "business-strategy",
+    "kind": "verification",
+    "summary": "获得一个新客户平均要花多少钱，通常用一段时间内的销售和营销花费除以新增客户数。它要和客户带来的价值一起看，否则只知道花钱多少，不知道值不值。",
+    "promptExample": "请计算 [渠道] 的 CAC：用该渠道花费除以新增客户数，并和客户后续贡献比较。",
+    "mentions": 1,
+    "authors": [
+      "@riyaelity"
+    ],
+    "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+    "tags": [
+      "获客成本",
+      "渠道效率",
+      "投放回收"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "customer-acquisition-cost-cac",
+      "shape": "bars",
+      "nodes": [
+        "营销花费",
+        "销售成本",
+        "新增客户",
+        "单客CAC"
+      ],
+      "formula": "CAC = (营销 + 销售支出) / 新增客户数",
+      "metric": "须对照 LTV 评估"
+    }
+  },
+  {
+    "id": 535,
+    "slug": "customer-lifetime-value-ltv",
+    "en": "Customer lifetime value (LTV)",
+    "zh": "客户终身价值",
+    "domain": "business-strategy",
+    "kind": "verification",
+    "summary": "一个客户在整个关系周期里预计能贡献的收入或利润。它取决于客单价、购买频率、留存时间和毛利，用来判断获客投入是否值得，以及哪些客户更有长期价值。",
+    "promptExample": "请估算 [客群] 的 LTV：说明客单价、频率、留存和毛利假设，并和获客成本比较。",
+    "mentions": 1,
+    "authors": [
+      "@riyaelity"
+    ],
+    "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+    "tags": [
+      "客户终身价值",
+      "留存复购",
+      "毛利贡献"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "customer-lifetime-value-ltv",
+      "shape": "curve",
+      "nodes": [
+        "客单价",
+        "复购频次",
+        "留存周期",
+        "毛利率"
+      ],
+      "formula": "LTV = 客单 × 频次 × 留存 × 毛利",
+      "metric": "LTV / CAC >= 3x"
+    }
+  },
+  {
+    "id": 536,
+    "slug": "churn",
+    "en": "Churn",
+    "zh": "客户流失率",
+    "domain": "business-strategy",
+    "kind": "verification",
+    "summary": "一段时间内离开的客户或取消订阅的比例。它反映产品是否留得住人。只看新增而不看流失，会把增长看起来很好、实际客户不断离开的情况掩盖掉。",
+    "promptExample": "请计算 [产品] 的 Churn：说明统计周期、流失定义和分母，并区分主动取消与到期未续。",
+    "mentions": 1,
+    "authors": [
+      "@riyaelity"
+    ],
+    "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+    "tags": [
+      "客户流失率",
+      "留存健康",
+      "漏水桶"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "churn",
+      "shape": "funnel",
+      "nodes": [
+        "期初活跃",
+        "留存续费",
+        "主动取消",
+        "到期未续"
+      ],
+      "formula": "月流失率 = 流失客户 / 期初客户",
+      "metric": "先堵漏再拉新"
+    }
+  },
+  {
+    "id": 537,
+    "slug": "burn-rate",
+    "en": "Burn rate",
+    "zh": "烧钱速率",
+    "domain": "business-strategy",
+    "kind": "verification",
+    "summary": "公司每个月净消耗多少现金。它用来衡量花钱速度，并和账上现金一起推算还能支撑多久。收入增长但烧钱更快时，表面上的增长可能并不安全。",
+    "promptExample": "请计算 [公司] 的 Burn rate：用每月现金流出减去流入，说明是毛烧钱还是净烧钱。",
+    "mentions": 1,
+    "authors": [
+      "@riyaelity"
+    ],
+    "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+    "tags": [
+      "烧钱速率",
+      "净现金流",
+      "财务安全"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "burn-rate",
+      "shape": "bars",
+      "nodes": [
+        "毛现金流出",
+        "现金流入",
+        "月净消耗",
+        "警戒阈值"
+      ],
+      "formula": "Net Burn = 月流出 - 月流入",
+      "metric": "现金消耗仪表"
+    }
+  },
+  {
+    "id": 538,
+    "slug": "runway",
+    "en": "Runway",
+    "zh": "资金跑道",
+    "domain": "business-strategy",
+    "kind": "verification",
+    "summary": "按当前烧钱速度，账上现金还能支撑多少个月，通常用现金除以每月净消耗。它帮助团队判断何时必须融资、盈利或削减开支。",
+    "promptExample": "请计算 [公司] 的 Runway：用可用现金除以每月净 Burn rate，并给出保守情景。",
+    "mentions": 1,
+    "authors": [
+      "@riyaelity"
+    ],
+    "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+    "tags": [
+      "资金跑道",
+      "生存月数",
+      "融资窗口"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "runway",
+      "shape": "stair",
+      "nodes": [
+        "可用现金",
+        "净烧钱率",
+        "剩余月数",
+        "融资预警线"
+      ],
+      "formula": "Runway = 账上可用现金 / 月净 Burn",
+      "metric": "保守情景留余量"
+    }
+  },
+  {
+    "id": 539,
+    "slug": "product-market-fit",
+    "en": "Product-market fit",
+    "zh": "产品市场契合",
+    "domain": "business-strategy",
+    "kind": "principle",
+    "summary": "产品真正对上了某一群人的强需求，用户会主动使用、留下并推荐，而不是主要靠推动和补贴才产生使用。它是扩大投放和扩张团队之前要先确认的状态。",
+    "promptExample": "请判断 [产品] 是否达到 Product-market fit：看留存、主动使用和用户是否会因失去产品而失望，而不是只看注册量。",
+    "mentions": 1,
+    "authors": [
+      "@riyaelity"
+    ],
+    "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+    "tags": [
+      "产品市场契合",
+      "自然拉动",
+      "扩张前提"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "product-market-fit",
+      "shape": "lens",
+      "nodes": [
+        "补贴拉新",
+        "强需求契合",
+        "留存与口碑"
+      ],
+      "formula": "自然留存 + 主动推荐 => PMF",
+      "metric": "扩张前硬门槛"
+    }
+  },
+  {
+    "id": 540,
+    "slug": "moat",
+    "en": "Moat",
+    "zh": "商业护城河",
+    "domain": "business-strategy",
+    "kind": "pattern",
+    "summary": "让竞争对手难以复制、从而保护长期利润的结构性优势，例如网络效应、转换成本、品牌、成本优势或独占资源。它不是一次性的功能领先，而是别人追上来仍然很难抢走用户的原因。",
+    "promptExample": "请分析 [公司] 的 Moat：优势来自哪里，竞争对手复制需要付出什么代价，这个优势会随时间变宽还是变窄。",
+    "mentions": 1,
+    "authors": [
+      "@riyaelity"
+    ],
+    "sourceUrl": "https://x.com/riyaelity/status/2137071992159494253",
+    "tags": [
+      "商业护城河",
+      "结构壁垒",
+      "长期利润"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "moat",
+      "shape": "orbit",
+      "nodes": [
+        "核心利润",
+        "网络效应",
+        "转换成本",
+        "规模壁垒",
+        "品牌心智"
+      ],
+      "formula": "复制代价 >> 短期功能追赶",
+      "metric": "随时间变宽才有效"
+    }
+  },
+  {
+    "id": 541,
+    "slug": "switching-costs",
+    "en": "Switching costs",
+    "zh": "转换成本",
+    "domain": "business-strategy",
+    "kind": "mechanism",
+    "summary": "用户从现有产品换到替代品时要付出的代价，包括金钱、时间、数据迁移、学习成本和关系中断。转换成本高时，即使出现更好的替代品，用户也可能继续留下。",
+    "promptExample": "请分析用户离开 [产品] 的 Switching costs：迁移数据、重新学习和替换流程分别要付出什么。",
+    "mentions": 1,
+    "authors": [
+      "@ethan041101"
+    ],
+    "sourceUrl": "https://x.com/ethan041101/status/2130988404816879868",
+    "tags": [
+      "转换成本",
+      "迁移阻力",
+      "客户锁定"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "switching-costs",
+      "shape": "stair",
+      "nodes": [
+        "数据迁移",
+        "流程重构",
+        "重新学习",
+        "关系中断"
+      ],
+      "formula": "替代收益 > 转换代价 才触发迁移",
+      "metric": "多维迁移壁垒"
+    }
+  },
+  {
+    "id": 542,
+    "slug": "network-effects",
+    "en": "Network effects",
+    "zh": "网络效应",
+    "domain": "business-strategy",
+    "kind": "mechanism",
+    "summary": "使用的人越多，产品对每个用户越有价值，例如更多买家吸引更多卖家。它能形成增长飞轮，但早期用户太少时价值不足，需要先解决冷启动。",
+    "promptExample": "请判断 [产品] 是否有 Network effects：新增用户是否让原有用户获得更多价值，并指出冷启动卡在哪一侧。",
+    "mentions": 1,
+    "authors": [
+      "@ethan041101"
+    ],
+    "sourceUrl": "https://x.com/ethan041101/status/2130988404816879868",
+    "tags": [
+      "网络效应",
+      "双边飞轮",
+      "冷启动"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "network-effects",
+      "shape": "loop",
+      "nodes": [
+        "新增节点",
+        "价值提升",
+        "吸引对侧",
+        "壁垒加深"
+      ],
+      "formula": "价值随参与规模超线性增长",
+      "metric": "先破冷启动瓶颈"
+    }
+  },
+  {
+    "id": 543,
+    "slug": "moral-hazard",
+    "en": "Moral hazard",
+    "zh": "道德风险",
+    "domain": "business-strategy",
+    "kind": "principle",
+    "summary": "一方在受到保护、不必承担全部后果之后，行为变得更冒险或更不谨慎。它发生在约定之后：因为损失主要由别人承担，激励被改变了。",
+    "promptExample": "请检查 [制度/合同] 是否制造 Moral hazard：谁被保护、谁承担后果，保护之后行为会怎样变化。",
+    "mentions": 1,
+    "authors": [
+      "@MasteringMHAMBA"
+    ],
+    "sourceUrl": "https://x.com/MasteringMHAMBA/status/2128519710631452874",
+    "tags": [
+      "道德风险",
+      "事后激励",
+      "风险转嫁"
+    ],
+    "demo": {
+      "engine": "bias-lens",
+      "variant": "moral-hazard",
+      "pattern": "shift",
+      "claimLabel": "损失有人兜底 → 事后更冒险",
+      "rebutLabel": "共担风险与免赔额对齐激励",
+      "cues": [
+        "签约后",
+        "风险外溢",
+        "激励错位"
+      ],
+      "metric": "防范事后冒险"
+    }
+  },
+  {
+    "id": 544,
+    "slug": "adverse-selection",
+    "en": "Adverse selection",
+    "zh": "逆向选择",
+    "domain": "business-strategy",
+    "kind": "principle",
+    "summary": "在签约或交易之前，信息较少的一方更容易吸引到风险更高、质量更差的对象。隐藏信息发生在事前，导致好的参与者退出，留下的样本变差。",
+    "promptExample": "请检查 [市场/招募] 是否存在 Adverse selection：哪一方隐藏了信息，为什么高风险对象更愿意加入。",
+    "mentions": 1,
+    "authors": [
+      "@MasteringMHAMBA"
+    ],
+    "sourceUrl": "https://x.com/MasteringMHAMBA/status/2128519710631452874",
+    "tags": [
+      "逆向选择",
+      "信息不对称",
+      "事前筛选"
+    ],
+    "demo": {
+      "engine": "bias-lens",
+      "variant": "adverse-selection",
+      "pattern": "filter",
+      "claimLabel": "信息不透明 → 高风险者涌入",
+      "rebutLabel": "事前核验与分层定价筛除劣币",
+      "cues": [
+        "签约前",
+        "隐藏信息",
+        "劣币驱良币"
+      ],
+      "metric": "事前甄别机制"
+    }
+  }
+]

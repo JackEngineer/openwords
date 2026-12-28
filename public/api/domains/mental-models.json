@@ -6,9 +6,9 @@
     "accent": "#4338CA",
     "descriptionZh": "用跨学科思维模型、哲学剃刀、博弈论、谈判与商业战略框架直接武装 AI 推理深度。",
     "descriptionEn": "Sharpen AI reasoning with cross-disciplinary models, philosophical razors, game theory, and strategy frameworks.",
-    "expectedCount": 85
+    "expectedCount": 93
   },
-  "count": 86,
+  "count": 93,
   "terms": [
     {
       "id": 300,
@@ -19,7 +19,7 @@
       "kind": "principle",
       "summary": "剥掉一切行业惯例与隐形默认前提，将问题拆解到不可再分的物理/人性基本事实与原子成本，再站在当下新工具上从零重构最优解。",
       "promptExample": "不要用行业类比套模板，请用 first principles thinking 把这个业务拆到不可再分的底层事实与原子成本，列出我们默认了但其实已经过时的 5 个隐形假设。",
-      "mentions": 11,
+      "mentions": 12,
       "authors": [
         "@Stanleysobest",
         "@readswithravi",
@@ -30,7 +30,8 @@
         "@smratitiwa86867",
         "@_elenajoseph_",
         "@0xcryptowizard",
-        "@yzn_apple"
+        "@yzn_apple",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -84,7 +85,7 @@
       "kind": "principle",
       "summary": "不只看眼前立竿见影的一阶好处，而是多追问两次「然后呢？」，提前预判连锁反应、激励反噬与长期跨期代价，避开「当下极爽、长期有毒」的选项。",
       "promptExample": "请用 second-order thinking 推演这项策略：除了立竿见影的一阶效果外，3 个月和 1 年后会引发哪些二阶/三阶连锁反应与隐性代价？",
-      "mentions": 7,
+      "mentions": 8,
       "authors": [
         "@Stanleysobest",
         "@Humanoholic",
@@ -92,7 +93,8 @@
         "@BetterYouSkills",
         "@_elenajoseph_",
         "@Ayde_Sol_Jedi",
-        "@yzn_apple"
+        "@yzn_apple",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -259,13 +261,14 @@
       "kind": "principle",
       "summary": "查理·芒格最推崇的工具：与其苦想「怎么才能成功」，不如反过来问「做什么一定会让我彻底完蛋」，列出避蠢黑名单并坚决绕开所有死路。",
       "promptExample": "请用 inversion 逆向思维分析这个项目：列出 8 个最有可能导致它彻底失败的动作，然后逐条反推出必须守住的底线红线。",
-      "mentions": 7,
+      "mentions": 8,
       "authors": [
         "@Stanleysobest",
         "@readswithravi",
         "@Humanoholic",
         "@ShenyuanNext",
-        "@yzn_apple"
+        "@yzn_apple",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -378,12 +381,13 @@
       "kind": "principle",
       "summary": "不仅指钱生钱，知识、信任、口碑、代码与习惯都遵循前期平缓「冰块期」、跨过拐点后指数爆发的曲线；第一铁律是绝不中断、绝不乘以 0。",
       "promptExample": "帮我用 compounding 视角盘点当前每周投入：哪些任务属于可叠加的复利资产（stackable work），哪些是每天清零的纯消耗杂活？",
-      "mentions": 4,
+      "mentions": 5,
       "authors": [
         "@Stanleysobest",
         "@Humanoholic",
         "@ShenyuanNext",
-        "@0xcryptowizard"
+        "@0xcryptowizard",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -493,10 +497,11 @@
       "kind": "principle",
       "summary": "塔勒布提出的三态演进：脆弱怕冲击、强韧抗冲击，而反脆弱像肌肉和免疫系统一样，能在适度压力、波动与小成本试错中越折腾越强壮。",
       "promptExample": "请用 antifragility 视角重构我们的产品与营收结构：如何把外部波动和用户吐槽转化为让系统自动变强的养分？",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@Stanleysobest",
-        "@readswithravi"
+        "@readswithravi",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -663,10 +668,11 @@
       "kind": "verification",
       "summary": "假设自己的估算和前提大概率有误差，在资金、产能、工期与现金流上刻意预留 20% 缓冲冗余，确保黑天鹅来临时不下牌桌。",
       "promptExample": "审查这份上线排期和预算方案，指出哪里把资源绷到了 100%，并按 margin of safety 原则补上关键节点的缓冲冗余。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@Stanleysobest",
-        "@0xCheshire"
+        "@0xCheshire",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -776,7 +782,7 @@
       "kind": "principle",
       "summary": "「如无必要，勿增实体」：在多个都能解释现象或解决问题的方案里，优先选择假设最少、结构最简、环节最少的那个，避免过度设计与脑补阴谋论。",
       "promptExample": "用 Occam's razor 审视这份技术方案和故障归因：剔除多余假设与非必要中间件，给出环节最少、最可靠的极简解法。",
-      "mentions": 10,
+      "mentions": 11,
       "authors": [
         "@Stanleysobest",
         "@readswithravi",
@@ -787,7 +793,8 @@
         "@sam_stoffel",
         "@OGCrimsonJester",
         "@Ayde_Sol_Jedi",
-        "@yzn_apple"
+        "@yzn_apple",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -903,13 +910,14 @@
       "kind": "principle",
       "summary": "选择 A 的真实代价不是账面花了多少钱，而是把同样的时间、注意力与资金投入次优选项 B 本可获得的价值；警惕「免费但极耗时间」与「70 分鸡肋陷阱」。",
       "promptExample": "请用 opportunity cost 框架评估这个新需求：如果团队把这 3 周投入进去，我们实际放弃了哪项更高价值的次优机会？",
-      "mentions": 5,
+      "mentions": 6,
       "authors": [
         "@Stanleysobest",
         "@Humanoholic",
         "@ShenyuanNext",
         "@0xcryptowizard",
-        "@0xCheshire"
+        "@0xCheshire",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -962,11 +970,12 @@
       "kind": "verification",
       "summary": "不死守非黑即白的立场，而是先看大盘先验概率（基础概率），给判断标上置信度（如 65%），一旦出现新证据尤其是反面证据，立刻客观动态修正胜率。",
       "promptExample": "请用 Bayesian updating 帮我评估这个商业判断：先给出行业基础概率（prior），再根据我提供的 3 条新用户数据动态更新胜率，并告诉我最值得花小成本去测的证伪实验。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@Stanleysobest",
         "@_elenajoseph_",
-        "@alexchou_x"
+        "@alexchou_x",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -1020,12 +1029,14 @@
       "kind": "verification",
       "summary": "判断成功率时被生动的个案故事带偏，忽略了大盘统计上的基础存活率/发生率（如餐厅首年存活率），导致严重高估胜算。",
       "promptExample": "检查我的商业计划书是否犯了 base rate neglect：先拉出同赛道的行业大盘基础成功率，再客观审视我自认的差异化优势是否真能跑赢基率。",
-      "mentions": 4,
+      "mentions": 6,
       "authors": [
         "@Stanleysobest",
         "@Humanoholic",
         "@ShenyuanNext",
-        "@Ayde_Sol_Jedi"
+        "@Ayde_Sol_Jedi",
+        "@ethan041101",
+        "@EA_ForexLAB"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -1079,12 +1090,13 @@
       "kind": "verification",
       "summary": "大脑天生偏爱搜集、记住并放大支持自己既有观点的证据，而自动过滤反面证据；破解之道是刻意读空头报告、找差评与主动寻求证伪。",
       "promptExample": "帮我对抗 confirmation bias：站在最严厉的反对者立场，列出 5 条最有可能推翻我当前核心判断的反面证据和反例。",
-      "mentions": 4,
+      "mentions": 5,
       "authors": [
         "@Stanleysobest",
         "@0xcryptowizard",
         "@theprasad_",
-        "@GeniusGTX"
+        "@GeniusGTX",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -1195,10 +1207,11 @@
       "kind": "mechanism",
       "summary": "复杂系统由「越滚越大的增强回路（飞轮/黑洞）」与「维持稳态的调节回路（自动刹车）」共同驱动，并伴随「时间延迟」；高阶解法是改系统规则与杠杆点，而非局部止痛。",
       "promptExample": "请画出我们这个增长系统的 feedback loops：标出核心增强回路（飞轮）、隐性调节回路（增长天花板）、时间延迟节点以及四两拨千斤的系统杠杆点。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@Stanleysobest",
-        "@0xcryptowizard"
+        "@0xcryptowizard",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Stanleysobest/status/2135555900098404570",
       "tags": [
@@ -1367,13 +1380,14 @@
       "kind": "pattern",
       "summary": "约 80% 的核心结果往往由 20% 的关键少数因素驱动；资源有限时应果断识别并重仓那 20% 的高杠杆动作，砍掉 80% 的琐碎消耗。",
       "promptExample": "请用 Pareto principle (80/20 rule) 帮我筛查这份 15 项待办清单：挑出最能撬动 80% 核心目标的 3 件事，其余标出可延后或删除项。",
-      "mentions": 6,
+      "mentions": 7,
       "authors": [
         "@readswithravi",
         "@BetterYouSkills",
         "@sam_stoffel",
         "@Ayde_Sol_Jedi",
-        "@yzn_apple"
+        "@yzn_apple",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/readswithravi/status/1965973878422831127",
       "tags": [
@@ -1486,13 +1500,14 @@
       "kind": "principle",
       "summary": "因为舍不得过去已经投入且无法收回的时间、金钱或面子，而继续向注定失败的项目或关系追加投入；理性决策只应看未来边际收益。",
       "promptExample": "帮我用 sunk cost fallacy 视角剥离历史投入情绪：假设今天是第一天，从零开始看，我还会选择继续投入这个项目吗？",
-      "mentions": 5,
+      "mentions": 6,
       "authors": [
         "@readswithravi",
         "@Humanoholic",
         "@ShenyuanNext",
         "@theprasad_",
-        "@maverickli_me"
+        "@maverickli_me",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/readswithravi/status/1965973878422831127",
       "tags": [
@@ -1716,12 +1731,13 @@
       "kind": "verification",
       "summary": "只看到经过筛选后活下来的成功样本，却忽略了大量沉默的失败样本，从而把运气误判为必然规律。",
       "promptExample": "帮我检查这篇竞品成功复盘里的 survivorship bias：哪些看似高明的动作，其实在无数倒闭的同行身上也做过？",
-      "mentions": 4,
+      "mentions": 5,
       "authors": [
         "@pronounced_kyle",
         "@Humanoholic",
         "@ShenyuanNext",
-        "@theprasad_"
+        "@theprasad_",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
       "tags": [
@@ -1946,13 +1962,14 @@
       "kind": "mechanism",
       "summary": "「当一个衡量指标变成考核目标时，它就不再是一个好指标」：一旦把单一数字（如代码行数、点击率、工单数）当 KPI，人们就会刷数据扭曲真实目标。",
       "promptExample": "用 Goodhart's law 审查我们这套团队 OKR 指标：列出最容易被「刷分变形」的 3 个 KPI，并设计对应的制衡护栏指标（guardrail metrics）。",
-      "mentions": 5,
+      "mentions": 6,
       "authors": [
         "@pronounced_kyle",
         "@Humanoholic",
         "@ShenyuanNext",
         "@sam_stoffel",
-        "@OGCrimsonJester"
+        "@OGCrimsonJester",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
       "tags": [
@@ -2006,12 +2023,13 @@
       "kind": "verification",
       "summary": "在你彻底搞清楚「当初为什么在这里立起这道栅栏」之前，绝不要贸然把它拆掉；适用于重构祖传代码、改革旧制度与废除历史规则。",
       "promptExample": "按 Chesterton's fence 原则，在动手删掉这段看似冗余的历史校验逻辑/审批流程前，先帮我推演它当初可能是为了防什么极端边界事故而建的。",
-      "mentions": 4,
+      "mentions": 5,
       "authors": [
         "@pronounced_kyle",
         "@sam_stoffel",
         "@OGCrimsonJester",
-        "@Ayde_Sol_Jedi"
+        "@Ayde_Sol_Jedi",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
       "tags": [
@@ -2288,9 +2306,10 @@
       "kind": "mechanism",
       "summary": "当代理人（员工、管理层、外包方、中介）替委托人（老板、股东、客户）做决策但双方利益不完全一致且信息不对称时，代理人会优先最大化自身利益。",
       "promptExample": "用 principal-agent problem 审视我们的渠道代理和外包管理机制：哪里存在利益错位，该如何通过透明验收与分润机制对齐利益？",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@pronounced_kyle"
+        "@pronounced_kyle",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
       "tags": [
@@ -2567,9 +2586,10 @@
       "kind": "pattern",
       "summary": "即使一方在所有领域都更强，双方仍应各自专注自己「机会成本最低、相对优势最大」的环节并交换协作，从而让总产出最大化。",
       "promptExample": "用 comparative advantage 重新分配我们团队成员与 AI Agent 的分工：各自专注相对优势最大的环节，把低效交叉消耗降到最低。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@pronounced_kyle"
+        "@pronounced_kyle",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/pronounced_kyle/status/2009817205173826043",
       "tags": [
@@ -3310,9 +3330,10 @@
       "kind": "mechanism",
       "summary": "任何复杂系统的整体吞吐量，完全由最窄的那一个瓶颈环节决定；优化非瓶颈环节纯属浪费，必须先集中火力识别并拓宽核心瓶颈。",
       "promptExample": "用 Theory of Constraints 诊断我们从获客到成交的全链路：哪一个单一环节是当前的绝对瓶颈？列出集中突破该瓶颈的 3 个动作。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@_elenajoseph_"
+        "@_elenajoseph_",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/_elenajoseph_/status/2106135635668959412",
       "tags": [
@@ -3366,9 +3387,10 @@
       "kind": "verification",
       "summary": "专门组建或让 AI 扮演「敌对红队」，站在最狡猾的对手/黑客/竞争者视角全力攻击自己的方案、产品或论证，提前暴露致命弱点。",
       "promptExample": "请对我的商业计划书/系统架构执行一次严格的 red teaming：扮演资源充足的头号竞争对手，设计一套最致命的打击策略来瓦解我们的护城河。",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@_elenajoseph_"
+        "@_elenajoseph_",
+        "@Shawnlee2good"
       ],
       "sourceUrl": "https://x.com/_elenajoseph_/status/2106135635668959412",
       "tags": [
@@ -3590,10 +3612,11 @@
       "kind": "mechanism",
       "summary": "博弈论核心模型：当每个参与者都选择对自己局部最有利的策略，最终可能锁死在集体次优的僵局（如恶性价格战）；破局需改变博弈规则或引入重复博弈。",
       "promptExample": "用 Nash equilibrium 和 Prisoner's dilemma 分析我们行业当前的价格战：为什么大家都不敢先涨价？如何改变规则跳出双输均衡？",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@pronounced_kyle",
-        "@Ayde_Sol_Jedi"
+        "@Ayde_Sol_Jedi",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Ayde_Sol_Jedi/status/1986367833534554566",
       "tags": [
@@ -3759,9 +3782,10 @@
       "kind": "mechanism",
       "summary": "交易或谈判一方比另一方掌握更多关键信息，容易引发逆向选择（劣币驱逐良币）与道德风险；高信任产品通过透明机制和信号担保打破不对称。",
       "promptExample": "用 information asymmetry 分析我们产品在成交前的信任阻碍：买家最担心哪些不透明风险？如何设计可验证的信任信号来消除顾虑？",
-      "mentions": 1,
+      "mentions": 2,
       "authors": [
-        "@Ayde_Sol_Jedi"
+        "@Ayde_Sol_Jedi",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Ayde_Sol_Jedi/status/1986367833534554566",
       "tags": [
@@ -3815,10 +3839,11 @@
       "kind": "principle",
       "summary": "在固定条件下持续追加单一要素投入，跨过拐点后每多投入一单位带来的新增产出越来越少，甚至变为负收益；提醒我们及时切换杠杆而非死磕内卷。",
       "promptExample": "用 law of diminishing returns 审视我们当前在这条投放渠道/功能优化上的投入：是否已经越过收益拐点？下一步该把增量预算切去哪里？",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@Ayde_Sol_Jedi",
-        "@0xCheshire"
+        "@0xCheshire",
+        "@ethan041101"
       ],
       "sourceUrl": "https://x.com/Ayde_Sol_Jedi/status/1986367833534554566",
       "tags": [
@@ -4943,6 +4968,388 @@
         "directive": "Apply Regret minimization framework to analyze this problem and recommend concrete next steps. Target benchmark: Structured view.",
         "check": "Point to at least one concrete design tradeoff or observable check enforcing Regret minimization framework.",
         "metric": "Structured view"
+      }
+    },
+    {
+      "id": 557,
+      "slug": "spaced-repetition",
+      "en": "Spaced repetition",
+      "zh": "间隔重复",
+      "domain": "mental-models",
+      "kind": "mechanism",
+      "summary": "把复习安排在逐渐拉开的时间间隔上，而不是一次学完或临时抱佛脚。快要遗忘时再提取一次，有助于把知识留得更久。",
+      "promptExample": "请为 [内容] 制定 Spaced repetition 计划：安排首次学习和之后逐渐拉开的复习时间，并说明每次复习要主动回忆什么。",
+      "mentions": 1,
+      "authors": [
+        "@Marlin_Moves"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "间隔重复",
+        "遗忘曲线",
+        "长期记忆"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "spaced-repetition",
+        "shape": "curve",
+        "nodes": [
+          "第1天",
+          "第3天",
+          "第7天",
+          "第21天"
+        ],
+        "formula": "拉大复习间隔 × 临界点提取",
+        "metric": "对抗遗忘曲线"
+      },
+      "agentSpec": {
+        "triggers": [
+          "间隔重复",
+          "遗忘曲线",
+          "长期记忆",
+          "Spaced repetition"
+        ],
+        "directive": "请为 [内容] 制定 Spaced repetition 计划：安排首次学习和之后逐渐拉开的复习时间，并说明每次复习要主动回忆什么。 参考基准：对抗遗忘曲线。",
+        "check": "验证关键参数或窗口已对齐「对抗遗忘曲线」，并在边界输入下实测 Spaced repetition 生效。",
+        "metric": "对抗遗忘曲线"
+      },
+      "enSpec": {
+        "triggers": [
+          "Spaced repetition",
+          "Forgetting curve",
+          "Retention"
+        ],
+        "directive": "Build a spaced repetition schedule for [topic] with expanding review intervals and specify what must be actively recalled at each checkpoint. Target benchmark: Beat forgetting curve.",
+        "check": "Verify key thresholds match \"Beat forgetting curve\" and confirm Spaced repetition activates under boundary inputs.",
+        "metric": "Beat forgetting curve"
+      }
+    },
+    {
+      "id": 558,
+      "slug": "retrieval-practice",
+      "en": "Retrieval practice",
+      "zh": "提取练习",
+      "domain": "mental-models",
+      "kind": "mechanism",
+      "summary": "不先重读材料，而是先尝试从记忆中把答案提取出来，再核对。这种主动回忆比反复阅读更能暴露真正不会的地方，也更有利于记住。",
+      "promptExample": "请把这次复习改成 Retrieval practice：先合上材料作答，再对照原文找出提取失败的地方。",
+      "mentions": 2,
+      "authors": [
+        "@Marlin_Moves",
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "提取练习",
+        "主动回忆",
+        "暴露盲区"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "retrieval-practice",
+        "shape": "loop",
+        "nodes": [
+          "合上材料",
+          "主动提取",
+          "核对原文",
+          "修补盲区"
+        ],
+        "formula": "主动提取 >> 被动重读",
+        "metric": "以测代学"
+      },
+      "agentSpec": {
+        "triggers": [
+          "提取练习",
+          "主动回忆",
+          "暴露盲区",
+          "Retrieval practice"
+        ],
+        "directive": "请把这次复习改成 Retrieval practice：先合上材料作答，再对照原文找出提取失败的地方。 参考基准：以测代学。",
+        "check": "验证关键参数或窗口已对齐「以测代学」，并在边界输入下实测 Retrieval practice 生效。",
+        "metric": "以测代学"
+      },
+      "enSpec": {
+        "triggers": [
+          "Retrieval practice",
+          "Active recall",
+          "Memory test"
+        ],
+        "directive": "Convert this study session into retrieval practice: hide the source first, answer from memory, then check the text to log every failed recall. Target benchmark: Testing effect.",
+        "check": "Verify key thresholds match \"Testing effect\" and confirm Retrieval practice activates under boundary inputs.",
+        "metric": "Testing effect"
+      }
+    },
+    {
+      "id": 559,
+      "slug": "interleaving",
+      "en": "Interleaving",
+      "zh": "交错练习",
+      "domain": "mental-models",
+      "kind": "pattern",
+      "summary": "把不同但相关的题型或技能混合练习，而不是把同一种题连续做完。交错会让当下感觉更难，但能训练辨别该用哪种方法，而不是只会套刚刚练过的那一种。",
+      "promptExample": "请把 [练习] 改成 Interleaving：混合不同题型，让学习者先判断该用哪种方法，而不是按题型整块练习。",
+      "mentions": 1,
+      "authors": [
+        "@Marlin_Moves"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "交错练习",
+        "混合题型",
+        "策略辨别"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "interleaving",
+        "shape": "matrix",
+        "nodes": [
+          "题型 A",
+          "题型 B",
+          "题型 C",
+          "先辨再解"
+        ],
+        "formula": "ABCBAC 交错 > AABBCC 整块",
+        "metric": "训练选法判断力"
+      },
+      "agentSpec": {
+        "triggers": [
+          "交错练习",
+          "混合题型",
+          "策略辨别",
+          "Interleaving"
+        ],
+        "directive": "请把 [练习] 改成 Interleaving：混合不同题型，让学习者先判断该用哪种方法，而不是按题型整块练习。 参考基准：训练选法判断力。",
+        "check": "检查模块边界与状态流转是否符合 Interleaving，无平行状态或临时补丁。",
+        "metric": "训练选法判断力"
+      },
+      "enSpec": {
+        "triggers": [
+          "Interleaving",
+          "Mixed drills",
+          "Discrimination"
+        ],
+        "directive": "Redesign [practice set] with interleaving: shuffle distinct problem types so learners must first diagnose which method applies before solving. Target benchmark: Method selection skill.",
+        "check": "Verify module boundaries and state flow follow Interleaving with no duplicate state.",
+        "metric": "Method selection skill"
+      }
+    },
+    {
+      "id": 560,
+      "slug": "scaffolding",
+      "en": "Scaffolding",
+      "zh": "脚手架式教学",
+      "domain": "mental-models",
+      "kind": "pattern",
+      "summary": "先提供提示、示范或分解步骤，帮助学习者完成目前独立做不到的任务，再随着能力提高逐步撤掉这些支持。关键是支持要可撤除，而不是一直代替学习者完成。",
+      "promptExample": "请为 [任务] 设计 Scaffolding：先给哪些提示和示范，达到什么表现后逐步撤掉支持。",
+      "mentions": 1,
+      "authors": [
+        "@Marlin_Moves"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "脚手架教学",
+        "渐进撤扶",
+        "独立掌握"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "scaffolding",
+        "shape": "stair",
+        "nodes": [
+          "示范拆解",
+          "提示辅助",
+          "逐步撤架",
+          "独立完成"
+        ],
+        "formula": "临时支架 → 能力内化 → 撤除支持",
+        "metric": "支持必须可撤除"
+      },
+      "agentSpec": {
+        "triggers": [
+          "脚手架教学",
+          "渐进撤扶",
+          "独立掌握",
+          "脚手架式教学",
+          "Scaffolding"
+        ],
+        "directive": "请为 [任务] 设计 Scaffolding：先给哪些提示和示范，达到什么表现后逐步撤掉支持。 参考基准：支持必须可撤除。",
+        "check": "检查模块边界与状态流转是否符合 Scaffolding，无平行状态或临时补丁。",
+        "metric": "支持必须可撤除"
+      },
+      "enSpec": {
+        "triggers": [
+          "Scaffolding",
+          "Guided support",
+          "Fading help"
+        ],
+        "directive": "Design instructional scaffolding for [task]: define initial prompts and worked examples, plus the mastery threshold for fading each layer of help. Target benchmark: Removable support.",
+        "check": "Verify module boundaries and state flow follow Scaffolding with no duplicate state.",
+        "metric": "Removable support"
+      }
+    },
+    {
+      "id": 561,
+      "slug": "metacognition",
+      "en": "Metacognition",
+      "zh": "元认知",
+      "domain": "mental-models",
+      "kind": "principle",
+      "summary": "对自己的思考过程进行观察和调节：知道自己会什么、不会什么、为什么卡住，以及下一步该换什么策略。它关注的是学习方法本身，而不只是题目答案。",
+      "promptExample": "请用 Metacognition 复盘这次学习：我以为自己会什么、实际卡在哪里、下一步该调整哪种策略。",
+      "mentions": 2,
+      "authors": [
+        "@Marlin_Moves",
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "元认知",
+        "监控思考",
+        "策略调优"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "metacognition",
+        "shape": "lens",
+        "nodes": [
+          "盲目刷题",
+          "觉察思考",
+          "切换策略"
+        ],
+        "formula": "思考自己的思考过程",
+        "metric": "及时发现卡点"
+      },
+      "agentSpec": {
+        "triggers": [
+          "元认知",
+          "监控思考",
+          "策略调优",
+          "Metacognition"
+        ],
+        "directive": "请用 Metacognition 复盘这次学习：我以为自己会什么、实际卡在哪里、下一步该调整哪种策略。 参考基准：及时发现卡点。",
+        "check": "复盘最终方案，指出至少一处体现 Metacognition 的具体取舍或可观测证据。",
+        "metric": "及时发现卡点"
+      },
+      "enSpec": {
+        "triggers": [
+          "Metacognition",
+          "Self-monitoring",
+          "Strategy loop"
+        ],
+        "directive": "Run a metacognition debrief on this study session: compare what I thought I knew against where I stalled, and pick a better strategy for the next pass. Target benchmark: Calibrate learning.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Metacognition.",
+        "metric": "Calibrate learning"
+      }
+    },
+    {
+      "id": 562,
+      "slug": "deliberate-practice",
+      "en": "Deliberate practice",
+      "zh": "刻意练习",
+      "domain": "mental-models",
+      "kind": "pattern",
+      "summary": "针对具体弱点，在刚好超出当前能力的难度上反复练习，并获得及时反馈后修正。它不是单纯增加练习时长，而是有目标、有反馈、有调整的练习。",
+      "promptExample": "请为 [技能] 设计 Deliberate practice：指出当前弱点、练习难度、反馈方式和下一轮如何调整。",
+      "mentions": 2,
+      "authors": [
+        "@Marlin_Moves",
+        "@ethan041101"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "刻意练习",
+        "针对弱点",
+        "即时反馈"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "deliberate-practice",
+        "shape": "stair",
+        "nodes": [
+          "锁定弱点",
+          "略超舒适区",
+          "即时反馈",
+          "微调重练"
+        ],
+        "formula": "目标弱点 × 边界难度 × 反馈迭代",
+        "metric": "告别低水平重复"
+      },
+      "agentSpec": {
+        "triggers": [
+          "刻意练习",
+          "针对弱点",
+          "即时反馈",
+          "Deliberate practice"
+        ],
+        "directive": "请为 [技能] 设计 Deliberate practice：指出当前弱点、练习难度、反馈方式和下一轮如何调整。 参考基准：告别低水平重复。",
+        "check": "检查模块边界与状态流转是否符合 Deliberate practice，无平行状态或临时补丁。",
+        "metric": "告别低水平重复"
+      },
+      "enSpec": {
+        "triggers": [
+          "Deliberate practice",
+          "Targeted edge",
+          "Fast feedback"
+        ],
+        "directive": "Design a deliberate practice drill for [skill]: isolate one concrete weakness, set stretch difficulty, define instant feedback, and specify next-round adjustments. Target benchmark: Beyond raw hours.",
+        "check": "Verify module boundaries and state flow follow Deliberate practice with no duplicate state.",
+        "metric": "Beyond raw hours"
+      }
+    },
+    {
+      "id": 563,
+      "slug": "zone-of-proximal-development",
+      "en": "Zone of proximal development",
+      "zh": "最近发展区",
+      "domain": "mental-models",
+      "kind": "principle",
+      "summary": "学习者独立完成不了、但在适当帮助下能够完成的难度区间。教学应落在这个区间：太容易没有提升，太难又无法借助支持完成。",
+      "promptExample": "请判断 [任务] 是否落在学习者的 Zone of proximal development：独立能否完成，加上什么帮助后能够完成。",
+      "mentions": 1,
+      "authors": [
+        "@Marlin_Moves"
+      ],
+      "sourceUrl": "https://x.com/Marlin_Moves/status/2133668530172182611",
+      "tags": [
+        "最近发展区",
+        "适度挑战",
+        "有效助力"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "zone-of-proximal-development",
+        "shape": "orbit",
+        "nodes": [
+          "独立区",
+          "最近发展区",
+          "脚手架",
+          "挫败区"
+        ],
+        "formula": "独立做不到 ∧ 借助引导能完成",
+        "metric": "精准校准教学难度"
+      },
+      "agentSpec": {
+        "triggers": [
+          "最近发展区",
+          "适度挑战",
+          "有效助力",
+          "Zone of proximal development"
+        ],
+        "directive": "请判断 [任务] 是否落在学习者的 Zone of proximal development：独立能否完成，加上什么帮助后能够完成。 参考基准：精准校准教学难度。",
+        "check": "复盘最终方案，指出至少一处体现 Zone of proximal development 的具体取舍或可观测证据。",
+        "metric": "精准校准教学难度"
+      },
+      "enSpec": {
+        "triggers": [
+          "ZPD",
+          "Stretch zone",
+          "Guided reach",
+          "Zone of proximal development"
+        ],
+        "directive": "Assess whether [task] sits inside the learner’s zone of proximal development: specify what blocks solo completion and what minimal guidance unlocks success. Target benchmark: Calibrated stretch.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Zone of proximal development.",
+        "metric": "Calibrated stretch"
       }
     }
   ]

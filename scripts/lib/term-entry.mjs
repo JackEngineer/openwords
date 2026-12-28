@@ -3,7 +3,7 @@ import path from 'node:path';
 
 export const CJK_RE = /[\u4e00-\u9fa5]/;
 
-export const COMPOSABLE_ENGINES = new Set(['mental-model', 'bias-lens', 'cmf-material']);
+export const COMPOSABLE_ENGINES = new Set(['mental-model', 'bias-lens', 'cmf-material', 'art-style', 'story-arc', 'data-chart']);
 
 export const VALID_KINDS = new Set([
   'mechanism',
@@ -15,6 +15,8 @@ export const VALID_KINDS = new Set([
 
 export function slugify(en) {
   return String(en)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/['’]/g, '')
     .replace(/pass\^k/g, 'pass-caret-k')
@@ -130,6 +132,38 @@ export function buildDefaultDemo(engine, slug, labelZh, labelEn, isEn) {
       metric: isEn ? 'Surface finish' : '表面工艺',
     };
   }
+  if (engine === 'art-style') {
+    return {
+      engine: 'art-style',
+      variant: slug,
+      medium: 'line',
+      labels: isEn ? ['Outline', 'Stroke', 'Framing'] : ['轮廓', '笔触', '构图'],
+      palette: ['#1D4ED8', '#0F172A'],
+      strokeSpec: '3px · Clean Ink',
+      metric: isEn ? 'Art direction' : '画风特征',
+    };
+  }
+  if (engine === 'story-arc') {
+    return {
+      engine: 'story-arc',
+      variant: slug,
+      pattern: 'arc',
+      beats: isEn ? ['Setup', 'Build', 'Turn', 'Payoff'] : ['铺垫', '推进', '转折', '收束'],
+      turningPoint: isEn ? 'Key turn' : '核心转折',
+      metric: isEn ? 'Narrative arc' : '叙事结构',
+    };
+  }
+  if (engine === 'data-chart') {
+    return {
+      engine: 'data-chart',
+      variant: slug,
+      chartType: 'waterfall',
+      labels: isEn ? ['Base', 'Delta', 'Total'] : ['基线', '变化', '汇总'],
+      palette: ['#0369A1', '#0EA5E9'],
+      annotation: isEn ? 'Breakdown' : '结构拆解',
+      metric: isEn ? 'Data insight' : '统计洞见',
+    };
+  }
   return {
     engine: 'mental-model',
     variant: slug,
@@ -220,6 +254,48 @@ export function alignEnDemo(demoZh, slug, en) {
         : ['#CBD5E1', '#475569'],
       finishSpec: String(demoZh.finishSpec ?? 'Ra 0.4μm').replace(/[\u4e00-\u9fa5]+/g, 'Spec'),
       metric: 'Surface finish',
+    };
+  }
+  if (demoZh.engine === 'art-style') {
+    const labelPool = ['Outline', 'Texture', 'Contrast', 'Depth'];
+    const count = Math.max(2, Math.min(4, Array.isArray(demoZh.labels) ? demoZh.labels.length : 3));
+    return {
+      engine: 'art-style',
+      variant: slug,
+      medium: demoZh.medium ?? 'line',
+      labels: labelPool.slice(0, count),
+      palette: Array.isArray(demoZh.palette) && demoZh.palette.length === 2
+        ? demoZh.palette
+        : ['#1D4ED8', '#0F172A'],
+      strokeSpec: String(demoZh.strokeSpec ?? 'Clean Ink').replace(/[\u4e00-\u9fa5]+/g, 'Style'),
+      metric: 'Art direction',
+    };
+  }
+  if (demoZh.engine === 'story-arc') {
+    const beatPool = ['Setup', 'Build', 'Turn', 'Climax', 'Payoff'];
+    const count = Math.max(2, Math.min(5, Array.isArray(demoZh.beats) ? demoZh.beats.length : 4));
+    return {
+      engine: 'story-arc',
+      variant: slug,
+      pattern: demoZh.pattern ?? 'arc',
+      beats: beatPool.slice(0, count),
+      turningPoint: 'Key turn',
+      metric: 'Narrative arc',
+    };
+  }
+  if (demoZh.engine === 'data-chart') {
+    const labelPool = ['Base', 'Group A', 'Group B', 'Total'];
+    const count = Math.max(2, Math.min(4, Array.isArray(demoZh.labels) ? demoZh.labels.length : 3));
+    return {
+      engine: 'data-chart',
+      variant: slug,
+      chartType: demoZh.chartType ?? 'waterfall',
+      labels: labelPool.slice(0, count),
+      palette: Array.isArray(demoZh.palette) && demoZh.palette.length === 2
+        ? demoZh.palette
+        : ['#0369A1', '#0EA5E9'],
+      annotation: 'Statistical view',
+      metric: 'Data insight',
     };
   }
   const nodePool = ['Premise', safeWord, 'Check', 'Outcome', 'Loop'];

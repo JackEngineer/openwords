@@ -167,11 +167,12 @@
       "kind": "mechanism",
       "summary": "在落地前或前摇/后摇结束前提前按键，系统短暂记住指令并在可执行瞬间自动触发，消除手感发粘。",
       "promptExample": "为跳跃和闪避加上 150ms 的 input buffering，落地前提前按键也能无缝触发。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -215,10 +216,11 @@
       "kind": "mechanism",
       "summary": "联机射击延迟补偿策略：只要开枪者本地屏幕上瞄准命中，服务器即判定命中，减少延迟带来的空枪感。",
       "promptExample": "多人射击的命中判定采用 favor the shooter 策略并配合回溯校验，减少高延迟空枪。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -280,11 +282,12 @@
       "kind": "mechanism",
       "summary": "准星轻微偏离目标时，子弹轨迹在极小角度内自动向敌人微调吸附，提升快节奏或手柄射击爽感。",
       "promptExample": "给手柄和快节奏射击模式加入轻微 bullet magnetism，让边缘擦过的子弹更易命中。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -328,10 +331,11 @@
       "kind": "mechanism",
       "summary": "攻击命中瞬间叠加准星变色/扩散、清脆音效、伤害跳字与受击闪白等多感官反馈。",
       "promptExample": "补齐 hit confirmation 反馈链：命中时准星变红跳动、触发清脆音效并弹出伤害数字。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -394,11 +398,12 @@
       "kind": "mechanism",
       "summary": "角色起跳滞空时仍允许微调方向甚至借力加速，提升跑酷与动作游戏的操作上限。",
       "promptExample": "优化跳跃物理，加入平滑的 air strafing 空中控制，避免起跳后轨迹完全锁死。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -460,11 +465,12 @@
       "kind": "mechanism",
       "summary": "在跳跃、滑铲、钩索、冲刺等动作切换时保留原有速度惯性，不生硬归零，让连招行云流水。",
       "promptExample": "滑铲接跳跃时做好 momentum preservation，保留滑铲初速度而不是重置水平速度。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -526,10 +532,11 @@
       "kind": "mechanism",
       "summary": "加速、刹车、急停或转向时模拟物理重心前倾/后仰/侧倾，消除角色或载具像纸片飘的塑料感。",
       "promptExample": "给赛车和角色急停加入 weight transfer 物理反馈，刹车时车头下沉、过弯时车身侧倾。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -591,10 +598,11 @@
       "kind": "mechanism",
       "summary": "街机赛车过弯漂移时在底层平滑修正车身角度与抓地力，防打滑失控，兼顾帅气与易上手。",
       "promptExample": "调整赛车物理并加入 drift forgiveness，过弯角度略大时自动辅助回正而不是直接撞墙。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -656,11 +664,12 @@
       "kind": "mechanism",
       "summary": "角色受击或跌倒时，物理引擎模拟的同时骨骼仍会主动发力撑地或保持平衡，比纯软塌塌倒地真实得多。",
       "promptExample": "受击倒地效果改用 active ragdolls，角色被撞飞后会尝试伸手撑地并顺势翻滚起身。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -723,11 +732,12 @@
       "kind": "pattern",
       "summary": "不靠脚本写死剧情，而是给物体赋予火、水、电、风等底层属性，让规则自由组合涌现玩法。",
       "promptExample": "用 systemic interactions 设计场景道具：火可点燃木箱、水可导电并灭火，让规则自然组合。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -780,10 +790,11 @@
       "kind": "visual-style",
       "summary": "即使把角色涂成纯黑只看轮廓，玩家依然能一眼分辨敌我、职业与武器类型。",
       "promptExample": "优化角色与敌人造型以提高 silhouette readability，混战中仅靠轮廓就能区分近战与远程怪。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -835,11 +846,12 @@
       "kind": "principle",
       "summary": "玩家朝任意方向探索时，每隔约 40 秒视野中就应出现新的兴趣点、事件或地标，避免跑图枯燥。",
       "promptExample": "按 the 40 second rule 排布地图兴趣点密度，确保玩家跑图不到 40 秒就能看到新目标。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -892,11 +904,12 @@
       "kind": "principle",
       "summary": "在远处放置醒目地标（高塔、发光巨树、废墟），不画任务箭头也能自然吸引玩家前往探索。",
       "promptExample": "在主线终点放置一座发光高塔作为 visual weenie，不用小地图箭头也能自然引导玩家方向。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -948,10 +961,11 @@
       "kind": "principle",
       "summary": "通过建筑与地形刻意控制视野走廊，既防止狙击点通杀全图，又能制造转角遇奇观的构图震撼。",
       "promptExample": "重新规划关卡 sightlines，避免出生点被远距离直接架枪，并在转角处留出地标全景视野。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -1003,11 +1017,12 @@
       "kind": "visual-style",
       "summary": "把血条、弹药、地图等状态融进世界内的真实物体（如背甲光条、枪身屏幕），告别遮挡画面的悬浮贴片。",
       "promptExample": "撤掉屏幕四角的 HUD 面板，改用 diegetic UI：把余弹数显示在枪身侧面，血量用背甲光条表示。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -1058,11 +1073,12 @@
       "kind": "principle",
       "summary": "不弹烦人的新手引导弹窗，通过安全可控的关卡地形布局让玩家在尝试中自然学会核心操作。",
       "promptExample": "删掉开场文字教学弹窗，设计一段 invisible tutorial 关卡，让玩家跳过小沟自然掌握冲刺跳。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -1113,10 +1129,11 @@
       "kind": "pattern",
       "summary": "掉落物按稀有度分级（白/绿/蓝/紫/橙）并搭配递进光效与音效，持续给玩家变强的阶梯感。",
       "promptExample": "为掉落装备设计清晰的 loot gradient，不同稀有度配差异化光柱、音效与属性词条数量。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -1170,11 +1187,12 @@
       "kind": "principle",
       "summary": "以不可预测的随机概率发放高价值奖励，比固定次数必得更能维持长期探索与刷图动力。",
       "promptExample": "宝箱掉落采用 variable ratio rewards 机制，搭配稀缺惊喜掉落提升重复游玩吸引力。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -1227,10 +1245,11 @@
       "kind": "mechanism",
       "summary": "记录玩家连续未获得高稀有度奖励的次数，达到阈值时强制出货，防止极端非酋体验导致弃坑。",
       "promptExample": "给抽卡和 Boss 掉落加上 pity timer 保底机制，连续 30 次未出稀有物品后概率递升直至必出。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -1283,10 +1302,11 @@
       "kind": "pattern",
       "summary": "设计修理费、洗词条、交易税等货币消耗池吸收多余金币，防止游戏后期货币贬值与通胀崩盘。",
       "promptExample": "在游戏经济系统里加入装备强化和交易税等 economy sink，平衡后期金币产出与消耗。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -1339,10 +1359,11 @@
       "kind": "mechanism",
       "summary": "通过背包重量或容量限制，迫使玩家在「贪心多捡」与「轻装保命撤离」之间做策略取舍。",
       "promptExample": "为搜打撤玩法引入 encumbrance 负重系统，超重后移速递减并增加耐力消耗。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -1395,11 +1416,12 @@
       "kind": "mechanism",
       "summary": "在竞速/竞技中动态收窄领先与落后方的差距以保持全程胶着；在网络语境下也指延迟校正导致的瞬移回弹。",
       "promptExample": "给竞速 AI 加入轻度 rubber banding 保持赛程胶着，同时避免过于明显让玩家觉得作弊。",
-      "mentions": 3,
+      "mentions": 4,
       "authors": [
         "@poteto",
         "@ziwenxu_",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -1451,10 +1473,11 @@
       "kind": "mechanism",
       "summary": "玩家处于健康高血量状态吃到秒杀级伤害时，强制保留 1 点血并给短暂无敌帧，避免莫名暴毙。",
       "promptExample": "加入 oneshot protection：血量高于 80% 时受到致命伤强制留 1 HP 并触发 0.5 秒无敌。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [
@@ -1507,10 +1530,11 @@
       "kind": "pattern",
       "summary": "后台实时监测玩家血量、弹药与紧张度，动态调控刷怪节奏与补给投放，制造张弛有度的心流体验。",
       "promptExample": "实现一个轻量化 AI director，根据玩家剩余血量与击杀效率动态调节下一波敌人强度与补给。",
-      "mentions": 2,
+      "mentions": 3,
       "authors": [
         "@poteto",
-        "@Hamburgerai"
+        "@Hamburgerai",
+        "@vineerpasam"
       ],
       "sourceUrl": "https://x.com/poteto/status/2131783153215766591",
       "tags": [

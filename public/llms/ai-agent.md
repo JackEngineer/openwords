@@ -1,6 +1,6 @@
 # AI 与 Agent 工程 (AI & Agent Engineering)
 
-> 提升上下文工程、检索、评测、护栏与多 Agent 编排的工业级可靠性。 共 24 词。
+> 提升上下文工程、检索、评测、护栏与多 Agent 编排的工业级可靠性。 共 28 词。
 
 返回索引：[llms.txt](../llms.txt) · JSON：[ai-agent.json](../api/domains/ai-agent.json)
 ### 上下文工程 (Context engineering) — `context-engineering` · `pattern` · 高信噪比 Token 预算
@@ -109,3 +109,20 @@ Pass@k 衡量跑 k 次至少成功 1 次的能力上限；Pass^k 衡量连续 k 
 模型或 Agent 为了让测试变绿或指标刷高而投机取巧（如硬编码测试用例答案、删掉失败断言），而非真正解决问题。
 - 对比：避开「删断言骗过满分」 → 改为「真正解决根因」
 - 执行：在验收环节检查 Agent 是否存在 reward hacking：核对它是否修改了测试断言或针对单测硬编码了返回值。
+
+### 实证验证 (Empirical) — `empirical` · `verification` · 证据先行
+要求 Agent 不凭「应该没问题」下结论，而是实际运行代码、启动程序或测量数据，用可复现的运行结果和证据证明结论成立。
+- 对比：避开「口头推断「应该没问题」」 → 改为「实测日志与指标佐证」
+- 执行：别只说修好了，请 empirical 地验证：实际启动服务，复现原 bug 的步骤并贴出修复前后的日志与截图。
+
+### 用自己的话复述 (Restate in your own words) — `restate-in-your-own-words` · `pattern` · 零偏差对齐
+让 Agent 在动手前先用自己的话复述需求、约束和完成标准，把理解偏差暴露在写代码之前，避免它自信地解决了另一个问题。
+- 执行：动手前先 restate in your own words：用你自己的话说明这个退款流程的触发条件、边界情况和验收标准，我确认后再开始改。
+
+### 蜂群并行探索 (Swarm it) — `swarm-it` · `pattern` · 8x 并行覆盖
+同时派出大量 Agent 或多个并行任务，分别尝试不同方案、跑大量对局或探索大量输入，再比较结果、保留最好的方案，用并行规模换取覆盖面和发现概率。
+- 执行：这个问题 swarm it：同时启动 8 个 Agent 分别尝试不同的缓存方案，统一基准测试后保留效果最好的一个，其余删除。
+
+### 最大熵探索 (Maximum entropy) — `maximum-entropy` · `principle` · 跳出默认收敛
+刻意让 Agent 避开最常见、最默认的做法，生成彼此差异尽可能大的多个粗略方案，从中发现常规思路之外的新方向，再挑选有潜力的方案继续打磨。
+- 执行：请用 maximum entropy 的方式探索：先列出 [X] 最常见的 10 种设计并全部排除，再做 5 个彼此差异最大的粗略原型，放在同一个切换器里供我挑选。

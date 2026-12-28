@@ -365,9 +365,10 @@
     "kind": "principle",
     "summary": "用户在理解界面与做决策时消耗的心智带宽；减少无关装饰、合并选项、提供合理默认值可显著降低认知负荷。",
     "promptExample": "审计这个表单的 cognitive load：删掉重复说明、提供智能默认值，把 12 个字段分组压缩为 3 步。",
-    "mentions": 1,
+    "mentions": 2,
     "authors": [
-      "@imaddotmd"
+      "@imaddotmd",
+      "@ethan041101"
     ],
     "sourceUrl": "https://x.com/imaddotmd/status/2128545278063976655",
     "tags": [

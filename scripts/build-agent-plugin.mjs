@@ -115,6 +115,11 @@ const SYNONYMS = [
   [['first principles', 'second-order', 'mental model', 'razor', 'occam', 'steelman', '思维模型', '第一性原理', '二阶思维', '剃刀', '博弈论'], ['first-principles-thinking', 'second-order-thinking', 'inversion']],
   [['bias', 'fallacy', 'survivorship', 'sunk cost', 'strawman', '认知偏差', '幸存者偏差', '沉没成本', '稻草人', '谬误'], ['survivorship-bias', 'sunk-cost-fallacy', 'strawman-fallacy']],
   [['cmf', 'anodized', 'chamfer', 'fluted glass', 'cantilever', 'biophilic', '阳极氧化', '倒角', '长虹玻璃', '悬挑', '建筑材质'], ['anodized-aluminum', 'fluted-glass', 'cnc-chamfer']],
+  [['line art', 'pixel art', 'ink wash', 'ukiyo-e', 'cel shading', 'synthwave', 'vaporwave', '线稿', '像素', '水墨', '浮世绘', '赛璐璐', '画风'], ['line-art', 'pixel-art', 'ink-wash', 'ukiyo-e', 'cel-shading']],
+  [['fuzz', 'formal verification', 'invariant', 'lint rule', 'swarm', '模糊测试', '形式化验证', '不变量', '蜂群'], ['fuzzing', 'formal-verification', 'implicit-invariants', 'lint-rule', 'swarm-it']],
+  [['logline', 'cliffhanger', 'chekhov', 'subtext', 'kishotenketsu', '高概念', '伏笔', '潜台词', '悬念', '起承转结'], ['high-concept', 'chekhovs-gun', 'subtext', 'kishotenketsu']],
+  [['unit economics', 'cac', 'ltv', 'churn', 'runway', 'moat', '单位经济', '获客成本', '留存', '护城河', '网络效应'], ['unit-economics', 'customer-acquisition-cost-cac', 'customer-lifetime-value-ltv', 'moat', 'network-effects']],
+  [['simpson', 'paradox', 'cohort', 'waterfall', 'bullet graph', 'heatmap', '辛普森悖论', '队列分析', '瀑布图', '子弹图', '热力图'], ['simpsons-paradox', 'cohort-analysis', 'waterfall-chart', 'bullet-graph', 'heatmap']],
 ];
 
 const STOP_WORDS = new Set([

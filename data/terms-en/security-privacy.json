@@ -168,5 +168,73 @@
       "safeLabel": "Injected rotation",
       "blockedLabel": "Repo commit blocked"
     }
+  },
+  "sbom-software-bill-of-materials": {
+    "summary": "A machine-readable inventory listing every direct and transitive component, version, and dependency inside a software artifact so teams can rapidly triage new vulnerabilities.",
+    "promptExample": "Generate or audit an SBOM for [project]: enumerate direct and transitive dependencies with exact versions and show how to match them against CVE feeds.",
+    "tags": [
+      "SBOM",
+      "Dependency map",
+      "Supply chain"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "sbom",
+      "inputLabel": "Build artifact",
+      "gateLabel": "SBOM Inventory",
+      "safeLabel": "Full transitive deps traced",
+      "blockedLabel": "Opaque dependency blindspot"
+    }
+  },
+  "vex-vulnerability-exploitability-exchange": {
+    "summary": "A companion format to SBOM that explicitly states whether a known CVE in an included dependency is actually exploitable in a given product, cutting false-positive security noise.",
+    "promptExample": "Combine our SBOM with VEX to evaluate whether [CVE] actually affects [product], recording explicit status and justification.",
+    "tags": [
+      "VEX",
+      "Exploitability",
+      "Alert triage"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "vex",
+      "inputLabel": "CVE scan hit",
+      "gateLabel": "VEX Status Gate",
+      "safeLabel": "Not-affected noise cleared",
+      "blockedLabel": "Exploitable flaw blocked"
+    }
+  },
+  "non-root-containers": {
+    "summary": "Running containerized processes under an unprivileged non-root UID to shrink blast radius and block host privilege escalation if the application is compromised.",
+    "promptExample": "Audit [Dockerfile/deployment] and convert it to non-root containers: define an explicit non-root USER, fix file ownership, and enforce runAsNonRoot.",
+    "tags": [
+      "Non-root",
+      "Container hardening",
+      "Least privilege"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "non-root-containers",
+      "inputLabel": "Container spec",
+      "gateLabel": "Non-root UID Gate",
+      "safeLabel": "Runs as UID 1001 safely",
+      "blockedLabel": "UID 0 root blocked"
+    }
+  },
+  "image-signing": {
+    "summary": "Cryptographically signing container images during CI builds and verifying signatures before deployment to guarantee provenance and prevent tampered artifacts from reaching production.",
+    "promptExample": "Design an image signing pipeline for [image]: define who signs at build time, how admission control verifies signatures, and how failed checks block deployment.",
+    "tags": [
+      "Image signing",
+      "Attestation",
+      "Tamper check"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "image-signing",
+      "inputLabel": "Image deploy",
+      "gateLabel": "Signature Gate",
+      "safeLabel": "Trusted build verified",
+      "blockedLabel": "Unsigned image rejected"
+    }
   }
 }

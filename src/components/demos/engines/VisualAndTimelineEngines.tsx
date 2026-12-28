@@ -236,7 +236,8 @@ export function NetworkFlowEngine({
       case 'single-source':
       case 'routing':
       case 'io-compute':
-      case 'shadow-quorum': {
+      case 'shadow-quorum':
+      case 'swarm-it': {
         // 1 -> N 扇出与分流拓扑
         const targets = spec.nodes.slice(1);
         const root = spec.nodes[0] ?? 'Root';
@@ -470,6 +471,10 @@ export function StateGuardEngine({
       case 'ssrf-guard':
       case 'sql-injection-guard':
       case 'secrets-management':
+      case 'sbom':
+      case 'vex':
+      case 'non-root-containers':
+      case 'image-signing':
         return (
           <SecurityGuardVisual
             spec={spec}
@@ -527,9 +532,10 @@ export function StateGuardEngine({
 
       case 'state-machine':
       case 'impossible-state':
+      case 'implicit-state-machines':
         return (
           <div className="flex items-center justify-center gap-1.5 font-code text-[10px]">
-            {['Idle', 'Loading', 'Ready'].map((st, i) => (
+            {(spec.variant === 'implicit-state-machines' ? ['Draft', 'Paid', 'Refunded'] : ['Idle', 'Loading', 'Ready']).map((st, i) => (
               <span
                 key={st}
                 className="rounded-md border px-2 py-0.5"
@@ -541,6 +547,26 @@ export function StateGuardEngine({
                 {st}
               </span>
             ))}
+          </div>
+        );
+
+      case 'implicit-invariants':
+        return (
+          <div className="flex items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-stage)] px-3 py-1 font-code text-[10px]">
+            <span className="text-[var(--ink-secondary)]">INV: bal &gt;= 0</span>
+            <span className={current === 'safe' ? 'font-semibold text-[var(--accent-ok)]' : 'font-semibold text-[var(--accent-danger)]'}>
+              {current === 'safe' ? '✓ HOLDS' : '✕ VIOLATED'}
+            </span>
+          </div>
+        );
+
+      case 'lint-rule':
+        return (
+          <div className="flex items-center justify-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-stage)] px-3 py-1 font-code text-[10px]">
+            <span className="text-[var(--ink-muted)]">no-raw-fetch</span>
+            <span className={current === 'safe' ? 'font-semibold text-[var(--accent-ok)]' : 'font-semibold text-[var(--accent-danger)]'}>
+              {current === 'safe' ? '✓ 0 errors' : '✕ AST error'}
+            </span>
           </div>
         );
 

@@ -745,5 +745,135 @@
       "badLabel": "删断言骗过满分",
       "metric": "分离目标与裁判"
     }
+  },
+  {
+    "id": 506,
+    "slug": "empirical",
+    "en": "Empirical",
+    "zh": "实证验证",
+    "domain": "ai-agent",
+    "kind": "verification",
+    "summary": "要求 Agent 不凭「应该没问题」下结论，而是实际运行代码、启动程序或测量数据，用可复现的运行结果和证据证明结论成立。",
+    "promptExample": "别只说修好了，请 empirical 地验证：实际启动服务，复现原 bug 的步骤并贴出修复前后的日志与截图。",
+    "mentions": 1,
+    "authors": [
+      "@vineerpasam"
+    ],
+    "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+    "tags": [
+      "实证验证",
+      "实测取证",
+      "拒绝猜测"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "empirical",
+      "stages": [
+        "运行复现",
+        "采集日志",
+        "比对指标",
+        "证据闭环"
+      ],
+      "goodLabel": "实测日志与指标佐证",
+      "badLabel": "口头推断「应该没问题」",
+      "metric": "证据先行"
+    }
+  },
+  {
+    "id": 507,
+    "slug": "restate-in-your-own-words",
+    "en": "Restate in your own words",
+    "zh": "用自己的话复述",
+    "domain": "ai-agent",
+    "kind": "pattern",
+    "summary": "让 Agent 在动手前先用自己的话复述需求、约束和完成标准，把理解偏差暴露在写代码之前，避免它自信地解决了另一个问题。",
+    "promptExample": "动手前先 restate in your own words：用你自己的话说明这个退款流程的触发条件、边界情况和验收标准，我确认后再开始改。",
+    "mentions": 1,
+    "authors": [
+      "@vineerpasam"
+    ],
+    "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+    "tags": [
+      "需求对齐",
+      "前置复述",
+      "防跑偏"
+    ],
+    "demo": {
+      "engine": "context-window",
+      "variant": "restate-in-your-own-words",
+      "slots": [
+        "原始需求",
+        "Agent复述",
+        "边界确认",
+        "开始编码"
+      ],
+      "highlightSlot": 1,
+      "metric": "零偏差对齐"
+    }
+  },
+  {
+    "id": 515,
+    "slug": "swarm-it",
+    "en": "Swarm it",
+    "zh": "蜂群并行探索",
+    "domain": "ai-agent",
+    "kind": "pattern",
+    "summary": "同时派出大量 Agent 或多个并行任务，分别尝试不同方案、跑大量对局或探索大量输入，再比较结果、保留最好的方案，用并行规模换取覆盖面和发现概率。",
+    "promptExample": "这个问题 swarm it：同时启动 8 个 Agent 分别尝试不同的缓存方案，统一基准测试后保留效果最好的一个，其余删除。",
+    "mentions": 1,
+    "authors": [
+      "@vineerpasam"
+    ],
+    "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+    "tags": [
+      "并行蜂群",
+      "多方案赛马",
+      "择优收敛"
+    ],
+    "demo": {
+      "engine": "network-flow",
+      "variant": "swarm-it",
+      "nodes": [
+        "总控任务",
+        "方案 A",
+        "方案 B",
+        "方案 C"
+      ],
+      "edgeLabel": "并行探索 · 统一基准择优",
+      "metric": "8x 并行覆盖"
+    }
+  },
+  {
+    "id": 516,
+    "slug": "maximum-entropy",
+    "en": "Maximum entropy",
+    "zh": "最大熵探索",
+    "domain": "ai-agent",
+    "kind": "principle",
+    "summary": "刻意让 Agent 避开最常见、最默认的做法，生成彼此差异尽可能大的多个粗略方案，从中发现常规思路之外的新方向，再挑选有潜力的方案继续打磨。",
+    "promptExample": "请用 maximum entropy 的方式探索：先列出 [X] 最常见的 10 种设计并全部排除，再做 5 个彼此差异最大的粗略原型，放在同一个切换器里供我挑选。",
+    "mentions": 1,
+    "authors": [
+      "@vineerpasam"
+    ],
+    "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+    "tags": [
+      "最大熵发散",
+      "避开平庸",
+      "多原型探索"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "maximum-entropy",
+      "shape": "tree",
+      "nodes": [
+        "排除常规解",
+        "极简结构",
+        "交互颠覆",
+        "空间隐喻"
+      ],
+      "formula": "max(方案差异度) → 择优收敛",
+      "metric": "跳出默认收敛"
+    }
   }
 ]

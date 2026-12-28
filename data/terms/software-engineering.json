@@ -135,9 +135,10 @@
     "kind": "principle",
     "summary": "把原本在上线后或人工审查才发现的错误，前移到类型系统、Lint、本地单测与开发早期自动拦截。",
     "promptExample": "以后别让我手动发现这类 bug，请 shift left：把这条约束写成类型校验或 CI 自动化检查。",
-    "mentions": 1,
+    "mentions": 2,
     "authors": [
-      "@poteto"
+      "@poteto",
+      "@vineerpasam"
     ],
     "sourceUrl": "https://x.com/poteto/status/2134680206749352047",
     "tags": [
@@ -880,10 +881,11 @@
     "kind": "verification",
     "summary": "不手写死几个用例，而是声明系统必须恒成立的数学/业务不变量，由框架自动生成成百上千组边界输入暴力验证。",
     "promptExample": "给序列化和金额分摊函数加上 property-based testing，随机生成 1000 组输入验证总额守恒与编解码可逆。",
-    "mentions": 2,
+    "mentions": 3,
     "authors": [
       "@yunhaojiao",
-      "@ziwenxu_"
+      "@ziwenxu_",
+      "@vineerpasam"
     ],
     "sourceUrl": "https://x.com/yunhaojiao/status/2128540832974410088",
     "tags": [
@@ -1725,6 +1727,222 @@
       "gateLabel": "Serializable 校验",
       "safeLabel": "守住全局约束",
       "blockedLabel": "阻止双双请假异常"
+    }
+  },
+  {
+    "id": 508,
+    "slug": "implicit-invariants",
+    "en": "Implicit invariants",
+    "zh": "隐含不变量",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "代码里没有写明、但系统必须始终成立的规则（如余额不为负、库存不超卖、ID 唯一）。让 Agent 先找出并写明这些隐含不变量，再证明或给出反例，能提前拦住破坏规则的改动。",
+    "promptExample": "修改订单模块前，先找出其中所有 implicit invariants（如金额守恒、状态只能单向流转），逐条说明由哪段代码保证，并尝试找出反例。",
+    "mentions": 1,
+    "authors": [
+      "@vineerpasam"
+    ],
+    "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+    "tags": [
+      "不变量",
+      "隐藏约束",
+      "防破环"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "implicit-invariants",
+      "inputLabel": "业务变更",
+      "gateLabel": "显式不变量",
+      "safeLabel": "余额非负且守恒",
+      "blockedLabel": "发现反例并拦截"
+    }
+  },
+  {
+    "id": 509,
+    "slug": "implicit-state-machines",
+    "en": "Implicit state machines",
+    "zh": "隐式状态机",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "由多个布尔值、状态字段、时间戳或空值组合出来、却没有被明确定义的状态流转逻辑。这类隐藏状态容易出现非法组合和遗漏分支，找出后通常应改写成显式状态机。",
+    "promptExample": "找出这个应用里所有 implicit state machines：由 is_paid、is_cancelled、refunded_at 等字段组合出来的订单状态，列出所有可能组合与非法组合，并给出改成显式状态机的方案。",
+    "mentions": 1,
+    "authors": [
+      "@vineerpasam"
+    ],
+    "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+    "tags": [
+      "隐式状态",
+      "布尔组合",
+      "显式迁移"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "implicit-state-machines",
+      "inputLabel": "多布尔字段",
+      "gateLabel": "显式状态机",
+      "safeLabel": "合法状态单向迁移",
+      "blockedLabel": "非法组合状态归零"
+    }
+  },
+  {
+    "id": 510,
+    "slug": "lint-rule",
+    "en": "Lint rule",
+    "zh": "Lint 规则",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "把团队约定或反复出现的错误写成静态检查规则，在编码和 CI 阶段自动报错或自动修复，让同一类问题不再依赖人工反复提醒 Agent。",
+    "promptExample": "我们总是要提醒 Agent 不要直接调用 fetch，请把这条约束写成自定义 lint rule，违规时直接报错并提示改用统一的请求封装。",
+    "mentions": 1,
+    "authors": [
+      "@vineerpasam"
+    ],
+    "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+    "tags": [
+      "静态检查",
+      "CI 门禁",
+      "规则固化"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "lint-rule",
+      "inputLabel": "提交代码",
+      "gateLabel": "AST Lint 规则",
+      "safeLabel": "统一封装合规通过",
+      "blockedLabel": "违规调用自动报错"
+    }
+  },
+  {
+    "id": 511,
+    "slug": "deterministic-checks",
+    "en": "Deterministic checks",
+    "zh": "确定性检查",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "结果可重复、不依赖人或模型主观判断的自动检查，如类型检查、编译、单元测试和脚本校验。相同输入永远得到相同结论，适合作为 Agent 产出是否合格的硬门槛。",
+    "promptExample": "不要只在提示词里重复要求，请为这条规则加上 deterministic checks：类型约束加一个 CI 脚本，任何违反都会让构建失败。",
+    "mentions": 1,
+    "authors": [
+      "@vineerpasam"
+    ],
+    "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+    "tags": [
+      "确定性门禁",
+      "自动验收",
+      "可复现"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "deterministic-checks",
+      "stages": [
+        "类型检查",
+        "静态编译",
+        "单元测试",
+        "脚本门禁"
+      ],
+      "goodLabel": "同输入恒得同判定",
+      "badLabel": "依赖主观口头检查",
+      "metric": "100% 可复现"
+    }
+  },
+  {
+    "id": 512,
+    "slug": "formal-verification",
+    "en": "Formal verification",
+    "zh": "形式化验证",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "用数学方法证明程序在所有可能输入和执行路径下都满足规格，而不是只靠抽样测试。常用于并发协议、权限逻辑和关键算法，也可让 Agent 找出反例。",
+    "promptExample": "对这段分布式锁逻辑做 formal verification：写出规格，证明互斥性与无死锁在所有交错执行下都成立，若无法证明请给出反例。",
+    "mentions": 1,
+    "authors": [
+      "@vineerpasam"
+    ],
+    "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+    "tags": [
+      "形式化证明",
+      "全路径规格",
+      "反例搜索"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "formal-verification",
+      "stages": [
+        "形式规格",
+        "状态空间",
+        "路径穷举",
+        "证明/反例"
+      ],
+      "goodLabel": "全交错路径均满足规格",
+      "badLabel": "仅靠抽样漏掉并发竞态",
+      "metric": "数学级证明"
+    }
+  },
+  {
+    "id": 513,
+    "slug": "fuzzing",
+    "en": "Fuzzing",
+    "zh": "模糊测试",
+    "domain": "software-engineering",
+    "kind": "verification",
+    "summary": "向程序持续输入大量随机、畸形或边界数据，观察是否崩溃、卡死、越界或产生错误结果。适合发现解析器、接口和游戏逻辑中人工用例覆盖不到的问题。",
+    "promptExample": "对这个文件解析器做 fuzzing：持续输入随机和畸形文件，记录所有崩溃与超时样本，并把每个崩溃样本加入回归测试。",
+    "mentions": 1,
+    "authors": [
+      "@vineerpasam"
+    ],
+    "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+    "tags": [
+      "随机语料",
+      "畸形输入",
+      "崩溃回归"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "fuzzing",
+      "stages": [
+        "变异语料",
+        "畸形注入",
+        "异常捕获",
+        "回归固化"
+      ],
+      "goodLabel": "捕获崩溃并沉淀回归用例",
+      "badLabel": "仅测手工构造的正常样例",
+      "metric": "海量边界探索"
+    }
+  },
+  {
+    "id": 514,
+    "slug": "code-gardening",
+    "en": "Code gardening",
+    "zh": "代码园艺（持续整理代码库）",
+    "domain": "software-engineering",
+    "kind": "pattern",
+    "summary": "像照料花园一样定期、小步地整理代码库：删除死代码、统一写法、补齐检查、降低复杂度，让代码库更确定、更易验证，也更适合 Agent 理解和修改。源自 @poteto 所说的 gardening of your code。",
+    "promptExample": "每周安排一次 code gardening：找出未使用的导出、重复实现和缺失的检查，每次只提交小范围整理，并保证所有测试通过。",
+    "mentions": 1,
+    "authors": [
+      "@vineerpasam"
+    ],
+    "sourceUrl": "https://x.com/vineerpasam/status/2137157569718468858",
+    "tags": [
+      "持续整理",
+      "清理死代码",
+      "Agent 友好"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "code-gardening",
+      "shape": "loop",
+      "nodes": [
+        "清死代码",
+        "统一写法",
+        "补齐检查",
+        "降低熵增"
+      ],
+      "formula": "小步整理 × 持续回归",
+      "metric": "低熵易维护"
     }
   }
 ]

@@ -1,6 +1,6 @@
 # Audio & Sound Design
 
-> Add spatial depth, occlusion, ducking, and adaptive music for audio clarity. 15 terms.
+> Add spatial depth, occlusion, ducking, and adaptive music for audio clarity. 17 terms.
 
 Index: [llms.txt](../../llms.txt) · JSON: [audio-design.json](../../api/domains/audio-design.json)
 ### Sound occlusion — `sound-occlusion` · `mechanism`
@@ -62,3 +62,11 @@ Repeatedly A/B-checking your mix at matched loudness against a commercial benchm
 ### Pitch shifting — `pitch-shifting` · `mechanism` · Shift pitch, keep timing
 Raising or lowering audio pitch without altering playback duration—a staple technique for turning everyday foley (doors, water drops) into creature roars or sci-fi UI cues.
 - Do: Apply -8 semitone pitch shifting and a short reverb tail to this dry metal clang recording to craft a heavy sci-fi blast-door seal.
+
+### Room tone — `room-tone` · `mechanism` · Eliminate dead-air cuts
+The subtle continuous ambient noise of a physical room when nobody speaks; laying matching room tone beneath edits prevents jarring pockets of digital dead silence.
+- Do: Patch edit gaps with matching room tone recorded in the same space, keeping it gently under the dialogue bed to remove dead-air dropouts.
+
+### LUFS — `lufs` · `verification` · Consistent perceived level
+Loudness Units relative to Full Scale—a perceptual loudness standard ensuring consistent listening volume across videos, podcasts, and platforms instead of relying solely on peak meters.
+- Do: Master [final cut] to the target platform LUFS integrated loudness while checking true-peak headroom so perceived volume stays consistent.

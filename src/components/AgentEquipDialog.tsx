@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, Copy, Terminal, X } from 'lucide-react';
 import { DOMAINS, REPO_URL } from '@/data/catalog';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import { attachDialogLightDismissFallback } from '@/lib/dialog';
 import type { DomainId } from '@/schema/term';
 
@@ -65,7 +66,17 @@ export function AgentEquipDialog({ open, locale, onClose }: AgentEquipDialogProp
   const [tab, setTab] = useState<EquipTab>('skill');
   const [selectedDomains, setSelectedDomains] = useState<DomainId[]>(DEFAULT_DOMAINS);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const copyTimerRef = useRef<number | null>(null);
   const isZh = locale === 'zh';
+
+  useEffect(
+    () => () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -104,13 +115,16 @@ export function AgentEquipDialog({ open, locale, onClose }: AgentEquipDialogProp
   };
 
   const copyText = async (key: string, text: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedKey(key);
-      window.setTimeout(() => setCopiedKey((cur) => (cur === key ? null : cur)), 1600);
-    } catch {
-      // 忽略剪贴板异常
+    const ok = await copyTextToClipboard(text);
+    if (!ok) return;
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
     }
+    setCopiedKey(key);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopiedKey((cur) => (cur === key ? null : cur));
+      copyTimerRef.current = null;
+    }, 1600);
   };
 
   const CopyBtn = ({ id, text, label }: { id: string; text: string; label?: string }) => {

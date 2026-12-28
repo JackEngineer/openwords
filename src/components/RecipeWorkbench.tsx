@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowUpRight,
   BookOpen,
@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { DOMAIN_MAP } from '@/data/catalog';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import { buildRecipePrompt, resolveRecipeTerms } from '@/lib/recipes';
 import type { Recipe, Term } from '@/schema/term';
 
@@ -42,12 +43,23 @@ function RecipeCard({
   onToggle,
   onOpenTerm,
 }: RecipeCardProps) {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const copyTimerRef = useRef<number | null>(null);
   const isZh = locale === 'zh';
 
+  const clearCopyTimer = () => {
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+  };
+
   useEffect(() => {
-    setCopied(false);
+    clearCopyTimer();
+    setCopyState('idle');
   }, [locale, recipe.id]);
+
+  useEffect(() => clearCopyTimer, []);
   const title = isZh ? recipe.titleZh : recipe.titleEn;
   const symptom = isZh ? recipe.symptomZh : recipe.symptomEn;
   const steps = isZh ? recipe.stepsZh : recipe.stepsEn;
@@ -57,14 +69,19 @@ function RecipeCard({
   const accent = primaryDomain?.accent ?? '#C84B31';
 
   const handleCopyPrompt = async () => {
-    try {
-      await navigator.clipboard.writeText(buildRecipePrompt(recipe, locale));
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // 忽略剪贴板受限环境
-    }
+    clearCopyTimer();
+    const ok = await copyTextToClipboard(buildRecipePrompt(recipe, locale));
+    setCopyState(ok ? 'copied' : 'failed');
+    copyTimerRef.current = window.setTimeout(
+      () => {
+        setCopyState('idle');
+        copyTimerRef.current = null;
+      },
+      ok ? 1800 : 2600,
+    );
   };
+
+  const copied = copyState === 'copied';
 
   return (
     <article
@@ -197,7 +214,16 @@ function RecipeCard({
           </div>
 
           {/* 一键复制组合 Prompt */}
-          <div className="flex items-center justify-end pt-0.5">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 pt-0.5">
+            {copyState === 'failed' && (
+              <span
+                role="status"
+                aria-live="polite"
+                className="text-xs font-medium text-[var(--accent-danger)]"
+              >
+                {isZh ? '复制失败，请手动复制' : 'Copy failed'}
+              </span>
+            )}
             <button
               type="button"
               onClick={handleCopyPrompt}

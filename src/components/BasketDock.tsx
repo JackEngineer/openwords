@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Layers, Trash2, X } from 'lucide-react';
 import { DOMAIN_MAP } from '@/data/catalog';
 import { BASKET_MAX_ITEMS, buildBasketPrompt } from '@/lib/basket';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import type { Term } from '@/schema/term';
 
 interface BasketDockProps {
@@ -23,23 +24,54 @@ export function BasketDock({
   onRemoveTerm,
   onClear,
 }: BasketDockProps) {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const copyTimerRef = useRef<number | null>(null);
   const isZh = locale === 'zh';
 
+  const clearCopyTimer = () => {
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+  };
+
   useEffect(() => {
-    setCopied(false);
+    clearCopyTimer();
+    setCopyState('idle');
   }, [locale, terms.length]);
+
+  useEffect(() => clearCopyTimer, []);
 
   if (terms.length === 0) return null;
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(buildBasketPrompt(terms, locale));
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // 忽略剪贴板受限环境
+    clearCopyTimer();
+    const ok = await copyTextToClipboard(buildBasketPrompt(terms, locale));
+    setCopyState(ok ? 'copied' : 'failed');
+    copyTimerRef.current = window.setTimeout(
+      () => {
+        setCopyState('idle');
+        copyTimerRef.current = null;
+      },
+      ok ? 1800 : 2600,
+    );
+  };
+
+  const copied = copyState === 'copied';
+  const copyFailedNotice =
+    copyState === 'failed'
+      ? isZh
+        ? '复制失败，请手动复制'
+        : 'Copy failed'
+      : null;
+  const activeNotice = copyFailedNotice ?? notice;
+  const handleDismissActiveNotice = () => {
+    if (copyFailedNotice) {
+      clearCopyTimer();
+      setCopyState('idle');
+      return;
     }
+    onDismissNotice();
   };
 
   return (
@@ -48,16 +80,20 @@ export function BasketDock({
       className="pointer-events-none fixed inset-x-0 bottom-4 z-30 px-3 sm:px-6"
     >
       <div className="mx-auto flex max-w-4xl flex-col gap-2">
-        {notice && (
+        {activeNotice && (
           <div
             role="status"
             aria-live="polite"
-            className="pointer-events-auto mx-auto flex items-center gap-2 rounded-full border border-[color-mix(in_srgb,var(--accent-warn)_45%,var(--border-subtle))] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] shadow-md"
+            className={`pointer-events-auto mx-auto flex items-center gap-2 rounded-full border bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-medium shadow-md ${
+              copyFailedNotice
+                ? 'border-[color-mix(in_srgb,var(--accent-danger)_45%,var(--border-subtle))] text-[var(--accent-danger)]'
+                : 'border-[color-mix(in_srgb,var(--accent-warn)_45%,var(--border-subtle))] text-[var(--ink-primary)]'
+            }`}
           >
-            <span>{notice}</span>
+            <span>{activeNotice}</span>
             <button
               type="button"
-              onClick={onDismissNotice}
+              onClick={handleDismissActiveNotice}
               aria-label={isZh ? '关闭提示' : 'Dismiss notice'}
               className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[var(--ink-muted)] hover:text-[var(--ink-primary)] cursor-pointer"
             >

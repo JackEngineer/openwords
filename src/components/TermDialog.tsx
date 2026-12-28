@@ -12,6 +12,7 @@ import {
 import { DOMAIN_MAP, getRelatedTerms, KIND_MAP, REPO_URL } from '@/data/catalog';
 import { loadTermPrompts } from '@/data/prompts';
 import { formatTermAgentRule } from '@/lib/agentSpec';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import { attachDialogLightDismissFallback } from '@/lib/dialog';
 import type { Term, TermPromptItem } from '@/schema/term';
 import { TermDemo } from './demos/registry';
@@ -47,6 +48,28 @@ export function TermDialog({
   const [activePromptSeq, setActivePromptSeq] = useState<number>(1);
   const [showAllPrompts, setShowAllPrompts] = useState(false);
   const [copiedScenarioId, setCopiedScenarioId] = useState<string | null>(null);
+  const copyTimersRef = useRef<Record<string, number>>({});
+
+  useEffect(
+    () => () => {
+      Object.values(copyTimersRef.current).forEach((timerId) => {
+        window.clearTimeout(timerId);
+      });
+      copyTimersRef.current = {};
+    },
+    [],
+  );
+
+  const scheduleCopyReset = (key: string, reset: () => void, ms = 1600) => {
+    const prev = copyTimersRef.current[key];
+    if (prev !== undefined) {
+      window.clearTimeout(prev);
+    }
+    copyTimersRef.current[key] = window.setTimeout(() => {
+      delete copyTimersRef.current[key];
+      reset();
+    }, ms);
+  };
 
   useEffect(() => {
     if (!term || locale !== 'zh') {
@@ -107,47 +130,37 @@ export function TermDialog({
 
   const copyPrompt = async () => {
     if (!term) return;
-    try {
-      await navigator.clipboard.writeText(term.promptExample);
-      setCopiedPrompt(true);
-      window.setTimeout(() => setCopiedPrompt(false), 1600);
-    } catch {
-      // 忽略异常
-    }
+    const ok = await copyTextToClipboard(term.promptExample);
+    if (!ok) return;
+    setCopiedPrompt(true);
+    scheduleCopyReset('prompt', () => setCopiedPrompt(false));
   };
 
   const copyAgentRule = async () => {
     if (!term) return;
-    try {
-      await navigator.clipboard.writeText(formatTermAgentRule(term, locale));
-      setCopiedRule(true);
-      window.setTimeout(() => setCopiedRule(false), 1600);
-    } catch {
-      // 忽略异常
-    }
+    const ok = await copyTextToClipboard(formatTermAgentRule(term, locale));
+    if (!ok) return;
+    setCopiedRule(true);
+    scheduleCopyReset('rule', () => setCopiedRule(false));
   };
 
   const copyLink = async () => {
     if (!term) return;
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.set('term', term.slug);
-      await navigator.clipboard.writeText(url.toString());
-      setCopiedLink(true);
-      window.setTimeout(() => setCopiedLink(false), 1600);
-    } catch {
-      // 忽略异常
-    }
+    const url = new URL(window.location.href);
+    url.searchParams.set('term', term.slug);
+    const ok = await copyTextToClipboard(url.toString());
+    if (!ok) return;
+    setCopiedLink(true);
+    scheduleCopyReset('link', () => setCopiedLink(false));
   };
 
   const copyScenarioPrompt = async (item: TermPromptItem) => {
-    try {
-      await navigator.clipboard.writeText(item.prompt);
-      setCopiedScenarioId(item.id);
-      window.setTimeout(() => setCopiedScenarioId((prev) => (prev === item.id ? null : prev)), 1600);
-    } catch {
-      // 忽略剪贴板受限环境
-    }
+    const ok = await copyTextToClipboard(item.prompt);
+    if (!ok) return;
+    setCopiedScenarioId(item.id);
+    scheduleCopyReset('scenario', () =>
+      setCopiedScenarioId((prev) => (prev === item.id ? null : prev)),
+    );
   };
 
   const activePromptItem =

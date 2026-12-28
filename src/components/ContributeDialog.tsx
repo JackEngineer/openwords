@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Terminal, X } from 'lucide-react';
 import { DOMAINS, DOMAIN_MAP, KINDS, REPO_URL, TERMS } from '@/data/catalog';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import { attachDialogLightDismissFallback } from '@/lib/dialog';
 import {
   type DomainId,
@@ -250,6 +251,16 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
   const [engine, setEngine] = useState<EngineOption>('mental-model');
   const [copied, setCopied] = useState(false);
   const [copiedCmd, setCopiedCmd] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
+  const copyCmdTimerRef = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+      if (copyCmdTimerRef.current !== null) window.clearTimeout(copyCmdTimerRef.current);
+    },
+    [],
+  );
 
   // 未被用户改动过的示例文本随语言切换同步更新
   const prevLocaleRef = useRef(locale);
@@ -352,23 +363,25 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
   }, [en, zh, domain, kind, engine, sourceUrl]);
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(jsonText);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      // 忽略剪贴板受限异常
-    }
+    const ok = await copyTextToClipboard(jsonText);
+    if (!ok) return;
+    if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    setCopied(true);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopied(false);
+      copyTimerRef.current = null;
+    }, 1600);
   };
 
   const handleCopyCli = async () => {
-    try {
-      await navigator.clipboard.writeText(cliCommand);
-      setCopiedCmd(true);
-      window.setTimeout(() => setCopiedCmd(false), 1600);
-    } catch {
-      // 忽略剪贴板受限异常
-    }
+    const ok = await copyTextToClipboard(cliCommand);
+    if (!ok) return;
+    if (copyCmdTimerRef.current !== null) window.clearTimeout(copyCmdTimerRef.current);
+    setCopiedCmd(true);
+    copyCmdTimerRef.current = window.setTimeout(() => {
+      setCopiedCmd(false);
+      copyCmdTimerRef.current = null;
+    }, 1600);
   };
 
   return (

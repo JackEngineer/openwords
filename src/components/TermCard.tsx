@@ -1,6 +1,7 @@
-import { memo, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { Check, Copy, Plus, Sparkles } from 'lucide-react';
 import { DOMAIN_MAP, KIND_MAP } from '@/data/catalog';
+import { copyTextToClipboard } from '@/lib/clipboard';
 import type { Term } from '@/schema/term';
 import { TermDemo } from './demos/registry';
 
@@ -20,21 +21,34 @@ export const TermCard = memo(function TermCard({
   onToggleBasket,
 }: TermCardProps) {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
   const domain = DOMAIN_MAP.get(term.domain);
   const kind = KIND_MAP.get(term.kind);
   const accent = domain?.accent ?? '#161618';
   const isCustomLab = term.demo.engine === 'custom';
   const termName = locale === 'zh' ? term.zh : term.en;
 
+  useEffect(
+    () => () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    },
+    [],
+  );
+
   const handleCopy = async (event: React.MouseEvent) => {
     event.stopPropagation();
-    try {
-      await navigator.clipboard.writeText(term.promptExample);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      // 忽略剪贴板受限环境
+    const ok = await copyTextToClipboard(term.promptExample);
+    if (!ok) return;
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
     }
+    setCopied(true);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopied(false);
+      copyTimerRef.current = null;
+    }, 1600);
   };
 
   const handleToggleBasket = (event: React.MouseEvent) => {

@@ -282,4 +282,121 @@ describe('场景配方工作台、精选实验室筛选与词囊拼装篮', () =
       expect(window.localStorage.getItem(BASKET_STORAGE_KEY)).toBeNull();
     });
   });
+
+  describe('非安全上下文（局域网 HTTP）降级复制与失败提示', () => {
+    it('当 navigator.clipboard 为 undefined 时，RecipeWorkbench 与 BasketDock 自动走 execCommand 降级并进入已复制态', async () => {
+      const prevClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+      const prevExecCommand = Object.getOwnPropertyDescriptor(document, 'execCommand');
+      const copiedPayloads: string[] = [];
+
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        writable: true,
+        value: undefined,
+      });
+      Object.defineProperty(document, 'execCommand', {
+        configurable: true,
+        writable: true,
+        value: vi.fn((command: string) => {
+          if (command !== 'copy') return false;
+          const activeEl = document.activeElement;
+          if (!(activeEl instanceof HTMLTextAreaElement)) return false;
+          copiedPayloads.push(activeEl.value);
+          return true;
+        }),
+      });
+
+      try {
+        window.localStorage.setItem(BASKET_STORAGE_KEY, JSON.stringify(['coyote-time']));
+        render(<App />);
+
+        // 1. RecipeWorkbench 降级复制
+        const search = screen.getByRole('searchbox', { name: '搜索专业术语' });
+        fireEvent.change(search, { target: { value: '子菜单' } });
+        const workbench = screen.getByRole('region', { name: '场景配方工作台' });
+        fireEvent.click(within(workbench).getByRole('button', { name: /多级悬停菜单与浮层防误触/ }));
+        fireEvent.click(within(workbench).getByRole('button', { name: '一键复制组合 Prompt' }));
+
+        await waitFor(() => {
+          expect(within(workbench).getByText('已复制组合 Prompt')).toBeInTheDocument();
+        });
+        expect(copiedPayloads[0]).toContain('多级悬停菜单与浮层防误触');
+
+        // 2. BasketDock 降级复制
+        const dock = screen.getByRole('complementary', { name: '词囊拼装篮' });
+        fireEvent.click(within(dock).getByRole('button', { name: '一键复制组合 Prompt' }));
+
+        await waitFor(() => {
+          expect(within(dock).getByText('已复制')).toBeInTheDocument();
+        });
+        expect(copiedPayloads[1]).toContain('土狼时间');
+      } finally {
+        if (prevClipboard) {
+          Object.defineProperty(navigator, 'clipboard', prevClipboard);
+        }
+        if (prevExecCommand) {
+          Object.defineProperty(document, 'execCommand', prevExecCommand);
+        } else {
+          delete (document as { execCommand?: unknown }).execCommand;
+        }
+      }
+    });
+
+    it('当 Clipboard API 与 execCommand 同时失败时，展示明确失败轻提示且不显示已复制', async () => {
+      const prevClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+      const prevExecCommand = Object.getOwnPropertyDescriptor(document, 'execCommand');
+
+      Object.defineProperty(navigator, 'clipboard', {
+        configurable: true,
+        writable: true,
+        value: undefined,
+      });
+      Object.defineProperty(document, 'execCommand', {
+        configurable: true,
+        writable: true,
+        value: vi.fn().mockReturnValue(false),
+      });
+
+      try {
+        window.localStorage.setItem(BASKET_STORAGE_KEY, JSON.stringify(['coyote-time']));
+        render(<App />);
+
+        // 中文模式失败提示
+        const search = screen.getByRole('searchbox', { name: '搜索专业术语' });
+        fireEvent.change(search, { target: { value: '子菜单' } });
+        const workbench = screen.getByRole('region', { name: '场景配方工作台' });
+        fireEvent.click(within(workbench).getByRole('button', { name: /多级悬停菜单与浮层防误触/ }));
+        fireEvent.click(within(workbench).getByRole('button', { name: '一键复制组合 Prompt' }));
+
+        await waitFor(() => {
+          expect(within(workbench).getByText('复制失败，请手动复制')).toBeInTheDocument();
+        });
+        expect(within(workbench).queryByText('已复制组合 Prompt')).not.toBeInTheDocument();
+
+        const dock = screen.getByRole('complementary', { name: '词囊拼装篮' });
+        fireEvent.click(within(dock).getByRole('button', { name: '一键复制组合 Prompt' }));
+        await waitFor(() => {
+          expect(within(dock).getByText('复制失败，请手动复制')).toBeInTheDocument();
+        });
+        expect(within(dock).queryByText('已复制')).not.toBeInTheDocument();
+
+        // 切英文模式验证英文失败提示且零汉字
+        fireEvent.click(screen.getByRole('button', { name: '切换为英文界面' }));
+        const enDock = screen.getByRole('complementary', { name: 'Term Basket' });
+        fireEvent.click(within(enDock).getByRole('button', { name: 'Copy Combo Prompt' }));
+        await waitFor(() => {
+          expect(within(enDock).getByText('Copy failed')).toBeInTheDocument();
+        });
+      } finally {
+        if (prevClipboard) {
+          Object.defineProperty(navigator, 'clipboard', prevClipboard);
+        }
+        if (prevExecCommand) {
+          Object.defineProperty(document, 'execCommand', prevExecCommand);
+        } else {
+          delete (document as { execCommand?: unknown }).execCommand;
+        }
+      }
+    });
+  });
 });

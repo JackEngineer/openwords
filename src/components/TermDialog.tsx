@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowLeft,
@@ -125,7 +125,7 @@ export function TermDialog({
   const domain = term ? DOMAIN_MAP.get(term.domain) : undefined;
   const kind = term ? KIND_MAP.get(term.kind) : undefined;
   const accent = domain?.accent ?? '#161618';
-  const related = term ? getRelatedTerms(term, 4, locale) : [];
+  const related = useMemo(() => (term ? getRelatedTerms(term, 4, locale) : []), [term, locale]);
   const promptItems = term && promptState?.slug === term.slug ? promptState.items : [];
 
   const copyPrompt = async () => {

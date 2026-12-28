@@ -1,4 +1,5 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { BasketDock } from '@/components/BasketDock';
 import { FilterBar } from '@/components/FilterBar';
 import { Footer } from '@/components/Footer';
@@ -9,11 +10,19 @@ import { TermCard, TermTableRow } from '@/components/TermCard';
 import { TermDialog } from '@/components/TermDialog';
 import { ContributeDialog } from '@/components/ContributeDialog';
 import { AgentEquipDialog } from '@/components/AgentEquipDialog';
-import { getTerms, RECIPES, TERM_BY_SLUG, TERM_EN_BY_SLUG } from '@/data/catalog';
+import {
+  getTerms,
+  isEnglishCatalogLoaded,
+  loadEnglishCatalog,
+  RECIPES,
+  TERM_BY_SLUG,
+  TERM_EN_BY_SLUG,
+} from '@/data/catalog';
 import {
   BASKET_MAX_ITEMS,
   readBasketSlugs,
   removeBasketSlug,
+  subscribeBasketStorage,
   toggleBasketSlug,
   writeBasketSlugs,
 } from '@/lib/basket';
@@ -43,7 +52,8 @@ export default function App() {
   const [filter, setFilter] = useState<FilterState>(initial.filter);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
   const [viewMode, setViewMode] = useState<ViewMode>('grid');
-  const [locale, setLocale] = useState<'zh' | 'en'>('zh');
+  const [locale, setLocale] = useState<'zh' | 'en'>(initial.locale);
+  const [enCatalogReady, setEnCatalogReady] = useState<boolean>(() => isEnglishCatalogLoaded());
   const [activeSlug, setActiveSlug] = useState<string | null>(() =>
     initial.termSlug && TERM_BY_SLUG.has(initial.termSlug) ? initial.termSlug : null,
   );
@@ -57,23 +67,53 @@ export default function App() {
   const searchInputRef = useRef<HTMLInputElement>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
   const localeRef = useRef(locale);
+  const pendingLocaleRef = useRef<'zh' | 'en'>(locale);
   const basketSlugsRef = useRef(basketSlugs);
   const basketNoticeTimerRef = useRef<number | null>(null);
+  const focusSearchTimerRef = useRef<number | null>(null);
   localeRef.current = locale;
   basketSlugsRef.current = basketSlugs;
 
-  const terms = useMemo(() => getTerms(locale), [locale]);
+  // 若初始 URL 或状态直接进入英文模式且英文词库尚未缓存，按需拉取后再渲染英文内容
+  useEffect(() => {
+    if (locale !== 'en' || enCatalogReady) return;
+    let cancelled = false;
+    loadEnglishCatalog()
+      .then(() => {
+        if (!cancelled) {
+          setEnCatalogReady(true);
+        }
+      })
+      .catch(() => {
+        // 加载失败时回退至中文并恢复可重试状态
+        if (!cancelled) {
+          pendingLocaleRef.current = 'zh';
+          setLocale('zh');
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [locale, enCatalogReady]);
+
+  const waitingEnglishCatalog = locale === 'en' && !enCatalogReady;
+
+  const terms = useMemo(
+    () => (waitingEnglishCatalog ? [] : getTerms(locale)),
+    [locale, waitingEnglishCatalog],
+  );
   const activeTerm = useMemo(
     () => (activeSlug ? terms.find((t) => t.slug === activeSlug) ?? null : null),
     [activeSlug, terms],
   );
   const basketSlugSet = useMemo(() => new Set(basketSlugs), [basketSlugs]);
   const basketTerms = useMemo(() => {
+    if (waitingEnglishCatalog) return [];
     const lookup = locale === 'en' ? TERM_EN_BY_SLUG : TERM_BY_SLUG;
     return basketSlugs
       .map((slug) => lookup.get(slug))
       .filter((term): term is Term => Boolean(term));
-  }, [basketSlugs, locale]);
+  }, [basketSlugs, locale, waitingEnglishCatalog]);
   const basketNotice = basketLimitReached
     ? locale === 'zh'
       ? `词囊最多加入 ${BASKET_MAX_ITEMS} 个词，请先移除后再添加。`
@@ -90,7 +130,30 @@ export default function App() {
       if (basketNoticeTimerRef.current !== null) {
         window.clearTimeout(basketNoticeTimerRef.current);
       }
+      if (focusSearchTimerRef.current !== null) {
+        window.clearTimeout(focusSearchTimerRef.current);
+      }
     },
+    [],
+  );
+
+  // 多标签页词囊实时同步
+  useEffect(
+    () =>
+      subscribeBasketStorage(VALID_SLUGS, (nextSlugs) => {
+        const current = basketSlugsRef.current;
+        if (
+          current.length === nextSlugs.length &&
+          current.every((slug, idx) => slug === nextSlugs[idx])
+        ) {
+          return;
+        }
+        basketSlugsRef.current = nextSlugs;
+        if (nextSlugs.length < BASKET_MAX_ITEMS) {
+          setBasketLimitReached(false);
+        }
+        setBasketSlugs(nextSlugs);
+      }),
     [],
   );
 
@@ -134,12 +197,19 @@ export default function App() {
     };
   }, [basketDockOffset]);
 
-  // ⌘K / Ctrl+K 快速聚焦搜索
+  // ⌘K / Ctrl+K：弹窗打开时先关闭弹窗释放 Top Layer inert，再聚焦搜索框
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        window.setTimeout(() => {
+        setActiveSlug(null);
+        setContributeOpen(false);
+        setEquipAiOpen(false);
+        if (focusSearchTimerRef.current !== null) {
+          window.clearTimeout(focusSearchTimerRef.current);
+        }
+        focusSearchTimerRef.current = window.setTimeout(() => {
+          focusSearchTimerRef.current = null;
           searchInputRef.current?.focus();
         }, 20);
       }
@@ -209,7 +279,30 @@ export default function App() {
   }, [hasMore, filteredTerms.length]);
 
   const handleResetFilter = useCallback(() => setFilter(INITIAL_FILTER), []);
-  const handleToggleLocale = useCallback(() => setLocale((l) => (l === 'zh' ? 'en' : 'zh')), []);
+  const handleToggleLocale = useCallback(() => {
+    if (localeRef.current === 'en') {
+      pendingLocaleRef.current = 'zh';
+      setLocale('zh');
+      return;
+    }
+    pendingLocaleRef.current = 'en';
+    if (isEnglishCatalogLoaded()) {
+      setEnCatalogReady(true);
+      setLocale('en');
+      return;
+    }
+    // 英文词库尚未加载时先异步拉取缓存，就绪后再一次性切换语言，避免中英混排闪烁
+    loadEnglishCatalog()
+      .then(() => {
+        if (pendingLocaleRef.current === 'en') {
+          setEnCatalogReady(true);
+          setLocale('en');
+        }
+      })
+      .catch(() => {
+        pendingLocaleRef.current = 'zh';
+      });
+  }, []);
   const handleOpenContribute = useCallback(() => setContributeOpen(true), []);
   const handleOpenEquipAi = useCallback(() => setEquipAiOpen(true), []);
   const handleToggleRecipes = useCallback(() => setRecipesOpen((prev) => !prev), []);
@@ -245,11 +338,18 @@ export default function App() {
   }, []);
 
   const handleOpenTerm = useCallback((term: Term) => {
-    const update = () => setActiveSlug(term.slug);
-    if (document.startViewTransition) {
-      document.startViewTransition(update);
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !prefersReducedMotion) {
+      document.startViewTransition(() => {
+        flushSync(() => {
+          setActiveSlug(term.slug);
+        });
+      });
     } else {
-      update();
+      setActiveSlug(term.slug);
     }
   }, []);
 
@@ -282,6 +382,19 @@ export default function App() {
       />
 
       <main className="flex-1">
+        {waitingEnglishCatalog ? (
+          <section
+            role="status"
+            aria-live="polite"
+            className="mx-auto flex min-h-[60vh] max-w-[1440px] flex-col items-center justify-center gap-3 px-4 py-20 text-center"
+          >
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--border-strong)] border-t-[var(--accent-brand)]" aria-hidden="true" />
+            <p className="text-sm font-medium text-[var(--ink-secondary)]">
+              Loading English lexicon…
+            </p>
+          </section>
+        ) : (
+        <>
         <Hero locale={locale} onOpenTerm={handleOpenTerm} />
         <FilterBar
           filter={filter}
@@ -374,6 +487,8 @@ export default function App() {
             </div>
           )}
         </section>
+        </>
+        )}
       </main>
 
       <Footer locale={locale} />
@@ -387,6 +502,7 @@ export default function App() {
         onRemoveTerm={handleRemoveBasketTerm}
         onClear={handleClearBasket}
         onHeightChange={setBasketDockOffset}
+        fallbackFocusRef={searchInputRef}
       />
 
       <TermDialog

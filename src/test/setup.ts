@@ -89,6 +89,7 @@ if (!window.scrollTo) {
 }
 if (!navigator.clipboard) {
   Object.defineProperty(navigator, 'clipboard', {
+    configurable: true,
     writable: true,
     value: {
       writeText: vi.fn().mockResolvedValue(undefined),

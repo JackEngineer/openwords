@@ -54,7 +54,7 @@
 - 症状：超时重试导致重复扣款或重复发券，并发下单超卖库存，权限和订单状态越改越乱。
 - 领域：`software-engineering`, `security-privacy`
 - 核心词条：`idempotency`、`linearizability`、`explicit-state-machine`、`parse-dont-validate`、`audit-log`、`zero-trust-architecture`
-- 跨邻域借词 `poka-yoke`（product-docs）：都是从结构层面让致命错误物理上不可能发生，而不是靠事后提醒或人工对账。 边界：界面防呆靠交互引导，账本与并发安全必须靠数据库事务、唯一键与类型约束强执行。
+- 跨邻域借词 `poka-yoke`（ui-ux）：都是从结构层面让致命错误物理上不可能发生，而不是靠事后提醒或人工对账。 边界：界面防呆靠交互引导，账本与并发安全必须靠数据库事务、唯一键与类型约束强执行。
 - 步骤：入口边界用 Zod/强类型把不可信请求直接解析为领域对象，并同时校验认证身份与资源归属权。 写接口强制要求 idempotency key 唯一约束；余额与库存扣减放在强一致事务内，禁止读缓存做扣款判断。 订单流转改为显式状态机枚举与合法转移表，关键资金与权限变更落不可变审计日志。
 - 验收：并发重放 20 次相同 idempotency key 请求并注入中途故障，确认仅扣款一次、库存不出现负值且审计日志完整连续。
 
@@ -129,3 +129,35 @@
 - 跨邻域借词 `information-scent`（ui-ux）：都是让读者在扫读标题与首句时立刻预判下文收益，降低跳出与寻找成本。 边界：导航界面追求一秒直达结果，故事类文章允许短暂保留未闭合悬念环提升完读率。
 - 步骤：技术与资讯文档按倒金字塔先给结论与可执行动作；叙事内容在开头抛出未闭合悬念。 把段落间的「然后/并且」改成「但是/因此」因果转折，并删掉全网通用的背景水话只保留增量信息。 将可复用规范拆为独立主题模块单一维护，避免在多个文档里复制粘贴造成漂移。
 - 验收：仅读标题和每段首句检查能否完整复述结论；核查所有数字、案例与操作步骤均为真实可验证增量信息。
+
+## 故事开篇拉张力与伏笔回收 (`high-tension-story-opening`)
+- 症状：AI 写的故事开头平淡慢热、设定说明味太重，读到中段没抓手，结尾靠强行反转收场。
+- 领域：`narrative-rhetoric`, `content-growth`
+- 核心词条：`in-medias-res`、`show-dont-tell`、`plant-and-payoff`、`chekhovs-gun`、`subtext`
+- 跨邻域借词 `open-loop`（content-growth）：两者都是在开场尽早抛出未解悬念，迫使读者在答案揭晓前保持注意力。 边界：短视频悬念环偏即时情绪拉扯，叙事埋线则要求道具或台词在结构上合理回收。
+- 步骤：删掉前两段世界观铺垫，用 In Medias Res 直接切入冲突正在发生的瞬间，并设定明确的时间或利益压力。 把形容情绪和人设的抽象句子改写成具体动作、感官细节与带 Subtext 的对话，严格执行 Show, Don't Tell。 在前半段自然埋入 1-2 个关键细节或道具作为 Chekhov's Gun，确保高潮或结局通过 Plant and Payoff 回收而非临时空降解法。
+- 验收：重读前 150 字能立刻看出谁在面对什么危机；全文找不到直白说教句，且结局关键转折在前文都有可回溯的伏笔。
+
+## 商业模式算账与护城河压力测试 (`unit-economics-moat-audit`)
+- 症状：商业分析只会空喊蓝海和增长飞轮，算不清单客赚钱还是亏钱，也说不清竞品抄袭后靠什么守住。
+- 领域：`business-strategy`, `mental-models`
+- 核心词条：`unit-economics`、`customer-acquisition-cost-cac`、`customer-lifetime-value-ltv`、`churn`、`moat`、`switching-costs`
+- 跨邻域借词 `margin-of-safety`（mental-models）：健康的单位经济模型与护城河本质上都是在给增长模型留出抗波动的安全冗余。 边界：安全边际偏静态估值折价，而单位经济与转换成本会随规模、留存和竞品反击动态变化。
+- 步骤：先拆清 Unit economics：列出单客获客成本（CAC）、毛利口径的客户终身价值（LTV）、回本周期和月/年 Churn 假设，标出最敏感变量。 把流失率上调 50% 或获客成本翻倍做压力测试，检查模型是否仍在资金跑道内健康运转。 逐项拷问 Moat 来源，优先量化真实的 Switching costs、数据积累或供给侧壁垒，剔除「体验更好」「先发优势」这类弱理由。
+- 验收：结论里同时给出可核验的 LTV/CAC 与回本周期区间、最致命的流失假设，以及至少一项竞品 12 个月内难以低成本复制的壁垒。
+
+## 数据结论排雷与变化归因图表 (`data-fallacy-visual-audit`)
+- 症状：汇总报表和实验结论看着很亮眼，但按渠道或人群一拆趋势反转，图表也看不清增长到底由哪段贡献。
+- 领域：`data-statistics`, `cognitive-biases`
+- 核心词条：`simpsons-paradox`、`confounding-variables`、`regression-to-the-mean`、`cohort-analysis`、`waterfall-chart`
+- 跨邻域借词 `base-rate-neglect-base-rate-fallacy`（mental-models）：两者都是因为忽略了底层样本结构与先验分布，导致表面比率误导决策。 边界：基率忽视多发生在单次概率判断，辛普森悖论则是分组权重变化造成汇总方向与分组方向完全相反。
+- 步骤：先对汇总指标按关键维度分层复核，排查 Simpson's paradox 与核心 Confounding variables，避免把流量结构变化错当成策略生效。 对比异常高峰前后的自然回落幅度，检查是否属于 Regression to the mean，并用 Cohort analysis 区分新老用户留存趋势。 用 Waterfall chart 把期初到期末的净变化拆解为正向拉动项与负向拖累项，让归因一目了然。
+- 验收：每个核心结论都附带分层核验结果与混杂因子排查，且归因图表中各分项增减之和精确等于总变化量。
+
+## AI 生图去塑料感与系列画风锁定 (`consistent-ai-art-direction`)
+- 症状：让 AI 画品牌插画或系列配图时总漂成光滑塑料 3D 风，同一套图里每张的笔触、材质和构图都不统一。
+- 领域：`art-styles`, `visual-design`
+- 核心词条：`line-art`、`halftone`、`paper-cut-art`、`woodcut`、`ink-wash`
+- 跨邻域借词 `golden-testing`（software-engineering）：视觉定调图与固定画风锁定段就像黄金快照基准，用来约束后续每一张图不发生风格漂移。 边界：黄金测试可以逐字节比对回归，生图画风锁定则依赖明确的媒介、材质与负面约束词来收敛方差。
+- 步骤：先选定单一主媒介词（如 Line art、Woodcut、Paper cut art 或 Ink wash），禁止在一条提示词里混堆互相冲突的材质与写实渲染词。 围绕所选媒介补全可观测的物理细节：例如线稿的统一线宽与留白、Halftone 的网点密度，或纸艺的层叠投影与配色上限。 抽出一份可复用的画风锁定前缀与负面提示词（排除 3D render、plastic gloss、photorealistic 等），先出 1 张定调图再批量生成同系列画面。
+- 验收：连续生成 3 张不同主体的配图并排对比，线条粗细、媒介肌理和色板一眼像出自同一位画师，且无泛油 3D 塑料感。

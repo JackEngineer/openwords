@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Copy, Terminal, X } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, Check, Copy, Terminal, X } from 'lucide-react';
 import { DOMAINS, DOMAIN_MAP, KINDS, REPO_URL, TERMS } from '@/data/catalog';
 import { attachDialogLightDismissFallback } from '@/lib/dialog';
+import { useCopyFeedback } from '@/lib/useCopyFeedback';
 import {
   type DomainId,
   type KindId,
@@ -248,8 +249,11 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
   const [promptExample, setPromptExample] = useState<string>(DEFAULT_SAMPLE.zh.promptExample);
   const [sourceUrl, setSourceUrl] = useState('');
   const [engine, setEngine] = useState<EngineOption>('mental-model');
-  const [copied, setCopied] = useState(false);
-  const [copiedCmd, setCopiedCmd] = useState(false);
+  const { copy, getStatus, lastEvent, reset: resetCopy } = useCopyFeedback();
+
+  useEffect(() => {
+    resetCopy();
+  }, [open, locale, resetCopy]);
 
   // 未被用户改动过的示例文本随语言切换同步更新
   const prevLocaleRef = useRef(locale);
@@ -352,24 +356,24 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
   }, [en, zh, domain, kind, engine, sourceUrl]);
 
   const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(jsonText);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      // 忽略剪贴板受限异常
-    }
+    await copy(jsonText, 'json');
   };
 
   const handleCopyCli = async () => {
-    try {
-      await navigator.clipboard.writeText(cliCommand);
-      setCopiedCmd(true);
-      window.setTimeout(() => setCopiedCmd(false), 1600);
-    } catch {
-      // 忽略剪贴板受限异常
-    }
+    await copy(cliCommand, 'cli');
   };
+
+  const jsonStatus = getStatus('json');
+  const cliStatus = getStatus('cli');
+  const copyLiveMessage = !lastEvent
+    ? ''
+    : lastEvent.status === 'failed'
+      ? isZh
+        ? '复制失败，请手动复制'
+        : 'Copy failed, please copy manually'
+      : isZh
+        ? '已复制到剪贴板'
+        : 'Copied to clipboard';
 
   return (
     <dialog
@@ -396,6 +400,10 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
             </button>
           </form>
         </div>
+
+        <span role="status" aria-live="polite" className="sr-only">
+          {copyLiveMessage}
+        </span>
 
         <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-2">
           {/* 左侧表单 */}
@@ -546,17 +554,31 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] cursor-pointer"
+                  className={`inline-flex items-center gap-1 rounded-md border bg-[var(--bg-surface)] px-2 py-1 text-[11px] font-medium cursor-pointer transition-colors ${
+                    jsonStatus === 'failed'
+                      ? 'border-[var(--accent-danger)] text-[var(--accent-danger)]'
+                      : 'border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                  }`}
                 >
-                  {copied ? <Check className="h-3 w-3 text-[var(--accent-ok)]" aria-hidden="true" /> : <Copy className="h-3 w-3" aria-hidden="true" />}
-                  <span>
-                    {copied
+                  {jsonStatus === 'copied' ? (
+                    <Check className="h-3 w-3 text-[var(--accent-ok)]" aria-hidden="true" />
+                  ) : jsonStatus === 'failed' ? (
+                    <AlertCircle className="h-3 w-3 text-[var(--accent-danger)]" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-3 w-3" aria-hidden="true" />
+                  )}
+                  <span className={jsonStatus === 'copied' ? 'text-[var(--accent-ok)]' : undefined}>
+                    {jsonStatus === 'copied'
                       ? isZh
                         ? '已复制 JSON'
                         : 'Copied JSON'
-                      : isZh
-                        ? '复制 JSON'
-                        : 'Copy JSON'}
+                      : jsonStatus === 'failed'
+                        ? isZh
+                          ? '复制失败'
+                          : 'Copy failed'
+                        : isZh
+                          ? '复制 JSON'
+                          : 'Copy JSON'}
                   </span>
                 </button>
               </div>
@@ -579,10 +601,32 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
               <button
                 type="button"
                 onClick={handleCopyCli}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] cursor-pointer"
+                className={`inline-flex items-center justify-center gap-1.5 rounded-lg border bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium cursor-pointer transition-colors ${
+                  cliStatus === 'failed'
+                    ? 'border-[var(--accent-danger)] text-[var(--accent-danger)]'
+                    : 'border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                }`}
               >
-                {copiedCmd ? <Check className="h-3.5 w-3.5 text-[var(--accent-ok)]" aria-hidden="true" /> : <Terminal className="h-3.5 w-3.5" aria-hidden="true" />}
-                <span>{copiedCmd ? (isZh ? '已复制命令' : 'Copied CLI') : (isZh ? '复制 CLI' : 'Copy CLI')}</span>
+                {cliStatus === 'copied' ? (
+                  <Check className="h-3.5 w-3.5 text-[var(--accent-ok)]" aria-hidden="true" />
+                ) : cliStatus === 'failed' ? (
+                  <AlertCircle className="h-3.5 w-3.5 text-[var(--accent-danger)]" aria-hidden="true" />
+                ) : (
+                  <Terminal className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span className={cliStatus === 'copied' ? 'text-[var(--accent-ok)]' : undefined}>
+                  {cliStatus === 'copied'
+                    ? isZh
+                      ? '已复制命令'
+                      : 'Copied CLI'
+                    : cliStatus === 'failed'
+                      ? isZh
+                        ? '复制失败'
+                        : 'Copy failed'
+                      : isZh
+                        ? '复制 CLI'
+                        : 'Copy CLI'}
+                </span>
               </button>
             </div>
           </div>

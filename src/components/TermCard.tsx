@@ -1,6 +1,7 @@
-import { memo, useState } from 'react';
-import { Check, Copy, Sparkles } from 'lucide-react';
+import { memo, useEffect } from 'react';
+import { AlertCircle, Check, Copy, Plus, Sparkles } from 'lucide-react';
 import { DOMAIN_MAP, KIND_MAP } from '@/data/catalog';
+import { useCopyFeedback } from '@/lib/useCopyFeedback';
 import type { Term } from '@/schema/term';
 import { TermDemo } from './demos/registry';
 
@@ -8,24 +9,38 @@ interface TermCardProps {
   term: Term;
   locale: 'zh' | 'en';
   onOpen: (term: Term) => void;
+  inBasket?: boolean;
+  onToggleBasket?: (slug: string) => void;
 }
 
-export const TermCard = memo(function TermCard({ term, locale, onOpen }: TermCardProps) {
-  const [copied, setCopied] = useState(false);
+export const TermCard = memo(function TermCard({
+  term,
+  locale,
+  onOpen,
+  inBasket = false,
+  onToggleBasket,
+}: TermCardProps) {
+  const { copy, status: copyStatus, reset: resetCopy } = useCopyFeedback();
   const domain = DOMAIN_MAP.get(term.domain);
   const kind = KIND_MAP.get(term.kind);
   const accent = domain?.accent ?? '#161618';
   const isCustomLab = term.demo.engine === 'custom';
+  const termName = locale === 'zh' ? term.zh : term.en;
+  const copied = copyStatus === 'copied';
+  const failed = copyStatus === 'failed';
+
+  useEffect(() => {
+    resetCopy();
+  }, [locale, term.slug, resetCopy]);
 
   const handleCopy = async (event: React.MouseEvent) => {
     event.stopPropagation();
-    try {
-      await navigator.clipboard.writeText(term.promptExample);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      // 忽略剪贴板受限环境
-    }
+    await copy(term.promptExample);
+  };
+
+  const handleToggleBasket = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    onToggleBasket?.(term.slug);
   };
 
   return (
@@ -43,6 +58,40 @@ export const TermCard = memo(function TermCard({ term, locale, onOpen }: TermCar
         className="relative cursor-pointer overflow-hidden rounded-t-[13px] focus-visible:outline-offset-[-2px]"
       >
         <TermDemo term={term} accent={accent} mode="card" locale={locale} />
+        {onToggleBasket && (
+          <button
+            type="button"
+            aria-pressed={inBasket}
+            aria-label={
+              locale === 'zh'
+                ? inBasket
+                  ? `从词囊移除 ${termName}`
+                  : `将 ${termName} 加入词囊`
+                : inBasket
+                  ? `Remove ${termName} from basket`
+                  : `Add ${termName} to basket`
+            }
+            onClick={handleToggleBasket}
+            onKeyDown={(event) => event.stopPropagation()}
+            className={`absolute left-2.5 top-2.5 z-10 inline-flex h-6 items-center gap-1 rounded-full border px-2 text-[10.5px] font-medium backdrop-blur-xs transition-all cursor-pointer active:scale-95 ${
+              inBasket
+                ? 'border-transparent bg-[var(--accent-brand)] text-white shadow-xs'
+                : 'border-[var(--border-subtle)] bg-[color-mix(in_srgb,var(--bg-surface)_90%,transparent)] text-[var(--ink-secondary)] opacity-90 hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] group-hover:opacity-100'
+            }`}
+          >
+            {inBasket ? (
+              <>
+                <Check className="h-2.5 w-2.5" aria-hidden="true" />
+                <span>{locale === 'zh' ? '已加入' : 'Added'}</span>
+              </>
+            ) : (
+              <>
+                <Plus className="h-2.5 w-2.5" aria-hidden="true" />
+                <span>{locale === 'zh' ? '词囊' : 'Basket'}</span>
+              </>
+            )}
+          </button>
+        )}
         {isCustomLab && (
           <span
             className="pointer-events-none absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-secondary)] opacity-90 group-hover:opacity-100 transition-opacity"
@@ -97,12 +146,21 @@ export const TermCard = memo(function TermCard({ term, locale, onOpen }: TermCar
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95 transition-all cursor-pointer"
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg border bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-medium active:scale-95 transition-all cursor-pointer ${
+              failed
+                ? 'border-[var(--accent-danger)] text-[var(--accent-danger)]'
+                : 'border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+            }`}
           >
             {copied ? (
               <>
                 <Check className="h-3 w-3 text-[var(--accent-ok)]" aria-hidden="true" />
                 <span className="text-[var(--accent-ok)]">{locale === 'zh' ? '已复制' : 'Copied'}</span>
+              </>
+            ) : failed ? (
+              <>
+                <AlertCircle className="h-3 w-3 text-[var(--accent-danger)]" aria-hidden="true" />
+                <span>{locale === 'zh' ? '复制失败' : 'Copy failed'}</span>
               </>
             ) : (
               <>
@@ -111,6 +169,17 @@ export const TermCard = memo(function TermCard({ term, locale, onOpen }: TermCar
               </>
             )}
           </button>
+          <span role="status" aria-live="polite" className="sr-only">
+            {copied
+              ? locale === 'zh'
+                ? '已复制到剪贴板'
+                : 'Copied to clipboard'
+              : failed
+                ? locale === 'zh'
+                  ? '复制失败，请手动复制'
+                  : 'Copy failed, please copy manually'
+                : ''}
+          </span>
         </div>
       </div>
     </article>

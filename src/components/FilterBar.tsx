@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import {
+  BookOpen,
   ChevronDown,
   LayoutGrid,
   List,
@@ -18,6 +19,10 @@ interface FilterBarProps {
   onReset: () => void;
   domainCounts: Map<DomainId, number>;
   kindCounts: Map<KindId, number>;
+  customLabCount: number;
+  recipeCount: number;
+  recipesOpen: boolean;
+  onToggleRecipes: () => void;
   resultCount: number;
   viewMode: ViewMode;
   onViewModeChange: (mode: ViewMode) => void;
@@ -81,6 +86,10 @@ export function FilterBar({
   onReset,
   domainCounts,
   kindCounts,
+  customLabCount,
+  recipeCount,
+  recipesOpen,
+  onToggleRecipes,
   resultCount,
   viewMode,
   onViewModeChange,
@@ -104,7 +113,9 @@ export function FilterBar({
   const activeKind = filter.kind ? KIND_MAP.get(filter.kind) ?? null : null;
   const isOverflowDomainActive = Boolean(filter.domain && !TOP_DOMAIN_IDS.includes(filter.domain));
   const advancedFilterCount = (isOverflowDomainActive ? 1 : 0) + (filter.kind ? 1 : 0);
-  const hasFilter = Boolean(filter.domain || filter.kind || filter.query.trim());
+  const hasFilter = Boolean(
+    filter.domain || filter.kind || filter.customLabOnly || filter.query.trim(),
+  );
 
   // 点击外部或按 Esc 自动收起筛选面板
   useEffect(() => {
@@ -133,7 +144,9 @@ export function FilterBar({
     <section
       ref={rootRef}
       aria-label={isZh ? '搜索与筛选' : 'Search and filters'}
-      className="sticky top-14 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-[0_1px_0_0_var(--ring-highlight)_inset]"
+      className={`sticky top-14 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] ${
+        panelOpen ? 'z-40' : 'z-20'
+      }`}
     >
       {/* 上层主工具条：全站唯一搜索框 + 结果数 + 排序分段 + 视图分段 */}
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-2.5 px-4 py-2 sm:flex-nowrap sm:px-6 lg:px-8">
@@ -147,7 +160,11 @@ export function FilterBar({
             type="search"
             value={filter.query}
             onChange={(e) => onChange({ ...filter, query: e.target.value })}
-            placeholder={isZh ? '搜索英文、中文、释义或标签…' : 'Search terms, meanings, or tags…'}
+            placeholder={
+              isZh
+                ? '搜索术语、痛点症状（如子菜单、模板味）或标签…'
+                : 'Search terms, symptoms (e.g. submenu, template), or tags…'
+            }
             aria-label={isZh ? '搜索专业术语' : 'Search terms'}
             className="ow-search-input h-9 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] pl-9 pr-12 text-sm text-[var(--ink-primary)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] placeholder:text-[var(--ink-muted)] focus:border-[var(--border-strong)] focus:outline-none transition-colors"
           />
@@ -261,6 +278,29 @@ export function FilterBar({
               {isZh ? '全部' : 'All'}
             </button>
 
+            <button
+              type="button"
+              aria-pressed={filter.customLabOnly}
+              onClick={() => onChange({ ...filter, customLabOnly: !filter.customLabOnly })}
+              className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition-all cursor-pointer ${
+                filter.customLabOnly
+                  ? 'border-transparent bg-[var(--accent-brand)] text-white shadow-xs'
+                  : 'border-[color-mix(in_srgb,var(--accent-brand)_38%,var(--border-subtle))] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--accent-brand)]'
+              } ${customLabCount === 0 && !filter.customLabOnly ? 'opacity-40' : ''}`}
+            >
+              <span aria-hidden="true" className={filter.customLabOnly ? 'text-white' : 'text-[var(--accent-brand)]'}>
+                ✦
+              </span>
+              <span>{isZh ? '精选实验室' : 'Custom Labs'}</span>
+              <span
+                className={`font-code text-[10.5px] ${
+                  filter.customLabOnly ? 'opacity-85' : 'text-[var(--ink-muted)]'
+                }`}
+              >
+                {customLabCount}
+              </span>
+            </button>
+
             {topDomains.map((domain) => {
               const active = filter.domain === domain.id;
               const count = domainCounts.get(domain.id) ?? 0;
@@ -352,33 +392,57 @@ export function FilterBar({
             )}
           </div>
 
-          {hasFilter && (
+          <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
-              onClick={onReset}
-              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
+              aria-expanded={recipesOpen}
+              aria-controls="openwords-recipe-workbench"
+              onClick={onToggleRecipes}
+              className={`inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium transition-all cursor-pointer ${
+                recipesOpen
+                  ? 'border-[var(--ink-primary)] bg-[var(--ink-primary)] text-[var(--bg-canvas)] shadow-xs'
+                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+              }`}
             >
-              <RotateCcw className="h-3 w-3" aria-hidden="true" />
-              <span>{isZh ? '重置' : 'Reset'}</span>
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{isZh ? '场景配方' : 'Recipes'}</span>
+              <span
+                className={`font-code text-[10.5px] ${
+                  recipesOpen ? 'opacity-80' : 'text-[var(--ink-muted)]'
+                }`}
+              >
+                {recipeCount}
+              </span>
             </button>
-          )}
+
+            {hasFilter && (
+              <button
+                type="button"
+                onClick={onReset}
+                className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] cursor-pointer transition-colors"
+              >
+                <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                <span>{isZh ? '重置' : 'Reset'}</span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* 按需浮层展开的分组筛选面板（不推动下方网格产生跳动） */}
+      {/* 按需浮层展开的分组筛选面板（不推动下方网格产生跳动，高于词囊浮条 z-30） */}
       {panelOpen && (
-        <div className="absolute inset-x-0 top-full z-30">
+        <div className="absolute inset-x-0 top-full z-40">
           <div className="mx-auto max-w-[1440px] px-4 pt-2 sm:px-6 lg:px-8">
             <div
               id="openwords-filter-panel"
               className="ow-filter-panel max-h-[calc(100dvh-11rem)] overflow-y-auto rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 sm:p-5"
             >
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[var(--border-subtle)]">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-[var(--border-subtle)]">
                 {DOMAIN_GROUPS.map((group, idx) => (
                   <div
                     key={group.id}
                     className={`space-y-2.5 ${
-                      idx === 0 ? 'md:pr-5' : idx === DOMAIN_GROUPS.length - 1 ? 'md:pl-5' : 'md:px-5'
+                      idx === 0 ? 'lg:pr-5' : idx === DOMAIN_GROUPS.length - 1 ? 'lg:pl-5' : 'lg:px-5'
                     }`}
                   >
                     <div className="text-[11px] font-semibold tracking-wide text-[var(--ink-muted)]">

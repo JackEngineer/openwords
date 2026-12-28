@@ -1,6 +1,6 @@
 # OpenWords
 
-> 跨领域专业机制、工程模式、思维模型与设计法则词库（574 词 · 18 领域 · 5 类型 · 16 配方 · 2870 条实战提示词）。
+> 跨领域专业机制、工程模式、思维模型与设计法则词库（574 词 · 18 领域 · 5 类型 · 20 配方 · 2870 条实战提示词）。
 
 ## Agent 快速接入
 
@@ -31,24 +31,28 @@
 | `business-strategy` (12) | 商业战略与博弈论 | [zh](./llms/business-strategy.md) | [en](./llms/en/business-strategy.md) | [json](./api/domains/business-strategy.json) |
 | `data-statistics` (12) | 数据可视化与统计方法 | [zh](./llms/data-statistics.md) | [en](./llms/en/data-statistics.md) | [json](./api/domains/data-statistics.json) |
 
-## 高频场景配方（症状 → 术语组合）
+## 高频场景配方（完整症状与步骤见 [recipes.json](./api/recipes.json)）
 
-- `submenu-hover-navigation`: 鼠标从主菜单斜着滑向二级子菜单时菜单闪退关闭，或者滑过导航栏时浮层乱弹。 → `safe-triangle`, `hover-intent`, `escape-hatch`, `fittss-law`
-- `resilient-async-mutation`: 用户点点赞、收藏或保存开关要干等接口转圈，网络抖动还容易重复点击或丢失状态。 → `optimistic-ui`, `perceived-latency`, `300ms-delay-spinner`, `undo-over-confirm`, `graceful-degradation`
-- `progressive-complex-ui`: 设置页或控制台堆满几十个按钮、开关与说明文字，新手不知从何下手，老手嫌操作路径太深。 → `progressive-disclosure`, `command-palette-cmd-k`, `hicks-law`, `sensible-defaults`, `pit-of-success`
-- `platformer-movement-feel`: 角色走下平台边缘按跳没反应、快落地提前按跳吞键、头擦墙角直接撞停，手感发粘飘忽。 → `coyote-time`, `input-buffering`, `apex-hang-gravity-modulation`, `corner-correction`, `momentum-preservation`
-- `combat-impact-juice`: 战斗攻击和碰撞像纸片滑过，缺乏重量感、节奏停顿和清晰命中反馈。 → `hitstop`, `impact-frame`, `hit-confirmation`, `screen-shake-trauma`, `animation-cancelling`
-- `multiplayer-netcode-sync`: 多人对战或实时协作在 100ms 延迟下操作黏滞、瞬移回弹，或本地看到打中服务器却判空枪。 → `client-side-prediction`, `rollback-netcode`, `favor-the-shooter`
-- `financial-ledger-consistency`: 超时重试导致重复扣款或重复发券，并发下单超卖库存，权限和订单状态越改越乱。 → `idempotency`, `linearizability`, `explicit-state-machine`, `parse-dont-validate`, `audit-log`, `zero-trust-architecture`
-- `high-load-service-resilience`: 某个慢依赖或突发流量把线程池打满，引发级联雪崩导致全站核心链路不可用。 → `backpressure`, `circuit-breaker`, `bulkhead-pattern`, `token-bucket-leaky-bucket`, `graceful-degradation`
-- `zero-downtime-schema-release`: 一上线数据库改字段就报错停服，新版本有问题回滚耗时久、影响全部线上用户。 → `blue-green-deployment`, `canary-deployment`, `feature-flags`, `schema-versioning`, `preemptive-pluralization`
-- `anti-slop-test-verification`: 测试套件全绿但线上照样挂：不是对着空数组断言成功，就是把 mock 写死再断言等于返回值。 → `vacuously-true`, `tautological-tests`, `make-impossible-states-unrepresentable`, `property-based-testing`, `golden-testing`
-- `long-running-agent-context`: Agent 对话变长后漏看关键规则、胡乱引用旧文件，检索召回一堆无关噪声导致幻觉飙升。 → `context-rot-lost-in-the-middle`, `context-engineering`, `hybrid-search-bm25-vector`, `prompt-caching`, `eval-driven-development`
-- `editorial-swiss-interface`: 生成的页面一股廉价 AI 模板味：紫色渐变、粗黑边框、嵌套圆角打架、层次扁平。 → `swiss-grid`, `bento-grid`, `concentric-radius`, `layered-shadows-and-inset-highlights`, `design-tokens`
-- `precision-typography-color`: 表格和计时器里的数字跳动乱晃、标题换行留出难看的单字孤行、不同色相亮度对比度失衡。 → `tabular-numerals-tabular-nums`, `type-scale`, `optical-alignment`, `oklch-perceptual-color`, `text-wrap-balance-pretty`
-- `cinematic-lighting-cut`: 3D 模型像廉价塑料球、主体和背景糊在一起，视频切换生硬卡顿像 PPT 翻页。 → `fresnel-effect`, `pbr-physically-based-rendering`, `rim-lighting`, `j-cut-l-cut`, `match-cut`
-- `spatial-immersive-audio`: 背景音乐盖住人声对话、隔着墙听到的声音还一样亮脆、连续重复音效机械刺耳。 → `audio-ducking`, `sound-occlusion`, `spatial-audio-hrtf`, `adaptive-dynamic-music`
-- `high-retention-technical-content`: 开头铺垫太长读者划走、段落平铺直叙没有推进力，或者同一份规则散落多处难维护。 → `open-loop`, `but-therefore-storytelling`, `inverted-pyramid`, `information-gain`, `topic-based-authoring`
+- `submenu-hover-navigation`: 多级悬停菜单与浮层防误触 → `safe-triangle`, `hover-intent`, `escape-hatch`, `fittss-law`
+- `resilient-async-mutation`: 低延迟点赞/表单提交与失败回滚 → `optimistic-ui`, `perceived-latency`, `300ms-delay-spinner`, `undo-over-confirm`, `graceful-degradation`
+- `progressive-complex-ui`: 高复杂度后台与表单减负 → `progressive-disclosure`, `command-palette-cmd-k`, `hicks-law`, `sensible-defaults`, `pit-of-success`
+- `platformer-movement-feel`: 平台跳跃与动作移动手感打磨 → `coyote-time`, `input-buffering`, `apex-hang-gravity-modulation`, `corner-correction`, `momentum-preservation`
+- `combat-impact-juice`: 攻击打击感与多感官爆发反馈 → `hitstop`, `impact-frame`, `hit-confirmation`, `screen-shake-trauma`, `animation-cancelling`
+- `multiplayer-netcode-sync`: 高延迟实时联机与状态同步 → `client-side-prediction`, `rollback-netcode`, `favor-the-shooter`
+- `financial-ledger-consistency`: 扣款、库存与异步回调零差错 → `idempotency`, `linearizability`, `explicit-state-machine`, `parse-dont-validate`, `audit-log`, `zero-trust-architecture`
+- `high-load-service-resilience`: 高并发流量洪峰与依赖隔离 → `backpressure`, `circuit-breaker`, `bulkhead-pattern`, `token-bucket-leaky-bucket`, `graceful-degradation`
+- `zero-downtime-schema-release`: 不停机发布与数据结构演进 → `blue-green-deployment`, `canary-deployment`, `feature-flags`, `schema-versioning`, `preemptive-pluralization`
+- `anti-slop-test-verification`: 消灭 AI 假绿测试与左移约束 → `vacuously-true`, `tautological-tests`, `make-impossible-states-unrepresentable`, `property-based-testing`, `golden-testing`
+- `long-running-agent-context`: 长程 AI Agent 上下文治理与评测 → `context-rot-lost-in-the-middle`, `context-engineering`, `hybrid-search-bm25-vector`, `prompt-caching`, `eval-driven-development`
+- `editorial-swiss-interface`: 告别模板味的现代网格与质感界面 → `swiss-grid`, `bento-grid`, `concentric-radius`, `layered-shadows-and-inset-highlights`, `design-tokens`
+- `precision-typography-color`: 专业数字排版与感知均匀色彩 → `tabular-numerals-tabular-nums`, `type-scale`, `optical-alignment`, `oklch-perceptual-color`, `text-wrap-balance-pretty`
+- `cinematic-lighting-cut`: 3D 真实光影质感与高留存剪辑节奏 → `fresnel-effect`, `pbr-physically-based-rendering`, `rim-lighting`, `j-cut-l-cut`, `match-cut`
+- `spatial-immersive-audio`: 主次分明的空间音频与混音体验 → `audio-ducking`, `sound-occlusion`, `spatial-audio-hrtf`, `adaptive-dynamic-music`
+- `high-retention-technical-content`: 高留存叙事内容与模块化文档 → `open-loop`, `but-therefore-storytelling`, `inverted-pyramid`, `information-gain`, `topic-based-authoring`
+- `high-tension-story-opening`: 故事开篇拉张力与伏笔回收 → `in-medias-res`, `show-dont-tell`, `plant-and-payoff`, `chekhovs-gun`, `subtext`
+- `unit-economics-moat-audit`: 商业模式算账与护城河压力测试 → `unit-economics`, `customer-acquisition-cost-cac`, `customer-lifetime-value-ltv`, `churn`, `moat`, `switching-costs`
+- `data-fallacy-visual-audit`: 数据结论排雷与变化归因图表 → `simpsons-paradox`, `confounding-variables`, `regression-to-the-mean`, `cohort-analysis`, `waterfall-chart`
+- `consistent-ai-art-direction`: AI 生图去塑料感与系列画风锁定 → `line-art`, `halftone`, `paper-cut-art`, `woodcut`, `ink-wash`
 
 ## 链接
 

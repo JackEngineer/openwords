@@ -100,21 +100,40 @@ function buildLlmsIndex(domains, kinds, terms, recipes, promptCount) {
     );
   }
 
-  lines.push('', '## 高频场景配方（症状 → 术语组合）', '');
-  for (const r of recipes) {
-    const slugs = r.terms.map((s) => `\`${s}\``).join(', ');
-    lines.push(`- \`${r.id}\`: ${r.symptomZh} → ${slugs}`);
-  }
+  const renderRecipeSection = (mode) => {
+    const section = [
+      '',
+      mode === 'full'
+        ? '## 高频场景配方（症状 → 术语组合）'
+        : '## 高频场景配方（完整症状与步骤见 [recipes.json](./api/recipes.json)）',
+      '',
+    ];
+    for (const r of recipes) {
+      const slugs =
+        mode === 'minimal' ? r.terms.join(', ') : r.terms.map((s) => `\`${s}\``).join(', ');
+      const desc = mode === 'full' ? r.symptomZh : r.titleZh;
+      section.push(`- \`${r.id}\`: ${desc} → ${slugs}`);
+    }
+    return section;
+  };
 
-  lines.push(
+  const footerLines = [
     '',
     '## 链接',
     '',
     `- [OpenWords](${SITE_URL}) · [GitHub](${REPO_URL}) (MIT)`,
     '',
-  );
+  ];
 
-  return lines.join('\n');
+  // 按 8,192 B 硬预算分级收敛配方摘要，确保全部配方与词条映射完整保留
+  for (const mode of ['full', 'compact', 'minimal']) {
+    const output = [...lines, ...renderRecipeSection(mode), ...footerLines].join('\n');
+    if (Buffer.byteLength(output, 'utf8') <= 8192 || mode === 'minimal') {
+      return output;
+    }
+  }
+
+  return [...lines, ...renderRecipeSection('minimal'), ...footerLines].join('\n');
 }
 
 /** 生成全量参考 public/llms-full.txt */

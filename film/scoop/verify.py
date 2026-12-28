@@ -10,6 +10,7 @@ import numpy as np
 import soundfile as sf
 
 from board import FPS, FULL, OUT, PRICES, SHORT, URL, edit_list, shot_at, size
+from captions import cues
 from check import frames
 from lettering import QR_START
 
@@ -296,6 +297,29 @@ def inspect(path, tall, short, out):
     loudness(path)
 
 
+def check_sound_captions(effects, short):
+    peaks = np.abs(effects.reshape(-1, 48000 // FPS, 2)).max(axis=(1, 2))
+    sounds = {
+        'offer': ('［咚］', '[Thud]'),
+        'pause': ('［勺子轻响］', '[Clink]'),
+        'bill': ('［叮］', '[Ding]'),
+        'compare': ('［咔咔］', '[Click]'),
+        'copy': ('［咔嗒］', '[Click]'),
+    }
+    editions = [(True, '短剪')] if short else [(True, '竖屏'), (False, '横屏')]
+    for tall, label in editions:
+        titles = {f: (zh, en) for f, zh, en in cues(tall, short)}
+        for shot, start, end, _, _ in edit_list(short):
+            if shot not in sounds:
+                continue
+            sound_start = start + 19 if shot == 'bill' else start
+            frame = sound_start + int(peaks[sound_start:end].argmax())
+            pair = titles.get(frame, ('', ''))
+            if not all(text.startswith(tag) for text, tag in zip(pair, sounds[shot], strict=True)):
+                raise ValueError(('字幕未对齐动作声', shot, frame, sounds[shot], pair))
+            print(label, shot, '动作声与中英字幕起点', frame)
+
+
 def stems():
     for short, count in ((True, SHORT), (False, FULL)):
         prefix = 'short-' if short else ''
@@ -313,6 +337,8 @@ def stems():
             samples, _ = sf.read(src, dtype='int32')
             if np.max(np.abs(samples)) < 2**23 or samples[-1024:].any():
                 raise ValueError((src, '分轨过弱或尾部未归零'))
+            if stem == 'effects':
+                check_sound_captions(samples, short)
             if stem == 'mix':
                 if not np.array_equal(samples, total):
                     raise ValueError((src, '分轨与终混不一致'))

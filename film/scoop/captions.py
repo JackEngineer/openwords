@@ -9,40 +9,38 @@ SHOT_CUES = {
         ),
     ],
     'offer': [
-        (0, '［咚］中杯来了。两球18元。\n现在想换吗？', '[Thud] Two scoops for ¥18.\nWould you switch?'),
+        (17, '［咚］两球18元。\n现在想换吗？', '[Thud] Two scoops for ¥18.\nSwitch?'),
     ],
     'twins': [
         (0, '两球和三球同价。\n第三球免费？', 'Two or three for ¥18.\nIs one scoop free?'),
     ],
     'pause': [
-        (0, '小红举起勺子。\n“可我只想吃一球啊。”', '[Clink] “But I only want one!”'),
+        (16, '［勺子轻响］“可我只想吃一球啊。”', '[Clink] “I only want one!”'),
     ],
     'bill': [
-        (0, '［收银机响］从一球改成三球，\n得多花9元。', '[Ding] Three cost ¥9 more than one.'),
+        (0, '改点三球呢？', 'What about three?'),
+        (25, '［叮］得多花9元。', '[Ding] ¥9 more.'),
     ],
     'search': [
-        (0, '在 OpenWords 搜“性价比”。\n诱饵效应。', 'Look up 性价比 in OpenWords.\nDecoy effect.'),
-        (50, '中杯一来，三球显得更值。', 'Now three scoops look like a deal.'),
+        (0, '在 OpenWords 搜“性价比”。', 'Search OpenWords for 性价比.'),
+        (35, '诱饵效应。\n中杯让三球显得更值。', 'Decoy effect.\nThree scoops look like a deal.'),
     ],
     'compare': [
-        (
-            0,
-            '［转台咔咔转动］三球一直是18元。\n变的是拿哪杯跟它比。',
-            'Three still cost ¥18.\nOnly the comparison has changed.',
-        ),
+        (0, '三球一直是18元。', 'Three still cost ¥18.'),
+        (36, '［咔咔］现在拿三球跟两球比。', '[Click] Compare two with three.'),
     ],
     'copy': [
-        (0, '在实战提示词库里，选第5条。', 'Select prompt 05 and copy it.'),
-        (48, '［咔嗒］复制这条提示词，\n查查定价有没有误导。', '[Click] Could your prices mislead?'),
+        (0, '在实战提示词库里，选第5条。', 'Select pricing prompt 05.'),
+        (56, '［咔嗒］复制提示词，\n查查定价有没有误导。', '[Click] Is the price misleading?'),
     ],
     'hide': [
-        (0, '拿掉中杯呢？', 'Take away the middle cup.'),
+        (0, '拿掉中杯呢？', 'Remove the middle cup?'),
         (41, '再选一次，你点哪杯？', 'Which would you pick now?'),
     ],
     'treat': [
         (0, '“我就要一球。”', '“Just one scoop for me.”'),
         (
-            45,
+            51,
             '小红尝了一口，嘴边沾了点草莓。\nOpenWords，开源专业术语词典。',
             'A dab of strawberry.\nOpenWords, an open-source glossary.',
         ),
@@ -51,19 +49,12 @@ SHOT_CUES = {
 
 SHORT_CUES = {
     'search': [
-        (
-            0,
-            'OpenWords 搜“性价比”。诱饵效应。\n中杯一来，三球显得更值。',
-            'OpenWords · Decoy effect\nNow three look like a deal.',
-        ),
+        (0, 'OpenWords 搜“性价比”', 'OpenWords · Search 性价比'),
+        (29, '诱饵效应。\n中杯让三球显得更值。', 'Decoy effect.\nThree seem worth it.'),
     ],
-    'hide': [(0, '中杯拿掉了。你点哪杯？', 'Two choices again. Which one now?')],
+    'hide': [(0, '如果拿掉中杯，你点哪杯？', 'Without the middle cup,\nwhich would you pick?')],
 }
-SCAN = (
-    45,
-    'OpenWords，开源专业术语词典。\n扫码看“诱饵效应”。',
-    'OpenWords, an open-source glossary.\nScan for “decoy effect.”',
-)
+SCAN = (33, 'OpenWords · 扫码看“诱饵效应”', 'OpenWords · Scan for “decoy effect.”')
 
 
 def cues(tall, short):

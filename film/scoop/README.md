@@ -14,7 +14,7 @@
 | 竖屏 | 1080 × 1920，32 秒 | 多看一次转台对照，实际复制提示词，看小红最后选了哪杯。 |
 | 横屏 | 1920 × 1080，32 秒 | 同一故事单独取景、排字，片尾二维码直达[诱饵效应](https://jackengineer.github.io/openwords/?term=decoy-effect)。 |
 
-三版都用 25 fps、BT.709 和 48 kHz 双声道。MP4 用 H.264 和 AAC。独立 MOV 母版用 ProRes 422 HQ 和 24 位 PCM。无旁白，中文标题已经合成。另有中英文 WebVTT 和 SRT 字幕，包含声音提示，可按需外挂。
+三版都用 25 fps、BT.709 和 48 kHz 双声道。MP4 用 H.264 和 AAC。独立 MOV 母版用 ProRes 422 HQ 和 24 位 PCM。无旁白，中文标题已经合成。工程包的 `dist/captions/` 另有中英文 WebVTT 和 SRT，包含声音提示，可按需外挂。每种语言短版 9 条、长版 16 条。中杯在第 67 帧落桌，这时字幕才给出两球的价格。
 
 - 小红书发布包包含两条竖片、两张 3:4 封面、一张 9:16 封面、发布稿和两份纯文本。手机上打开「标题和正文.txt」，第一行是标题，其余是正文和话题。「置顶评论.txt」里有完整提示词。两条竖片都不放二维码。
 - 制作工程包另有横片、横屏封面、三条剪辑时间线、底片、透明标题、分轨、字幕、三维场景和重建脚本。完整解压后在解压目录运行 `shasum -a 256 -c SHA256SUMS` 可以校验文件。
@@ -94,7 +94,11 @@ python3 bundle.py
 
 制作环境为 macOS、Blender 5.2.3、Python 3.12、FFmpeg 8、Pillow、NumPy、SciPy、OpenCV、SoundFile 和 qrcode。重排文字使用苹方、宋体、Iowan Old Style 等系统字体，不随包分发。Sound 为本片生成配乐和拟音原带。`soundtrack.py` 按帧剪辑动作声、合成气流与弹跳，对音乐和拟音分轨施加相同的增益曲线。两条分轨按 24 位 PCM 逐采样点叠加可以还原终混。
 
-仅有 Git 检出时，从制作包取回 `film/scoop/dist/sound/score.wav` 和 `foley.wav`。如需重新采集网页实录和标识，从仓库根目录执行下列步骤。需要已有的 Chrome、Playwright 和 ImageMagick，可通过 `PLAYWRIGHT_MODULE` 指定本机已有的 Playwright 模块。
+## 重新采集网站
+
+制作包已经带有网页截图、标识和两条声音原带，直接解压即可重剪。包里没有网站源码、`package.json` 或前端依赖。只在需要重新拍摄网站时执行这一步。
+
+要复现本片的网站版本，准备一份完整的 OpenWords 仓库检出，网站代码使用 `2083fac`，并从制作包取出 `film/scoop/capture.mjs` 放到该检出的同一相对路径。这个提交早于第三支影片。使用新版网站时，搜索结果数和布局可能有变化。需要仓库的前端依赖、Chrome、Playwright 和 ImageMagick，可用 `PLAYWRIGHT_MODULE` 指定已有的 Playwright 模块。在完整仓库根目录执行以下命令。
 
 ```sh
 pnpm build
@@ -103,9 +107,11 @@ mkdir -p film/scoop/dist/press
 magick -background none -density 864 assets/logo.svg -strip film/scoop/dist/press/logo.png
 ```
 
+复查 `film/scoop/dist/ui/source.json` 中的词条和提示词后，可将生成的 `dist/ui/` 与 `dist/press/logo.png` 放回制作包的 `film/scoop/` 下。若从包含本片脚本的 Git 检出开始重建，还需从制作包取回 `film/scoop/dist/sound/score.wav` 和 `foley.wav`。
+
 ## 验证
 
-在 `film/scoop` 运行。无文件参数时检查分镜表和价签反例。`--sound` 检查分轨、音量及结尾静音。传入视频后完整解码，验证分辨率、帧数、编码、BT.709、时长、亮度、连续运动、响度和峰值。价签检查只用于本片的青绿色牌面。先找青色边缘，再按牌面色块的覆盖率排除标题阴影，最后读取指定稳定时段内的字形数量、宽高比和数字内圈位置。短剪另比首尾画面，横版另查片尾二维码的 4 档尺寸。可加 `--frames <目录>` 保存抽帧。
+在 `film/scoop` 运行。无文件参数时检查分镜表和价签反例。`--sound` 检查分轨、音量及结尾静音，并将落杯、勺响、收银铃、转台和复制的中英字幕起点与动作声分轨里的峰值比对。传入视频后完整解码，验证分辨率、帧数、编码、BT.709、时长、亮度、连续运动、响度和峰值。价签检查只用于本片的青绿色牌面。先找青色边缘，再按牌面色块的覆盖率排除标题阴影，最后读取指定稳定时段内的字形数量、宽高比和数字内圈位置。短剪另比首尾画面，横版另查片尾二维码的 4 档尺寸。可加 `--frames <目录>` 保存抽帧。
 
 ```sh
 python3 verify.py --sound

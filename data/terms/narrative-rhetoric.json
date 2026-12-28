@@ -1,0 +1,521 @@
+[
+  {
+    "id": 517,
+    "slug": "high-concept",
+    "en": "High Concept",
+    "zh": "高概念",
+    "domain": "narrative-rhetoric",
+    "kind": "principle",
+    "summary": "不用铺陈复杂背景，听众只凭一句设定就能立刻脑补出冲突、反差和看点的创意。适合用来检验故事、广告或产品叙事是否一眼能懂、一眼想看。",
+    "promptExample": "把这个故事改成 High Concept：用一句设定同时交代反差、冲突和爽点，不要先解释世界观。",
+    "mentions": 1,
+    "authors": [
+      "@Shawnlee2good"
+    ],
+    "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+    "tags": [
+      "高概念",
+      "一句看点",
+      "反差冲突"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "high-concept",
+      "pattern": "hook",
+      "beats": [
+        "反差设定",
+        "核心冲突",
+        "一眼看点"
+      ],
+      "turningPoint": "一句立住冲突",
+      "metric": "1 句即懂"
+    }
+  },
+  {
+    "id": 518,
+    "slug": "logline",
+    "en": "Logline",
+    "zh": "一句话梗概",
+    "domain": "narrative-rhetoric",
+    "kind": "pattern",
+    "summary": "用一两句话概括主角是谁、遭遇什么危机、要达成什么目标，以及失败会付出什么代价。常用于项目介绍、简介和合作沟通，比长篇企划更快让人判断故事是否成立。",
+    "promptExample": "请为这个故事写一条 Logline：包含主角、危机、目标和失败代价，控制在两句话以内。",
+    "mentions": 1,
+    "authors": [
+      "@Shawnlee2good"
+    ],
+    "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+    "tags": [
+      "一句梗概",
+      "主角危机",
+      "失败代价"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "logline",
+      "pattern": "hook",
+      "beats": [
+        "主角",
+        "危机",
+        "目标",
+        "代价"
+      ],
+      "turningPoint": "四要素压缩",
+      "metric": "≤ 2 句成案"
+    }
+  },
+  {
+    "id": 519,
+    "slug": "in-medias-res",
+    "en": "In Medias Res",
+    "zh": "中段切入",
+    "domain": "narrative-rhetoric",
+    "kind": "pattern",
+    "summary": "拉丁语意为“进入事情中间”。故事不从起因和铺垫讲起，而是直接从冲突已经爆发的时刻开场，再回头补必要信息，用来加快进入状态。",
+    "promptExample": "请用 In Medias Res 重写开头：直接从危机爆发的那一秒开始，穿越原因和日常铺垫先不要写。",
+    "mentions": 2,
+    "authors": [
+      "@Shawnlee2good",
+      "@tuanle"
+    ],
+    "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+    "tags": [
+      "中段切入",
+      "冲突开场",
+      "后补前情"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "in-medias-res",
+      "pattern": "hook",
+      "beats": [
+        "危机爆发",
+        "悬念钩住",
+        "回补前情"
+      ],
+      "turningPoint": "直入冲突点",
+      "metric": "0 秒入戏"
+    }
+  },
+  {
+    "id": 520,
+    "slug": "ticking-clock",
+    "en": "Ticking Clock",
+    "zh": "倒计时悬念",
+    "domain": "narrative-rhetoric",
+    "kind": "mechanism",
+    "summary": "给主角一个看得见的时间死线，让冲突随着时间流逝不断加压。倒计时可以是一场截止、一次倒计时装置或多层期限叠在一起。",
+    "promptExample": "给这场戏加上 Ticking Clock：明确死线、剩余时间和超时后果，让每一场都比上一场更紧。",
+    "mentions": 1,
+    "authors": [
+      "@Shawnlee2good"
+    ],
+    "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+    "tags": [
+      "时间死线",
+      "递增压力",
+      "紧迫感"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "ticking-clock",
+      "pattern": "tension",
+      "beats": [
+        "亮出死线",
+        "余时递减",
+        "超时后果"
+      ],
+      "turningPoint": "时间压缩张力",
+      "metric": "逐场加压"
+    }
+  },
+  {
+    "id": 521,
+    "slug": "midpoint",
+    "en": "Midpoint",
+    "zh": "中点反转",
+    "domain": "narrative-rhetoric",
+    "kind": "pattern",
+    "summary": "故事进行到大约一半时，局势突然改变：主角从被动转为主动，或遭遇一次让目标改写的重大危机。它负责把前半段的铺垫翻成后半段的新方向。",
+    "promptExample": "请检查这个大纲的 Midpoint：在 50%–60% 处安排一次局势剧变，让主角从被动转为主动。",
+    "mentions": 1,
+    "authors": [
+      "@Shawnlee2good"
+    ],
+    "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+    "tags": [
+      "中点反转",
+      "被动转主动",
+      "目标改写"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "midpoint",
+      "pattern": "arc",
+      "beats": [
+        "前半被动",
+        "中点剧变",
+        "目标重写",
+        "主动反击"
+      ],
+      "turningPoint": "50% 局势翻转",
+      "metric": "中轴转向"
+    }
+  },
+  {
+    "id": 522,
+    "slug": "cliffhanger",
+    "en": "Cliffhanger",
+    "zh": "悬念断章",
+    "domain": "narrative-rhetoric",
+    "kind": "mechanism",
+    "summary": "在最吊胃口的瞬间切断叙事，让问题尚未揭晓，从而推动读者或观众进入下一段、下一集或下一章。关键是断在未完成的动作或刚出现的新信息上。",
+    "promptExample": "请把这一集结尾改成 Cliffhanger：停在答案揭晓前的一瞬间，并写明下一集必须立刻回应的问题。",
+    "mentions": 1,
+    "authors": [
+      "@Shawnlee2good"
+    ],
+    "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+    "tags": [
+      "悬念断章",
+      "未决瞬间",
+      "跨集追更"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "cliffhanger",
+      "pattern": "tension",
+      "beats": [
+        "逼近答案",
+        "瞬间切断",
+        "驱动下集"
+      ],
+      "turningPoint": "揭晓前骤停",
+      "metric": "强追更钩子"
+    }
+  },
+  {
+    "id": 523,
+    "slug": "fair-play-mystery",
+    "en": "Fair-Play Mystery",
+    "zh": "公平推理",
+    "domain": "narrative-rhetoric",
+    "kind": "principle",
+    "summary": "解谜所需的关键线索必须提前、公平地交给观众或读者，不能在结尾突然拿出从未出现过的设定来揭晓答案。它约束作者，让反转经得起回看。",
+    "promptExample": "请按 Fair-Play Mystery 检查这个推理故事：列出揭晓所需的全部线索，标出哪些已经提前给到观众，哪些是结尾才凭空出现的。",
+    "mentions": 1,
+    "authors": [
+      "@Shawnlee2good"
+    ],
+    "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+    "tags": [
+      "公平推理",
+      "前置线索",
+      "经得起回看"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "fair-play-mystery",
+      "pattern": "setup-payoff",
+      "beats": [
+        "明面埋线",
+        "观众同视",
+        "逻辑收束"
+      ],
+      "turningPoint": "线索提前公开",
+      "metric": "零作弊反转"
+    }
+  },
+  {
+    "id": 524,
+    "slug": "plant-and-payoff",
+    "en": "Plant and Payoff",
+    "zh": "埋线与回收",
+    "domain": "narrative-rhetoric",
+    "kind": "pattern",
+    "summary": "前面看似不经意地种下一个细节（Plant），后面让它派上关键用场（Payoff）。它强调伏笔要先被看见，回收时要改变局势，而不是只被口头提起。",
+    "promptExample": "请为这个细节设计 Plant and Payoff：先安排一次不抢戏的埋线，再在后文让它真正改变结果。",
+    "mentions": 1,
+    "authors": [
+      "@Shawnlee2good"
+    ],
+    "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+    "tags": [
+      "埋线回收",
+      "自然伏笔",
+      "改变局势"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "plant-and-payoff",
+      "pattern": "setup-payoff",
+      "beats": [
+        "自然埋线",
+        "视线移开",
+        "关键回收"
+      ],
+      "turningPoint": "伏笔改写结局",
+      "metric": "前后呼应"
+    }
+  },
+  {
+    "id": 525,
+    "slug": "chekhovs-gun",
+    "en": "Chekhov's Gun",
+    "zh": "契诃夫之枪",
+    "domain": "narrative-rhetoric",
+    "kind": "principle",
+    "summary": "如果第一幕墙上挂着一把枪，后面它就应该开火。被刻意展示的异常细节必须在后文发挥作用，否则就不该被强调。它用来删掉无效铺垫，或补上应有的回收。",
+    "promptExample": "请按 Chekhov's Gun 检查剧本：列出被镜头或文字刻意强调的细节，标出哪些后来没有发挥作用。",
+    "mentions": 1,
+    "authors": [
+      "@Shawnlee2good"
+    ],
+    "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+    "tags": [
+      "契诃夫之枪",
+      "删除冗余",
+      "必有回响"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "chekhovs-gun",
+      "pattern": "setup-payoff",
+      "beats": [
+        "特写展示",
+        "中段蓄势",
+        "后文击发"
+      ],
+      "turningPoint": "强调必回收",
+      "metric": "零无效特写"
+    }
+  },
+  {
+    "id": 526,
+    "slug": "deus-ex-machina",
+    "en": "Deus Ex Machina",
+    "zh": "机械降神",
+    "domain": "narrative-rhetoric",
+    "kind": "verification",
+    "summary": "角色陷入死局时，突然出现毫无铺垫的巧合、外力或新设定强行救场。它会让前面的努力失去意义，是写作时需要主动避开的解围方式。",
+    "promptExample": "请检查结局是否落入 Deus Ex Machina：救场力量有没有提前铺垫，如果没有，请改成由已有线索和人物选择解决。",
+    "mentions": 1,
+    "authors": [
+      "@Shawnlee2good"
+    ],
+    "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+    "tags": [
+      "机械降神",
+      "反模式",
+      "防强行救场"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "deus-ex-machina",
+      "pattern": "setup-payoff",
+      "beats": [
+        "角色绝境",
+        "无铺垫外力",
+        "因果断裂"
+      ],
+      "turningPoint": "警惕空降救场",
+      "metric": "拒绝外挂结局"
+    }
+  },
+  {
+    "id": 527,
+    "slug": "show-dont-tell",
+    "en": "Show, Don't Tell",
+    "zh": "展示而非告知",
+    "domain": "narrative-rhetoric",
+    "kind": "principle",
+    "summary": "不要让角色或旁白直接说出情绪、性格和结论，而是用动作、选择、物件和画面把它们演出来。读者通过看见的行为自己得出判断。",
+    "promptExample": "把“他很紧张”改成 Show, Don't Tell：用动作和细节表现紧张，不要直接说出情绪词。",
+    "mentions": 1,
+    "authors": [
+      "@Shawnlee2good"
+    ],
+    "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+    "tags": [
+      "展示非告知",
+      "动作演情绪",
+      "具象细节"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "show-dont-tell",
+      "pattern": "layers",
+      "beats": [
+        "抽象标签：他很紧张",
+        "具象动作：指节发白反复看表"
+      ],
+      "turningPoint": "以行代评",
+      "metric": "画面感 ×3"
+    }
+  },
+  {
+    "id": 528,
+    "slug": "subtext",
+    "en": "Subtext",
+    "zh": "潜台词",
+    "domain": "narrative-rhetoric",
+    "kind": "mechanism",
+    "summary": "角色嘴上说的是一层意思，真正想表达或隐瞒的是另一层意思。潜台词让对白有张力，观众需要从语气、停顿和情境里听出没说出口的内容。",
+    "promptExample": "请给这段对白加上 Subtext：表面在谈 [话题]，真正的意图是 [意图]，但不要让角色把真实意图说破。",
+    "mentions": 1,
+    "authors": [
+      "@Shawnlee2good"
+    ],
+    "sourceUrl": "https://x.com/Shawnlee2good/status/2136391944507142381",
+    "tags": [
+      "潜台词",
+      "言外之意",
+      "对白张力"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "subtext",
+      "pattern": "layers",
+      "beats": [
+        "表层台词：今晚雨真大",
+        "真实意图：别走，留下来"
+      ],
+      "turningPoint": "言在此意在彼",
+      "metric": "双层对白张力"
+    }
+  },
+  {
+    "id": 529,
+    "slug": "kishotenketsu",
+    "en": "Kishōtenketsu",
+    "zh": "起承转结",
+    "domain": "narrative-rhetoric",
+    "kind": "pattern",
+    "summary": "源自古典诗文的四段结构：起（引入）、承（展开）、转（出现意外转折）、结（把前后连起来）。转折不一定靠正面对抗，适合没有反派、但仍需要意外和收束的故事。",
+    "promptExample": "请按 Kishōtenketsu 重排这个故事：起、承、转、结各写一段，转折要带来意外，结尾要把看似无关的内容连起来。",
+    "mentions": 1,
+    "authors": [
+      "@tuanle"
+    ],
+    "sourceUrl": "https://x.com/tuanle/status/2136226957159542928",
+    "tags": [
+      "起承转结",
+      "无反派转折",
+      "四段收束"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "kishotenketsu",
+      "pattern": "arc",
+      "beats": [
+        "起·引入",
+        "承·展开",
+        "转·意外",
+        "结·贯通"
+      ],
+      "turningPoint": "以「转」破题",
+      "metric": "四段式节奏"
+    }
+  },
+  {
+    "id": 530,
+    "slug": "story-spine",
+    "en": "Story Spine",
+    "zh": "故事脊柱",
+    "domain": "narrative-rhetoric",
+    "kind": "pattern",
+    "summary": "用一组固定句式搭出故事骨架，常见顺序是：从前……每天……直到有一天……因为这样……因为这样……直到最后……从此以后……。它用来快速检查故事是否有起因、连锁反应和改变。",
+    "promptExample": "请用 Story Spine 重写这个故事：按“从前、每天、直到有一天、因为这样、直到最后、从此以后”填出骨架。",
+    "mentions": 1,
+    "authors": [
+      "@tuanle"
+    ],
+    "sourceUrl": "https://x.com/tuanle/status/2136226957159542928",
+    "tags": [
+      "故事脊柱",
+      "因果链条",
+      "皮克斯骨架"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "story-spine",
+      "pattern": "arc",
+      "beats": [
+        "从前",
+        "直到某天",
+        "因为这样",
+        "直到最后",
+        "从此以后"
+      ],
+      "turningPoint": "强因果串联",
+      "metric": "6 句骨架自检"
+    }
+  },
+  {
+    "id": 531,
+    "slug": "heros-journey",
+    "en": "Hero's Journey",
+    "zh": "英雄之旅",
+    "domain": "narrative-rhetoric",
+    "kind": "pattern",
+    "summary": "约瑟夫·坎贝尔总结的叙事路径：人物离开日常世界，接受召唤、经历考验、获得转变，再带着变化回到原来的世界。适合人物成长和品牌把用户写成经历转变的主角。",
+    "promptExample": "请按 Hero's Journey 拆这个故事：标出日常世界、召唤、考验、转变和回归，并指出缺失的阶段。",
+    "mentions": 1,
+    "authors": [
+      "@tuanle"
+    ],
+    "sourceUrl": "https://x.com/tuanle/status/2136226957159542928",
+    "tags": [
+      "英雄之旅",
+      "跨越边界",
+      "成长蜕变"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "heros-journey",
+      "pattern": "arc",
+      "beats": [
+        "日常世界",
+        "召唤启程",
+        "试炼蜕变",
+        "携宝回归"
+      ],
+      "turningPoint": "穿越非凡世界",
+      "metric": "成长闭环"
+    }
+  },
+  {
+    "id": 532,
+    "slug": "freytags-pyramid",
+    "en": "Freytag's Pyramid",
+    "zh": "弗莱塔格金字塔",
+    "domain": "narrative-rhetoric",
+    "kind": "pattern",
+    "summary": "古斯塔夫·弗莱塔格提出的戏剧结构：铺垫、上升动作、高潮、下降动作、结局。经典戏剧在高潮后回落收束；短内容往往没有空间慢慢下降，需要在高潮附近结束。",
+    "promptExample": "请按 Freytag's Pyramid 标出这个故事的铺垫、上升、高潮、下降和结局，并判断短视频版本是否应该在高潮处结束。",
+    "mentions": 1,
+    "authors": [
+      "@tuanle"
+    ],
+    "sourceUrl": "https://x.com/tuanle/status/2136226957159542928",
+    "tags": [
+      "戏剧金字塔",
+      "高潮收束",
+      "五幕结构"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "freytags-pyramid",
+      "pattern": "arc",
+      "beats": [
+        "铺垫",
+        "上升",
+        "高潮",
+        "下降",
+        "结局"
+      ],
+      "turningPoint": "顶点高潮对称",
+      "metric": "五段戏剧张力"
+    }
+  }
+]

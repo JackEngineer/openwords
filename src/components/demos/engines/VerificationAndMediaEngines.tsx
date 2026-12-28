@@ -131,15 +131,27 @@ export function TestProbeEngine({
 
       case 'property':
       case 'metamorphic':
+      case 'fuzzing':
         return (
           <div className="flex items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-stage)] px-2.5 py-1 font-code text-[9.5px]">
             <span className="text-[var(--ink-secondary)]">
-              {spec.variant === 'property' ? '∀x: dec(enc(x)) = x' : 'f(2x) = 2·f(x)'}
+              {spec.variant === 'property'
+                ? '∀x: dec(enc(x)) = x'
+                : spec.variant === 'fuzzing'
+                  ? 'FUZZ: 0xFF.. malformed'
+                  : 'f(2x) = 2·f(x)'}
             </span>
-            <span style={{ color: accent }}>{Math.round(120 + pulse * 80)} seeds</span>
+            <span style={{ color: accent }}>
+              {spec.variant === 'fuzzing'
+                ? `${Math.round(4200 + pulse * 1800)} runs`
+                : `${Math.round(120 + pulse * 80)} seeds`}
+            </span>
           </div>
         );
 
+      case 'empirical':
+      case 'deterministic-checks':
+      case 'formal-verification':
       case 'oracle':
       case 'characterization':
       case 'hermetic':
@@ -147,15 +159,21 @@ export function TestProbeEngine({
       case 'llm-judge':
       default: {
         const tag =
-          spec.variant === 'oracle'
-            ? 'TRUTH REF === SUT'
-            : spec.variant === 'characterization'
-              ? 'BEHAVIOR LOCK ✓'
-              : spec.variant === 'hermetic'
-                ? 'SANDBOX · NO NET · FIXED CLOCK'
-                : spec.variant === 'eval-driven'
-                  ? 'EVAL 84% → 93% (+9%)'
-                  : 'RUBRIC · 4.8 / 5.0';
+          spec.variant === 'empirical'
+            ? 'RUN · LOG · VERIFY'
+            : spec.variant === 'deterministic-checks'
+              ? 'SAME INPUT === SAME VERDICT'
+              : spec.variant === 'formal-verification'
+                ? '∀PATH: SPEC(s) ✓'
+                : spec.variant === 'oracle'
+                  ? 'TRUTH REF === SUT'
+                  : spec.variant === 'characterization'
+                    ? 'BEHAVIOR LOCK ✓'
+                    : spec.variant === 'hermetic'
+                      ? 'SANDBOX · NO NET · FIXED CLOCK'
+                      : spec.variant === 'eval-driven'
+                        ? 'EVAL 84% → 93% (+9%)'
+                        : 'RUBRIC · 4.8 / 5.0';
         return (
           <div className="flex items-center justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-stage)] px-2.5 py-1 font-code text-[9.5px]">
             <span className="font-medium text-[var(--ink-secondary)]">{tag}</span>
@@ -232,9 +250,11 @@ export function ContextWindowEngine({
                 ? 'JSON-LD'
                 : spec.variant === 'citation'
                   ? 'SHARE OF VOICE'
-                  : spec.variant === 'context-eng'
-                    ? 'SIGNAL BUDGET'
-                    : 'CONTEXT WINDOW';
+                  : spec.variant === 'restate-in-your-own-words'
+                    ? 'PARAPHRASE ALIGN'
+                    : spec.variant === 'context-eng'
+                      ? 'SIGNAL BUDGET'
+                      : 'CONTEXT WINDOW';
 
   return (
     <div className={`flex w-full flex-col ${isDetail ? 'max-w-2xl gap-3' : 'h-full justify-center px-3 py-2'}`}>
@@ -327,7 +347,9 @@ export function AudioWaveEngine({
     spec.variant === 'frequency-masking' ||
     spec.variant === 'lfo-low-frequency-oscillator' ||
     spec.variant === 'reference-track-mixing' ||
-    spec.variant === 'pitch-shifting'
+    spec.variant === 'pitch-shifting' ||
+    spec.variant === 'room-tone' ||
+    spec.variant === 'lufs'
   ) {
     return (
       <ExtendedMixingAudioCanvas

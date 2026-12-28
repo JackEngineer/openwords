@@ -1880,5 +1880,158 @@
       "formula": "Input -> Check -> Output",
       "metric": "Structured view"
     }
+  },
+  "spaced-repetition": {
+    "summary": "Scheduling reviews at progressively wider intervals right before forgetting sets in, building far stronger long-term retention than single-session cramming.",
+    "promptExample": "Build a spaced repetition schedule for [topic] with expanding review intervals and specify what must be actively recalled at each checkpoint.",
+    "tags": [
+      "Spaced repetition",
+      "Forgetting curve",
+      "Retention"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "spaced-repetition",
+      "shape": "curve",
+      "nodes": [
+        "Day 1",
+        "Day 3",
+        "Day 7",
+        "Day 21"
+      ],
+      "formula": "Expanding intervals x Recall",
+      "metric": "Beat forgetting curve"
+    }
+  },
+  "retrieval-practice": {
+    "summary": "Pulling answers from memory before checking notes rather than passively rereading—exposing real knowledge gaps while strengthening memory pathways.",
+    "promptExample": "Convert this study session into retrieval practice: hide the source first, answer from memory, then check the text to log every failed recall.",
+    "tags": [
+      "Retrieval practice",
+      "Active recall",
+      "Memory test"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "retrieval-practice",
+      "shape": "loop",
+      "nodes": [
+        "Close notes",
+        "Recall",
+        "Check key",
+        "Fix gaps"
+      ],
+      "formula": "Active recall >> Rereading",
+      "metric": "Testing effect"
+    }
+  },
+  "interleaving": {
+    "summary": "Mixing related problem types or skills within one practice session instead of drilling one type in blocks—feeling harder now while sharply improving strategy selection.",
+    "promptExample": "Redesign [practice set] with interleaving: shuffle distinct problem types so learners must first diagnose which method applies before solving.",
+    "tags": [
+      "Interleaving",
+      "Mixed drills",
+      "Discrimination"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "interleaving",
+      "shape": "matrix",
+      "nodes": [
+        "Type A",
+        "Type B",
+        "Type C",
+        "Pick method"
+      ],
+      "formula": "Mixed ABCBAC > Blocked AABBCC",
+      "metric": "Method selection skill"
+    }
+  },
+  "scaffolding": {
+    "summary": "Providing structured hints, examples, or decomposed steps to bridge tasks beyond current solo reach, then progressively fading that support as mastery grows.",
+    "promptExample": "Design instructional scaffolding for [task]: define initial prompts and worked examples, plus the mastery threshold for fading each layer of help.",
+    "tags": [
+      "Scaffolding",
+      "Guided support",
+      "Fading help"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "scaffolding",
+      "shape": "stair",
+      "nodes": [
+        "Model step",
+        "Guided hints",
+        "Fade support",
+        "Solo mastery"
+      ],
+      "formula": "Temporary aid -> Fade -> Autonomy",
+      "metric": "Removable support"
+    }
+  },
+  "metacognition": {
+    "summary": "Observing and regulating your own thinking—tracking what you truly know, where you get stuck, and when to switch study or problem-solving strategies.",
+    "promptExample": "Run a metacognition debrief on this study session: compare what I thought I knew against where I stalled, and pick a better strategy for the next pass.",
+    "tags": [
+      "Metacognition",
+      "Self-monitoring",
+      "Strategy loop"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "metacognition",
+      "shape": "lens",
+      "nodes": [
+        "Autopilot",
+        "Self-audit",
+        "Adapt plan"
+      ],
+      "formula": "Thinking about your thinking",
+      "metric": "Calibrate learning"
+    }
+  },
+  "deliberate-practice": {
+    "summary": "Focused repetition targeting specific weaknesses just beyond current comfort with rapid, actionable feedback and immediate adjustment—not mindless hours logged.",
+    "promptExample": "Design a deliberate practice drill for [skill]: isolate one concrete weakness, set stretch difficulty, define instant feedback, and specify next-round adjustments.",
+    "tags": [
+      "Deliberate practice",
+      "Targeted edge",
+      "Fast feedback"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "deliberate-practice",
+      "shape": "stair",
+      "nodes": [
+        "Pinpoint flaw",
+        "Stretch edge",
+        "Fast feedback",
+        "Refine"
+      ],
+      "formula": "Targeted flaw x Edge load x Feedback",
+      "metric": "Beyond raw hours"
+    }
+  },
+  "zone-of-proximal-development": {
+    "summary": "The sweet-spot difficulty band between what a learner can complete solo and what remains impossible even with guidance—where targeted coaching drives the fastest growth.",
+    "promptExample": "Assess whether [task] sits inside the learner’s zone of proximal development: specify what blocks solo completion and what minimal guidance unlocks success.",
+    "tags": [
+      "ZPD",
+      "Stretch zone",
+      "Guided reach"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "zone-of-proximal-development",
+      "shape": "orbit",
+      "nodes": [
+        "Solo zone",
+        "ZPD ring",
+        "Guided aid",
+        "Too hard"
+      ],
+      "formula": "Beyond solo AND reachable with aid",
+      "metric": "Calibrated stretch"
+    }
   }
 }

@@ -1,6 +1,6 @@
 # 安全与隐私工程 (Security & Privacy Engineering)
 
-> 用零信任、纵深防御、威胁建模与 OWASP 防护体系堵死安全漏洞。 共 10 词。
+> 用零信任、纵深防御、威胁建模与 OWASP 防护体系堵死安全漏洞。 共 14 词。
 
 返回索引：[llms.txt](../llms.txt) · JSON：[security-privacy.json](../api/domains/security-privacy.json)
 ### 零信任安全架构 (Zero Trust Architecture) — `zero-trust-architecture` · `principle`
@@ -52,3 +52,23 @@
 严禁把 API Key、数据库密码硬编码进源码或 Git 历史，统一由环境变量/密钥库注入并支持安全轮换与泄露自动扫描。
 - 对比：避开「阻止硬编码提交仓库」 → 改为「环境变量安全轮换」
 - 执行：规范项目 secrets management：移除所有硬编码凭证、接入密钥管理服务，并在 CI 中加入防密钥误提交扫描。
+
+### 软件物料清单 (SBOM (Software Bill of Materials)) — `sbom-software-bill-of-materials` · `verification`
+一份列出软件包含哪些组件、版本和依赖关系的清单。出了漏洞时，可以用它快速判断自己是否用到了受影响的组件，也是软件供应链安全管理的基础资料。
+- 对比：避开「黑盒依赖盲区告警」 → 改为「全量传递依赖可溯源」
+- 执行：请为 [项目] 生成或审查 SBOM：列出直接依赖和传递依赖、版本，以及如何用它核对已知漏洞。
+
+### 漏洞可利用性交换 (VEX (Vulnerability Exploitability eXchange)) — `vex-vulnerability-exploitability-exchange` · `verification`
+用来说明某个已知漏洞在特定产品里是否真的可被利用的信息交换格式。组件清单显示“包含某组件”时，VEX 可以补充说明该漏洞在当前产品中是否受影响，减少无效告警。
+- 对比：避开「确认可利用立即阻断」 → 改为「未受影响自动降噪」
+- 执行：请结合 SBOM 和 VEX 判断 [漏洞] 在 [产品] 中是否实际受影响，并写明状态和理由。
+
+### 非 root 容器 (Non-root containers) — `non-root-containers` · `pattern`
+让容器内进程不以 root 身份运行，从而在容器被攻破时降低对宿主机和其他资源的影响。它是容器镜像和运行配置中的一项基础加固要求。
+- 对比：避开「拦截 UID 0 提权风险」 → 改为「UID 1001 隔离运行」
+- 执行：请检查 [镜像/部署] 是否以非 root 运行，并改成 Non-root containers：指定用户、文件权限和启动方式。
+
+### 镜像签名 (Image signing) — `image-signing` · `verification`
+对容器镜像进行签名，并在部署前验证签名，用来确认镜像来自可信构建、内容没有被替换。它把“这个镜像是谁产出的、有没有被改过”变成可检查的条件。
+- 对比：避开「未签名或篡改镜像拦截」 → 改为「可信构建签名通过」
+- 执行：请为 [镜像] 设计 Image signing 流程：谁签名、部署前如何验证、验证失败时如何阻止发布。

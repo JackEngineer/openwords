@@ -1,0 +1,344 @@
+{
+  "high-concept": {
+    "summary": "A premise so crisp and visual that listeners immediately grasp the contrast, conflict, and appeal from a single sentence without heavy worldbuilding.",
+    "promptExample": "Reframe this story as a high concept: convey the contrast, core conflict, and hook in one punchy premise sentence without explaining lore first.",
+    "tags": [
+      "High concept",
+      "Instant hook",
+      "Premise"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "high-concept",
+      "pattern": "hook",
+      "beats": [
+        "Contrast",
+        "Conflict",
+        "Instant draw"
+      ],
+      "turningPoint": "One-line hook",
+      "metric": "Instant clarity"
+    }
+  },
+  "logline": {
+    "summary": "A one- or two-sentence summary naming the protagonist, inciting crisis, concrete goal, and stakes of failure—the fastest test of whether a story holds together.",
+    "promptExample": "Write a tight logline for this story naming the protagonist, inciting crisis, goal, and stakes of failure in at most two sentences.",
+    "tags": [
+      "Logline",
+      "Protagonist",
+      "High stakes"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "logline",
+      "pattern": "hook",
+      "beats": [
+        "Hero",
+        "Crisis",
+        "Goal",
+        "Stakes"
+      ],
+      "turningPoint": "4-part pitch",
+      "metric": "<= 2 sentences"
+    }
+  },
+  "in-medias-res": {
+    "summary": "Opening directly in the middle of an unfolding crisis rather than chronological exposition, then weaving essential backstory in once attention is locked.",
+    "promptExample": "Rewrite the opening in medias res: start at the exact second the crisis erupts and cut the mundane setup and backstory until later.",
+    "tags": [
+      "In medias res",
+      "Cold entry",
+      "Backfill"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "in-medias-res",
+      "pattern": "hook",
+      "beats": [
+        "Crisis hits",
+        "Hook reader",
+        "Backfill"
+      ],
+      "turningPoint": "Start mid-action",
+      "metric": "Zero-delay entry"
+    }
+  },
+  "ticking-clock": {
+    "summary": "Imposing a visible deadline with concrete consequences so every passing minute compounds stakes and pushes characters into harder choices.",
+    "promptExample": "Add a ticking clock to this scene: state the hard deadline, visible countdown, and failure penalty so each beat feels tighter than the last.",
+    "tags": [
+      "Deadline",
+      "Escalation",
+      "Urgency"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "ticking-clock",
+      "pattern": "tension",
+      "beats": [
+        "Set deadline",
+        "Time drops",
+        "Fallout"
+      ],
+      "turningPoint": "Time-boxed pressure",
+      "metric": "Rising urgency"
+    }
+  },
+  "midpoint": {
+    "summary": "A pivotal reversal roughly halfway through a narrative where stakes escalate or truth surfaces, turning a reactive protagonist into a proactive force.",
+    "promptExample": "Audit the midpoint of this outline: place a decisive shift around 50%–60% that forces the protagonist from reactive survival to proactive pursuit.",
+    "tags": [
+      "Midpoint turn",
+      "Agency shift",
+      "Reversal"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "midpoint",
+      "pattern": "arc",
+      "beats": [
+        "Reactive",
+        "Midpoint",
+        "New goal",
+        "Proactive"
+      ],
+      "turningPoint": "50% reversal",
+      "metric": "Pivotal hinge"
+    }
+  },
+  "cliffhanger": {
+    "summary": "Cutting a chapter or episode at the peak of an unresolved action or sudden revelation so the audience feels compelled to continue immediately.",
+    "promptExample": "Rewrite this ending as a cliffhanger: cut one beat before the answer lands and note the exact unresolved question the next installment must open with.",
+    "tags": [
+      "Cliffhanger",
+      "Cut on tension",
+      "Next-episode pull"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "cliffhanger",
+      "pattern": "tension",
+      "beats": [
+        "Near reveal",
+        "Hard cut",
+        "Pull forward"
+      ],
+      "turningPoint": "Cut before answer",
+      "metric": "High retention hook"
+    }
+  },
+  "fair-play-mystery": {
+    "summary": "Giving the audience every crucial clue needed to solve the mystery ahead of the reveal, forbidding hidden last-minute facts so the twist holds up on rereading.",
+    "promptExample": "Audit this mystery under fair-play mystery rules: list every clue required for the solution and flag which were shown early versus invented at the reveal.",
+    "tags": [
+      "Fair play",
+      "Clue planting",
+      "Rewatchable"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "fair-play-mystery",
+      "pattern": "setup-payoff",
+      "beats": [
+        "Show clues",
+        "Shared view",
+        "Earned reveal"
+      ],
+      "turningPoint": "Clues placed early",
+      "metric": "Earned twist"
+    }
+  },
+  "plant-and-payoff": {
+    "summary": "Introducing a seemingly casual detail early (plant) and bringing it back later to decisively alter the outcome (payoff), rewarding attentive audiences.",
+    "promptExample": "Design a plant and payoff for this detail: slip it in naturally without drawing suspicion, then make it decisively change the climax outcome.",
+    "tags": [
+      "Setup & payoff",
+      "Foreshadowing",
+      "Callback"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "plant-and-payoff",
+      "pattern": "setup-payoff",
+      "beats": [
+        "Subtle plant",
+        "Misdirect",
+        "Decisive payoff"
+      ],
+      "turningPoint": "Detail flips outcome",
+      "metric": "Earned callback"
+    }
+  },
+  "chekhovs-gun": {
+    "summary": "If a story draws deliberate attention to an object or detail in Act I, it must play a meaningful role later—otherwise cut the distraction or build the payoff.",
+    "promptExample": "Audit this script with Chekhov’s gun: list every emphasized prop or detail and flag any that never pays off later.",
+    "tags": [
+      "Chekhov’s gun",
+      "Economy",
+      "Payoff rule"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "chekhovs-gun",
+      "pattern": "setup-payoff",
+      "beats": [
+        "Featured prop",
+        "Hold tension",
+        "Fires later"
+      ],
+      "turningPoint": "Featured must fire",
+      "metric": "No wasted setup"
+    }
+  },
+  "deus-ex-machina": {
+    "summary": "A narrative flaw where an unforeshadowed coincidence, power, or outsider abruptly resolves an impossible deadlock, undermining earlier character agency.",
+    "promptExample": "Check if this ending falls into deus ex machina: verify whether the rescuing force was foreshadowed, and if not, rewrite the solution using established clues and choices.",
+    "tags": [
+      "Anti-pattern",
+      "Unearned rescue",
+      "Plot check"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "deus-ex-machina",
+      "pattern": "setup-payoff",
+      "beats": [
+        "Deadlock",
+        "Sudden force",
+        "Broken causality"
+      ],
+      "turningPoint": "Unearned rescue",
+      "metric": "Avoid cheap fixes"
+    }
+  },
+  "show-dont-tell": {
+    "summary": "Conveying emotion, character traits, and stakes through observable actions, gestures, and choices rather than stating abstract conclusions in narration.",
+    "promptExample": "Rewrite \"he was nervous\" using show, don’t tell: convey the tension solely through concrete physical gestures and details without naming the emotion.",
+    "tags": [
+      "Show don’t tell",
+      "Visual detail",
+      "Concrete action"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "show-dont-tell",
+      "pattern": "layers",
+      "beats": [
+        "Telling: He felt nervous",
+        "Showing: White knuckles, checking watch"
+      ],
+      "turningPoint": "Action over labels",
+      "metric": "Vivid immersion"
+    }
+  },
+  "subtext": {
+    "summary": "The unspoken motive, emotion, or power struggle beneath surface dialogue, inviting the audience to read between the lines through tone, pauses, and context.",
+    "promptExample": "Add subtext to this dialogue: characters speak about [surface topic] while actually negotiating [hidden motive], without ever stating the real intent outright.",
+    "tags": [
+      "Subtext",
+      "Hidden intent",
+      "Dialogue tension"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "subtext",
+      "pattern": "layers",
+      "beats": [
+        "Surface: Heavy rain tonight",
+        "Subtext: Please do not leave"
+      ],
+      "turningPoint": "Unsaid meaning",
+      "metric": "Layered dialogue"
+    }
+  },
+  "kishotenketsu": {
+    "summary": "Classic four-part East Asian structure—introduction, development, unexpected twist, and reconciliation—that creates surprise without requiring direct conflict or a villain.",
+    "promptExample": "Restructure this story using kishotenketsu: write distinct Ki, Sho, Ten, and Ketsu beats where Ten introduces a surprising angle and Ketsu reconciles both threads.",
+    "tags": [
+      "Kishotenketsu",
+      "4-act twist",
+      "East Asian arc"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "kishotenketsu",
+      "pattern": "arc",
+      "beats": [
+        "Ki Intro",
+        "Sho Build",
+        "Ten Twist",
+        "Ketsu Tie"
+      ],
+      "turningPoint": "Unexpected Ten",
+      "metric": "4-beat harmony"
+    }
+  },
+  "story-spine": {
+    "summary": "A fill-in-the-blank narrative skeleton (\"Once upon a time... Every day... Until one day... Because of that... Until finally...\") used to verify cause-and-effect momentum.",
+    "promptExample": "Draft this story using the Story Spine prompts (\"Once upon a time\", \"Every day\", \"Until one day\", \"Because of that\", \"Until finally\", \"Ever since\") to check causality.",
+    "tags": [
+      "Story spine",
+      "Causal chain",
+      "Pixar frame"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "story-spine",
+      "pattern": "arc",
+      "beats": [
+        "Once",
+        "One day",
+        "Because",
+        "Finally",
+        "Ever since"
+      ],
+      "turningPoint": "Causal chain",
+      "metric": "6-prompt spine"
+    }
+  },
+  "heros-journey": {
+    "summary": "Joseph Campbell’s classic transformation arc: leaving the ordinary world, answering the call, enduring trials, transforming, and returning changed—widely used in stories and brand narratives.",
+    "promptExample": "Map this story onto the Hero’s Journey: identify the ordinary world, call to adventure, ordeal, transformation, and return, and highlight any missing stage.",
+    "tags": [
+      "Hero’s journey",
+      "Transformation",
+      "Monomyth"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "heros-journey",
+      "pattern": "arc",
+      "beats": [
+        "Ordinary",
+        "Call",
+        "Ordeal",
+        "Return"
+      ],
+      "turningPoint": "Cross threshold",
+      "metric": "Growth arc"
+    }
+  },
+  "freytags-pyramid": {
+    "summary": "Gustav Freytag’s five-stage dramatic structure—exposition, rising action, climax, falling action, and resolution—useful for pacing both full dramas and tight short-form cuts.",
+    "promptExample": "Break this story down with Freytag’s Pyramid (exposition, rising action, climax, falling action, resolution) and judge whether a short-video cut should end right after the climax.",
+    "tags": [
+      "Dramatic arc",
+      "Climax peak",
+      "Five acts"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "freytags-pyramid",
+      "pattern": "arc",
+      "beats": [
+        "Expo",
+        "Rising",
+        "Climax",
+        "Falling",
+        "End"
+      ],
+      "turningPoint": "Peak climax",
+      "metric": "5-stage tension"
+    }
+  }
+}

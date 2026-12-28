@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/** 14 大专业领域标识 */
+/** 18 大专业领域标识 */
 export const DomainIdSchema = z.enum([
   'game-feel',
   'software-engineering',
@@ -16,6 +16,10 @@ export const DomainIdSchema = z.enum([
   'mental-models',
   'cognitive-biases',
   'cmf-architecture',
+  'art-styles',
+  'narrative-rhetoric',
+  'business-strategy',
+  'data-statistics',
 ]);
 
 export type DomainId = z.infer<typeof DomainIdSchema>;
@@ -69,7 +73,7 @@ export const CustomLabIdSchema = z.enum([
 
 export type CustomLabId = z.infer<typeof CustomLabIdSchema>;
 
-/** 15 个参数化领域动画引擎名称 */
+/** 18 个参数化领域动画引擎名称 */
 export const ParametricEngineIdSchema = z.enum([
   'motion-physics',
   'game-loop',
@@ -86,6 +90,9 @@ export const ParametricEngineIdSchema = z.enum([
   'mental-model',
   'bias-lens',
   'cmf-material',
+  'art-style',
+  'story-arc',
+  'data-chart',
 ]);
 
 export type ParametricEngineId = z.infer<typeof ParametricEngineIdSchema>;
@@ -282,6 +289,11 @@ export const DemoSpecSchema = z.discriminatedUnion('engine', [
       'hue-shifting',
       'teal-and-orange-grading',
       'dark-mode-elevation',
+      'x-height',
+      'small-caps',
+      'font-pairing',
+      'weight-contrast',
+      'ragged-right',
     ]),
     labels: z.array(z.string().min(1)).min(2).max(4),
     metric: z.string().min(1),
@@ -342,6 +354,7 @@ export const DemoSpecSchema = z.discriminatedUnion('engine', [
       'canary-deploy',
       'cqrs',
       'rate-limit-bucket',
+      'swarm-it',
     ]),
     nodes: z.array(z.string().min(1)).min(2).max(5),
     edgeLabel: z.string().min(1),
@@ -379,6 +392,13 @@ export const DemoSpecSchema = z.discriminatedUnion('engine', [
       'ssrf-guard',
       'sql-injection-guard',
       'secrets-management',
+      'implicit-invariants',
+      'implicit-state-machines',
+      'lint-rule',
+      'sbom',
+      'vex',
+      'non-root-containers',
+      'image-signing',
     ]),
     inputLabel: z.string().min(1),
     gateLabel: z.string().min(1),
@@ -410,6 +430,10 @@ export const DemoSpecSchema = z.discriminatedUnion('engine', [
       'high-cardinality',
       'friction-log',
       'dogfooding',
+      'empirical',
+      'deterministic-checks',
+      'formal-verification',
+      'fuzzing',
     ]),
     stages: z.array(z.string().min(1)).min(2).max(5),
     goodLabel: z.string().min(1),
@@ -427,6 +451,7 @@ export const DemoSpecSchema = z.discriminatedUnion('engine', [
       'llms-txt',
       'schema-markup',
       'citation',
+      'restate-in-your-own-words',
     ]),
     slots: z.array(z.string().min(1)).min(3).max(6),
     highlightSlot: z.number().int().min(0).max(5),
@@ -448,6 +473,8 @@ export const DemoSpecSchema = z.discriminatedUnion('engine', [
       'lfo-low-frequency-oscillator',
       'reference-track-mixing',
       'pitch-shifting',
+      'room-tone',
+      'lufs',
     ]),
     channels: z.array(z.string().min(1)).min(2).max(5),
     metric: z.string().min(1),
@@ -520,6 +547,44 @@ export const DemoSpecSchema = z.discriminatedUnion('engine', [
     labels: z.array(z.string().min(1)).min(2).max(4),
     palette: z.tuple([z.string().min(4), z.string().min(4)]),
     finishSpec: z.string().min(1),
+    metric: z.string().min(1),
+  }),
+  z.object({
+    engine: z.literal('art-style'),
+    /** 开放组合轨道：支持零 TS 改动直接通过 medium + labels + palette + strokeSpec + metric 新增画风词条 */
+    variant: z.string().min(1),
+    medium: z.enum(['line', 'pixel', 'print', 'paint', 'craft', 'retro']),
+    labels: z.array(z.string().min(1)).min(2).max(4),
+    palette: z.tuple([z.string().min(4), z.string().min(4)]),
+    strokeSpec: z.string().min(1),
+    metric: z.string().min(1),
+  }),
+  z.object({
+    engine: z.literal('story-arc'),
+    /** 开放组合轨道：支持零 TS 改动直接通过 pattern + beats + turningPoint + metric 新增叙事与修辞词条 */
+    variant: z.string().min(1),
+    pattern: z.enum(['hook', 'tension', 'setup-payoff', 'layers', 'arc']),
+    beats: z.array(z.string().min(1)).min(2).max(5),
+    turningPoint: z.string().min(1),
+    metric: z.string().min(1),
+  }),
+  z.object({
+    engine: z.literal('data-chart'),
+    /** 开放组合轨道：支持零 TS 改动直接通过 chartType + labels + palette + annotation + metric 新增数据统计与图表词条 */
+    variant: z.string().min(1),
+    chartType: z.enum([
+      'paradox',
+      'distribution',
+      'cohort',
+      'waterfall',
+      'bullet',
+      'choropleth',
+      'treemap',
+      'heatmap',
+    ]),
+    labels: z.array(z.string().min(1)).min(2).max(4),
+    palette: z.tuple([z.string().min(4), z.string().min(4)]),
+    annotation: z.string().min(1),
     metric: z.string().min(1),
   }),
 ]);

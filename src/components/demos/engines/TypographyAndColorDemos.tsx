@@ -318,6 +318,106 @@ export function TypographyColorCanvas({ spec, playing, cycle, isDetail }: Typogr
       );
     }
 
+    case 'x-height': {
+      const xTop = 52 - pulse * 10;
+      return (
+        <svg viewBox="0 0 220 96" className={cls} aria-hidden="true">
+          <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <line x1="24" y1="26" x2="196" y2="26" stroke="var(--border-strong)" strokeDasharray="3 2" />
+          <line x1="24" y1={xTop.toFixed(1)} x2="196" y2={xTop.toFixed(1)} stroke={secondary} strokeWidth="1.4" />
+          <line x1="24" y1="70" x2="196" y2="70" stroke="var(--border-strong)" />
+          <text x="72" y="70" textAnchor="middle" fontSize="42" fontWeight="700" fill="var(--ink-primary)">H</text>
+          <text x="118" y="70" textAnchor="middle" fontSize={(26 + pulse * 10).toFixed(1)} fontWeight="600" fill={secondary}>x</text>
+          <line x1="158" y1={xTop.toFixed(1)} x2="158" y2="70" stroke={primary} strokeWidth="1.8" />
+          <text x="184" y="56" textAnchor="middle" fontSize="7.5" fontFamily="var(--font-mono)" fill={primary}>
+            {`${Math.round(52 + pulse * 20)}%`}
+          </text>
+        </svg>
+      );
+    }
+
+    case 'small-caps': {
+      const trueCaps = pulse > 0.45;
+      return (
+        <svg viewBox="0 0 220 96" className={cls} aria-hidden="true">
+          <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <text x="36" y="54" fontSize="24" fontWeight="700" fill="var(--ink-primary)">A</text>
+          <text
+            x="58"
+            y="54"
+            fontSize={trueCaps ? '17.5' : '15'}
+            fontWeight={trueCaps ? '600' : '400'}
+            letterSpacing="0.08em"
+            fill={trueCaps ? secondary : 'var(--ink-muted)'}
+          >
+            PI SPEC · HTTP
+          </text>
+          <text x="110" y="76" textAnchor="middle" fontSize="7.5" fontFamily="var(--font-mono)" fill={trueCaps ? 'var(--accent-ok)' : 'var(--accent-warn)'}>
+            {trueCaps ? 'font-variant: small-caps' : 'faux scaled caps'}
+          </text>
+        </svg>
+      );
+    }
+
+    case 'font-pairing': {
+      const activeHead = pulse > 0.5;
+      return (
+        <svg viewBox="0 0 220 96" className={cls} aria-hidden="true">
+          <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <text x="26" y="42" fontSize="22" fontWeight="700" fontFamily="var(--font-serif)" fill={activeHead ? primary : 'var(--ink-primary)'}>
+            Editorial Serif
+          </text>
+          <line x1="26" y1="50" x2={(110 + pulse * 80).toFixed(1)} y2="50" stroke={secondary} strokeWidth="1.4" />
+          <text x="26" y="68" fontSize="11" fontFamily="var(--font-sans)" fill={activeHead ? 'var(--ink-secondary)' : secondary}>
+            Clean geometric sans body copy
+          </text>
+        </svg>
+      );
+    }
+
+    case 'weight-contrast': {
+      const strong = pulse > 0.45;
+      return (
+        <svg viewBox="0 0 220 96" className={cls} aria-hidden="true">
+          <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <text x="26" y="42" fontSize="19" fontWeight={strong ? 800 : 500} fill={strong ? primary : 'var(--ink-secondary)'}>
+            Heading 800
+          </text>
+          <text x="26" y="64" fontSize="12" fontWeight={strong ? 400 : 500} fill="var(--ink-secondary)">
+            Body copy weight {strong ? '400' : '500'}
+          </text>
+          <text x="196" y="80" textAnchor="end" fontSize="7.2" fontFamily="var(--font-mono)" fill={strong ? 'var(--accent-ok)' : 'var(--accent-warn)'}>
+            {strong ? 'Δ400 clear' : 'Δ0 flat'}
+          </text>
+        </svg>
+      );
+    }
+
+    case 'ragged-right': {
+      const ragged = pulse > 0.45;
+      const widths = ragged ? [154, 138, 162, 128] : [168, 168, 168, 168];
+      return (
+        <svg viewBox="0 0 220 96" className={cls} aria-hidden="true">
+          <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          {widths.map((w, i) => (
+            <rect
+              key={i}
+              x="24"
+              y={22 + i * 13}
+              width={w}
+              height="6.5"
+              rx="3"
+              fill={ragged ? secondary : 'var(--accent-warn)'}
+              opacity={ragged ? 0.85 : 0.65}
+            />
+          ))}
+          <text x="110" y="82" textAnchor="middle" fontSize="7.2" fontFamily="var(--font-mono)" fill={ragged ? 'var(--accent-ok)' : 'var(--accent-warn)'}>
+            {ragged ? 'ragged-right · even spacing' : 'justified · rivers'}
+          </text>
+        </svg>
+      );
+    }
+
     default:
       return null;
   }

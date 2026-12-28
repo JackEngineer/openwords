@@ -21,6 +21,9 @@ type EngineOption =
   | 'mental-model'
   | 'bias-lens'
   | 'cmf-material'
+  | 'art-style'
+  | 'story-arc'
+  | 'data-chart'
   | 'ui-compare'
   | 'motion-physics'
   | 'game-loop'
@@ -38,6 +41,9 @@ const ENGINE_OPTIONS: { id: EngineOption; labelZh: string; labelEn: string; comp
   { id: 'mental-model', labelZh: '思维模型图解 (mental-model · 免改代码)', labelEn: 'Mental Model (mental-model · zero-code)', composable: true },
   { id: 'bias-lens', labelZh: '偏误双轨校准 (bias-lens · 免改代码)', labelEn: 'Bias Lens (bias-lens · zero-code)', composable: true },
   { id: 'cmf-material', labelZh: '材质与构造样片 (cmf-material · 免改代码)', labelEn: 'CMF Material (cmf-material · zero-code)', composable: true },
+  { id: 'art-style', labelZh: '画风与视觉美学 (art-style · 免改代码)', labelEn: 'Art Style (art-style · zero-code)', composable: true },
+  { id: 'story-arc', labelZh: '叙事弧线与修辞 (story-arc · 免改代码)', labelEn: 'Story Arc (story-arc · zero-code)', composable: true },
+  { id: 'data-chart', labelZh: '数据图表与统计 (data-chart · 免改代码)', labelEn: 'Data Chart (data-chart · zero-code)', composable: true },
   { id: 'ui-compare', labelZh: '改进前后对照 (ui-compare)', labelEn: 'Before/After Compare (ui-compare)' },
   { id: 'motion-physics', labelZh: '运动与物理轨迹 (motion-physics)', labelEn: 'Motion & Physics (motion-physics)' },
   { id: 'game-loop', labelZh: '循环与反馈回路 (game-loop)', labelEn: 'Game Loop (game-loop)' },
@@ -97,6 +103,35 @@ function buildPreviewDemo(engine: EngineOption, slug: string, title: string, loc
         palette: ['#CBD5E1', '#475569'],
         finishSpec: 'Ra 0.4μm · 6061-T6',
         metric: isZh ? '表面工艺' : 'Surface finish',
+      };
+    case 'art-style':
+      return {
+        engine: 'art-style',
+        variant: slug,
+        medium: 'line',
+        labels: isZh ? ['轮廓', '笔触', '构图'] : ['Outline', 'Stroke', 'Framing'],
+        palette: ['#1D4ED8', '#0F172A'],
+        strokeSpec: '3px · Clean Ink',
+        metric: isZh ? '画风特征' : 'Art direction',
+      };
+    case 'story-arc':
+      return {
+        engine: 'story-arc',
+        variant: slug,
+        pattern: 'arc',
+        beats: isZh ? ['开场', '推进', safe, '收束'] : ['Setup', 'Build', safe, 'Payoff'],
+        turningPoint: isZh ? '核心转折' : 'Key turn',
+        metric: isZh ? '叙事节奏' : 'Narrative arc',
+      };
+    case 'data-chart':
+      return {
+        engine: 'data-chart',
+        variant: slug,
+        chartType: 'waterfall',
+        labels: isZh ? ['基线', safe, '结果'] : ['Base', safe, 'Total'],
+        palette: ['#0369A1', '#0EA5E9'],
+        annotation: isZh ? '结构拆解' : 'Breakdown',
+        metric: isZh ? '数据洞察' : 'Data insight',
       };
     case 'ui-compare':
       return {

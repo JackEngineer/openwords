@@ -1,6 +1,6 @@
 # Typography & Graphic Design
 
-> Master kerning, type scales, tabular numerals, and OKLCH color harmony. 14 terms.
+> Master kerning, type scales, tabular numerals, and OKLCH color harmony. 19 terms.
 
 Index: [llms.txt](../../llms.txt) · JSON: [typography-graphic.json](../../api/domains/typography-graphic.json)
 ### Kerning — `kerning` · `visual-style` · Logo & headline tuning
@@ -58,3 +58,23 @@ Mixing a subtle touch of brand hue into grayscale neutrals (warm sand or cool sl
 ### Vertical rhythm — `vertical-rhythm` · `pattern` · Aligned to 8pt grid
 Aligning paragraph gaps, heading margins, and component heights to one shared baseline grid step (such as 8pt) for musical order.
 - Do: Snap all vertical rhythm spacing to an 8pt baseline grid across headings, body copy, cards, and page sections.
+
+### X-height — `x-height` · `visual-style` · Taller x-height reads larger
+The height of lowercase letters like a, e, o, and x—explaining why two typefaces at the exact same pixel size can look dramatically different in scale and readability.
+- Do: Compare the x-height of these two typefaces: identify which reads larger at 14px body size and how to adjust font-size for optical parity.
+
+### Small caps — `small-caps` · `visual-style` · font-variant: small-caps
+Uppercase-shaped letterforms optically drawn to lowercase x-height so acronyms, labels, and lead-ins carry emphasis without shouting—always preferring true font glyphs over faux-shrunk capitals.
+- Do: Style these labels and acronyms with true small caps using OpenType font-variant-caps instead of shrinking regular uppercase letters.
+
+### Font pairing — `font-pairing` · `visual-style` · Shared mood x clear roles
+Selecting complementary typefaces for headings, body copy, and metadata that share subtle structural harmony while maintaining clear visual role contrast.
+- Do: Propose a font pairing for [brand/page]: specify display and body typefaces, explain why they harmonize, and define their hierarchy roles.
+
+### Weight contrast — `weight-contrast` · `visual-style` · Skip weights for clarity
+Creating clear visual hierarchy by pairing distinctly heavier and lighter font weights so readers instantly distinguish titles from body copy without relying on color alone.
+- Do: Strengthen hierarchy between headings and body copy using weight contrast: assign specific font weights and verify the jump is distinct without color.
+
+### Ragged right — `ragged-right` · `visual-style` · Even word rhythm
+Setting body text flush-left with an uneven right edge to keep word spacing consistent and eliminate awkward rivers created by full justification.
+- Do: Switch this body column to ragged right (left-aligned, no justification) and check that line endings form a balanced rag without extreme jagged swings.

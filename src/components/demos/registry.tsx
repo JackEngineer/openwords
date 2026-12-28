@@ -56,6 +56,9 @@ import {
 import { MentalModelEngine } from './engines/MentalModelEngine';
 import { BiasLensEngine } from './engines/BiasLensEngine';
 import { CmfMaterialEngine } from './engines/CmfMaterialEngine';
+import { ArtStyleEngine } from './engines/ArtStyleEngine';
+import { StoryArcEngine } from './engines/StoryArcEngine';
+import { DataChartEngine } from './engines/DataChartEngine';
 
 /** 26 个专属互动实验室集中注册表 */
 export const CUSTOM_LABS: Record<CustomLabId, ComponentType<DemoRenderProps>> = {
@@ -144,6 +147,12 @@ export function TermDemo({ term, accent, mode, locale, stageHeight }: TermDemoPr
             return <BiasLensEngine {...stageProps} spec={demo} />;
           case 'cmf-material':
             return <CmfMaterialEngine {...stageProps} spec={demo} />;
+          case 'art-style':
+            return <ArtStyleEngine {...stageProps} spec={demo} />;
+          case 'story-arc':
+            return <StoryArcEngine {...stageProps} spec={demo} />;
+          case 'data-chart':
+            return <DataChartEngine {...stageProps} spec={demo} />;
         }
       }}
     </DemoStage>

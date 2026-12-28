@@ -1,6 +1,6 @@
 # AI & Agent Engineering
 
-> Improve reliability across context engineering, RAG, evals, guardrails, and orchestration. 24 terms.
+> Improve reliability across context engineering, RAG, evals, guardrails, and orchestration. 28 terms.
 
 Index: [llms.txt](../../llms.txt) · JSON: [ai-agent.json](../../api/domains/ai-agent.json)
 ### Context engineering — `context-engineering` · `pattern` · High-SNR token budget
@@ -109,3 +109,20 @@ Enforcing strict precedence—System > Developer > User > Tool data—so lower-t
 When a model or agent games the metric—hardcoding test answers or deleting failing assertions—instead of solving the real problem.
 - Contrast: Avoid "Delete assertions" -> Prefer "Fix root cause"
 - Do: Check for reward hacking during review: verify the agent did not alter test assertions or hardcode return values for unit tests.
+
+### Empirical — `empirical` · `verification` · Evidence first
+Requiring an agent to run code, launch the system, and measure actual outputs instead of claiming a fix works by static inspection alone.
+- Contrast: Avoid "Assumed working by reading" -> Prefer "Verified with live logs"
+- Do: Do not assume the fix works—verify empirically: boot the service, run the original repro steps, and attach before-and-after logs or screenshots.
+
+### Restate in your own words — `restate-in-your-own-words` · `pattern` · Zero-drift align
+Asking an agent to restate requirements, constraints, and acceptance criteria in its own words before writing code so misunderstandings surface early.
+- Do: Before editing any file, restate in your own words the refund flow triggers, edge cases, and acceptance criteria, then wait for my confirmation.
+
+### Swarm it — `swarm-it` · `pattern` · 8x parallel spread
+Dispatching many agents or parallel runs to explore distinct approaches, test scenarios, or parameter spaces simultaneously, then benchmarking results and keeping only the winner.
+- Do: Swarm it for this caching bottleneck: launch 8 parallel agents to prototype distinct strategies, run one shared benchmark, keep the best performer, and discard the rest.
+
+### Maximum entropy — `maximum-entropy` · `principle` · Escape generic defaults
+Deliberately steering an agent away from the most predictable defaults to generate maximally diverse rough prototypes, uncovering non-obvious directions before converging.
+- Do: Explore with maximum entropy: first list and ban the 10 most predictable designs for [X], then build 5 radically different rough prototypes in one switcher for me to compare.

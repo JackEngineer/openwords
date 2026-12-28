@@ -1,6 +1,6 @@
 # Security & Privacy Engineering
 
-> Harden systems with zero trust, defense in depth, threat modeling, and OWASP guards. 10 terms.
+> Harden systems with zero trust, defense in depth, threat modeling, and OWASP guards. 14 terms.
 
 Index: [llms.txt](../../llms.txt) · JSON: [security-privacy.json](../../api/domains/security-privacy.json)
 ### Zero Trust Architecture — `zero-trust-architecture` · `principle`
@@ -52,3 +52,23 @@ Eliminating concatenated SQL injection vulnerabilities completely by using param
 Keeping keys and passwords out of source control via vaults/environment injection, scheduled rotation, and automated secret scanning.
 - Contrast: Avoid "Repo commit blocked" -> Prefer "Injected rotation"
 - Do: Harden secrets management by removing hardcoded keys, connecting a secrets vault, and enabling pre-commit leak scanning.
+
+### SBOM (Software Bill of Materials) — `sbom-software-bill-of-materials` · `verification`
+A machine-readable inventory listing every direct and transitive component, version, and dependency inside a software artifact so teams can rapidly triage new vulnerabilities.
+- Contrast: Avoid "Opaque dependency blindspot" -> Prefer "Full transitive deps traced"
+- Do: Generate or audit an SBOM for [project]: enumerate direct and transitive dependencies with exact versions and show how to match them against CVE feeds.
+
+### VEX (Vulnerability Exploitability eXchange) — `vex-vulnerability-exploitability-exchange` · `verification`
+A companion format to SBOM that explicitly states whether a known CVE in an included dependency is actually exploitable in a given product, cutting false-positive security noise.
+- Contrast: Avoid "Exploitable flaw blocked" -> Prefer "Not-affected noise cleared"
+- Do: Combine our SBOM with VEX to evaluate whether [CVE] actually affects [product], recording explicit status and justification.
+
+### Non-root containers — `non-root-containers` · `pattern`
+Running containerized processes under an unprivileged non-root UID to shrink blast radius and block host privilege escalation if the application is compromised.
+- Contrast: Avoid "UID 0 root blocked" -> Prefer "Runs as UID 1001 safely"
+- Do: Audit [Dockerfile/deployment] and convert it to non-root containers: define an explicit non-root USER, fix file ownership, and enforce runAsNonRoot.
+
+### Image signing — `image-signing` · `verification`
+Cryptographically signing container images during CI builds and verifying signatures before deployment to guarantee provenance and prevent tampered artifacts from reaching production.
+- Contrast: Avoid "Unsigned image rejected" -> Prefer "Trusted build verified"
+- Do: Design an image signing pipeline for [image]: define who signs at build time, how admission control verifies signatures, and how failed checks block deployment.

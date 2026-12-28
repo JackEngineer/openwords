@@ -233,6 +233,31 @@ export function ExtendedMixingAudioCanvas({
             <path d={`M 24 48 Q ${38 + pulse * 8} 20, ${52 + pulse * 16} 48 T ${108 + pulse * 24} 48 T ${164 + pulse * 24} 48`} fill="none" stroke={accent} strokeWidth="2.4" />
           </>
         )}
+        {spec.variant === 'room-tone' && (
+          <>
+            <rect x="26" y="24" width="66" height="18" rx="3" fill={accent} opacity="0.72" />
+            <rect x="148" y="24" width="66" height="18" rx="3" fill={accent} opacity="0.72" />
+            <path
+              d={`M 26 56 Q 60 ${(52 + pulse * 4).toFixed(1)} 94 56 T 156 56 T 214 56`}
+              fill="none"
+              stroke="var(--accent-ok)"
+              strokeWidth="2.2"
+            />
+            <text x="120" y="36" textAnchor="middle" fontSize="6.8" fontFamily="var(--font-mono)" fill="var(--ink-muted)">
+              seamless bed
+            </text>
+          </>
+        )}
+        {spec.variant === 'lufs' && (
+          <>
+            <rect x="28" y="34" width="184" height="18" rx="4" fill="var(--bg-stage)" stroke="var(--border-subtle)" />
+            <rect x="28" y="34" width={(118 + pulse * 36).toFixed(1)} height="18" rx="4" fill={accent} opacity="0.82" />
+            <line x1="164" y1="24" x2="164" y2="60" stroke="var(--accent-ok)" strokeWidth="2" />
+            <text x="164" y="21" textAnchor="middle" fontSize="7" fontWeight="700" fontFamily="var(--font-mono)" fill="var(--accent-ok)">
+              -14 LUFS
+            </text>
+          </>
+        )}
         <text x="120" y="79" textAnchor="middle" fontSize="6.8" fontFamily="var(--font-mono)" fill="var(--ink-muted)">
           {isDetail ? spec.note : spec.metric}
         </text>

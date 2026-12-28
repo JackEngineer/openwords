@@ -306,5 +306,115 @@
         "#BE185D"
       ]
     }
+  },
+  "x-height": {
+    "summary": "The height of lowercase letters like a, e, o, and x—explaining why two typefaces at the exact same pixel size can look dramatically different in scale and readability.",
+    "promptExample": "Compare the x-height of these two typefaces: identify which reads larger at 14px body size and how to adjust font-size for optical parity.",
+    "tags": [
+      "X-height",
+      "Apparent size",
+      "Legibility"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "x-height",
+      "labels": [
+        "Lowercase height",
+        "Perceived scale"
+      ],
+      "metric": "Taller x-height reads larger",
+      "palette": [
+        "#BE185D",
+        "#0EA5E9"
+      ]
+    }
+  },
+  "small-caps": {
+    "summary": "Uppercase-shaped letterforms optically drawn to lowercase x-height so acronyms, labels, and lead-ins carry emphasis without shouting—always preferring true font glyphs over faux-shrunk capitals.",
+    "promptExample": "Style these labels and acronyms with true small caps using OpenType font-variant-caps instead of shrinking regular uppercase letters.",
+    "tags": [
+      "Small caps",
+      "Acronyms",
+      "True glyphs"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "small-caps",
+      "labels": [
+        "True small caps",
+        "No faux scaling"
+      ],
+      "metric": "font-variant: small-caps",
+      "palette": [
+        "#BE185D",
+        "#4338CA"
+      ]
+    }
+  },
+  "font-pairing": {
+    "summary": "Selecting complementary typefaces for headings, body copy, and metadata that share subtle structural harmony while maintaining clear visual role contrast.",
+    "promptExample": "Propose a font pairing for [brand/page]: specify display and body typefaces, explain why they harmonize, and define their hierarchy roles.",
+    "tags": [
+      "Font pairing",
+      "Role contrast",
+      "Type harmony"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "font-pairing",
+      "labels": [
+        "Serif display",
+        "Sans body"
+      ],
+      "metric": "Shared mood x clear roles",
+      "palette": [
+        "#BE185D",
+        "#0F766E"
+      ]
+    }
+  },
+  "weight-contrast": {
+    "summary": "Creating clear visual hierarchy by pairing distinctly heavier and lighter font weights so readers instantly distinguish titles from body copy without relying on color alone.",
+    "promptExample": "Strengthen hierarchy between headings and body copy using weight contrast: assign specific font weights and verify the jump is distinct without color.",
+    "tags": [
+      "Weight contrast",
+      "Hierarchy",
+      "Bold vs regular"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "weight-contrast",
+      "labels": [
+        "800 display",
+        "400 body"
+      ],
+      "metric": "Skip weights for clarity",
+      "palette": [
+        "#BE185D",
+        "#1E293B"
+      ]
+    }
+  },
+  "ragged-right": {
+    "summary": "Setting body text flush-left with an uneven right edge to keep word spacing consistent and eliminate awkward rivers created by full justification.",
+    "promptExample": "Switch this body column to ragged right (left-aligned, no justification) and check that line endings form a balanced rag without extreme jagged swings.",
+    "tags": [
+      "Ragged right",
+      "Flush left",
+      "Even spacing"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "ragged-right",
+      "labels": [
+        "Natural rag",
+        "No spacing rivers"
+      ],
+      "metric": "Even word rhythm",
+      "palette": [
+        "#BE185D",
+        "#2D6A4F"
+      ]
+    }
   }
 }

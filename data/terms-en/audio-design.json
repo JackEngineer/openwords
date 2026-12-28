@@ -290,5 +290,45 @@
       "metric": "Shift pitch, keep timing",
       "note": "Turns everyday recordings into heavy SFX"
     }
+  },
+  "room-tone": {
+    "summary": "The subtle continuous ambient noise of a physical room when nobody speaks; laying matching room tone beneath edits prevents jarring pockets of digital dead silence.",
+    "promptExample": "Patch edit gaps with matching room tone recorded in the same space, keeping it gently under the dialogue bed to remove dead-air dropouts.",
+    "tags": [
+      "Room tone",
+      "Seamless bed",
+      "Dialogue edit"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "room-tone",
+      "channels": [
+        "Dialogue",
+        "Room tone",
+        "Seamless edit"
+      ],
+      "metric": "Eliminate dead-air cuts",
+      "note": "Lay matching room ambience under dialogue to hide edit gaps"
+    }
+  },
+  "lufs": {
+    "summary": "Loudness Units relative to Full Scale—a perceptual loudness standard ensuring consistent listening volume across videos, podcasts, and platforms instead of relying solely on peak meters.",
+    "promptExample": "Master [final cut] to the target platform LUFS integrated loudness while checking true-peak headroom so perceived volume stays consistent.",
+    "tags": [
+      "LUFS",
+      "Perceived loudness",
+      "Broadcast spec"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "lufs",
+      "channels": [
+        "Program mix",
+        "-14 LUFS target",
+        "True peak"
+      ],
+      "metric": "Consistent perceived level",
+      "note": "Normalize integrated LUFS for platform targets while guarding true peaks"
+    }
   }
 }

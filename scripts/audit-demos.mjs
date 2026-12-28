@@ -12,7 +12,7 @@ function readJson(p) {
 }
 
 /** 开放组合轨道引擎：由数据参数直接驱动，不强制注册 variant 枚举 */
-const COMPOSABLE_ENGINES = new Set(['mental-model', 'bias-lens', 'cmf-material']);
+const COMPOSABLE_ENGINES = new Set(['mental-model', 'bias-lens', 'cmf-material', 'art-style', 'story-arc', 'data-chart']);
 
 function collectSchemaVariants() {
   const map = new Map();
@@ -79,6 +79,9 @@ function main() {
     'mental-model': 'MentalModelEngine',
     'bias-lens': 'BiasLensEngine',
     'cmf-material': 'CmfMaterialEngine',
+    'art-style': 'ArtStyleEngine',
+    'story-arc': 'StoryArcEngine',
+    'data-chart': 'DataChartEngine',
   };
 
   function extractFnBody(fnName) {
@@ -126,7 +129,7 @@ function main() {
 
   // 检查中英文 demo 结构与数组长度一致性
   const localeMismatches = [];
-  const ARRAY_KEYS = ['labels', 'nodes', 'tracks', 'stages', 'slots', 'channels', 'steps', 'cues'];
+  const ARRAY_KEYS = ['labels', 'nodes', 'tracks', 'stages', 'slots', 'channels', 'steps', 'cues', 'beats'];
   for (const t of terms) {
     const en = enBySlug.get(t.slug);
     if (!en) {

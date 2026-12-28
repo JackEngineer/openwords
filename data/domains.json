@@ -15,7 +15,7 @@
     "accent": "#2B4C7E",
     "descriptionZh": "消除并发死锁、假测试与脆弱架构，把约束左移到编译与测试期。",
     "descriptionEn": "Prevent race conditions, vacuous tests, and brittle architecture by shifting checks left.",
-    "expectedCount": 55
+    "expectedCount": 62
   },
   {
     "id": "ai-agent",
@@ -24,7 +24,7 @@
     "accent": "#0E7490",
     "descriptionZh": "提升上下文工程、检索、评测、护栏与多 Agent 编排的工业级可靠性。",
     "descriptionEn": "Improve reliability across context engineering, RAG, evals, guardrails, and orchestration.",
-    "expectedCount": 24
+    "expectedCount": 28
   },
   {
     "id": "ui-ux",
@@ -78,7 +78,7 @@
     "accent": "#0F766E",
     "descriptionZh": "通过空间音频、遮挡、闪避与动态配乐补齐听觉沉浸感。",
     "descriptionEn": "Add spatial depth, occlusion, ducking, and adaptive music for audio clarity.",
-    "expectedCount": 15
+    "expectedCount": 17
   },
   {
     "id": "typography-graphic",
@@ -87,7 +87,7 @@
     "accent": "#BE185D",
     "descriptionZh": "掌控字偶距、字阶、等宽数字与 OKLCH 色彩体系，告别粗糙排版。",
     "descriptionEn": "Master kerning, type scales, tabular numerals, and OKLCH color harmony.",
-    "expectedCount": 14
+    "expectedCount": 19
   },
   {
     "id": "security-privacy",
@@ -96,7 +96,7 @@
     "accent": "#991B1B",
     "descriptionZh": "用零信任、纵深防御、威胁建模与 OWASP 防护体系堵死安全漏洞。",
     "descriptionEn": "Harden systems with zero trust, defense in depth, threat modeling, and OWASP guards.",
-    "expectedCount": 10
+    "expectedCount": 14
   },
   {
     "id": "mental-models",
@@ -105,7 +105,7 @@
     "accent": "#4338CA",
     "descriptionZh": "用跨学科思维模型、哲学剃刀、博弈论、谈判与商业战略框架直接武装 AI 推理深度。",
     "descriptionEn": "Sharpen AI reasoning with cross-disciplinary models, philosophical razors, game theory, and strategy frameworks.",
-    "expectedCount": 85
+    "expectedCount": 93
   },
   {
     "id": "cognitive-biases",
@@ -124,5 +124,41 @@
     "descriptionZh": "用阳极氧化铝、CNC 倒角、长虹玻璃、悬挑与亲生物设计精准控制工业与空间质感。",
     "descriptionEn": "Direct industrial finishes and spatial geometry with anodized metal, chamfers, fluted glass, and cantilevers.",
     "expectedCount": 22
+  },
+  {
+    "id": "art-styles",
+    "nameZh": "画风与视觉美学",
+    "nameEn": "Art Styles & Visual Aesthetics",
+    "accent": "#1D4ED8",
+    "descriptionZh": "用线稿、水墨、像素、浮世绘、赛璐璐与蒸汽波等画风关键词，精准锁定 AI 生图与视觉设计美学。",
+    "descriptionEn": "Direct AI image generation and art direction with line art, pixel art, ink wash, ukiyo-e, cel shading, and more.",
+    "expectedCount": 41
+  },
+  {
+    "id": "narrative-rhetoric",
+    "nameZh": "叙事写作与修辞手法",
+    "nameEn": "Narrative Craft & Rhetoric",
+    "accent": "#9D174D",
+    "descriptionZh": "用高概念、中段切入、契诃夫之枪、潜台词与起承转结等叙事技法，直接掌控故事节奏与张力。",
+    "descriptionEn": "Command pacing, setup-payoff, subtext, and structural arcs with high concept, in medias res, Chekhov's gun, and kishotenketsu.",
+    "expectedCount": 16
+  },
+  {
+    "id": "business-strategy",
+    "nameZh": "商业战略与博弈论",
+    "nameEn": "Business Strategy & Game Theory",
+    "accent": "#047857",
+    "descriptionZh": "用单位经济、LTV/CAC、资金跑道、商业护城河、网络效应与逆向选择精准拆解商业成败。",
+    "descriptionEn": "Analyze unit economics, LTV/CAC, runway, moats, network effects, moral hazard, and adverse selection with precision.",
+    "expectedCount": 12
+  },
+  {
+    "id": "data-statistics",
+    "nameZh": "数据可视化与统计方法",
+    "nameEn": "Data Visualization & Statistics",
+    "accent": "#0369A1",
+    "descriptionZh": "用辛普森悖论、均值回归、队列分析、瀑布图、子弹图与热力图识破数据陷阱并高效呈现洞见。",
+    "descriptionEn": "Avoid statistical traps like Simpson's paradox and regression to the mean while communicating clearly with waterfalls, bullets, and heatmaps.",
+    "expectedCount": 12
   }
 ]

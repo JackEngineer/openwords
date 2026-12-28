@@ -4,7 +4,7 @@
 
 ## 一、新增或修改词条
 
-词条按领域拆分为 14 个文件，位于 `data/terms/`：
+词条按领域拆分为 18 个文件，位于 `data/terms/`：
 
 - `game-feel.json`（游戏开发与手感）
 - `software-engineering.json`（软件工程与分布式系统）
@@ -20,6 +20,10 @@
 - `mental-models.json`（思维模型与决策框架）
 - `cognitive-biases.json`（逻辑谬误与认知偏误）
 - `cmf-architecture.json`（建筑空间与工业设计 CMF）
+- `art-styles.json`（画风与视觉美学）
+- `narrative-rhetoric.json`（叙事写作与修辞手法）
+- `business-strategy.json`（商业战略与博弈论）
+- `data-statistics.json`（数据可视化与统计方法）
 
 ### 字段要求
 
@@ -28,7 +32,7 @@
 - `id`：全局唯一且连续的正整数编号
 - `slug`：小写字母、数字和连字符组成的唯一标识
 - `en` / `zh`：英文原词与简洁中文译名
-- `domain`：对应文件名所属的 14 大领域之一
+- `domain`：对应文件名所属的 18 大领域之一
 - `kind`：`mechanism` / `pattern` / `visual-style` / `principle` / `verification`
 - `summary`：一句话说清机制或作用，避免空话
 - `promptExample`：用户可直接复制发给 AI 的具体句式
@@ -45,7 +49,7 @@
 
 动画引擎采用**双轨制**：
 
-- **开放组合轨道（免改 TS/Zod/TSX）**：`mental-model`（思维模型）、`bias-lens`（偏误双轨）、`cmf-material`（材质与构造），直接用 JSON 参数驱动。
+- **开放组合轨道（免改 TS/Zod/TSX）**：`mental-model`（思维模型）、`bias-lens`（偏误双轨）、`cmf-material`（材质与构造）、`art-style`（画风与视觉美学）、`story-arc`（叙事弧线与修辞）、`data-chart`（数据图表与统计），直接用 JSON 参数驱动。
 - **精品定制轨道（严格 1:1 唯一）**：
   - `motion-physics`：轨迹对比、延迟补偿、动量、边缘修正
   - `game-loop`：循环节点、概率曲线、保底阶梯、经济回收

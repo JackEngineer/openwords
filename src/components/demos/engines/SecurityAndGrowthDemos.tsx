@@ -182,6 +182,45 @@ export function SecurityGuardVisual({
         </div>
       );
 
+    case 'sbom':
+      return (
+        <div className="flex items-center justify-center gap-1.5 font-code text-[9.5px]">
+          <span className="rounded bg-[var(--bg-stage)] px-1.5 py-0.5 text-[var(--ink-secondary)]">CycloneDX</span>
+          <span style={{ color: safe ? 'var(--accent-ok)' : 'var(--accent-danger)' }}>
+            {safe ? 'DEPS MAPPED ✓' : 'BLIND DEPS'}
+          </span>
+        </div>
+      );
+
+    case 'vex':
+      return (
+        <div className="flex items-center justify-center gap-1.5 font-code text-[9.5px]">
+          <span className="rounded bg-[var(--bg-stage)] px-1.5 py-0.5 text-[var(--ink-secondary)]">CVE-2025</span>
+          <span style={{ color: safe ? 'var(--accent-ok)' : 'var(--accent-warn)' }}>
+            {safe ? 'NOT AFFECTED' : 'NOISE ALERT'}
+          </span>
+        </div>
+      );
+
+    case 'non-root-containers':
+      return (
+        <div className="flex items-center justify-center gap-1.5 font-code text-[9.5px]">
+          <span className="rounded px-2 py-0.5 font-semibold text-white" style={{ backgroundColor: safe ? 'var(--accent-ok)' : 'var(--accent-danger)' }}>
+            {safe ? 'UID 1001 ✓' : 'UID 0 ROOT!'}
+          </span>
+        </div>
+      );
+
+    case 'image-signing':
+      return (
+        <div className="flex items-center justify-center gap-1.5 font-code text-[9.5px]">
+          <span className="rounded bg-[var(--bg-stage)] px-1.5 py-0.5 text-[var(--ink-secondary)]">cosign</span>
+          <span style={{ color: safe ? 'var(--accent-ok)' : 'var(--accent-danger)' }}>
+            {safe ? 'SIG VERIFIED ✓' : 'UNSIGNED BLOCK'}
+          </span>
+        </div>
+      );
+
     case 'secrets-management':
     default:
       return (

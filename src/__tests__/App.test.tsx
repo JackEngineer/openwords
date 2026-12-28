@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import App from '../App';
 
-import { DOMAINS, TERMS } from '@/data/catalog';
+import { DOMAINS, getDomainCount, TERMS } from '@/data/catalog';
 
 describe('OpenWords 主界面行为验证', () => {
   beforeEach(() => {
@@ -99,12 +99,13 @@ describe('OpenWords 主界面行为验证', () => {
 
     // 点击「更多」展开分组筛选面板（数量动态跟随 DOMAINS - 4 个高频领域）
     const hiddenCount = DOMAINS.length - 4;
+    const secCount = getDomainCount('security-privacy');
     fireEvent.click(screen.getByRole('button', { name: new RegExp(`更多 \\(\\+${hiddenCount}\\)`) }));
     fireEvent.click(screen.getByRole('button', { name: /安全与隐私工程/ }));
-    expect(screen.getByText('10 条结果')).toBeInTheDocument();
+    expect(screen.getByText(`${secCount} 条结果`)).toBeInTheDocument();
 
     // 收起面板后仍回显当前选中的低频领域标签并支持一键重置
-    fireEvent.click(screen.getByRole('button', { name: '查看 10 条' }));
+    fireEvent.click(screen.getByRole('button', { name: `查看 ${secCount} 条` }));
     expect(screen.getByRole('button', { name: /筛选 · 1/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: '重置' }));
     expect(screen.getByText(`${TERMS.length} 条结果`)).toBeInTheDocument();

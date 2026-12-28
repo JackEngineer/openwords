@@ -318,5 +318,133 @@
       "scenario": "密钥泄露应急处理流程",
       "prompt": "我们发现 [某个密钥] 可能已经泄露：[描述泄露情况]。请基于 Secrets management（密钥生命周期管理）制定应急处理流程：立即吊销或轮换密钥、检查使用日志、评估影响范围、修复泄露原因并复盘，输出处理步骤。 请说明如何在轮换或应急处理后验证所有依赖该密钥的服务都能正常运行，并给出后续预防措施。"
     }
+  ],
+  "sbom-software-bill-of-materials": [
+    {
+      "id": "P2841",
+      "seq": 1,
+      "scenario": "依赖清单盘点",
+      "prompt": "请为 [项目] 整理 SBOM (Software Bill of Materials)（软件物料清单）：列出直接依赖、传递依赖和版本，并标出无法确认来源的组件。"
+    },
+    {
+      "id": "P2842",
+      "seq": 2,
+      "scenario": "漏洞影响排查",
+      "prompt": "某个组件披露了漏洞。请说明如何用 SBOM 判断 [系统] 是否受影响，需要核对哪些版本和依赖路径。请在回答中明确使用 SBOM (Software Bill of Materials)。"
+    },
+    {
+      "id": "P2843",
+      "seq": 3,
+      "scenario": "发布前交付",
+      "prompt": "客户要求随版本交付组件清单。请准备 SBOM 的内容和格式要求，说明应包含哪些字段，以及如何与本次发布版本对应。请在回答中明确使用 SBOM (Software Bill of Materials)。补充背景：[粘贴相关材料或数据]。"
+    },
+    {
+      "id": "P2844",
+      "seq": 4,
+      "scenario": "供应链风险审查",
+      "prompt": "请审查 [项目] 的 SBOM：找出过期、无人维护或来源不清的依赖，并按风险给出升级或替换建议。不要提供攻击步骤。请在回答中明确使用 SBOM (Software Bill of Materials)。"
+    },
+    {
+      "id": "P2845",
+      "seq": 5,
+      "scenario": "持续更新",
+      "prompt": "依赖会随构建变化。请设计 SBOM 的更新流程：何时重新生成、如何保存历史版本、如何与漏洞扫描结果对照。请在回答中明确使用 SBOM (Software Bill of Materials)。补充背景：[粘贴相关材料或数据]。"
+    }
+  ],
+  "vex-vulnerability-exploitability-exchange": [
+    {
+      "id": "P2846",
+      "seq": 1,
+      "scenario": "告警是否真的受影响",
+      "prompt": "扫描发现组件含有已知漏洞。请用 VEX (Vulnerability Exploitability eXchange)（漏洞可利用性交换）判断 [产品] 是否实际受影响，并写明判断依据。"
+    },
+    {
+      "id": "P2847",
+      "seq": 2,
+      "scenario": "减少无效告警",
+      "prompt": "安全告警很多，但不少漏洞在当前构建里用不到。请说明如何用 VEX 标注不受影响、已修复或仍需处理，并给出状态说明模板。请在回答中明确使用 VEX (Vulnerability Exploitability eXchange)。补充背景：[粘贴相关材料或数据]。"
+    },
+    {
+      "id": "P2848",
+      "seq": 3,
+      "scenario": "对外说明",
+      "prompt": "客户询问某个漏洞是否影响我们的产品。请起草一份基于 VEX 的说明：产品版本、漏洞编号、影响状态和理由，不要夸大或隐瞒。请在回答中明确使用 VEX (Vulnerability Exploitability eXchange)。补充背景：[粘贴相关材料或数据]。"
+    },
+    {
+      "id": "P2849",
+      "seq": 4,
+      "scenario": "与物料清单配合",
+      "prompt": "请说明 SBOM 和 VEX 如何配合：前者列出有哪些组件，后者说明某个漏洞在该产品中是否可利用，并给出一份对照表示例。请在回答中明确使用 VEX (Vulnerability Exploitability eXchange)。补充背景：[粘贴相关材料或数据]。"
+    },
+    {
+      "id": "P2850",
+      "seq": 5,
+      "scenario": "发布流程",
+      "prompt": "请把 VEX 纳入 [产品] 的发布流程：何时更新状态、谁负责确认、状态变化后如何通知使用方。请在回答中明确使用 VEX (Vulnerability Exploitability eXchange)。"
+    }
+  ],
+  "non-root-containers": [
+    {
+      "id": "P2851",
+      "seq": 1,
+      "scenario": "镜像运行身份检查",
+      "prompt": "请检查这个容器配置是否以 root 运行：[粘贴 Dockerfile 或部署配置]。改成 Non-root containers（非 root 容器），说明需要调整的用户、目录权限和端口。"
+    },
+    {
+      "id": "P2852",
+      "seq": 2,
+      "scenario": "权限不足排查",
+      "prompt": "改成非 root 后服务无法写入目录。请在保持 Non-root containers 的前提下，调整必要目录的所有权和权限，不要退回 root。补充背景：[粘贴相关材料或数据]。"
+    },
+    {
+      "id": "P2853",
+      "seq": 3,
+      "scenario": "部署规范",
+      "prompt": "请为团队写一条 Non-root containers 规范：默认运行用户、禁止的配置、例外审批条件，以及如何在流水线中检查。补充背景：[粘贴相关材料或数据]。"
+    },
+    {
+      "id": "P2854",
+      "seq": 4,
+      "scenario": "基础镜像选择",
+      "prompt": "请比较候选基础镜像是否便于以非 root 运行，说明 Non-root containers 对镜像体积、软件安装和运行权限的影响。补充背景：[粘贴相关材料或数据]。"
+    },
+    {
+      "id": "P2855",
+      "seq": 5,
+      "scenario": "上线前核对",
+      "prompt": "请做一份上线前核对清单，确认 [服务] 以 Non-root containers 方式运行，并列出仍以高权限运行的进程和修改建议。"
+    }
+  ],
+  "image-signing": [
+    {
+      "id": "P2856",
+      "seq": 1,
+      "scenario": "发布前验证来源",
+      "prompt": "请为 [镜像] 设计 Image signing（镜像签名）流程：在构建后签名，在部署前验证，验证失败则阻止发布。"
+    },
+    {
+      "id": "P2857",
+      "seq": 2,
+      "scenario": "流水线接入",
+      "prompt": "请说明如何把 Image signing 接入现有 CI/CD：签名发生在哪一步，部署系统如何检查签名，密钥或身份如何保管。补充背景：[粘贴相关材料或数据]。"
+    },
+    {
+      "id": "P2858",
+      "seq": 3,
+      "scenario": "未签名镜像处理",
+      "prompt": "仓库里有一些没有签名的旧镜像。请制定处理办法：哪些可以继续使用、哪些必须重新构建并签名，以及如何避免未签名镜像进入生产。请在回答中明确使用 Image signing。补充背景：[粘贴相关材料或数据]。"
+    },
+    {
+      "id": "P2859",
+      "seq": 4,
+      "scenario": "供应链核对",
+      "prompt": "请把 Image signing 和组件清单结合起来，说明部署前应同时确认镜像来源可信、内容未被替换，以及依赖信息可追溯。补充背景：[粘贴相关材料或数据]。"
+    },
+    {
+      "id": "P2860",
+      "seq": 5,
+      "scenario": "故障排查",
+      "prompt": "部署因为签名验证失败而停止。请给出排查顺序：检查签名是否存在、是否对应这个镜像摘要、验证策略是否过严，并保持失败时不放行。请在回答中明确使用 Image signing。补充背景：[粘贴相关材料或数据]。"
+    }
   ]
 }

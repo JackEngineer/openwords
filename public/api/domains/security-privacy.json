@@ -6,9 +6,9 @@
     "accent": "#991B1B",
     "descriptionZh": "用零信任、纵深防御、威胁建模与 OWASP 防护体系堵死安全漏洞。",
     "descriptionEn": "Harden systems with zero trust, defense in depth, threat modeling, and OWASP guards.",
-    "expectedCount": 10
+    "expectedCount": 14
   },
-  "count": 10,
+  "count": 14,
   "terms": [
     {
       "id": 255,
@@ -587,6 +587,238 @@
         "contrast": {
           "avoid": "Repo commit blocked",
           "prefer": "Injected rotation"
+        }
+      }
+    },
+    {
+      "id": 569,
+      "slug": "sbom-software-bill-of-materials",
+      "en": "SBOM (Software Bill of Materials)",
+      "zh": "软件物料清单",
+      "domain": "security-privacy",
+      "kind": "verification",
+      "summary": "一份列出软件包含哪些组件、版本和依赖关系的清单。出了漏洞时，可以用它快速判断自己是否用到了受影响的组件，也是软件供应链安全管理的基础资料。",
+      "promptExample": "请为 [项目] 生成或审查 SBOM：列出直接依赖和传递依赖、版本，以及如何用它核对已知漏洞。",
+      "mentions": 2,
+      "authors": [
+        "@Mudassir338",
+        "@KitPloit"
+      ],
+      "sourceUrl": "https://x.com/Mudassir338/status/2136063085475770627",
+      "tags": [
+        "软件物料清单",
+        "依赖溯源",
+        "供应链安全"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "sbom",
+        "inputLabel": "构建产物",
+        "gateLabel": "SBOM 物料清单",
+        "safeLabel": "全量传递依赖可溯源",
+        "blockedLabel": "黑盒依赖盲区告警"
+      },
+      "agentSpec": {
+        "triggers": [
+          "软件物料清单",
+          "依赖溯源",
+          "供应链安全",
+          "黑盒依赖盲区告警",
+          "SBOM (Software Bill of Materials)"
+        ],
+        "directive": "请为 [项目] 生成或审查 SBOM：列出直接依赖和传递依赖、版本，以及如何用它核对已知漏洞。 避免：黑盒依赖盲区告警；改为：全量传递依赖可溯源。",
+        "check": "构造反例验证检查会拦住「黑盒依赖盲区告警」，且正常路径满足「全量传递依赖可溯源」。",
+        "contrast": {
+          "avoid": "黑盒依赖盲区告警",
+          "prefer": "全量传递依赖可溯源"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "SBOM",
+          "Dependency map",
+          "Supply chain",
+          "Opaque dependency blindspot",
+          "SBOM (Software Bill of Materials)"
+        ],
+        "directive": "Generate or audit an SBOM for [project]: enumerate direct and transitive dependencies with exact versions and show how to match them against CVE feeds. Avoid: Opaque dependency blindspot. Prefer: Full transitive deps traced.",
+        "check": "Prove the check rejects \"Opaque dependency blindspot\" and passes on \"Full transitive deps traced\".",
+        "contrast": {
+          "avoid": "Opaque dependency blindspot",
+          "prefer": "Full transitive deps traced"
+        }
+      }
+    },
+    {
+      "id": 570,
+      "slug": "vex-vulnerability-exploitability-exchange",
+      "en": "VEX (Vulnerability Exploitability eXchange)",
+      "zh": "漏洞可利用性交换",
+      "domain": "security-privacy",
+      "kind": "verification",
+      "summary": "用来说明某个已知漏洞在特定产品里是否真的可被利用的信息交换格式。组件清单显示“包含某组件”时，VEX 可以补充说明该漏洞在当前产品中是否受影响，减少无效告警。",
+      "promptExample": "请结合 SBOM 和 VEX 判断 [漏洞] 在 [产品] 中是否实际受影响，并写明状态和理由。",
+      "mentions": 1,
+      "authors": [
+        "@KitPloit"
+      ],
+      "sourceUrl": "https://x.com/KitPloit/status/2131539599402951007",
+      "tags": [
+        "VEX",
+        "漏洞可达性",
+        "降噪告警"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "vex",
+        "inputLabel": "CVE 扫描告警",
+        "gateLabel": "VEX 可利用性判定",
+        "safeLabel": "未受影响自动降噪",
+        "blockedLabel": "确认可利用立即阻断"
+      },
+      "agentSpec": {
+        "triggers": [
+          "VEX",
+          "漏洞可达性",
+          "降噪告警",
+          "确认可利用立即阻断",
+          "漏洞可利用性交换"
+        ],
+        "directive": "请结合 SBOM 和 VEX 判断 [漏洞] 在 [产品] 中是否实际受影响，并写明状态和理由。 避免：确认可利用立即阻断；改为：未受影响自动降噪。",
+        "check": "构造反例验证检查会拦住「确认可利用立即阻断」，且正常路径满足「未受影响自动降噪」。",
+        "contrast": {
+          "avoid": "确认可利用立即阻断",
+          "prefer": "未受影响自动降噪"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "VEX",
+          "Exploitability",
+          "Alert triage",
+          "Exploitable flaw blocked",
+          "VEX (Vulnerability Exploitability eXchange)"
+        ],
+        "directive": "Combine our SBOM with VEX to evaluate whether [CVE] actually affects [product], recording explicit status and justification. Avoid: Exploitable flaw blocked. Prefer: Not-affected noise cleared.",
+        "check": "Prove the check rejects \"Exploitable flaw blocked\" and passes on \"Not-affected noise cleared\".",
+        "contrast": {
+          "avoid": "Exploitable flaw blocked",
+          "prefer": "Not-affected noise cleared"
+        }
+      }
+    },
+    {
+      "id": 571,
+      "slug": "non-root-containers",
+      "en": "Non-root containers",
+      "zh": "非 root 容器",
+      "domain": "security-privacy",
+      "kind": "pattern",
+      "summary": "让容器内进程不以 root 身份运行，从而在容器被攻破时降低对宿主机和其他资源的影响。它是容器镜像和运行配置中的一项基础加固要求。",
+      "promptExample": "请检查 [镜像/部署] 是否以非 root 运行，并改成 Non-root containers：指定用户、文件权限和启动方式。",
+      "mentions": 1,
+      "authors": [
+        "@Mudassir338"
+      ],
+      "sourceUrl": "https://x.com/Mudassir338/status/2136063085475770627",
+      "tags": [
+        "非 root 容器",
+        "最小权限",
+        "容器加固"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "non-root-containers",
+        "inputLabel": "容器启动配置",
+        "gateLabel": "非 root UID 门禁",
+        "safeLabel": "UID 1001 隔离运行",
+        "blockedLabel": "拦截 UID 0 提权风险"
+      },
+      "agentSpec": {
+        "triggers": [
+          "非 root 容器",
+          "最小权限",
+          "容器加固",
+          "拦截 UID 0 提权风险",
+          "Non-root containers"
+        ],
+        "directive": "请检查 [镜像/部署] 是否以非 root 运行，并改成 Non-root containers：指定用户、文件权限和启动方式。 避免：拦截 UID 0 提权风险；改为：UID 1001 隔离运行。",
+        "check": "对照 diff 确认已消除「拦截 UID 0 提权风险」，并落地「UID 1001 隔离运行」。",
+        "contrast": {
+          "avoid": "拦截 UID 0 提权风险",
+          "prefer": "UID 1001 隔离运行"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Non-root",
+          "Container hardening",
+          "Least privilege",
+          "UID 0 root blocked",
+          "Non-root containers"
+        ],
+        "directive": "Audit [Dockerfile/deployment] and convert it to non-root containers: define an explicit non-root USER, fix file ownership, and enforce runAsNonRoot. Avoid: UID 0 root blocked. Prefer: Runs as UID 1001 safely.",
+        "check": "Check the diff removes \"UID 0 root blocked\" and implements \"Runs as UID 1001 safely\".",
+        "contrast": {
+          "avoid": "UID 0 root blocked",
+          "prefer": "Runs as UID 1001 safely"
+        }
+      }
+    },
+    {
+      "id": 572,
+      "slug": "image-signing",
+      "en": "Image signing",
+      "zh": "镜像签名",
+      "domain": "security-privacy",
+      "kind": "verification",
+      "summary": "对容器镜像进行签名，并在部署前验证签名，用来确认镜像来自可信构建、内容没有被替换。它把“这个镜像是谁产出的、有没有被改过”变成可检查的条件。",
+      "promptExample": "请为 [镜像] 设计 Image signing 流程：谁签名、部署前如何验证、验证失败时如何阻止发布。",
+      "mentions": 1,
+      "authors": [
+        "@Mudassir338"
+      ],
+      "sourceUrl": "https://x.com/Mudassir338/status/2136063085475770627",
+      "tags": [
+        "镜像签名",
+        "来源验证",
+        "防篡改发布"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "image-signing",
+        "inputLabel": "容器镜像拉取",
+        "gateLabel": "签名验真门禁",
+        "safeLabel": "可信构建签名通过",
+        "blockedLabel": "未签名或篡改镜像拦截"
+      },
+      "agentSpec": {
+        "triggers": [
+          "镜像签名",
+          "来源验证",
+          "防篡改发布",
+          "未签名或篡改镜像拦截",
+          "Image signing"
+        ],
+        "directive": "请为 [镜像] 设计 Image signing 流程：谁签名、部署前如何验证、验证失败时如何阻止发布。 避免：未签名或篡改镜像拦截；改为：可信构建签名通过。",
+        "check": "构造反例验证检查会拦住「未签名或篡改镜像拦截」，且正常路径满足「可信构建签名通过」。",
+        "contrast": {
+          "avoid": "未签名或篡改镜像拦截",
+          "prefer": "可信构建签名通过"
+        }
+      },
+      "enSpec": {
+        "triggers": [
+          "Image signing",
+          "Attestation",
+          "Tamper check",
+          "Unsigned image rejected"
+        ],
+        "directive": "Design an image signing pipeline for [image]: define who signs at build time, how admission control verifies signatures, and how failed checks block deployment. Avoid: Unsigned image rejected. Prefer: Trusted build verified.",
+        "check": "Prove the check rejects \"Unsigned image rejected\" and passes on \"Trusted build verified\".",
+        "contrast": {
+          "avoid": "Unsigned image rejected",
+          "prefer": "Trusted build verified"
         }
       }
     }

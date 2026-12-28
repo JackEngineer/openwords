@@ -1065,5 +1065,144 @@
       "safeLabel": "Invariant holds",
       "blockedLabel": "Prevents double off"
     }
+  },
+  "implicit-invariants": {
+    "summary": "Unwritten rules that a system must always uphold—such as non-negative balances, non-oversold stock, or unique IDs. Surfacing and proving them stops silent regressions.",
+    "promptExample": "Before modifying the order module, list every implicit invariant (such as amount conservation and one-way transitions), point to the enforcing code, and hunt for counterexamples.",
+    "tags": [
+      "Invariants",
+      "Hidden rules",
+      "Safety guard"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "implicit-invariants",
+      "inputLabel": "Code change",
+      "gateLabel": "Invariant gate",
+      "safeLabel": "Balance >= 0 holds",
+      "blockedLabel": "Counterexample blocked"
+    }
+  },
+  "implicit-state-machines": {
+    "summary": "Hidden state transitions formed by combinations of booleans, nullable timestamps, and status strings. Exposing them prevents illegal states and drives refactoring to an explicit state machine.",
+    "promptExample": "Find all implicit state machines built from is_paid, is_cancelled, and refunded_at, enumerate every valid and illegal combination, and propose an explicit state machine.",
+    "tags": [
+      "Hidden state",
+      "Boolean flags",
+      "Explicit FSM"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "implicit-state-machines",
+      "inputLabel": "Scattered flags",
+      "gateLabel": "Explicit FSM",
+      "safeLabel": "Valid state transition",
+      "blockedLabel": "Illegal combo eliminated"
+    }
+  },
+  "lint-rule": {
+    "summary": "Codifying team conventions and recurring mistakes into static linter rules so editors and CI flag or auto-fix violations instead of relying on repeated reminders to humans or agents.",
+    "promptExample": "Stop reminding the agent not to call raw fetch—write a custom lint rule that errors on direct fetch calls and points developers to our shared API client.",
+    "tags": [
+      "Static lint",
+      "CI gate",
+      "Auto-enforce"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "lint-rule",
+      "inputLabel": "Code commit",
+      "gateLabel": "AST Lint Rule",
+      "safeLabel": "Approved wrapper passes",
+      "blockedLabel": "Raw call fails CI"
+    }
+  },
+  "deterministic-checks": {
+    "summary": "Repeatable automated gates—typecheckers, compilers, unit tests, and schema scripts—that yield the exact same pass/fail verdict without subjective judgment, serving as hard bars for agent output.",
+    "promptExample": "Instead of repeating this rule in prompts, enforce it with deterministic checks: add strict types and a CI verification script that fails the build on any violation.",
+    "tags": [
+      "Deterministic",
+      "Hard gate",
+      "Reproducible"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "deterministic-checks",
+      "stages": [
+        "Typecheck",
+        "Compile",
+        "Unit test",
+        "CI script"
+      ],
+      "goodLabel": "Identical input, same verdict",
+      "badLabel": "Subjective manual review",
+      "metric": "100% deterministic"
+    }
+  },
+  "formal-verification": {
+    "summary": "Mathematically proving that a program satisfies its specification across every reachable input and interleaving—or producing a concrete counterexample—rather than relying on sample tests.",
+    "promptExample": "Run formal verification on this distributed lock: write the spec, prove mutual exclusion and deadlock freedom across all interleavings, or output a counterexample trace.",
+    "tags": [
+      "Formal proof",
+      "Spec model",
+      "Counterexample"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "formal-verification",
+      "stages": [
+        "Formal spec",
+        "State space",
+        "Exhaustive",
+        "Proof / CE"
+      ],
+      "goodLabel": "Holds across all interleavings",
+      "badLabel": "Sampling misses race bug",
+      "metric": "Mathematical proof"
+    }
+  },
+  "fuzzing": {
+    "summary": "Continuously feeding massive volumes of randomized, mutated, or malformed inputs into a program to expose crashes, hangs, and boundary bugs missed by hand-written test cases.",
+    "promptExample": "Set up fuzzing for this file parser: feed continuous random and malformed inputs, record every crash or timeout seed, and lock each reproducer into regression tests.",
+    "tags": [
+      "Random corpus",
+      "Malformed input",
+      "Crash repro"
+    ],
+    "demo": {
+      "engine": "test-probe",
+      "variant": "fuzzing",
+      "stages": [
+        "Mutate seed",
+        "Malformed",
+        "Catch crash",
+        "Lock repro"
+      ],
+      "goodLabel": "Crash saved as regression test",
+      "badLabel": "Only happy-path hand tests",
+      "metric": "High-volume edge probe"
+    }
+  },
+  "code-gardening": {
+    "summary": "Regularly tending a codebase in small, safe increments—pruning dead code, unifying conventions, adding checks, and lowering complexity so both humans and agents work reliably.",
+    "promptExample": "Run weekly code gardening: locate unused exports, duplicated helpers, and missing guards, then land small cleanup PRs with the full test suite green.",
+    "tags": [
+      "Code hygiene",
+      "Dead code",
+      "Agent-ready"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "code-gardening",
+      "shape": "loop",
+      "nodes": [
+        "Prune dead",
+        "Unify style",
+        "Add checks",
+        "Cut entropy"
+      ],
+      "formula": "Small cleanup x Green tests",
+      "metric": "Low-entropy codebase"
+    }
   }
 }

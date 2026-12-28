@@ -45,11 +45,12 @@
     "kind": "principle",
     "summary": "稻草人谬误的正面解药：在反驳对手前，先替对方把观点补强成最严谨、最合理、最具说服力的最强版本，再展开攻防，极大提升思辨质量。",
     "promptExample": "不要直接附和我的观点，请先用 steelman argument 为反对派构造出最强有力、证据最扎实的反方论证，然后再帮我逐一拆解。",
-    "mentions": 3,
+    "mentions": 4,
     "authors": [
       "@PeterPerthWA",
       "@uTobian",
-      "@piyushnp"
+      "@piyushnp",
+      "@ethan041101"
     ],
     "sourceUrl": "https://x.com/PeterPerthWA/status/2091028113996058977",
     "tags": [
@@ -226,11 +227,12 @@
     "kind": "verification",
     "summary": "在讨论陷入被动时，故意抛出一个情绪性或看似相关但实则偏离核心的新议题，把听众注意力从原问题引开。",
     "promptExample": "复盘这次会议纪要，指出哪些争论属于偏离主线的 red herring，帮我把讨论拉回真正需要拍板的核心问题。",
-    "mentions": 3,
+    "mentions": 4,
     "authors": [
       "@xinhuoke",
       "@Rococo90933671",
-      "@jeff_t918"
+      "@jeff_t918",
+      "@Shawnlee2good"
     ],
     "sourceUrl": "https://x.com/xinhuoke/status/2117824248224092212",
     "tags": [
@@ -705,12 +707,13 @@
     "kind": "principle",
     "summary": "同一组客观事实仅改变表达方式（如「90% 成功率」vs「10% 失败率」），就会显著改变人们的风险偏好与最终决策。",
     "promptExample": "请用 framing effect 为我们的付费转化页设计 3 种不同叙事框架（收益框架、止损框架、时间节省框架），供 A/B 测试对比。",
-    "mentions": 4,
+    "mentions": 5,
     "authors": [
       "@stacy_muur",
       "@thebarrywenger",
       "@tangjiawen10",
-      "@FalcnStormChase"
+      "@FalcnStormChase",
+      "@ethan041101"
     ],
     "sourceUrl": "https://x.com/stacy_muur/status/2047366404555608212",
     "tags": [

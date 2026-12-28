@@ -4,7 +4,7 @@
 
 ## 项目概览
 
-OpenWords 是基于 Vite 6 + React 19 + TypeScript (`strict: true`) + Tailwind CSS v4 + Zod 构建的静态开源词库网站。当前收录 463 个术语、14 大领域、5 种概念类型与 2,315 条按领域懒加载的实战提示词（每词 5 个业务场景），全部词条均有唯一动画演示。
+OpenWords 是基于 Vite 6 + React 19 + TypeScript (`strict: true`) + Tailwind CSS v4 + Zod 构建的静态开源词库网站。当前收录 574 个术语、18 大领域、5 种概念类型与 2,870 条按领域懒加载的实战提示词（每词 5 个业务场景），全部词条均有唯一动画演示。
 
 ## 按任务查阅
 
@@ -17,7 +17,7 @@ OpenWords 是基于 Vite 6 + React 19 + TypeScript (`strict: true`) + Tailwind C
 | 校验数据与生成开放产物/插件包 | `scripts/validate-data.mjs`、`scripts/audit-demos.mjs`、`scripts/generate-llms.mjs`、`scripts/build-agent-plugin.mjs` |
 | 浏览器端 WebMCP 注册 | `src/lib/webmcp.ts` |
 | 调整筛选、排序或 URL 状态同步 | `src/lib/filterTerms.ts` |
-| 新增或优化 15 类参数化动画引擎 | `src/components/demos/engines/`、`src/components/demos/useDemoClock.ts` |
+| 新增或优化 18 类参数化动画引擎 | `src/components/demos/engines/`、`src/components/demos/useDemoClock.ts` |
 | 新增或优化 26 个专属互动实验室 | `src/components/demos/labs/`、`src/components/demos/primitives.tsx`、`src/components/demos/registry.tsx` |
 | 修改双主题色彩令牌与原生弹窗过渡 | `src/styles/tokens.css`、`src/index.css`、`index.html` |
 | 调整主界面与弹窗交互 | `src/App.tsx`、`src/components/*.tsx` |

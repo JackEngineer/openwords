@@ -7,6 +7,7 @@
     color: var(--ink-primary);
     font-family: var(--font-sans);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    scroll-padding-bottom: var(--basket-dock-offset, 0px);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
+import { RecipeWorkbench } from '@/components/RecipeWorkbench';
 import { RECIPES, TERM_BY_SLUG, TERMS, TERMS_EN } from '@/data/catalog';
 import {
   BASKET_MAX_ITEMS,
@@ -46,6 +47,12 @@ describe('场景配方工作台、精选实验室筛选与词囊拼装篮', () =
 
       const enHits = matchRecipes(RECIPES, 'double-charge');
       expect(enHits[0]?.id).toBe('financial-ledger-consistency');
+
+      // 单字符/高频单字/短拉丁串不触发自动浮出
+      expect(matchRecipes(RECIPES, 'a')).toEqual([]);
+      expect(matchRecipes(RECIPES, 'e')).toEqual([]);
+      expect(matchRecipes(RECIPES, '的')).toEqual([]);
+      expect(matchRecipes(RECIPES, 'AI')).toEqual([]);
 
       // 英文组合 Prompt 零汉字
       const enPrompt = buildRecipePrompt(submenuHits[0]!, 'en');
@@ -109,7 +116,7 @@ describe('场景配方工作台、精选实验室筛选与词囊拼装篮', () =
       fireEvent.click(
         within(workbench).getByRole('button', { name: /Forgiving Submenu Hover Navigation/ }),
       );
-      expect(within(workbench).getByText('3-Step Playbook')).toBeInTheDocument();
+      expect(within(workbench).getByText('3 Steps')).toBeInTheDocument();
       expect(within(workbench).getByRole('button', { name: 'Copy Combo Prompt' })).toBeInTheDocument();
 
       // 除顶栏切回中文按钮外，全页（含展开配方）零汉字
@@ -123,10 +130,60 @@ describe('场景配方工作台、精选实验室筛选与词囊拼装篮', () =
       });
       expect(writeTextMock.mock.calls[0]?.[0] as string).not.toMatch(/[\u4e00-\u9fa5]/);
     });
+    it('单字符「a」「的」不触发自动浮出，命中超过 3 套配方时默认仅展示前 3 套并可原地展开全部', () => {
+      const { unmount } = render(<App />);
+      const search = screen.getByRole('searchbox', { name: '搜索专业术语' });
+
+      fireEvent.change(search, { target: { value: 'a' } });
+      expect(screen.queryByRole('region', { name: '场景配方工作台' })).not.toBeInTheDocument();
+
+      fireEvent.change(search, { target: { value: '的' } });
+      expect(screen.queryByRole('region', { name: '场景配方工作台' })).not.toBeInTheDocument();
+      unmount();
+
+      // 当自动匹配命中超过 3 套配方时，默认仅展示前 3 套，点击「展开全部匹配（N）」可原地展开
+      const fiveMatched = RECIPES.slice(0, 5);
+      const { rerender } = render(
+        <RecipeWorkbench
+          recipes={RECIPES}
+          matchedRecipes={fiveMatched}
+          query="用户 体验"
+          open={false}
+          onClose={() => {}}
+          locale="zh"
+          onOpenTerm={() => {}}
+        />,
+      );
+
+      const workbench = screen.getByRole('region', { name: '场景配方工作台' });
+      expect(within(workbench).getByText('命中场景配方（5）')).toBeInTheDocument();
+      expect(within(workbench).getAllByRole('article')).toHaveLength(3);
+
+      fireEvent.click(within(workbench).getByRole('button', { name: '展开全部匹配（5）' }));
+      expect(within(workbench).getAllByRole('article')).toHaveLength(5);
+      expect(within(workbench).getByRole('button', { name: '收起至前 3 套' })).toBeInTheDocument();
+
+      // 英文模式下按钮文案同样精确且零汉字
+      rerender(
+        <RecipeWorkbench
+          recipes={RECIPES}
+          matchedRecipes={fiveMatched}
+          query="user flow"
+          open={false}
+          onClose={() => {}}
+          locale="en"
+          onOpenTerm={() => {}}
+        />,
+      );
+      const enWorkbench = screen.getByRole('region', { name: 'Scenario Recipes Workbench' });
+      expect(within(enWorkbench).getAllByRole('article')).toHaveLength(3);
+      fireEvent.click(within(enWorkbench).getByRole('button', { name: 'Show all 5 matches' }));
+      expect(within(enWorkbench).getAllByRole('article')).toHaveLength(5);
+    });
   });
 
   describe('「✦ 精选实验室」?lab=1 一键筛选与 FilterBar 排版', () => {
-    it('一键筛选精准捞出 26 个定制交互实验室词条，支持与领域/搜索叠加并同步 ?lab=1', () => {
+    it('一键筛选精准捞出 26 个定制交互实验室词条，支持与领域/搜索叠加并同步 ?lab=1', async () => {
       render(<App />);
       const labBtn = screen.getByRole('button', { name: /精选实验室/ });
       expect(labBtn).toHaveAttribute('aria-pressed', 'false');
@@ -134,13 +191,17 @@ describe('场景配方工作台、精选实验室筛选与词囊拼装篮', () =
       fireEvent.click(labBtn);
       expect(labBtn).toHaveAttribute('aria-pressed', 'true');
       expect(screen.getByText('26 条结果')).toBeInTheDocument();
-      expect(window.location.search).toContain('lab=1');
+      await waitFor(() => {
+        expect(window.location.search).toContain('lab=1');
+      });
 
       // 叠加领域筛选：游戏开发与手感有 7 个定制实验室
       fireEvent.click(screen.getByRole('button', { name: /游戏开发与手感/ }));
       expect(screen.getByText('7 条结果')).toBeInTheDocument();
-      expect(window.location.search).toContain('lab=1');
-      expect(window.location.search).toContain('domain=game-feel');
+      await waitFor(() => {
+        expect(window.location.search).toContain('lab=1');
+        expect(window.location.search).toContain('domain=game-feel');
+      });
 
       // 叠加关键词搜索
       const search = screen.getByRole('searchbox', { name: '搜索专业术语' });
@@ -156,11 +217,19 @@ describe('场景配方工作台、精选实验室筛选与词囊拼装篮', () =
       expect(screen.getByText('26 条结果')).toBeInTheDocument();
     });
 
-    it('FilterBar 更多分组面板使用均衡 4 列栅格（不再使用会导致第 4 组折行的 md:grid-cols-3）', () => {
+    it('FilterBar 更多分组面板使用均衡 4 列栅格且展开层级高于词囊浮条（z-40 > z-30）', () => {
       render(<App />);
+      const filterSection = screen.getByRole('region', { name: '搜索与筛选' });
+      expect(filterSection.className).toContain('z-20');
+
       fireEvent.click(screen.getByRole('button', { name: /更多 \(\+/ }));
+      expect(filterSection.className).toContain('z-40');
+
       const panel = document.getElementById('openwords-filter-panel');
       expect(panel).not.toBeNull();
+      const panelOverlay = panel?.parentElement?.parentElement;
+      expect(panelOverlay?.className).toContain('z-40');
+
       const groupGrid = panel?.firstElementChild;
       expect(groupGrid?.className).toContain('lg:grid-cols-4');
       expect(groupGrid?.className).not.toContain('md:grid-cols-3');

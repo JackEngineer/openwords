@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -12,10 +13,19 @@ import {
 import { DOMAIN_MAP, getRelatedTerms, KIND_MAP, REPO_URL } from '@/data/catalog';
 import { loadTermPrompts } from '@/data/prompts';
 import { formatTermAgentRule } from '@/lib/agentSpec';
-import { copyTextToClipboard } from '@/lib/clipboard';
 import { attachDialogLightDismissFallback } from '@/lib/dialog';
+import { useCopyFeedback } from '@/lib/useCopyFeedback';
 import type { Term, TermPromptItem } from '@/schema/term';
 import { TermDemo } from './demos/registry';
+
+const INTERACTIVE_KEY_TARGET_SELECTOR =
+  'input, textarea, select, [contenteditable="true"], [role="slider"]';
+
+function isEditableOrSliderTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  if (target instanceof HTMLElement && target.isContentEditable) return true;
+  return Boolean(target.closest(INTERACTIVE_KEY_TARGET_SELECTOR));
+}
 
 interface TermDialogProps {
   term: Term | null;
@@ -41,47 +51,33 @@ export function TermDialog({
   basketNotice = null,
 }: TermDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [copiedPrompt, setCopiedPrompt] = useState(false);
-  const [copiedRule, setCopiedRule] = useState(false);
-  const [copiedLink, setCopiedLink] = useState(false);
-  const [promptItems, setPromptItems] = useState<TermPromptItem[]>([]);
+  const { copy, getStatus, lastEvent, reset: resetCopyFeedback } = useCopyFeedback();
+  const [promptState, setPromptState] = useState<{
+    slug: string;
+    items: TermPromptItem[];
+  } | null>(null);
   const [activePromptSeq, setActivePromptSeq] = useState<number>(1);
   const [showAllPrompts, setShowAllPrompts] = useState(false);
-  const [copiedScenarioId, setCopiedScenarioId] = useState<string | null>(null);
-  const copyTimersRef = useRef<Record<string, number>>({});
 
-  useEffect(
-    () => () => {
-      Object.values(copyTimersRef.current).forEach((timerId) => {
-        window.clearTimeout(timerId);
-      });
-      copyTimersRef.current = {};
-    },
-    [],
-  );
-
-  const scheduleCopyReset = (key: string, reset: () => void, ms = 1600) => {
-    const prev = copyTimersRef.current[key];
-    if (prev !== undefined) {
-      window.clearTimeout(prev);
-    }
-    copyTimersRef.current[key] = window.setTimeout(() => {
-      delete copyTimersRef.current[key];
-      reset();
-    }, ms);
-  };
+  useEffect(() => {
+    resetCopyFeedback();
+  }, [term?.slug, locale, resetCopyFeedback]);
 
   useEffect(() => {
     if (!term || locale !== 'zh') {
-      setPromptItems([]);
+      setPromptState(null);
       return;
     }
     let cancelled = false;
+    const targetSlug = term.slug;
+    // 切换词条时先清空上一词条的提示词，避免异步加载分片期间串显与误复制
+    setPromptState(null);
     setActivePromptSeq(1);
     setShowAllPrompts(false);
-    setCopiedScenarioId(null);
-    loadTermPrompts(term.domain, term.slug).then((items) => {
-      if (!cancelled) setPromptItems(items);
+    loadTermPrompts(term.domain, targetSlug).then((items) => {
+      if (!cancelled) {
+        setPromptState({ slug: targetSlug, items });
+      }
     });
     return () => {
       cancelled = true;
@@ -110,6 +106,9 @@ export function TermDialog({
   useEffect(() => {
     if (!term) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return;
+      if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      if (isEditableOrSliderTarget(event.target)) return;
       if (event.key === 'ArrowLeft') onPrev();
       if (event.key === 'ArrowRight') onNext();
     };
@@ -127,41 +126,41 @@ export function TermDialog({
   const kind = term ? KIND_MAP.get(term.kind) : undefined;
   const accent = domain?.accent ?? '#161618';
   const related = term ? getRelatedTerms(term, 4, locale) : [];
+  const promptItems = term && promptState?.slug === term.slug ? promptState.items : [];
 
   const copyPrompt = async () => {
     if (!term) return;
-    const ok = await copyTextToClipboard(term.promptExample);
-    if (!ok) return;
-    setCopiedPrompt(true);
-    scheduleCopyReset('prompt', () => setCopiedPrompt(false));
+    await copy(term.promptExample, 'prompt');
   };
 
   const copyAgentRule = async () => {
     if (!term) return;
-    const ok = await copyTextToClipboard(formatTermAgentRule(term, locale));
-    if (!ok) return;
-    setCopiedRule(true);
-    scheduleCopyReset('rule', () => setCopiedRule(false));
+    await copy(formatTermAgentRule(term, locale), 'rule');
   };
 
   const copyLink = async () => {
     if (!term) return;
     const url = new URL(window.location.href);
     url.searchParams.set('term', term.slug);
-    const ok = await copyTextToClipboard(url.toString());
-    if (!ok) return;
-    setCopiedLink(true);
-    scheduleCopyReset('link', () => setCopiedLink(false));
+    await copy(url.toString(), 'link');
   };
 
   const copyScenarioPrompt = async (item: TermPromptItem) => {
-    const ok = await copyTextToClipboard(item.prompt);
-    if (!ok) return;
-    setCopiedScenarioId(item.id);
-    scheduleCopyReset('scenario', () =>
-      setCopiedScenarioId((prev) => (prev === item.id ? null : prev)),
-    );
+    await copy(item.prompt, `scenario:${item.id}`);
   };
+
+  const linkStatus = getStatus('link');
+  const ruleStatus = getStatus('rule');
+  const promptStatus = getStatus('prompt');
+  const copyLiveMessage = !lastEvent
+    ? ''
+    : lastEvent.status === 'failed'
+      ? locale === 'zh'
+        ? '复制失败，请手动复制'
+        : 'Copy failed, please copy manually'
+      : locale === 'zh'
+        ? '已复制到剪贴板'
+        : 'Copied to clipboard';
 
   const activePromptItem =
     promptItems.find((item) => item.seq === activePromptSeq) ?? promptItems[0] ?? null;
@@ -226,21 +225,31 @@ export function TermDialog({
               <button
                 type="button"
                 onClick={copyLink}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                className={`inline-flex h-8 items-center gap-1.5 rounded-lg border bg-[var(--bg-canvas)] px-2.5 text-xs font-medium transition-colors cursor-pointer ${
+                  linkStatus === 'failed'
+                    ? 'border-[var(--accent-danger)] text-[var(--accent-danger)]'
+                    : 'border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)]'
+                }`}
               >
-                {copiedLink ? (
+                {linkStatus === 'copied' ? (
                   <Check className="h-3.5 w-3.5 text-[var(--accent-ok)]" aria-hidden="true" />
+                ) : linkStatus === 'failed' ? (
+                  <AlertCircle className="h-3.5 w-3.5 text-[var(--accent-danger)]" aria-hidden="true" />
                 ) : (
                   <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-                <span>
-                  {copiedLink
+                <span className={linkStatus === 'copied' ? 'text-[var(--accent-ok)]' : undefined}>
+                  {linkStatus === 'copied'
                     ? locale === 'zh'
                       ? '已复制链接'
                       : 'Copied'
-                    : locale === 'zh'
-                      ? '分享'
-                      : 'Share'}
+                    : linkStatus === 'failed'
+                      ? locale === 'zh'
+                        ? '复制失败'
+                        : 'Copy failed'
+                      : locale === 'zh'
+                        ? '分享'
+                        : 'Share'}
                 </span>
               </button>
               <form method="dialog">
@@ -254,6 +263,11 @@ export function TermDialog({
               </form>
             </div>
           </div>
+
+          {/* 复制结果读屏器状态播报 */}
+          <span role="status" aria-live="polite" className="sr-only">
+            {copyLiveMessage}
+          </span>
 
           {/* 词囊上限轻提示（保证原生 dialog Top Layer 内可见） */}
           {basketNotice && (
@@ -321,12 +335,21 @@ export function TermDialog({
                       <button
                         type="button"
                         onClick={copyAgentRule}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95 transition-all cursor-pointer"
+                        className={`inline-flex items-center gap-1 rounded-lg border bg-[var(--bg-surface)] px-2 py-1 text-[11px] font-medium active:scale-95 transition-all cursor-pointer ${
+                          ruleStatus === 'failed'
+                            ? 'border-[var(--accent-danger)] text-[var(--accent-danger)]'
+                            : 'border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                        }`}
                       >
-                        {copiedRule ? (
+                        {ruleStatus === 'copied' ? (
                           <>
                             <Check className="h-3 w-3 text-[var(--accent-ok)]" aria-hidden="true" />
                             <span className="text-[var(--accent-ok)]">{locale === 'zh' ? '已复制规则' : 'Rule copied'}</span>
+                          </>
+                        ) : ruleStatus === 'failed' ? (
+                          <>
+                            <AlertCircle className="h-3 w-3 text-[var(--accent-danger)]" aria-hidden="true" />
+                            <span>{locale === 'zh' ? '复制失败' : 'Copy failed'}</span>
                           </>
                         ) : (
                           <>
@@ -338,12 +361,21 @@ export function TermDialog({
                       <button
                         type="button"
                         onClick={copyPrompt}
-                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95 transition-all cursor-pointer"
+                        className={`inline-flex items-center gap-1 rounded-lg border bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium active:scale-95 transition-all cursor-pointer ${
+                          promptStatus === 'failed'
+                            ? 'border-[var(--accent-danger)] text-[var(--accent-danger)]'
+                            : 'border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                        }`}
                       >
-                        {copiedPrompt ? (
+                        {promptStatus === 'copied' ? (
                           <>
                             <Check className="h-3 w-3 text-[var(--accent-ok)]" aria-hidden="true" />
                             <span className="text-[var(--accent-ok)]">{locale === 'zh' ? '已复制' : 'Copied'}</span>
+                          </>
+                        ) : promptStatus === 'failed' ? (
+                          <>
+                            <AlertCircle className="h-3 w-3 text-[var(--accent-danger)]" aria-hidden="true" />
+                            <span>{locale === 'zh' ? '复制失败' : 'Copy failed'}</span>
                           </>
                         ) : (
                           <>
@@ -431,12 +463,21 @@ export function TermDialog({
                         <button
                           type="button"
                           onClick={() => copyScenarioPrompt(item)}
-                          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95 transition-all cursor-pointer"
+                          className={`inline-flex shrink-0 items-center gap-1 rounded-lg border bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-medium active:scale-95 transition-all cursor-pointer ${
+                            getStatus(`scenario:${item.id}`) === 'failed'
+                              ? 'border-[var(--accent-danger)] text-[var(--accent-danger)]'
+                              : 'border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                          }`}
                         >
-                          {copiedScenarioId === item.id ? (
+                          {getStatus(`scenario:${item.id}`) === 'copied' ? (
                             <>
                               <Check className="h-3 w-3 text-[var(--accent-ok)]" aria-hidden="true" />
                               <span className="text-[var(--accent-ok)]">已复制</span>
+                            </>
+                          ) : getStatus(`scenario:${item.id}`) === 'failed' ? (
+                            <>
+                              <AlertCircle className="h-3 w-3 text-[var(--accent-danger)]" aria-hidden="true" />
+                              <span>复制失败</span>
                             </>
                           ) : (
                             <>

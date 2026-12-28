@@ -1,7 +1,7 @@
-import { memo, useEffect, useRef, useState } from 'react';
-import { Check, Copy, Plus, Sparkles } from 'lucide-react';
+import { memo, useEffect } from 'react';
+import { AlertCircle, Check, Copy, Plus, Sparkles } from 'lucide-react';
 import { DOMAIN_MAP, KIND_MAP } from '@/data/catalog';
-import { copyTextToClipboard } from '@/lib/clipboard';
+import { useCopyFeedback } from '@/lib/useCopyFeedback';
 import type { Term } from '@/schema/term';
 import { TermDemo } from './demos/registry';
 
@@ -20,35 +20,22 @@ export const TermCard = memo(function TermCard({
   inBasket = false,
   onToggleBasket,
 }: TermCardProps) {
-  const [copied, setCopied] = useState(false);
-  const copyTimerRef = useRef<number | null>(null);
+  const { copy, status: copyStatus, reset: resetCopy } = useCopyFeedback();
   const domain = DOMAIN_MAP.get(term.domain);
   const kind = KIND_MAP.get(term.kind);
   const accent = domain?.accent ?? '#161618';
   const isCustomLab = term.demo.engine === 'custom';
   const termName = locale === 'zh' ? term.zh : term.en;
+  const copied = copyStatus === 'copied';
+  const failed = copyStatus === 'failed';
 
-  useEffect(
-    () => () => {
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
-    },
-    [],
-  );
+  useEffect(() => {
+    resetCopy();
+  }, [locale, term.slug, resetCopy]);
 
   const handleCopy = async (event: React.MouseEvent) => {
     event.stopPropagation();
-    const ok = await copyTextToClipboard(term.promptExample);
-    if (!ok) return;
-    if (copyTimerRef.current !== null) {
-      window.clearTimeout(copyTimerRef.current);
-    }
-    setCopied(true);
-    copyTimerRef.current = window.setTimeout(() => {
-      setCopied(false);
-      copyTimerRef.current = null;
-    }, 1600);
+    await copy(term.promptExample);
   };
 
   const handleToggleBasket = (event: React.MouseEvent) => {
@@ -159,12 +146,21 @@ export const TermCard = memo(function TermCard({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] active:scale-95 transition-all cursor-pointer"
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg border bg-[var(--bg-canvas)] px-2.5 py-1 text-[11px] font-medium active:scale-95 transition-all cursor-pointer ${
+              failed
+                ? 'border-[var(--accent-danger)] text-[var(--accent-danger)]'
+                : 'border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+            }`}
           >
             {copied ? (
               <>
                 <Check className="h-3 w-3 text-[var(--accent-ok)]" aria-hidden="true" />
                 <span className="text-[var(--accent-ok)]">{locale === 'zh' ? '已复制' : 'Copied'}</span>
+              </>
+            ) : failed ? (
+              <>
+                <AlertCircle className="h-3 w-3 text-[var(--accent-danger)]" aria-hidden="true" />
+                <span>{locale === 'zh' ? '复制失败' : 'Copy failed'}</span>
               </>
             ) : (
               <>
@@ -173,6 +169,17 @@ export const TermCard = memo(function TermCard({
               </>
             )}
           </button>
+          <span role="status" aria-live="polite" className="sr-only">
+            {copied
+              ? locale === 'zh'
+                ? '已复制到剪贴板'
+                : 'Copied to clipboard'
+              : failed
+                ? locale === 'zh'
+                  ? '复制失败，请手动复制'
+                  : 'Copy failed, please copy manually'
+                : ''}
+          </span>
         </div>
       </div>
     </article>

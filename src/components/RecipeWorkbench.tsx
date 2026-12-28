@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
+  AlertCircle,
   ArrowUpRight,
   BookOpen,
   Check,
@@ -10,9 +11,12 @@ import {
   X,
 } from 'lucide-react';
 import { DOMAIN_MAP } from '@/data/catalog';
-import { copyTextToClipboard } from '@/lib/clipboard';
 import { buildRecipePrompt, resolveRecipeTerms } from '@/lib/recipes';
+import { useCopyFeedback } from '@/lib/useCopyFeedback';
 import type { Recipe, Term } from '@/schema/term';
+
+/** 搜索自动浮出时默认最多展示前 3 套配方，避免将主词库网格挤出首屏 */
+const AUTO_MATCH_LIMIT = 3;
 
 interface RecipeWorkbenchProps {
   /** 全部场景配方 */
@@ -43,23 +47,16 @@ function RecipeCard({
   onToggle,
   onOpenTerm,
 }: RecipeCardProps) {
-  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
-  const copyTimerRef = useRef<number | null>(null);
+  const { copy, status: copyState, reset: resetCopy } = useCopyFeedback({
+    successDurationMs: 1800,
+    failureDurationMs: 2600,
+  });
   const isZh = locale === 'zh';
 
-  const clearCopyTimer = () => {
-    if (copyTimerRef.current !== null) {
-      window.clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = null;
-    }
-  };
-
   useEffect(() => {
-    clearCopyTimer();
-    setCopyState('idle');
-  }, [locale, recipe.id]);
+    resetCopy();
+  }, [locale, recipe.id, resetCopy]);
 
-  useEffect(() => clearCopyTimer, []);
   const title = isZh ? recipe.titleZh : recipe.titleEn;
   const symptom = isZh ? recipe.symptomZh : recipe.symptomEn;
   const steps = isZh ? recipe.stepsZh : recipe.stepsEn;
@@ -69,19 +66,11 @@ function RecipeCard({
   const accent = primaryDomain?.accent ?? '#C84B31';
 
   const handleCopyPrompt = async () => {
-    clearCopyTimer();
-    const ok = await copyTextToClipboard(buildRecipePrompt(recipe, locale));
-    setCopyState(ok ? 'copied' : 'failed');
-    copyTimerRef.current = window.setTimeout(
-      () => {
-        setCopyState('idle');
-        copyTimerRef.current = null;
-      },
-      ok ? 1800 : 2600,
-    );
+    await copy(buildRecipePrompt(recipe, locale));
   };
 
   const copied = copyState === 'copied';
+  const failed = copyState === 'failed';
 
   return (
     <article
@@ -176,10 +165,10 @@ function RecipeCard({
             </div>
           </div>
 
-          {/* 3 步实操指南 */}
+          {/* 分步实操指南 */}
           <div className="space-y-2">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-              {isZh ? '3 步实操' : '3-Step Playbook'}
+              {isZh ? `${steps.length} 步实操` : `${steps.length} Steps`}
             </div>
             <ol className="space-y-1.5">
               {steps.map((step, idx) => (
@@ -215,28 +204,47 @@ function RecipeCard({
 
           {/* 一键复制组合 Prompt */}
           <div className="flex flex-wrap items-center justify-end gap-2.5 pt-0.5">
-            {copyState === 'failed' && (
-              <span
-                role="status"
-                aria-live="polite"
-                className="text-xs font-medium text-[var(--accent-danger)]"
-              >
-                {isZh ? '复制失败，请手动复制' : 'Copy failed'}
-              </span>
-            )}
+            <span
+              role="status"
+              aria-live="polite"
+              className={
+                failed
+                  ? 'inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-danger)]'
+                  : 'sr-only'
+              }
+            >
+              {failed
+                ? isZh
+                  ? '复制失败，请手动复制'
+                  : 'Copy failed, please copy manually'
+                : copied
+                  ? isZh
+                    ? '已复制到剪贴板'
+                    : 'Copied to clipboard'
+                  : ''}
+            </span>
             <button
               type="button"
               onClick={handleCopyPrompt}
               className="inline-flex h-8 items-center gap-1.5 rounded-lg px-3.5 text-xs font-medium transition-all cursor-pointer active:scale-95"
               style={{
-                backgroundColor: copied ? 'var(--accent-ok)' : 'var(--ink-primary)',
-                color: copied ? '#FFFFFF' : 'var(--bg-canvas)',
+                backgroundColor: copied
+                  ? 'var(--accent-ok)'
+                  : failed
+                    ? 'var(--accent-danger)'
+                    : 'var(--ink-primary)',
+                color: copied || failed ? '#FFFFFF' : 'var(--bg-canvas)',
               }}
             >
               {copied ? (
                 <>
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{isZh ? '已复制组合 Prompt' : 'Combo Prompt Copied'}</span>
+                </>
+              ) : failed ? (
+                <>
+                  <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{isZh ? '复制失败' : 'Copy failed'}</span>
                 </>
               ) : (
                 <>
@@ -262,14 +270,22 @@ export function RecipeWorkbench({
   onOpenTerm,
 }: RecipeWorkbenchProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [showAllMatched, setShowAllMatched] = useState(false);
   const isZh = locale === 'zh';
   const trimmedQuery = query.trim();
   const hasSearchMatch = trimmedQuery.length > 0 && matchedRecipes.length > 0;
 
+  useEffect(() => {
+    setShowAllMatched(false);
+  }, [trimmedQuery]);
+
   if (!open && !hasSearchMatch) return null;
 
-  const listToShow = hasSearchMatch && !open ? matchedRecipes : open && hasSearchMatch ? matchedRecipes : recipes;
-  const isFilteredBySearch = hasSearchMatch;
+  const isAutoMatched = !open && hasSearchMatch;
+  const fullList = open ? recipes : matchedRecipes;
+  const hasOverflowMatches = isAutoMatched && fullList.length > AUTO_MATCH_LIMIT;
+  const listToShow =
+    hasOverflowMatches && !showAllMatched ? fullList.slice(0, AUTO_MATCH_LIMIT) : fullList;
 
   return (
     <section
@@ -283,13 +299,13 @@ export function RecipeWorkbench({
             <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
           <h2 className="font-editorial text-base font-semibold text-[var(--ink-primary)]">
-            {isFilteredBySearch
+            {isAutoMatched
               ? isZh
-                ? `命中场景配方（${listToShow.length}）`
-                : `Matched Recipes (${listToShow.length})`
+                ? `命中场景配方（${fullList.length}）`
+                : `Matched Recipes (${fullList.length})`
               : isZh
-                ? `场景配方工作台（${listToShow.length}）`
-                : `Scenario Recipes (${listToShow.length})`}
+                ? `场景配方工作台（${fullList.length}）`
+                : `Scenario Recipes (${fullList.length})`}
           </h2>
         </div>
 
@@ -321,6 +337,26 @@ export function RecipeWorkbench({
           );
         })}
       </div>
+
+      {hasOverflowMatches && (
+        <div className="mt-3.5 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAllMatched((prev) => !prev)}
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+          >
+            <span>
+              {showAllMatched
+                ? isZh
+                  ? '收起至前 3 套'
+                  : 'Show top 3'
+                : isZh
+                  ? `展开全部匹配（${fullList.length}）`
+                  : `Show all ${fullList.length} matches`}
+            </span>
+          </button>
+        </div>
+      )}
     </section>
   );
 }

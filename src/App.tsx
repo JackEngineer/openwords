@@ -35,6 +35,7 @@ import type { Term } from '@/schema/term';
 
 const INITIAL_VISIBLE = 48;
 const LOAD_MORE_STEP = 48;
+const URL_SYNC_DEBOUNCE_MS = 300;
 const VALID_SLUGS = new Set(TERM_BY_SLUG.keys());
 
 export default function App() {
@@ -51,6 +52,7 @@ export default function App() {
   const [recipesOpen, setRecipesOpen] = useState(false);
   const [basketSlugs, setBasketSlugs] = useState<string[]>(() => readBasketSlugs(VALID_SLUGS));
   const [basketLimitReached, setBasketLimitReached] = useState(false);
+  const [basketDockOffset, setBasketDockOffset] = useState(0);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
@@ -119,10 +121,18 @@ export default function App() {
     [],
   );
 
-  // URL query 双向同步
+  // 同步词囊底部安全边距变量到根元素（联动 html scroll-padding-bottom）
   useEffect(() => {
-    writeUrlState(filter, activeSlug);
-  }, [filter, activeSlug]);
+    const rootStyle = document.documentElement.style;
+    if (basketDockOffset > 0) {
+      rootStyle.setProperty('--basket-dock-offset', `${basketDockOffset}px`);
+    } else {
+      rootStyle.removeProperty('--basket-dock-offset');
+    }
+    return () => {
+      rootStyle.removeProperty('--basket-dock-offset');
+    };
+  }, [basketDockOffset]);
 
   // ⌘K / Ctrl+K 快速聚焦搜索
   useEffect(() => {
@@ -143,6 +153,14 @@ export default function App() {
     () => (deferredQuery === filter.query ? filter : { ...filter, query: deferredQuery }),
     [filter, deferredQuery],
   );
+
+  // URL query 防抖同步（使用 deferredFilter 避免输入抖动并保留外部参数）
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      writeUrlState(deferredFilter, activeSlug);
+    }, URL_SYNC_DEBOUNCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [deferredFilter, activeSlug]);
 
   const filteredTerms = useMemo(() => filterTerms(terms, deferredFilter), [terms, deferredFilter]);
   const domainCounts = useMemo(() => countByDomain(terms, deferredFilter), [terms, deferredFilter]);
@@ -252,7 +270,10 @@ export default function App() {
   }, [activeTerm, filteredTerms]);
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+    <div
+      className="min-h-screen flex flex-col overflow-x-clip bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
+      style={basketDockOffset > 0 ? { paddingBottom: `${basketDockOffset}px` } : undefined}
+    >
       <Header
         locale={locale}
         onLocaleToggle={handleToggleLocale}
@@ -260,7 +281,7 @@ export default function App() {
         onOpenEquipAi={handleOpenEquipAi}
       />
 
-      <main className={`flex-1 ${basketTerms.length > 0 ? 'pb-24' : ''}`}>
+      <main className="flex-1">
         <Hero locale={locale} onOpenTerm={handleOpenTerm} />
         <FilterBar
           filter={filter}
@@ -365,6 +386,7 @@ export default function App() {
         onOpenTerm={handleOpenTerm}
         onRemoveTerm={handleRemoveBasketTerm}
         onClear={handleClearBasket}
+        onHeightChange={setBasketDockOffset}
       />
 
       <TermDialog

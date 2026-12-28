@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { TERMS } from '@/data/catalog';
 import {
   countByDomain,
@@ -80,5 +80,41 @@ describe('filterTerms 纯函数行为验证', () => {
 
     writeUrlState(INITIAL_FILTER, null);
     expect(window.location.search).toBe('');
+  });
+
+  it('writeUrlState 完整保留 utm_* 与 ref 等外部查询参数，并对 replaceState 异常容错', () => {
+    window.history.replaceState(null, '', '/?utm_source=x&ref=home&domain=ui-ux');
+
+    writeUrlState(
+      { ...INITIAL_FILTER, domain: 'game-feel', customLabOnly: true, query: 'coyote' },
+      'coyote-time',
+    );
+    const params = new URLSearchParams(window.location.search);
+    expect(params.get('utm_source')).toBe('x');
+    expect(params.get('ref')).toBe('home');
+    expect(params.get('domain')).toBe('game-feel');
+    expect(params.get('lab')).toBe('1');
+    expect(params.get('q')).toBe('coyote');
+    expect(params.get('term')).toBe('coyote-time');
+
+    // 重置所有受管筛选参数后，外部参数仍被保留
+    writeUrlState(INITIAL_FILTER, null);
+    const afterReset = new URLSearchParams(window.location.search);
+    expect(afterReset.get('utm_source')).toBe('x');
+    expect(afterReset.get('ref')).toBe('home');
+    expect(afterReset.has('domain')).toBe(false);
+    expect(afterReset.has('lab')).toBe(false);
+    expect(afterReset.has('q')).toBe(false);
+    expect(afterReset.has('term')).toBe(false);
+
+    // History API 在沙箱/限流环境抛错时静默容错
+    const spy = vi.spyOn(window.history, 'replaceState').mockImplementation(() => {
+      throw new DOMException('Throttled', 'SecurityError');
+    });
+    expect(() =>
+      writeUrlState({ ...INITIAL_FILTER, domain: 'ai-agent' }, null),
+    ).not.toThrow();
+    spy.mockRestore();
+    window.history.replaceState(null, '', '/');
   });
 });

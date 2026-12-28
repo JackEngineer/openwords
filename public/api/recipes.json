@@ -259,7 +259,7 @@
       "analogies": [
         {
           "slug": "poka-yoke",
-          "fromDomain": "product-docs",
+          "fromDomain": "ui-ux",
           "bridgeZh": "都是从结构层面让致命错误物理上不可能发生，而不是靠事后提醒或人工对账。",
           "bridgeEn": "Both eliminate catastrophic mistakes structurally instead of relying on reminders or manual audits.",
           "limitZh": "界面防呆靠交互引导，账本与并发安全必须靠数据库事务、唯一键与类型约束强执行。",

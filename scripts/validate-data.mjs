@@ -56,17 +56,27 @@ function main() {
   const domains = domainsRaw.map((d) => DomainSchema.parse(d));
   const kinds = kindsRaw.map((k) => KindSchema.parse(k));
 
+  const seenDomainIds = new Set();
+  for (const d of domains) {
+    if (seenDomainIds.has(d.id)) {
+      throw new Error(`domains.json 存在重复领域 id: ${d.id}`);
+    }
+    seenDomainIds.add(d.id);
+  }
+
   if (domains.length !== DomainIdSchema.options.length) {
     throw new Error(`领域数量应为 ${DomainIdSchema.options.length}，实际 ${domains.length}`);
   }
   if (kinds.length !== 5) throw new Error(`类型数量应为 5，实际 ${kinds.length}`);
 
   const allTerms = [];
+  const termBySlug = new Map();
   const allEnTermsBySlug = new Map();
   const promptScenariosBySlug = new Map();
   const countsByDomain = new Map();
   const seenIds = new Set();
   const seenSlugs = new Set();
+  const seenPromptIds = new Set();
   let enValidatedCount = 0;
   let promptValidatedCount = 0;
 
@@ -137,6 +147,22 @@ function main() {
         throw new Error(`提示词文件 ${d.id}.json 缺少词条: ${term.slug}`);
       }
       const promptItems = promptMap[term.slug];
+      if (promptItems.length !== 5) {
+        throw new Error(
+          `提示词文件 ${d.id}.json 中词条 ${term.slug} 的场景条数应为 5，实际 ${promptItems.length}`,
+        );
+      }
+      const seenSeqs = new Set();
+      for (const promptItem of promptItems) {
+        if (seenSeqs.has(promptItem.seq)) {
+          throw new Error(`提示词文件 ${d.id}.json 中词条 ${term.slug} 存在重复 seq: ${promptItem.seq}`);
+        }
+        seenSeqs.add(promptItem.seq);
+        if (seenPromptIds.has(promptItem.id)) {
+          throw new Error(`提示词存在重复 id: ${promptItem.id}（词条 ${term.slug}）`);
+        }
+        seenPromptIds.add(promptItem.id);
+      }
       promptValidatedCount += promptItems.length;
       promptScenariosBySlug.set(
         term.slug,
@@ -147,6 +173,7 @@ function main() {
       seenSlugs.add(term.slug);
       domainSlugs.add(term.slug);
       allTerms.push(term);
+      termBySlug.set(term.slug, term);
       allEnTermsBySlug.set(term.slug, {
         ...term,
         summary: enEntry.summary,
@@ -185,14 +212,30 @@ function main() {
       throw new Error(`重复任务配方 id: ${recipe.id}`);
     }
     seenRecipeIds.add(recipe.id);
+    if (recipe.stepsZh.length !== recipe.stepsEn.length) {
+      throw new Error(
+        `任务配方 ${recipe.id} 的中英文步骤数不一致：stepsZh=${recipe.stepsZh.length}，stepsEn=${recipe.stepsEn.length}`,
+      );
+    }
+    const seenRecipeTerms = new Set();
     for (const slug of recipe.terms) {
+      if (seenRecipeTerms.has(slug)) {
+        throw new Error(`任务配方 ${recipe.id} 包含重复词条 slug: ${slug}`);
+      }
+      seenRecipeTerms.add(slug);
       if (!seenSlugs.has(slug)) {
         throw new Error(`任务配方 ${recipe.id} 引用了不存在的词条 slug: ${slug}`);
       }
     }
     for (const analogy of recipe.analogies) {
-      if (!seenSlugs.has(analogy.slug)) {
+      const analogyTerm = termBySlug.get(analogy.slug);
+      if (!analogyTerm) {
         throw new Error(`任务配方 ${recipe.id} 的跨邻域借词引用了不存在的 slug: ${analogy.slug}`);
+      }
+      if (analogyTerm.domain !== analogy.fromDomain) {
+        throw new Error(
+          `任务配方 ${recipe.id} 的类比词 ${analogy.slug} fromDomain 与词库真实领域不一致：配方写为 ${analogy.fromDomain}，实际归属 ${analogyTerm.domain}`,
+        );
       }
     }
     assertNoCjkDeep(

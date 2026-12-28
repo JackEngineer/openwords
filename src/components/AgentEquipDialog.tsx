@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Copy, Terminal, X } from 'lucide-react';
+import { AlertCircle, Check, Copy, Terminal, X } from 'lucide-react';
 import { DOMAINS, REPO_URL } from '@/data/catalog';
-import { copyTextToClipboard } from '@/lib/clipboard';
 import { attachDialogLightDismissFallback } from '@/lib/dialog';
+import { useCopyFeedback } from '@/lib/useCopyFeedback';
 import type { DomainId } from '@/schema/term';
 
 interface AgentEquipDialogProps {
@@ -65,18 +65,12 @@ export function AgentEquipDialog({ open, locale, onClose }: AgentEquipDialogProp
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [tab, setTab] = useState<EquipTab>('skill');
   const [selectedDomains, setSelectedDomains] = useState<DomainId[]>(DEFAULT_DOMAINS);
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const copyTimerRef = useRef<number | null>(null);
+  const { copy, getStatus, lastEvent, reset: resetCopy } = useCopyFeedback();
   const isZh = locale === 'zh';
 
-  useEffect(
-    () => () => {
-      if (copyTimerRef.current !== null) {
-        window.clearTimeout(copyTimerRef.current);
-      }
-    },
-    [],
-  );
+  useEffect(() => {
+    resetCopy();
+  }, [open, locale, resetCopy]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -115,30 +109,40 @@ export function AgentEquipDialog({ open, locale, onClose }: AgentEquipDialogProp
   };
 
   const copyText = async (key: string, text: string) => {
-    const ok = await copyTextToClipboard(text);
-    if (!ok) return;
-    if (copyTimerRef.current !== null) {
-      window.clearTimeout(copyTimerRef.current);
-    }
-    setCopiedKey(key);
-    copyTimerRef.current = window.setTimeout(() => {
-      setCopiedKey((cur) => (cur === key ? null : cur));
-      copyTimerRef.current = null;
-    }, 1600);
+    await copy(text, key);
   };
 
+  const copyLiveMessage = !lastEvent
+    ? ''
+    : lastEvent.status === 'failed'
+      ? isZh
+        ? '复制失败，请手动复制'
+        : 'Copy failed, please copy manually'
+      : isZh
+        ? '已复制到剪贴板'
+        : 'Copied to clipboard';
+
   const CopyBtn = ({ id, text, label }: { id: string; text: string; label?: string }) => {
-    const done = copiedKey === id;
+    const status = getStatus(id);
     return (
       <button
         type="button"
         onClick={() => copyText(id, text)}
-        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer"
+        className={`inline-flex shrink-0 items-center gap-1 rounded-lg border bg-[var(--bg-surface)] px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+          status === 'failed'
+            ? 'border-[var(--accent-danger)] text-[var(--accent-danger)]'
+            : 'border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+        }`}
       >
-        {done ? (
+        {status === 'copied' ? (
           <>
             <Check className="h-3 w-3 text-[var(--accent-ok)]" aria-hidden="true" />
             <span className="text-[var(--accent-ok)]">{isZh ? '已复制' : 'Copied'}</span>
+          </>
+        ) : status === 'failed' ? (
+          <>
+            <AlertCircle className="h-3 w-3 text-[var(--accent-danger)]" aria-hidden="true" />
+            <span>{isZh ? '复制失败' : 'Copy failed'}</span>
           </>
         ) : (
           <>
@@ -186,6 +190,10 @@ export function AgentEquipDialog({ open, locale, onClose }: AgentEquipDialogProp
             </button>
           </form>
         </div>
+
+        <span role="status" aria-live="polite" className="sr-only">
+          {copyLiveMessage}
+        </span>
 
         <div className="space-y-5 p-5 sm:p-6">
           {/* 分段页签 */}

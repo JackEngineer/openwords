@@ -144,7 +144,9 @@ export function FilterBar({
     <section
       ref={rootRef}
       aria-label={isZh ? '搜索与筛选' : 'Search and filters'}
-      className="sticky top-14 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-[0_1px_0_0_var(--ring-highlight)_inset]"
+      className={`sticky top-14 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] shadow-[0_1px_0_0_var(--ring-highlight)_inset] ${
+        panelOpen ? 'z-40' : 'z-20'
+      }`}
     >
       {/* 上层主工具条：全站唯一搜索框 + 结果数 + 排序分段 + 视图分段 */}
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-2.5 px-4 py-2 sm:flex-nowrap sm:px-6 lg:px-8">
@@ -427,9 +429,9 @@ export function FilterBar({
         </div>
       </div>
 
-      {/* 按需浮层展开的分组筛选面板（不推动下方网格产生跳动） */}
+      {/* 按需浮层展开的分组筛选面板（不推动下方网格产生跳动，高于词囊浮条 z-30） */}
       {panelOpen && (
-        <div className="absolute inset-x-0 top-full z-30">
+        <div className="absolute inset-x-0 top-full z-40">
           <div className="mx-auto max-w-[1440px] px-4 pt-2 sm:px-6 lg:px-8">
             <div
               id="openwords-filter-panel"

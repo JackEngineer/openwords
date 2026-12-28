@@ -100,13 +100,19 @@ export function readUrlState(): {
   };
 }
 
-/** 把当前筛选与弹窗词条同步回 URL query（使用 replaceState 避免污染后退栈） */
+/** OpenWords 自身管理的 URL 查询参数键（同步时仅增删这些键，保留 utm_*、ref 等外部参数） */
+const MANAGED_QUERY_KEYS = ['domain', 'kind', 'lab', 'q', 'sort', 'term'] as const;
+
+/** 把当前筛选与弹窗词条同步回 URL query（使用 replaceState 避免污染后退栈，并保留外部查询参数） */
 export function writeUrlState(
   filter: FilterState,
   termSlug: string | null,
 ): void {
   if (typeof window === 'undefined') return;
-  const params = new URLSearchParams();
+  const params = new URLSearchParams(window.location.search);
+  for (const key of MANAGED_QUERY_KEYS) {
+    params.delete(key);
+  }
   if (filter.domain) params.set('domain', filter.domain);
   if (filter.kind) params.set('kind', filter.kind);
   if (filter.customLabOnly) params.set('lab', '1');
@@ -116,5 +122,12 @@ export function writeUrlState(
 
   const qs = params.toString();
   const next = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
-  window.history.replaceState(null, '', next);
+  const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  if (next === current) return;
+
+  try {
+    window.history.replaceState(null, '', next);
+  } catch {
+    // 忽略受限沙箱或浏览器限流下的 History API 异常
+  }
 }

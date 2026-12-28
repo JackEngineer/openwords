@@ -18,10 +18,26 @@ function tokenizeQuery(raw: string): string[] {
     .filter((token) => token.length > 0);
 }
 
+const MIN_RECIPE_SCORE = 12;
+const CJK_CHAR_RE = /[\u4e00-\u9fa5]/g;
+const LATIN_ALNUM_RE = /[a-z0-9]/g;
+
+/** 校验搜索词是否达到自动浮出场景配方的最小信息量门槛（中文至少 2 汉字，英文/拉丁至少 3 字符） */
+export function meetsRecipeQueryThreshold(raw: string): boolean {
+  const normalized = raw.trim().toLowerCase();
+  if (!normalized) return false;
+  const cjkCount = normalized.match(CJK_CHAR_RE)?.length ?? 0;
+  const latinCount = normalized.match(LATIN_ALNUM_RE)?.length ?? 0;
+  if (cjkCount > 0) {
+    return cjkCount >= 2 || latinCount >= 3;
+  }
+  return latinCount >= 3;
+}
+
 /** 根据用户大白话痛点、标题、步骤或包含术语检索匹配场景配方，按相关度降序返回 */
 export function matchRecipes(recipes: readonly Recipe[], query: string): Recipe[] {
   const normalized = query.trim().toLowerCase();
-  if (!normalized) return [];
+  if (!meetsRecipeQueryThreshold(normalized)) return [];
 
   const tokens = tokenizeQuery(normalized);
   const scored: Array<{ recipe: Recipe; score: number }> = [];
@@ -39,11 +55,19 @@ export function matchRecipes(recipes: readonly Recipe[], query: string): Recipe[
       .toLowerCase();
 
     const termHaystackParts: string[] = [];
+    let exactTermMatch = false;
     for (const slug of recipe.terms) {
       termHaystackParts.push(slug);
+      if (slug === normalized) exactTermMatch = true;
       const termZh = TERM_BY_SLUG.get(slug);
       if (termZh) {
         termHaystackParts.push(termZh.zh, termZh.en, ...termZh.tags);
+        if (
+          termZh.zh.toLowerCase() === normalized ||
+          termZh.en.toLowerCase() === normalized
+        ) {
+          exactTermMatch = true;
+        }
       }
       const termEn = TERM_EN_BY_SLUG.get(slug);
       if (termEn) {
@@ -71,7 +95,11 @@ export function matchRecipes(recipes: readonly Recipe[], query: string): Recipe[
 
     if (symptomHaystack.includes(normalized)) score += 14;
     if (titleHaystack.includes(normalized)) score += 12;
-    if (termHaystack.includes(normalized)) score += 8;
+    if (exactTermMatch) {
+      score += 12;
+    } else if (termHaystack.includes(normalized)) {
+      score += 8;
+    }
     if (stepsHaystack.includes(normalized)) score += 5;
     if (domainHaystack.includes(normalized)) score += 4;
     if (analogyHaystack.includes(normalized)) score += 3;
@@ -98,7 +126,7 @@ export function matchRecipes(recipes: readonly Recipe[], query: string): Recipe[
       }
     }
 
-    if (score > 0) {
+    if (score >= MIN_RECIPE_SCORE) {
       scored.push({ recipe, score });
     }
   }

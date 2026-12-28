@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import { Check, Copy, Layers, Trash2, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { AlertCircle, Check, Copy, Layers, Trash2, X } from 'lucide-react';
 import { DOMAIN_MAP } from '@/data/catalog';
 import { BASKET_MAX_ITEMS, buildBasketPrompt } from '@/lib/basket';
-import { copyTextToClipboard } from '@/lib/clipboard';
+import { useCopyFeedback } from '@/lib/useCopyFeedback';
 import type { Term } from '@/schema/term';
 
 interface BasketDockProps {
@@ -13,7 +13,11 @@ interface BasketDockProps {
   onOpenTerm: (term: Term) => void;
   onRemoveTerm: (slug: string) => void;
   onClear: () => void;
+  onHeightChange?: (height: number) => void;
 }
+
+const FALLBACK_DOCK_OFFSET = 96;
+const DOCK_EXTRA_GAP = 24;
 
 export function BasketDock({
   terms,
@@ -23,52 +27,66 @@ export function BasketDock({
   onOpenTerm,
   onRemoveTerm,
   onClear,
+  onHeightChange,
 }: BasketDockProps) {
-  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
-  const copyTimerRef = useRef<number | null>(null);
+  const dockRef = useRef<HTMLElement>(null);
+  const { copy, status: copyState, reset: resetCopy } = useCopyFeedback({
+    successDurationMs: 1800,
+    failureDurationMs: 2600,
+  });
   const isZh = locale === 'zh';
 
-  const clearCopyTimer = () => {
-    if (copyTimerRef.current !== null) {
-      window.clearTimeout(copyTimerRef.current);
-      copyTimerRef.current = null;
-    }
-  };
-
   useEffect(() => {
-    clearCopyTimer();
-    setCopyState('idle');
-  }, [locale, terms.length]);
+    resetCopy();
+  }, [locale, terms.length, resetCopy]);
 
-  useEffect(() => clearCopyTimer, []);
+  // 动态测量词囊浮条实际高度并通知外层容器留足底部安全边距，避免小屏换行时遮挡 Footer
+  useEffect(() => {
+    if (!onHeightChange) return;
+    if (terms.length === 0) {
+      onHeightChange(0);
+      return;
+    }
+    const node = dockRef.current;
+    if (!node) {
+      onHeightChange(FALLBACK_DOCK_OFFSET);
+      return;
+    }
+    const reportHeight = () => {
+      const rectHeight = node.getBoundingClientRect().height;
+      onHeightChange(
+        rectHeight > 0 ? Math.ceil(rectHeight) + DOCK_EXTRA_GAP : FALLBACK_DOCK_OFFSET,
+      );
+    };
+    reportHeight();
+    if (typeof ResizeObserver === 'undefined') {
+      return () => onHeightChange(0);
+    }
+    const observer = new ResizeObserver(reportHeight);
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      onHeightChange(0);
+    };
+  }, [terms.length, notice, copyState, onHeightChange]);
 
   if (terms.length === 0) return null;
 
   const handleCopy = async () => {
-    clearCopyTimer();
-    const ok = await copyTextToClipboard(buildBasketPrompt(terms, locale));
-    setCopyState(ok ? 'copied' : 'failed');
-    copyTimerRef.current = window.setTimeout(
-      () => {
-        setCopyState('idle');
-        copyTimerRef.current = null;
-      },
-      ok ? 1800 : 2600,
-    );
+    await copy(buildBasketPrompt(terms, locale));
   };
 
   const copied = copyState === 'copied';
-  const copyFailedNotice =
-    copyState === 'failed'
-      ? isZh
-        ? '复制失败，请手动复制'
-        : 'Copy failed'
-      : null;
+  const failed = copyState === 'failed';
+  const copyFailedNotice = failed
+    ? isZh
+      ? '复制失败，请手动复制'
+      : 'Copy failed, please copy manually'
+    : null;
   const activeNotice = copyFailedNotice ?? notice;
   const handleDismissActiveNotice = () => {
     if (copyFailedNotice) {
-      clearCopyTimer();
-      setCopyState('idle');
+      resetCopy();
       return;
     }
     onDismissNotice();
@@ -76,10 +94,16 @@ export function BasketDock({
 
   return (
     <aside
+      ref={dockRef}
       aria-label={isZh ? '词囊拼装篮' : 'Term Basket'}
       className="pointer-events-none fixed inset-x-0 bottom-4 z-30 px-3 sm:px-6"
     >
       <div className="mx-auto flex max-w-4xl flex-col gap-2">
+        {!activeNotice && (
+          <span role="status" aria-live="polite" className="sr-only">
+            {copied ? (isZh ? '已复制到剪贴板' : 'Copied to clipboard') : ''}
+          </span>
+        )}
         {activeNotice && (
           <div
             role="status"
@@ -162,7 +186,11 @@ export function BasketDock({
               onClick={handleCopy}
               className="inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-all cursor-pointer active:scale-95"
               style={{
-                backgroundColor: copied ? 'var(--accent-ok)' : 'var(--accent-brand)',
+                backgroundColor: copied
+                  ? 'var(--accent-ok)'
+                  : failed
+                    ? 'var(--accent-danger)'
+                    : 'var(--accent-brand)',
                 color: '#FFFFFF',
               }}
             >
@@ -170,6 +198,11 @@ export function BasketDock({
                 <>
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{isZh ? '已复制' : 'Copied'}</span>
+                </>
+              ) : failed ? (
+                <>
+                  <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{isZh ? '复制失败' : 'Copy failed'}</span>
                 </>
               ) : (
                 <>

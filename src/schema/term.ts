@@ -628,6 +628,16 @@ export const TermSchema = z.object({
   mentions: z.number().int().positive().optional(),
   authors: z.array(z.string().min(1)).optional(),
   sourceUrl: z.string().url().optional(),
+  /** 概念解释短片（public/ 下相对路径，如 videos/coyote-time.mp4） */
+  video: z
+    .string()
+    .regex(/^videos\/[a-z0-9-]+\.mp4$/)
+    .optional(),
+  /** 短片封面图（public/ 下相对路径，如 videos/coyote-time-poster.jpg） */
+  videoPoster: z
+    .string()
+    .regex(/^videos\/[a-z0-9-]+\.(jpg|png|webp)$/)
+    .optional(),
   tags: z.array(z.string().min(1)).min(1).max(6),
   demo: DemoSpecSchema,
 });

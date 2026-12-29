@@ -17,6 +17,7 @@ import { attachDialogLightDismissFallback } from '@/lib/dialog';
 import { useCopyFeedback } from '@/lib/useCopyFeedback';
 import type { Term, TermPromptItem } from '@/schema/term';
 import { TermDemo } from './demos/registry';
+import { DialogTermVideo } from './TermVideo';
 
 const INTERACTIVE_KEY_TARGET_SELECTOR =
   'input, textarea, select, [contenteditable="true"], [role="slider"]';
@@ -296,8 +297,12 @@ export function TermDialog({
               )}
             </div>
 
-            {/* 交互动画舞台 */}
-            <TermDemo term={term} accent={accent} mode="detail" locale={locale} />
+            {/* 有概念短片的词条只用短片，不再叠加原动画；无短片词条保留交互动画 */}
+            {term.video ? (
+              <DialogTermVideo term={term} locale={locale} />
+            ) : (
+              <TermDemo term={term} accent={accent} mode="detail" locale={locale} />
+            )}
 
             {/* 解释 + AI 提问匣 */}
             <div className="grid gap-5 md:grid-cols-2">

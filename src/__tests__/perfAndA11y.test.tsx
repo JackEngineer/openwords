@@ -151,7 +151,7 @@ describe('性能优化、无障碍重构与高价值 P2 体验验证', () => {
       expect(onOpen).not.toHaveBeenCalled();
 
       // 鼠标点击演示区仍可打开详情
-      const stage = screen.getByLabelText(`${term.zh} ${term.en}`);
+      const stage = screen.getByLabelText(`${term.zh}概念短片预览，悬浮静音播放，点击查看有声版`);
       fireEvent.click(stage);
       expect(onOpen).toHaveBeenCalledWith(term);
 

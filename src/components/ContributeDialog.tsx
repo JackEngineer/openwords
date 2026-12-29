@@ -247,11 +247,11 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
   const isZh = locale === 'zh';
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [en, setEn] = useState('Zero-trust boundary');
-  const [zh, setZh] = useState<string>(DEFAULT_SAMPLE[locale].zhName);
+  const [zhInput, setZhInput] = useState<string | null>(null);
   const [domain, setDomain] = useState<DomainId>('software-engineering');
   const [kind, setKind] = useState<KindId>('pattern');
-  const [summary, setSummary] = useState<string>(DEFAULT_SAMPLE[locale].summary);
-  const [promptExample, setPromptExample] = useState<string>(DEFAULT_SAMPLE[locale].promptExample);
+  const [summaryInput, setSummaryInput] = useState<string | null>(null);
+  const [promptExampleInput, setPromptExampleInput] = useState<string | null>(null);
   const [sourceUrl, setSourceUrl] = useState('');
   const [engine, setEngine] = useState<EngineOption>('mental-model');
   const { copy, getStatus, lastEvent, reset: resetCopy } = useCopyFeedback();
@@ -260,18 +260,11 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
     resetCopy();
   }, [open, locale, resetCopy]);
 
-  // 未被用户改动过的示例文本随语言切换同步更新
-  const prevLocaleRef = useRef(locale);
-  useEffect(() => {
-    const prev = prevLocaleRef.current;
-    if (prev === locale) return;
-    prevLocaleRef.current = locale;
-    setZh((cur) => (cur === DEFAULT_SAMPLE[prev].zhName ? DEFAULT_SAMPLE[locale].zhName : cur));
-    setSummary((cur) => (cur === DEFAULT_SAMPLE[prev].summary ? DEFAULT_SAMPLE[locale].summary : cur));
-    setPromptExample((cur) =>
-      cur === DEFAULT_SAMPLE[prev].promptExample ? DEFAULT_SAMPLE[locale].promptExample : cur,
-    );
-  }, [locale]);
+  // 未被用户改动过的示例文本在渲染期直接派生，随语言切换同步更新，
+  // 避免 effect 异步同步导致英文界面短暂（或在测试中持续）混入中文示例。
+  const zh = zhInput ?? DEFAULT_SAMPLE[locale].zhName;
+  const summary = summaryInput ?? DEFAULT_SAMPLE[locale].summary;
+  const promptExample = promptExampleInput ?? DEFAULT_SAMPLE[locale].promptExample;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -432,7 +425,7 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
                 </span>
                 <input
                   value={zh}
-                  onChange={(e) => setZh(e.target.value)}
+                  onChange={(e) => setZhInput(e.target.value)}
                   placeholder={isZh ? undefined : 'Optional localized name'}
                   className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
                 />
@@ -477,7 +470,7 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
               <textarea
                 rows={2}
                 value={summary}
-                onChange={(e) => setSummary(e.target.value)}
+                onChange={(e) => setSummaryInput(e.target.value)}
                 className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 text-xs text-[var(--ink-primary)]"
               />
             </label>
@@ -489,7 +482,7 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
               <textarea
                 rows={2}
                 value={promptExample}
-                onChange={(e) => setPromptExample(e.target.value)}
+                onChange={(e) => setPromptExampleInput(e.target.value)}
                 className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 text-xs text-[var(--ink-primary)]"
               />
             </label>

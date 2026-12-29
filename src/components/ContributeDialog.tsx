@@ -247,24 +247,24 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
   const isZh = locale === 'zh';
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [en, setEn] = useState('Zero-trust boundary');
-  const [zhInput, setZhInput] = useState<string | null>(null);
+  // 仅保存用户显式编辑过的覆盖值，未编辑时在渲染期直接派生当前语言示例，
+  // 避免切换语言后依赖 useEffect 二次同步导致首帧残留旧语言文本。
+  const [zhOverride, setZhOverride] = useState<string | null>(null);
   const [domain, setDomain] = useState<DomainId>('software-engineering');
   const [kind, setKind] = useState<KindId>('pattern');
-  const [summaryInput, setSummaryInput] = useState<string | null>(null);
-  const [promptExampleInput, setPromptExampleInput] = useState<string | null>(null);
+  const [summaryOverride, setSummaryOverride] = useState<string | null>(null);
+  const [promptExampleOverride, setPromptExampleOverride] = useState<string | null>(null);
   const [sourceUrl, setSourceUrl] = useState('');
   const [engine, setEngine] = useState<EngineOption>('mental-model');
   const { copy, getStatus, lastEvent, reset: resetCopy } = useCopyFeedback();
 
+  const zh = zhOverride ?? DEFAULT_SAMPLE[locale].zhName;
+  const summary = summaryOverride ?? DEFAULT_SAMPLE[locale].summary;
+  const promptExample = promptExampleOverride ?? DEFAULT_SAMPLE[locale].promptExample;
+
   useEffect(() => {
     resetCopy();
   }, [open, locale, resetCopy]);
-
-  // 未被用户改动过的示例文本在渲染期直接派生，随语言切换同步更新，
-  // 避免 effect 异步同步导致英文界面短暂（或在测试中持续）混入中文示例。
-  const zh = zhInput ?? DEFAULT_SAMPLE[locale].zhName;
-  const summary = summaryInput ?? DEFAULT_SAMPLE[locale].summary;
-  const promptExample = promptExampleInput ?? DEFAULT_SAMPLE[locale].promptExample;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -385,6 +385,7 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
         onClose();
       }}
     >
+      {open && (
       <div className="flex flex-col">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-3.5 sm:px-7">
           <h1 id="contribute-dialog-title" className="font-editorial text-xl font-semibold text-[var(--ink-primary)]">
@@ -425,7 +426,7 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
                 </span>
                 <input
                   value={zh}
-                  onChange={(e) => setZhInput(e.target.value)}
+                  onChange={(e) => setZhOverride(e.target.value)}
                   placeholder={isZh ? undefined : 'Optional localized name'}
                   className="h-9 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
                 />
@@ -470,7 +471,7 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
               <textarea
                 rows={2}
                 value={summary}
-                onChange={(e) => setSummaryInput(e.target.value)}
+                onChange={(e) => setSummaryOverride(e.target.value)}
                 className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 text-xs text-[var(--ink-primary)]"
               />
             </label>
@@ -482,7 +483,7 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
               <textarea
                 rows={2}
                 value={promptExample}
-                onChange={(e) => setPromptExampleInput(e.target.value)}
+                onChange={(e) => setPromptExampleOverride(e.target.value)}
                 className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 text-xs text-[var(--ink-primary)]"
               />
             </label>
@@ -632,6 +633,7 @@ export function ContributeDialog({ open, locale, onClose }: ContributeDialogProp
           </div>
         </div>
       </div>
+      )}
     </dialog>
   );
 }

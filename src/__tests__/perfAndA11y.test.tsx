@@ -81,6 +81,26 @@ describe('性能优化、无障碍重构与高价值 P2 体验验证', () => {
       expect(loadedWithoutToggle).not.toMatch(/[\u4e00-\u9fa5]/);
     });
 
+    it('ContributeDialog 关闭态不渲染内部表单，打开态从中文切英文时同一帧同步派生且零汉字残留', () => {
+      const { container, rerender } = render(
+        <ContributeDialog open={false} locale="zh" onClose={() => {}} />,
+      );
+      expect(container.textContent).toBe('');
+
+      rerender(<ContributeDialog open locale="zh" onClose={() => {}} />);
+      expect(container.textContent).toContain('零信任边界');
+
+      rerender(<ContributeDialog open locale="en" onClose={() => {}} />);
+      expect(container.textContent ?? '').not.toMatch(/[\u4e00-\u9fa5]/);
+      expect(screen.getByText('✓ Schema valid')).toBeInTheDocument();
+
+      // 用户显式编辑后切换语言保留用户输入
+      const summaryInput = screen.getByLabelText('Plain explanation');
+      fireEvent.change(summaryInput, { target: { value: 'Custom summary text' } });
+      rerender(<ContributeDialog open locale="zh" onClose={() => {}} />);
+      expect(screen.getByLabelText('通俗解释')).toHaveValue('Custom summary text');
+    });
+
     it('26 个定制实验室通过 React.lazy + Suspense 按需加载：视口外不触发，详情态平滑渲染真实交互控件', async () => {
       __resetCustomLabsForTest();
 

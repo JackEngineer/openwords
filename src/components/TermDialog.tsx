@@ -17,6 +17,7 @@ import { attachDialogLightDismissFallback } from '@/lib/dialog';
 import { useCopyFeedback } from '@/lib/useCopyFeedback';
 import type { Term, TermPromptItem } from '@/schema/term';
 import { TermDemo } from './demos/registry';
+import { DialogTermVideo } from './TermVideo';
 
 const INTERACTIVE_KEY_TARGET_SELECTOR =
   'input, textarea, select, [contenteditable="true"], [role="slider"]';
@@ -296,35 +297,12 @@ export function TermDialog({
               )}
             </div>
 
-            {/* 概念解释短片（可选，像素风样板见土狼时间） */}
-            {term.video && (
-              <figure className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-black">
-                <video
-                  className="aspect-video w-full"
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster={
-                    term.videoPoster
-                      ? `${import.meta.env.BASE_URL}${term.videoPoster}`
-                      : undefined
-                  }
-                  src={`${import.meta.env.BASE_URL}${term.video}`}
-                  aria-label={
-                    locale === 'zh'
-                      ? `${term.zh}概念解释短片`
-                      : `${term.en} concept film (Chinese narration)`
-                  }
-                />
-                <figcaption className="flex items-center justify-between px-4 py-2.5 text-[11px] font-medium text-[var(--ink-secondary)]">
-                  <span>{locale === 'zh' ? '概念短片 · 像素风' : 'Concept film · pixel art'}</span>
-                  <span>{locale === 'zh' ? '中文旁白' : 'Chinese narration'}</span>
-                </figcaption>
-              </figure>
+            {/* 有概念短片的词条只用短片，不再叠加原动画；无短片词条保留交互动画 */}
+            {term.video ? (
+              <DialogTermVideo term={term} locale={locale} />
+            ) : (
+              <TermDemo term={term} accent={accent} mode="detail" locale={locale} />
             )}
-
-            {/* 交互动画舞台 */}
-            <TermDemo term={term} accent={accent} mode="detail" locale={locale} />
 
             {/* 解释 + AI 提问匣 */}
             <div className="grid gap-5 md:grid-cols-2">

@@ -4,6 +4,7 @@ import { DOMAIN_MAP, KIND_MAP } from '@/data/catalog';
 import { useCopyFeedback } from '@/lib/useCopyFeedback';
 import type { Term } from '@/schema/term';
 import { TermDemo } from './demos/registry';
+import { CardTermVideo } from './TermVideo';
 
 interface TermCardProps {
   term: Term;
@@ -50,9 +51,20 @@ export const TermCard = memo(function TermCard({
           onClick={() => onOpen(term)}
           className="cursor-pointer"
         >
-          <TermDemo term={term} accent={accent} mode="card" locale={locale} />
+          {term.video ? (
+            <CardTermVideo term={term} locale={locale} />
+          ) : (
+            <TermDemo term={term} accent={accent} mode="card" locale={locale} />
+          )}
         </div>
-        {isCustomLab && (
+        {term.video ? (
+          <span
+            className="pointer-events-none absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-secondary)] opacity-90 group-hover:opacity-100 transition-opacity"
+          >
+            <Sparkles className="h-2.5 w-2.5" style={{ color: accent }} aria-hidden="true" />
+            <span>{locale === 'zh' ? '概念短片' : 'Film'}</span>
+          </span>
+        ) : isCustomLab && (
           <span
             className="pointer-events-none absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] font-medium text-[var(--ink-secondary)] opacity-90 group-hover:opacity-100 transition-opacity"
           >

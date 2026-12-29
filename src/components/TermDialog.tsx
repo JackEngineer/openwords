@@ -6,12 +6,14 @@ import {
   ArrowUpRight,
   Check,
   Copy,
+  Film,
   Link2,
   Plus,
   X,
 } from 'lucide-react';
 import { DOMAIN_MAP, getRelatedTerms, KIND_MAP, REPO_URL } from '@/data/catalog';
 import { loadTermPrompts } from '@/data/prompts';
+import { getTermClip } from '@/data/termClips';
 import { formatTermAgentRule } from '@/lib/agentSpec';
 import { attachDialogLightDismissFallback } from '@/lib/dialog';
 import { useCopyFeedback } from '@/lib/useCopyFeedback';
@@ -127,6 +129,7 @@ export function TermDialog({
   const accent = domain?.accent ?? '#161618';
   const related = useMemo(() => (term ? getRelatedTerms(term, 4, locale) : []), [term, locale]);
   const promptItems = term && promptState?.slug === term.slug ? promptState.items : [];
+  const conceptClip = term ? getTermClip(term.slug) : undefined;
 
   const copyPrompt = async () => {
     if (!term) return;
@@ -298,6 +301,51 @@ export function TermDialog({
 
             {/* 交互动画舞台 */}
             <TermDemo term={term} accent={accent} mode="detail" locale={locale} />
+
+            {/* 概念短片示范（仅命中短片的词条展示，首屏零预加载流量） */}
+            {conceptClip && (
+              <section
+                aria-label={locale === 'zh' ? '概念短片示范' : 'Concept Film'}
+                className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/70 p-4 sm:p-4.5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+                      <Film className="h-3.5 w-3.5 shrink-0" style={{ color: accent }} aria-hidden="true" />
+                      <span>{locale === 'zh' ? '概念短片示范' : 'Concept Film'}</span>
+                    </span>
+                    <span className="text-[var(--ink-muted)]" aria-hidden="true">·</span>
+                    <h2 className="truncate font-editorial text-sm font-semibold text-[var(--ink-primary)]">
+                      {locale === 'zh' ? conceptClip.titleZh : conceptClip.titleEn}
+                    </h2>
+                  </div>
+                  <span className="shrink-0 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 font-code text-[11px] text-[var(--ink-secondary)]">
+                    {conceptClip.durationLabel}
+                  </span>
+                </div>
+
+                <div className="mt-3 aspect-video overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-black shadow-[var(--shadow-stage-inset)]">
+                  <video
+                    key={conceptClip.slug}
+                    src={conceptClip.src}
+                    poster={conceptClip.poster}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label={
+                      locale === 'zh'
+                        ? `${term.zh} 概念短片：${conceptClip.titleZh}`
+                        : `${term.en} concept film: ${conceptClip.titleEn}`
+                    }
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+
+                <p className="mt-2.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+                  {locale === 'zh' ? conceptClip.captionZh : conceptClip.captionEn}
+                </p>
+              </section>
+            )}
 
             {/* 解释 + AI 提问匣 */}
             <div className="grid gap-5 md:grid-cols-2">

@@ -1,6 +1,7 @@
 import { memo, useEffect } from 'react';
-import { AlertCircle, Check, Copy, Plus, Sparkles } from 'lucide-react';
+import { AlertCircle, Check, Copy, Play, Plus, Sparkles } from 'lucide-react';
 import { DOMAIN_MAP, KIND_MAP } from '@/data/catalog';
+import { hasTermClip } from '@/data/termClips';
 import { useCopyFeedback } from '@/lib/useCopyFeedback';
 import type { Term } from '@/schema/term';
 import { TermDemo } from './demos/registry';
@@ -25,6 +26,7 @@ export const TermCard = memo(function TermCard({
   const kind = KIND_MAP.get(term.kind);
   const accent = domain?.accent ?? '#161618';
   const isCustomLab = term.demo.engine === 'custom';
+  const hasClip = hasTermClip(term.slug);
   const termName = locale === 'zh' ? term.zh : term.en;
   const copied = copyStatus === 'copied';
   const failed = copyStatus === 'failed';
@@ -107,9 +109,22 @@ export const TermCard = memo(function TermCard({
               {locale === 'zh' ? domain?.nameZh : domain?.nameEn}
             </span>
           </span>
-          <span className="shrink-0 font-code text-[10.5px] text-[var(--ink-muted)]">
-            #{String(term.id).padStart(3, '0')}
-          </span>
+          <div className="flex shrink-0 items-center gap-1.5">
+            {hasClip && (
+              <span
+                className="inline-flex items-center gap-1 rounded-full border bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px] font-medium leading-none text-[var(--ink-secondary)]"
+                style={{
+                  borderColor: `color-mix(in srgb, ${accent} 34%, var(--border-subtle))`,
+                }}
+              >
+                <Play className="h-2.5 w-2.5 fill-current" style={{ color: accent }} aria-hidden="true" />
+                <span>{locale === 'zh' ? '短片' : 'Film'}</span>
+              </span>
+            )}
+            <span className="font-code text-[10.5px] text-[var(--ink-muted)]">
+              #{String(term.id).padStart(3, '0')}
+            </span>
+          </div>
         </div>
 
         <button

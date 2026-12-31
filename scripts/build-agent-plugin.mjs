@@ -120,6 +120,9 @@ const SYNONYMS = [
   [['logline', 'cliffhanger', 'chekhov', 'subtext', 'kishotenketsu', '高概念', '伏笔', '潜台词', '悬念', '起承转结'], ['high-concept', 'chekhovs-gun', 'subtext', 'kishotenketsu']],
   [['unit economics', 'cac', 'ltv', 'churn', 'runway', 'moat', '单位经济', '获客成本', '留存', '护城河', '网络效应'], ['unit-economics', 'customer-acquisition-cost-cac', 'customer-lifetime-value-ltv', 'moat', 'network-effects']],
   [['simpson', 'paradox', 'cohort', 'waterfall', 'bullet graph', 'heatmap', '辛普森悖论', '队列分析', '瀑布图', '子弹图', '热力图'], ['simpsons-paradox', 'cohort-analysis', 'waterfall-chart', 'bullet-graph', 'heatmap']],
+  [['stop-motion', 'claymation', 'sakuga', 'smear', '16mm', 'super 8', 'vhs', 'film noir', 'rotoscoping', '定格', '黏土', '一拍二', '作画', '胶片', '录像带', '黑色电影', '转描'], ['stop-motion', 'animating-on-twos', 'sakuga', '16mm-film', 'film-noir']],
+  [['hysteresis', 'stigmergy', 'ashby', 'ergodicity', 'path dependence', 'homeostasis', 'phase transition', 'emergence', '滞后', '迹媒', '遍历性', '路径依赖', '稳态', '相变', '涌现'], ['hysteresis', 'stigmergy', 'ergodicity', 'path-dependence', 'emergence']],
+  [['reservation price', 'fiduciary', 'indemnification', 'force majeure', 'escrow', 'earnout', 'non-compete', '保留价', '信义', '免责', '不可抗力', '违约金', '托管', '对赌', '竞业'], ['reservation-price', 'indemnification', 'force-majeure', 'escrow', 'earnout']],
 ];
 
 const STOP_WORDS = new Set([

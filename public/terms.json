@@ -5,11 +5,11 @@
   "repository": "https://github.com/JackEngineer/openwords",
   "license": "MIT",
   "counts": {
-    "terms": 574,
-    "domains": 18,
+    "terms": 656,
+    "domains": 21,
     "kinds": 5,
     "recipes": 20,
-    "prompts": 2870
+    "prompts": 3280
   },
   "domains": [
     {
@@ -91,7 +91,7 @@
       "accent": "#0F766E",
       "descriptionZh": "通过空间音频、遮挡、闪避与动态配乐补齐听觉沉浸感。",
       "descriptionEn": "Add spatial depth, occlusion, ducking, and adaptive music for audio clarity.",
-      "expectedCount": 17
+      "expectedCount": 21
     },
     {
       "id": "typography-graphic",
@@ -100,7 +100,7 @@
       "accent": "#BE185D",
       "descriptionZh": "掌控字偶距、字阶、等宽数字与 OKLCH 色彩体系，告别粗糙排版。",
       "descriptionEn": "Master kerning, type scales, tabular numerals, and OKLCH color harmony.",
-      "expectedCount": 19
+      "expectedCount": 23
     },
     {
       "id": "security-privacy",
@@ -109,7 +109,7 @@
       "accent": "#991B1B",
       "descriptionZh": "用零信任、纵深防御、威胁建模与 OWASP 防护体系堵死安全漏洞。",
       "descriptionEn": "Harden systems with zero trust, defense in depth, threat modeling, and OWASP guards.",
-      "expectedCount": 14
+      "expectedCount": 18
     },
     {
       "id": "mental-models",
@@ -154,7 +154,7 @@
       "accent": "#9D174D",
       "descriptionZh": "用高概念、中段切入、契诃夫之枪、潜台词与起承转结等叙事技法，直接掌控故事节奏与张力。",
       "descriptionEn": "Command pacing, setup-payoff, subtext, and structural arcs with high concept, in medias res, Chekhov's gun, and kishotenketsu.",
-      "expectedCount": 16
+      "expectedCount": 21
     },
     {
       "id": "business-strategy",
@@ -163,7 +163,7 @@
       "accent": "#047857",
       "descriptionZh": "用单位经济、LTV/CAC、资金跑道、商业护城河、网络效应与逆向选择精准拆解商业成败。",
       "descriptionEn": "Analyze unit economics, LTV/CAC, runway, moats, network effects, moral hazard, and adverse selection with precision.",
-      "expectedCount": 12
+      "expectedCount": 19
     },
     {
       "id": "data-statistics",
@@ -172,7 +172,34 @@
       "accent": "#0369A1",
       "descriptionZh": "用辛普森悖论、均值回归、队列分析、瀑布图、子弹图与热力图识破数据陷阱并高效呈现洞见。",
       "descriptionEn": "Avoid statistical traps like Simpson's paradox and regression to the mean while communicating clearly with waterfalls, bullets, and heatmaps.",
-      "expectedCount": 12
+      "expectedCount": 18
+    },
+    {
+      "id": "video-animation",
+      "nameZh": "视频画风与动画美学",
+      "nameEn": "Video & Animation Aesthetics",
+      "accent": "#E11D48",
+      "descriptionZh": "用定格、黏土、一拍二、作画、胶片与黑色电影等影像美学词汇，精准锁定视频生成与动画质感。",
+      "descriptionEn": "Direct AI video generation and animation aesthetics with stop-motion, sakuga, 16mm film, film noir, and analog textures.",
+      "expectedCount": 32
+    },
+    {
+      "id": "systems-complexity",
+      "nameZh": "系统动力学与复杂科学",
+      "nameEn": "Systems Dynamics & Complexity",
+      "accent": "#0284C7",
+      "descriptionZh": "用滞后效应、迹媒协作、必要多样性、遍历性、路径依赖与涌现等复杂系统定律分析非线性演化。",
+      "descriptionEn": "Analyze nonlinear dynamics and adaptation with hysteresis, stigmergy, requisite variety, ergodicity, phase transitions, and emergence.",
+      "expectedCount": 10
+    },
+    {
+      "id": "negotiation-contracts",
+      "nameZh": "谈判博弈与法务合同",
+      "nameEn": "Negotiation & Contract Clauses",
+      "accent": "#475569",
+      "descriptionZh": "用底线保留价、信义义务、赔偿免责、不可抗力、Escrow 与 Earnout 精准把控商业谈判与合同边界。",
+      "descriptionEn": "Navigate deal structure and legal risk with reservation price, fiduciary duty, indemnification, force majeure, escrow, and earnouts.",
+      "expectedCount": 10
     }
   ],
   "kinds": [
@@ -231,6 +258,8 @@
         "@Hamburgerai"
       ],
       "sourceUrl": "https://x.com/poteto/status/2128224903812006072",
+      "video": "videos/coyote-time.mp4",
+      "videoPoster": "videos/coyote-time-poster.jpg",
       "tags": [
         "平台跳跃",
         "手感宽限",
@@ -19112,6 +19141,2785 @@
         ],
         "metric": "统一感知响度标准",
         "note": "按目标平台 LUFS 校平响度并监控 True Peak 防削波"
+      }
+    },
+    {
+      "id": 575,
+      "slug": "stop-motion",
+      "en": "Stop-motion",
+      "zh": "定格动画",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "逐帧摆拍实物或模型、每拍一帧再移动一点的动画方式。动作带有轻微的顿挫和手工痕迹，能看出真实材质与微缩布景，而不是顺滑的电脑插值。",
+      "promptExample": "用 Stop-motion 定格动画风格生成 [产品] 的 10 秒短片：逐帧摆拍的轻微顿挫、可见手工痕迹、微缩实景布景，避免顺滑的电脑动画感。",
+      "mentions": 3,
+      "authors": [
+        "@necrophosalpha",
+        "@fixedseed",
+        "@volumegrowth"
+      ],
+      "sourceUrl": "https://x.com/necrophosalpha/status/2131821219624149170",
+      "tags": [
+        "定格动画",
+        "逐帧摆拍",
+        "微缩实景"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "stop-motion",
+        "medium": "craft",
+        "labels": [
+          "逐帧摆拍",
+          "微缩实景",
+          "手工顿挫"
+        ],
+        "palette": [
+          "#E11D48",
+          "#F59E0B"
+        ],
+        "strokeSpec": "12fps · Tactile Set",
+        "metric": "实拍逐帧质感"
+      }
+    },
+    {
+      "id": 576,
+      "slug": "claymation",
+      "en": "Claymation",
+      "zh": "黏土定格动画",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "用橡皮泥或软陶捏成角色和场景、逐帧拍摄的定格动画，常见于黏土科普短片。表面保留指纹、捏痕和哑光质感，动作略有停顿。它强调“逐帧动起来的黏土动画”，不同于只描述静态黏土材质的 Clay style。",
+      "promptExample": "做一段 Claymation 黏土定格动画讲解 [主题]：手工软陶角色、可见指纹与捏痕、微缩桌面布景、逐帧停顿感，每个镜头只表现一个动作。",
+      "mentions": 2,
+      "authors": [
+        "@necrophosalpha",
+        "@fixedseed"
+      ],
+      "sourceUrl": "https://x.com/necrophosalpha/status/2131821219624149170",
+      "tags": [
+        "黏土动画",
+        "软陶手作",
+        "指纹肌理"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "claymation",
+        "medium": "craft",
+        "labels": [
+          "软陶塑形",
+          "指纹捏痕",
+          "哑光微缩"
+        ],
+        "palette": [
+          "#EA580C",
+          "#0284C7"
+        ],
+        "strokeSpec": "Clay · Thumbprint Matte",
+        "metric": "手作黏土动态"
+      }
+    },
+    {
+      "id": 577,
+      "slug": "animating-on-twos",
+      "en": "Animating on twos",
+      "zh": "一拍二（抽帧动画）",
+      "domain": "video-animation",
+      "kind": "mechanism",
+      "summary": "在 24 帧每秒的片子里，每张画停留两帧，相当于每秒 12 张画。动作会有轻微的顿挫，是传统手绘动画和定格动画的常见节奏；快速动作时会改回一拍一。AI 视频默认的顺滑运动常常因此显得像塑料 3D。",
+      "promptExample": "这段 2D 手绘动画请按 Animating on twos 处理：24fps 下一拍二、每秒约 12 张画，只在 [冲击动作] 时切到一拍一，不要生成顺滑的 60fps 运动。",
+      "mentions": 2,
+      "authors": [
+        "@superlewis88",
+        "@fixedseed"
+      ],
+      "sourceUrl": "https://x.com/superlewis88/status/2133708439478211070",
+      "tags": [
+        "一拍二",
+        "抽帧节奏",
+        "手绘帧率"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "animating-on-twos",
+        "medium": "line",
+        "labels": [
+          "24fps 时间轴",
+          "每画停两帧",
+          "爆发切一拍一"
+        ],
+        "palette": [
+          "#1D4ED8",
+          "#E11D48"
+        ],
+        "strokeSpec": "24fps · Hold 2 Frames",
+        "metric": "12 张/秒手绘节奏"
+      }
+    },
+    {
+      "id": 578,
+      "slug": "sakuga",
+      "en": "Sakuga",
+      "zh": "作画（高燃手绘作画）",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "日语里指动画的“作画”，在粉丝语境中特指预算和精力集中投入的高完成度手绘动作段落，常见于打斗、变身和爆发场面。特点是动作张力强、节奏有蓄力和爆发，并配合冲击帧、涂抹帧等手法。",
+      "promptExample": "把 [打斗/变身] 段落做成 Sakuga 高燃手绘作画：先蓄力再瞬间爆发，配合冲击帧与涂抹帧，保持 2D 手绘线条，不要变成顺滑的 3D 渲染。",
+      "mentions": 1,
+      "authors": [
+        "@superlewis88"
+      ],
+      "sourceUrl": "https://x.com/superlewis88/status/2133708439478211070",
+      "tags": [
+        "高燃作画",
+        "蓄力爆发",
+        "手绘张力"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "sakuga",
+        "medium": "line",
+        "labels": [
+          "蓄力压缩",
+          "高速爆发",
+          "手绘张力"
+        ],
+        "palette": [
+          "#DC2626",
+          "#0F172A"
+        ],
+        "strokeSpec": "Dynamic Ink · Keyframes",
+        "metric": "高完成度手绘爆发"
+      }
+    },
+    {
+      "id": 579,
+      "slug": "smear-frames",
+      "en": "Smear frames",
+      "zh": "涂抹帧（速度残影帧）",
+      "domain": "video-animation",
+      "kind": "mechanism",
+      "summary": "在快速动作的中间插入一两帧被故意拉长、扭曲或拖出残影的画面，用来表现速度和冲击。它是有方向、有意图的变形，和 AI 生成时无意产生的糊化、融化错误不同。",
+      "promptExample": "在 [角色] 快速挥拳的中间加入 1 帧 Smear frames 涂抹帧：沿运动弧线拉长手臂并带残影，前后帧恢复正常造型，不要出现无方向的融化变形。",
+      "mentions": 1,
+      "authors": [
+        "@superlewis88"
+      ],
+      "sourceUrl": "https://x.com/superlewis88/status/2133708439478211070",
+      "tags": [
+        "涂抹帧",
+        "速度残影",
+        "意图变形"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "smear-frames",
+        "medium": "line",
+        "labels": [
+          "起势定型",
+          "弧线涂抹帧",
+          "落点还原"
+        ],
+        "palette": [
+          "#F97316",
+          "#1E293B"
+        ],
+        "strokeSpec": "1-2f · Directional Arc",
+        "metric": "有方向速度残影"
+      }
+    },
+    {
+      "id": 580,
+      "slug": "line-boil",
+      "en": "Line boil",
+      "zh": "线条沸腾（逐帧抖动）",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "手绘或定格作品中，轮廓线和表面在每一帧都有细微的抖动与变化，即使角色不动也是如此。这种“沸腾”感来自逐张重画或手工摆拍，能让画面显得是手工制作的。",
+      "promptExample": "给这段手绘动画加上 Line boil 线条沸腾：静止镜头里轮廓线也逐帧轻微抖动，保持角色造型不变，避免完全稳定的矢量线条。",
+      "mentions": 1,
+      "authors": [
+        "@fixedseed"
+      ],
+      "sourceUrl": "https://x.com/fixedseed/status/2131856626743431178",
+      "tags": [
+        "线条沸腾",
+        "逐帧颤动",
+        "手绘温度"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "line-boil",
+        "medium": "line",
+        "labels": [
+          "静止构图",
+          "轮廓微颤",
+          "三帧循环"
+        ],
+        "palette": [
+          "#111827",
+          "#E11D48"
+        ],
+        "strokeSpec": "3-Frame Cycle · Boil",
+        "metric": "手工重描呼吸感"
+      }
+    },
+    {
+      "id": 581,
+      "slug": "rubber-hose-animation",
+      "en": "Rubber hose animation",
+      "zh": "橡皮管动画",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1930 年代早期卡通的画风：角色四肢像橡皮管一样柔软弯曲、没有关节，常配派形眼、白手套，多为黑白画面并带胶片颗粒、闪烁和划痕，动作弹性夸张。",
+      "promptExample": "做一段 12 秒 Rubber hose animation 橡皮管动画片头：1930 年代黑白卡通、橡皮管般弯曲的四肢、派形眼与白手套、胶片颗粒和划痕、夸张弹性动作。",
+      "mentions": 1,
+      "authors": [
+        "@darthjav"
+      ],
+      "sourceUrl": "https://x.com/darthjav/status/2137322641065492501",
+      "tags": [
+        "橡皮管动画",
+        "1930年代",
+        "复古卡通"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "rubber-hose-animation",
+        "medium": "retro",
+        "labels": [
+          "无关节软肢",
+          "派形眼手套",
+          "黑白胶片噪"
+        ],
+        "palette": [
+          "#18181B",
+          "#71717A"
+        ],
+        "strokeSpec": "1930s · Ink & Grain",
+        "metric": "早期卡通弹性美学"
+      }
+    },
+    {
+      "id": 582,
+      "slug": "iris-shot",
+      "en": "Iris shot",
+      "zh": "圈入圈出（虹膜转场）",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "画面从一个圆形窗口逐渐扩大（圈入）或缩小到黑场（圈出）的转场方式，常见于默片和早期卡通的开场与结尾，能立刻带来老电影和复古动画的感觉。",
+      "promptExample": "片头用 Iris shot 圈入开场：黑色画面中圆形窗口从中心扩大直到露出 [主体]；结尾用圈出收回到黑场，配合复古胶片颗粒。",
+      "mentions": 1,
+      "authors": [
+        "@darthjav"
+      ],
+      "sourceUrl": "https://x.com/darthjav/status/2137322641065492501",
+      "tags": [
+        "圈入圈出",
+        "虹膜转场",
+        "默片语法"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "iris-shot",
+        "medium": "retro",
+        "labels": [
+          "黑场聚焦",
+          "圆形圈入",
+          "收束圈出"
+        ],
+        "palette": [
+          "#0F172A",
+          "#EAB308"
+        ],
+        "strokeSpec": "Circular Matte · Wipe",
+        "metric": "经典虹膜开合转场"
+      }
+    },
+    {
+      "id": 583,
+      "slug": "needle-felt-animation",
+      "en": "Needle-felt animation",
+      "zh": "羊毛毡定格动画",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "用羊毛纤维戳刺成型的毡偶和布景逐帧拍摄的定格动画。表面有蓬松的纤维绒毛和手工针戳痕迹，色调柔和，适合温暖、治愈的小故事。",
+      "promptExample": "用 Needle-felt animation 羊毛毡定格动画讲 [小故事]：羊毛毡角色带蓬松纤维和针戳痕迹、柔和暖光、微缩布景、逐帧轻微停顿。",
+      "mentions": 1,
+      "authors": [
+        "@kaoframes"
+      ],
+      "sourceUrl": "https://x.com/kaoframes/status/2130437545511297535",
+      "tags": [
+        "羊毛毡动画",
+        "纤维绒毛",
+        "治愈微缩"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "needle-felt-animation",
+        "medium": "craft",
+        "labels": [
+          "蓬松羊毛毡",
+          "针戳纤维",
+          "柔暖微光"
+        ],
+        "palette": [
+          "#F472B6",
+          "#D97706"
+        ],
+        "strokeSpec": "Wool Fiber · Soft Halo",
+        "metric": "温暖手作毛毡质感"
+      }
+    },
+    {
+      "id": 584,
+      "slug": "super-8-film",
+      "en": "Super 8 film",
+      "zh": "超8毫米胶片",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "20 世纪六七十年代流行的家用小规格胶片。画面颗粒粗重、焦点偏软、颜色温暖且略褪色，黑位发灰，常有片门抖动、曝光闪烁、灰尘和暗角，像家人手持拍下的旧家庭影像。",
+      "promptExample": "把 [家庭聚会/旅行] 拍成 1970 年代 Super 8 film 超8毫米胶片质感：粗重有机颗粒、柔焦、片门轻微抖动、曝光闪烁、灰尘与暗角、温暖褪色和发灰的黑位。",
+      "mentions": 1,
+      "authors": [
+        "@diffractstudio"
+      ],
+      "sourceUrl": "https://x.com/diffractstudio/status/2133350965696721401",
+      "tags": [
+        "超8毫米",
+        "复古胶片",
+        "家庭影像"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "super-8-film",
+        "medium": "retro",
+        "labels": [
+          "粗重颗粒",
+          "暖调褪色",
+          "灰阶暗角"
+        ],
+        "palette": [
+          "#B45309",
+          "#78350F"
+        ],
+        "strokeSpec": "8mm · 18fps Warm Grain",
+        "metric": "70年代家用胶片感"
+      }
+    },
+    {
+      "id": 585,
+      "slug": "gate-weave",
+      "en": "Gate weave",
+      "zh": "片门抖动",
+      "domain": "video-animation",
+      "kind": "mechanism",
+      "summary": "胶片在摄影机或放映机片门中经过时的轻微左右、上下晃动，使整个画面位置逐帧微微漂移。它是老胶片放映的典型特征，常和颗粒、闪烁一起用来模拟旧胶片。",
+      "promptExample": "为 [旧影像风格短片] 加入轻微 Gate weave 片门抖动：整幅画面逐帧小幅漂移，但不要剧烈摇晃，并配合胶片颗粒与曝光闪烁。",
+      "mentions": 1,
+      "authors": [
+        "@diffractstudio"
+      ],
+      "sourceUrl": "https://x.com/diffractstudio/status/2133350965696721401",
+      "tags": [
+        "片门抖动",
+        "机械漂移",
+        "胶片放映"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "gate-weave",
+        "medium": "retro",
+        "labels": [
+          "片门定位",
+          "逐帧微漂",
+          "曝光闪烁"
+        ],
+        "palette": [
+          "#334155",
+          "#D97706"
+        ],
+        "strokeSpec": "±1.5px · Gate Drift",
+        "metric": "放映机机械微颤"
+      }
+    },
+    {
+      "id": 586,
+      "slug": "16mm-film",
+      "en": "16mm film",
+      "zh": "16毫米胶片质感",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "比超8更大的胶片规格，常见于纪录片、独立电影和广告。画面有自然胶片颗粒、柔和的高光过渡和真实的色彩层次，比家用胶片更清晰，但仍保留胶片的温度与质感。",
+      "promptExample": "这条 [品牌短片] 指定 Shot on 16mm film 16毫米胶片质感：自然胶片颗粒、柔和高光、真实肤色与色彩层次，手持拍摄，避免数码锐化和塑料感。",
+      "mentions": 1,
+      "authors": [
+        "@Aasthataneja09"
+      ],
+      "sourceUrl": "https://x.com/Aasthataneja09/status/2135208726395072978",
+      "tags": [
+        "16毫米胶片",
+        "独立电影",
+        "柔和滚降"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "16mm-film",
+        "medium": "print",
+        "labels": [
+          "自然颗粒",
+          "柔和高光",
+          "真实肤色"
+        ],
+        "palette": [
+          "#0F766E",
+          "#D97706"
+        ],
+        "strokeSpec": "16mm · Halation & Grain",
+        "metric": "独立电影胶片层次"
+      }
+    },
+    {
+      "id": 587,
+      "slug": "vhs-aesthetic",
+      "en": "VHS aesthetic",
+      "zh": "VHS 录像带质感",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "模拟家用 VHS 录像带播放的画面：噪点、色彩溢出、隔行扫描线、跟踪不良的横纹抖动、磁带时间码，以及反复转录造成的画质损耗，整体偏柔、偏旧。",
+      "promptExample": "把 [片段] 做成 VHS aesthetic 录像带质感：重度磁带噪点、色彩溢出、隔行扫描线、跟踪横纹、角落时间码与 REC 标记，画质随时间逐渐劣化。",
+      "mentions": 1,
+      "authors": [
+        "@doctorwasif"
+      ],
+      "sourceUrl": "https://x.com/doctorwasif/status/2128366969837793574",
+      "tags": [
+        "VHS录像带",
+        "扫描线",
+        "色彩溢出"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "vhs-aesthetic",
+        "medium": "retro",
+        "labels": [
+          "隔行扫描线",
+          "色彩溢出",
+          "磁带跟踪纹"
+        ],
+        "palette": [
+          "#7C3AED",
+          "#06B6D4"
+        ],
+        "strokeSpec": "480i · Tape Tracking",
+        "metric": "模拟磁带劣化质感"
+      }
+    },
+    {
+      "id": 588,
+      "slug": "analog-horror",
+      "en": "Analog horror",
+      "zh": "模拟恐怖美学",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "借用旧式模拟电视、录像带和公共频道的画面来制造不安的恐怖风格：信号干扰、彩条、滚动字幕、低清晰度监控画面和突兀的警告文字，靠“熟悉的旧媒介出了问题”来吓人。",
+      "promptExample": "做一段 Analog horror 模拟恐怖短片：伪装成深夜公共频道播出，穿插彩条、信号中断、滚动警告字幕和颗粒监控画面，氛围压抑，不依赖血腥画面。",
+      "mentions": 1,
+      "authors": [
+        "@doctorwasif"
+      ],
+      "sourceUrl": "https://x.com/doctorwasif/status/2128366969837793574",
+      "tags": [
+        "模拟恐怖",
+        "午夜频道",
+        "信号异常"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "analog-horror",
+        "medium": "retro",
+        "labels": [
+          "电视彩条",
+          "信号中断",
+          "异常警告字"
+        ],
+        "palette": [
+          "#111827",
+          "#DC2626"
+        ],
+        "strokeSpec": "CRT Static · Broadcast",
+        "metric": "旧媒介失真恐惧"
+      }
+    },
+    {
+      "id": 589,
+      "slug": "found-footage",
+      "en": "Found footage",
+      "zh": "拾得影像（伪纪录片式影像）",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "把影片伪装成某人偶然拍下或事后被发现的真实录像，常用手持、自拍或监控视角，构图不完美、对焦迟疑，强调“这是真的发生过”的临场感。",
+      "promptExample": "用 Found footage 拾得影像风格拍 [事件]：角色手持摄像机自拍或跟拍，构图歪斜、对焦迟疑、偶尔挡住镜头，像事后被发现的真实录像。",
+      "mentions": 1,
+      "authors": [
+        "@doctorwasif"
+      ],
+      "sourceUrl": "https://x.com/doctorwasif/status/2128366969837793574",
+      "tags": [
+        "拾得影像",
+        "伪纪实",
+        "临场视角"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "found-footage",
+        "medium": "retro",
+        "labels": [
+          "第一人称手持",
+          "对焦迟疑",
+          "残缺构图"
+        ],
+        "palette": [
+          "#374151",
+          "#10B981"
+        ],
+        "strokeSpec": "RAW POV · Autofocus",
+        "metric": "真实录像临场感"
+      }
+    },
+    {
+      "id": 590,
+      "slug": "hi8-camcorder",
+      "en": "Hi8 camcorder",
+      "zh": "Hi8 家用摄像机质感",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "20 世纪八九十年代家用 Hi8 摄像机拍摄的画面：手持晃动、广角或鱼眼畸变、自动对焦来回寻找、暖而褪色的色彩，角落常有日期时间戳和 REC 标记。",
+      "promptExample": "用 Handheld Hi8 camcorder 家用摄像机质感拍 [滑板/出游] 片段：手持跟拍、轻微鱼眼、自动对焦迟疑、90 年代暖而褪色的色彩、角落时间戳和 REC。",
+      "mentions": 1,
+      "authors": [
+        "@doctorwasif"
+      ],
+      "sourceUrl": "https://x.com/doctorwasif/status/2128366969837793574",
+      "tags": [
+        "Hi8摄像机",
+        "90年代",
+        "鱼眼时间戳"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "hi8-camcorder",
+        "medium": "retro",
+        "labels": [
+          "鱼眼畸变",
+          "自动对焦",
+          "90年代暖色"
+        ],
+        "palette": [
+          "#D97706",
+          "#2563EB"
+        ],
+        "strokeSpec": "Hi8 · 1996 Date Stamp",
+        "metric": "千禧前家用摄像机"
+      }
+    },
+    {
+      "id": 591,
+      "slug": "minidv-camcorder",
+      "en": "MiniDV camcorder",
+      "zh": "MiniDV 家用 DV 质感",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "2000 年代前后 MiniDV 家用数码摄像机的画面：清晰度一般、色彩略淡、手持自拍或朋友代拍，常有笨拙的变焦、构图切头和随手记录的生活感，带有千禧年初的怀旧气息。",
+      "promptExample": "做一条 2003 MiniDV camcorder 家用 DV 质感的 [街区漫游] 短片：朋友随手代拍、笨拙变焦、偶尔切到鞋子或挡住镜头、略淡的色彩和真实生活感。",
+      "mentions": 1,
+      "authors": [
+        "@Aiwithanum"
+      ],
+      "sourceUrl": "https://x.com/Aiwithanum/status/2135378552627368006",
+      "tags": [
+        "MiniDV",
+        "千禧怀旧",
+        "随手纪实"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "minidv-camcorder",
+        "medium": "retro",
+        "labels": [
+          "千禧标清",
+          "笨拙变焦",
+          "日常随拍"
+        ],
+        "palette": [
+          "#0284C7",
+          "#64748B"
+        ],
+        "strokeSpec": "2003 DV · 4:3 SD Tape",
+        "metric": "Y2K 家用 DV 怀旧感"
+      }
+    },
+    {
+      "id": 592,
+      "slug": "film-noir",
+      "en": "Film noir",
+      "zh": "黑色电影",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1940–50 年代好莱坞犯罪片的视觉风格：高反差黑白摄影、硬光与深重阴影、百叶窗条纹光、雨夜街道、风衣与礼帽，氛围悬疑、冷峻。",
+      "promptExample": "生成一段 1940 年代 Film noir 黑色电影风格的 [悬疑场景]：高反差黑白、硬光与深重阴影、百叶窗条纹光、雨夜湿润街道、风衣人物，胶片颗粒。",
+      "mentions": 2,
+      "authors": [
+        "@darthjav",
+        "@EleanorLouiise"
+      ],
+      "sourceUrl": "https://x.com/darthjav/status/2131747146885898581",
+      "tags": [
+        "黑色电影",
+        "高反差黑白",
+        "百叶窗光影"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "film-noir",
+        "medium": "print",
+        "labels": [
+          "硬光深影",
+          "百叶窗光条",
+          "雨夜黑白"
+        ],
+        "palette": [
+          "#09090B",
+          "#94A3B8"
+        ],
+        "strokeSpec": "B&W · Low-Key Hard Light",
+        "metric": "经典低低调悬疑光影"
+      }
+    },
+    {
+      "id": 593,
+      "slug": "german-expressionism",
+      "en": "German Expressionism",
+      "zh": "德国表现主义",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1920 年代德国默片的视觉风格，代表作如《卡里加里博士的小屋》：倾斜扭曲的布景、锯齿状的手绘阴影、夸张的透视和不对称构图，用变形的空间表现人物内心的恐惧与疯狂。",
+      "promptExample": "把 [场景] 做成 German Expressionism 德国表现主义默片风格：倾斜歪曲的墙面与门窗、锯齿状手绘阴影、夸张透视、高反差黑白，表现 [人物] 的不安。",
+      "mentions": 1,
+      "authors": [
+        "@EleanorLouiise"
+      ],
+      "sourceUrl": "https://x.com/EleanorLouiise/status/2133407676025762011",
+      "tags": [
+        "德国表现主义",
+        "锯齿阴影",
+        "扭曲透视"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "german-expressionism",
+        "medium": "print",
+        "labels": [
+          "倾斜布景",
+          "锯齿手绘影",
+          "夸张透视"
+        ],
+        "palette": [
+          "#18181B",
+          "#E4E4E7"
+        ],
+        "strokeSpec": "1920s · Angular Woodcut",
+        "metric": "心理扭曲空间美学"
+      }
+    },
+    {
+      "id": 594,
+      "slug": "french-new-wave",
+      "en": "French New Wave",
+      "zh": "法国新浪潮",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1950 年代末至 60 年代法国电影运动的风格：街头实景拍摄、晃动的手持跟拍、跳切、自然光和不拘一格的剪辑，画面自由、青春、带有生活气息。",
+      "promptExample": "用 1960 年代 French New Wave 法国新浪潮风格拍 [城市漫步]：街头实景、晃动手持跟拍、跳切、自然光、黑白或柔和胶片色，节奏自由随性。",
+      "mentions": 1,
+      "authors": [
+        "@JayDubStudios88"
+      ],
+      "sourceUrl": "https://x.com/JayDubStudios88/status/2130582007000576287",
+      "tags": [
+        "法国新浪潮",
+        "街头手持",
+        "跳切自然光"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "french-new-wave",
+        "medium": "print",
+        "labels": [
+          "街头实景",
+          "自由跳切",
+          "自然光手持"
+        ],
+        "palette": [
+          "#334155",
+          "#E11D48"
+        ],
+        "strokeSpec": "1960s · Jump-Cut Natural",
+        "metric": "随性青春新浪潮节奏"
+      }
+    },
+    {
+      "id": 595,
+      "slug": "mockumentary",
+      "en": "Mockumentary",
+      "zh": "伪纪录片（喜剧）",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "用纪录片的形式（采访、跟拍、旁白、字幕说明）来讲述虚构内容，角色一本正经地对着镜头说话，常用于喜剧，靠“假装真实”和人物的荒唐形成反差。",
+      "promptExample": "拍一段圣诞 Mockumentary 伪纪录片喜剧：纪录片式采访构图、角色对着镜头一本正经地讲述 [荒唐事件]，穿插跟拍和字幕说明，语气严肃但内容好笑。",
+      "mentions": 1,
+      "authors": [
+        "@KenTheRogers"
+      ],
+      "sourceUrl": "https://x.com/KenTheRogers/status/2136196531946684738",
+      "tags": [
+        "伪纪录片",
+        "喜剧反差",
+        "采访镜头"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "mockumentary",
+        "medium": "retro",
+        "labels": [
+          "严肃访谈框",
+          "突兀推镜",
+          "字幕条反差"
+        ],
+        "palette": [
+          "#2563EB",
+          "#F59E0B"
+        ],
+        "strokeSpec": "Talking Head · Whip Zoom",
+        "metric": "一本正经的喜剧反差"
+      }
+    },
+    {
+      "id": 596,
+      "slug": "cinema-verite",
+      "en": "Cinéma vérité",
+      "zh": "真实电影（纪实手持）",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "强调真实、不摆拍的纪实拍摄方式：摄影师手持跟随机人物移动，画面有自然晃动、倾斜和不完美构图，多使用现场同期声，让观众感觉身在现场。",
+      "promptExample": "这条 [香水/品牌] 短片采用 Cinéma vérité 真实电影式手持：摄影师跟着人物跑动、自然晃动与倾斜、不完美构图，只用现场同期声，不加配乐。",
+      "mentions": 1,
+      "authors": [
+        "@Aasthataneja09"
+      ],
+      "sourceUrl": "https://x.com/Aasthataneja09/status/2135208726395072978",
+      "tags": [
+        "真实电影",
+        "纪实跟拍",
+        "同期声"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "cinema-verite",
+        "medium": "print",
+        "labels": [
+          "贴身跟拍",
+          "自然晃动",
+          "现场同期声"
+        ],
+        "palette": [
+          "#0F766E",
+          "#475569"
+        ],
+        "strokeSpec": "Handheld · Live Sound",
+        "metric": "不摆拍纪实临场感"
+      }
+    },
+    {
+      "id": 597,
+      "slug": "1990s-anime",
+      "en": "1990s anime",
+      "zh": "90年代日本动画风格",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1990 年代日本电视动画和 OVA 的画风：传统手绘、清晰的墨线轮廓、赛璐璐平涂上色、手绘背景，色彩和线条带有那个年代的复古感，常用于机甲、动作和怀旧题材。",
+      "promptExample": "做一段 45 秒 Classic 1990s anime 90年代日本动画风格的 [机甲对战]：传统手绘、清晰墨线、赛璐璐平涂、戏剧化手绘背景、速度线，避免现代数码光效。",
+      "mentions": 1,
+      "authors": [
+        "@Goodmanprotocol"
+      ],
+      "sourceUrl": "https://x.com/Goodmanprotocol/status/2134716332751135159",
+      "tags": [
+        "90年代动画",
+        "赛璐璐",
+        "手绘墨线"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "1990s-anime",
+        "medium": "paint",
+        "labels": [
+          "清晰墨线",
+          "赛璐璐平涂",
+          "手绘背景"
+        ],
+        "palette": [
+          "#2563EB",
+          "#E11D48"
+        ],
+        "strokeSpec": "1990s Cel · Gouache BG",
+        "metric": "复古 OVA 手绘质感"
+      }
+    },
+    {
+      "id": 598,
+      "slug": "time-lapse",
+      "en": "Time-lapse",
+      "zh": "延时摄影",
+      "domain": "video-animation",
+      "kind": "mechanism",
+      "summary": "以较低频率拍摄、再按正常速度播放，把长时间的变化压缩进短短几秒：云层流动、昼夜交替、车流光轨、植物生长。机位通常固定，主体人物可以保持正常速度。",
+      "promptExample": "在 [建筑/街景] 镜头中使用 Time-lapse 延时摄影：固定机位，云层、车流和光影快速流动，[人物] 保持正常速度行走，形成动静对比。",
+      "mentions": 1,
+      "authors": [
+        "@volumegrowth"
+      ],
+      "sourceUrl": "https://x.com/volumegrowth/status/2137313755247616392",
+      "tags": [
+        "延时摄影",
+        "固定机位",
+        "时间压缩"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "time-lapse",
+        "medium": "line",
+        "labels": [
+          "固定机位",
+          "光轨流云",
+          "时间压缩"
+        ],
+        "palette": [
+          "#0284C7",
+          "#F97316"
+        ],
+        "strokeSpec": "Locked Cam · 60x Speed",
+        "metric": "静态构图下的高速变迁"
+      }
+    },
+    {
+      "id": 599,
+      "slug": "hyperlapse",
+      "en": "Hyperlapse",
+      "zh": "移动延时摄影",
+      "domain": "video-animation",
+      "kind": "mechanism",
+      "summary": "摄影机在移动中拍摄的延时：一边前进、穿越或环绕，一边压缩时间，画面既有空间推进又有时间加速，常用于城市穿行、旅行和活动集锦。",
+      "promptExample": "用 Hyperlapse 移动延时拍一段 [城市/店铺] 穿行镜头：摄影机持续向前推进，人群与车流快速流动，画面稳定不抖，最后停在 [主体] 前。",
+      "mentions": 1,
+      "authors": [
+        "@volumegrowth"
+      ],
+      "sourceUrl": "https://x.com/volumegrowth/status/2137313755247616392",
+      "tags": [
+        "移动延时",
+        "空间推进",
+        "动态穿梭"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "hyperlapse",
+        "medium": "line",
+        "labels": [
+          "持续推进",
+          "空间穿梭",
+          "防抖稳像"
+        ],
+        "palette": [
+          "#7C3AED",
+          "#0EA5E9"
+        ],
+        "strokeSpec": "Moving Cam · Stabilized",
+        "metric": "空间位移叠加时间加速"
+      }
+    },
+    {
+      "id": 600,
+      "slug": "rotoscoping",
+      "en": "Rotoscoping",
+      "zh": "转描动画",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "逐帧临摹真人实拍影像生成的动画风格：动作、微表情和镜头透视保持真人级别的真实物理感，但表面呈现手绘线条、色块与颤动笔触（代表作如《盲区行者》《爱死机》部分短片）。",
+      "promptExample": "把这段 [真人街舞/人物独白] 转成 Rotoscoping 转描动画：保留真实人体重心与面部微表情，改用炭笔粗轮廓与水粉平涂色块逐帧重绘，边缘带有轻微手绘抖动。",
+      "mentions": 1,
+      "authors": [
+        "Morphic"
+      ],
+      "sourceUrl": "https://morphic.com/resources/videos/rotoscope-animation-videos",
+      "tags": [
+        "转描动画",
+        "实拍临摹",
+        "真实重心"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "rotoscoping",
+        "medium": "paint",
+        "labels": [
+          "实拍骨架",
+          "逐帧描摹",
+          "色块颤动"
+        ],
+        "palette": [
+          "#0D9488",
+          "#F97316"
+        ],
+        "strokeSpec": "Live Trace · Ink & Fill",
+        "metric": "真人物理叠加手绘表皮"
+      }
+    },
+    {
+      "id": 601,
+      "slug": "neo-noir",
+      "en": "Neo-noir",
+      "zh": "新黑色电影",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "黑白经典黑色电影的现代彩色演进：保留宿命论悬疑基调、高反差阴影与道德灰色主角，但改用霓虹青红/琥珀冷暖撞色、潮湿反光柏油路与现代都市夜景来塑造压迫感（如《银翼杀手2049》《亡命驾驶》）。",
+      "promptExample": "用 Neo-noir 新黑色电影画风生成一段 8 秒雨夜镜头：湿漉漉的 [城市街巷] 反射出洋红与青色霓虹，主角半张脸隐在硬阴影里，35mm 粗颗粒与轻微柔焦。",
+      "mentions": 1,
+      "authors": [
+        "ScreenWeaver AI"
+      ],
+      "sourceUrl": "https://www.screenweaver.ai/blog/film-stock-grade-prompts",
+      "tags": [
+        "新黑色电影",
+        "霓虹夜景",
+        "冷暖撞色"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "neo-noir",
+        "medium": "retro",
+        "labels": [
+          "霓虹冷暖撞",
+          "雨夜反光",
+          "深重暗部"
+        ],
+        "palette": [
+          "#EC4899",
+          "#06B6D4"
+        ],
+        "strokeSpec": "35mm · Neon Chiaroscuro",
+        "metric": "现代彩色宿命悬疑感"
+      }
+    },
+    {
+      "id": 602,
+      "slug": "technicolor",
+      "en": "Technicolor",
+      "zh": "特艺彩色",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1930–1950 年代三色染印胶片形成的标志性华丽色彩美学：极高饱和度的宝石红、翡翠绿与钴蓝，高调明亮的棚拍布光与奶油般柔滑的肤色过渡（如《绿野仙踪》《雨中曲》），自带复古童话与黄金年代好莱坞质感。",
+      "promptExample": "用 1950s Three-strip Technicolor 特艺彩色风格生成 [复古歌舞/品牌秀场] 镜头：饱和宝石红与松石绿撞色、明亮无死角棚拍布光、微微柔焦的胶片质感。",
+      "mentions": 1,
+      "authors": [
+        "AI Shot Studio"
+      ],
+      "sourceUrl": "https://aishotstudio.com/27-cinematic-looks-lighting-for-ai-video-prompts/",
+      "tags": [
+        "特艺彩色",
+        "三色染印",
+        "黄金好莱坞"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "technicolor",
+        "medium": "paint",
+        "labels": [
+          "三色染印",
+          "宝石高饱和",
+          "棚拍高调光"
+        ],
+        "palette": [
+          "#DC2626",
+          "#10B981"
+        ],
+        "strokeSpec": "3-Strip · Dye Transfer",
+        "metric": "好莱坞黄金年代色彩"
+      }
+    },
+    {
+      "id": 603,
+      "slug": "giallo",
+      "en": "Giallo",
+      "zh": "意大利铅黄电影风格",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1970 年代意大利悬疑惊悚片（如达里奥·阿基多《阴风阵阵》）的标志性视觉美学：极度浓烈的猩红、电光蓝与毒绿色块打光、华丽哥特/现代主义建筑对称构图、黑皮手套与锋利特写，把恐怖拍成奢华的色彩歌剧。",
+      "promptExample": "用 1970s Italian Giallo 铅黄电影风格拍一段 [悬疑走廊/珠宝特写]：极度浓烈的猩红与钴蓝双色色片打光、对称建筑走廊、缓慢诡谲的推轨镜头与 35mm 复古颗粒。",
+      "mentions": 1,
+      "authors": [
+        "Morphic"
+      ],
+      "sourceUrl": "https://morphic.com/resources/videos/giallo-style-videos",
+      "tags": [
+        "铅黄电影",
+        "浓烈色片",
+        "对称构图"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "giallo",
+        "medium": "print",
+        "labels": [
+          "猩红钴蓝片",
+          "建筑对称",
+          "诡谲推轨"
+        ],
+        "palette": [
+          "#B91C1C",
+          "#1D4ED8"
+        ],
+        "strokeSpec": "1970s · Primary Gels",
+        "metric": "意大利色彩歌剧惊悚"
+      }
+    },
+    {
+      "id": 604,
+      "slug": "liminal-space-dreamcore",
+      "en": "Liminal space / Dreamcore",
+      "zh": "阈限空间 / 梦核美学",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "描绘“空无一人的过渡空间”与“似曾相识的童年梦境”的超现实视觉美学：无尽重复的荧光灯走廊、空荡泳池、午后无人的商场与微雾低像素光晕，在熟悉感与抽离感之间制造微妙的寂静与敬畏。",
+      "promptExample": "用 Liminal space / Dreamcore 阈限空间梦核美学生成一段 10 秒第一人称缓行镜头：无限延伸的 [瓷砖室内泳池/90 年代空荡商场]，柔和散射日光、微雾光晕、完全无人。",
+      "mentions": 1,
+      "authors": [
+        "Hailuo AI"
+      ],
+      "sourceUrl": "https://hailuoai.video/pages/knowledge/dreamcore-aesthetics-prompting-surreal-liminality-guide",
+      "tags": [
+        "阈限空间",
+        "梦核美学",
+        "无人走廊"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "liminal-space-dreamcore",
+        "medium": "retro",
+        "labels": [
+          "无人过渡场",
+          "柔和微雾晕",
+          "熟悉又抽离"
+        ],
+        "palette": [
+          "#38BDF8",
+          "#FDE047"
+        ],
+        "strokeSpec": "Soft Bloom · Empty Space",
+        "metric": "寂静怀旧超现实张力"
+      }
+    },
+    {
+      "id": 605,
+      "slug": "solarpunk",
+      "en": "Solarpunk",
+      "zh": "太阳朋克美学",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "与赛博朋克相反的生态乐观主义未来画风：通透玻璃与原木结构建筑、垂直森林与空中花园、新艺术运动（Art Nouveau）曲线装饰、金色温暖阳光与清洁能源装置，呈现人与自然共生的明亮未来感。",
+      "promptExample": "用 Solarpunk 太阳朋克美学生成一段 [未来社区/科技产品] 航拍镜头：弧形原木与玻璃建筑爬满垂直绿植、彩色光伏穹顶折射金色晨光、风力雕塑缓缓转动、充满生机。",
+      "mentions": 1,
+      "authors": [
+        "AI Shot Studio"
+      ],
+      "sourceUrl": "https://aishotstudio.com/27-cinematic-looks-lighting-for-ai-video-prompts/",
+      "tags": [
+        "太阳朋克",
+        "生态未来",
+        "垂直森林"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "solarpunk",
+        "medium": "paint",
+        "labels": [
+          "玻璃原木弧",
+          "垂直绿植",
+          "金色清洁光"
+        ],
+        "palette": [
+          "#16A34A",
+          "#F59E0B"
+        ],
+        "strokeSpec": "Art Nouveau · Sunlit Eco",
+        "metric": "明亮乐观的生态未来"
+      }
+    },
+    {
+      "id": 606,
+      "slug": "bleach-bypass",
+      "en": "Bleach bypass",
+      "zh": "跳漂洗银胶片工艺",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "胶片冲印时跳过漂白步骤、把金属银盐留在画面里的电影质感（如《拯救大兵瑞恩》《七宗罪》）：低饱和冷硬色调、极高反差、深邃压抑的暗部与粗粝金属光泽，适合战争、硬核动作、刑侦与工业纪实题材。",
+      "promptExample": "用 Bleach bypass 跳漂洗银胶片质感拍一段 [雨中搜救/硬核训练] 镜头：色彩大幅退饱和只保留暗红与铁灰、暗部深黑、高光带冷硬金属反光、粗颗粒手持纪实感。",
+      "mentions": 1,
+      "authors": [
+        "ScreenWeaver AI"
+      ],
+      "sourceUrl": "https://www.screenweaver.ai/blog/film-stock-grade-prompts",
+      "tags": [
+        "跳漂洗银",
+        "低饱和硬核",
+        "金属反差"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "bleach-bypass",
+        "medium": "print",
+        "labels": [
+          "保留银盐",
+          "低饱和冷硬",
+          "极高反差"
+        ],
+        "palette": [
+          "#334155",
+          "#991B1B"
+        ],
+        "strokeSpec": "Silver Retention · Gritty",
+        "metric": "硬核金属胶片影调"
+      }
+    },
+    {
+      "id": 607,
+      "slug": "hysteresis",
+      "en": "Hysteresis",
+      "zh": "滞后效应 / 磁滞回线",
+      "domain": "systems-complexity",
+      "kind": "principle",
+      "summary": "系统的当前状态不仅取决于现在的输入，还取决于它过去走过的路径——而且“把条件退回原样”并不能让系统立刻退回原状态（例如：涨价流失的客户，降回原价也回不来；温控开关设定不同启停阈值以防频繁抖动）。",
+      "promptExample": "请用 Hysteresis（滞后效应）分析我们 [降价促销后恢复原价/接口限流恢复] 为什么没有回到原来的用户行为，并设计带有滞后区间的恢复阈值。",
+      "mentions": 1,
+      "authors": [
+        "SEBoK Wiki"
+      ],
+      "sourceUrl": "https://www.sebokwiki.org/wiki/Behavior_and_Dynamics_of_Systems",
+      "tags": [
+        "滞后效应",
+        "磁滞回线",
+        "路径记忆"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "hysteresis",
+        "shape": "loop",
+        "nodes": [
+          "升阈值",
+          "状态跃迁",
+          "降阈值",
+          "延迟回落"
+        ],
+        "formula": "State(t) = f(Input, History)",
+        "metric": "双向回线滞后记忆"
+      }
+    },
+    {
+      "id": 608,
+      "slug": "stigmergy",
+      "en": "Stigmergy",
+      "zh": "迹媒协作 / 间接环境协调",
+      "domain": "systems-complexity",
+      "kind": "mechanism",
+      "summary": "像蚂蚁靠信息素、维基百科靠页面编辑记录那样，参与者不直接开会或点对点发消息，而是通过在共享环境中留下“痕迹”来触发下一个人的行动，从而用极低沟通成本实现大规模自组织协作。",
+      "promptExample": "别让多 Agent 互相反复发聊天气泡协调了，请用 Stigmergy（迹媒协作）设计它们通过共享任务板、代码注释与测试状态文件间接接力的工作流。",
+      "mentions": 1,
+      "authors": [
+        "@a16z"
+      ],
+      "sourceUrl": "https://x.com/a16z/status/2127870497828512199",
+      "tags": [
+        "迹媒协作",
+        "环境留痕",
+        "自组织"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "stigmergy",
+        "shape": "orbit",
+        "nodes": [
+          "共享环境",
+          "留痕信号",
+          "感知触发",
+          "接力演化"
+        ],
+        "formula": "Agent A -> Trace -> Agent B",
+        "metric": "零直接通信自组织"
+      }
+    },
+    {
+      "id": 609,
+      "slug": "ashbys-law-of-requisite-variety",
+      "en": "Ashby's Law of Requisite Variety",
+      "zh": "阿什比必要多样性定律",
+      "domain": "systems-complexity",
+      "kind": "principle",
+      "summary": "控制论铁律：“只有多样性才能吸收多样性”。一个控制器（管理者、产品、风控或 Agent）内部可用的应对状态数，必须至少覆盖外部环境的扰动变化数，否则系统必然失控或靠“一刀切”误伤正常需求。",
+      "promptExample": "请用 Ashby's Law of Requisite Variety（阿什比必要多样性定律）诊断我们这套 [风控规则/客服 SOP] 为什么总是管不住新花样，并判断该「增加内部应对手段」还是「先衰减外部输入多样性」。",
+      "mentions": 1,
+      "authors": [
+        "@samim"
+      ],
+      "sourceUrl": "https://x.com/samim/status/2127176691545997685",
+      "tags": [
+        "必要多样性",
+        "控制论",
+        "风控覆盖"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "ashbys-law-of-requisite-variety",
+        "shape": "balance",
+        "nodes": [
+          "控制器多样性",
+          "环境扰动量"
+        ],
+        "formula": "V(Controller) >= V(Disturbance)",
+        "metric": "控制多样性必须覆盖扰动"
+      }
+    },
+    {
+      "id": 610,
+      "slug": "conant-ashby-theorem",
+      "en": "Conant-Ashby Theorem",
+      "zh": "科南特-阿什比定理",
+      "domain": "systems-complexity",
+      "kind": "principle",
+      "summary": "控制论核心定理：“任何优秀的系统调节器，其内部必然包含被调节系统的一个模型”。换言之，你不可能靠盲目试错管好一个你没有建模的系统——你的管理、提示词或自动化脚本有多准，上限取决于你对业务因果模型的理解有多准。",
+      "promptExample": "别再靠堆补丁规则调这个 [推荐/定价/Agent] 了，请用 Conant-Ashby Theorem（科南特-阿什比定理）帮我先画出被控业务的核心状态变量与因果模型，再反推控制逻辑。",
+      "mentions": 1,
+      "authors": [
+        "@samim"
+      ],
+      "sourceUrl": "https://x.com/samim/status/2127176691545997685",
+      "tags": [
+        "控制论定理",
+        "内部模型",
+        "因果建模"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "conant-ashby-theorem",
+        "shape": "lens",
+        "nodes": [
+          "盲目打补丁",
+          "因果模型",
+          "精准调节"
+        ],
+        "formula": "Good Regulator => Model(System)",
+        "metric": "控制上限取决于模型精度"
+      }
+    },
+    {
+      "id": 611,
+      "slug": "ergodicity",
+      "en": "Ergodicity",
+      "zh": "遍历性",
+      "domain": "systems-complexity",
+      "kind": "principle",
+      "summary": "指“大量人同时玩一次的平均值（集合平均）”是否等于“一个人连续玩很多次的平均值（时间平均）”。在存在破产/出局风险的乘法世界里，系统是**非遍历**的：哪怕 100 个人里 99 人赚翻、数学期望为正，只要存在一次归零风险，单个人长期玩下去必然破产。",
+      "promptExample": "请用 Ergodicity（遍历性）帮我重算这个 [高收益但带爆仓风险的投资/激进扩张方案]：别只看单次期望收益，算一下连续复利 N 轮后的时间平均与存活概率。",
+      "mentions": 1,
+      "authors": [
+        "@ole_b_peters"
+      ],
+      "sourceUrl": "https://x.com/ole_b_peters/status/2122719920966541555",
+      "tags": [
+        "遍历性",
+        "时间平均",
+        "破产风险"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "ergodicity",
+        "shape": "curve",
+        "nodes": [
+          "集合平均",
+          "复利路径",
+          "归零边界"
+        ],
+        "formula": "Time Avg != Ensemble Avg",
+        "metric": "先保存活再谈期望收益"
+      }
+    },
+    {
+      "id": 612,
+      "slug": "path-dependence",
+      "en": "Path dependence",
+      "zh": "路径依赖",
+      "domain": "systems-complexity",
+      "kind": "principle",
+      "summary": "早期的偶然选择或历史约束通过自我强化（规模效应、学习成本、生态锁定），长期锁死了后续演进方向，哪怕后来出现了客观上更优的方案也很难切换（典型如 QWERTY 键盘、铁轨轨距、早期数据库选型）。",
+      "promptExample": "请用 Path dependence（路径依赖）评估我们现在做 [架构/商业模式/定价] 选型时，哪些决定是「单向门、一旦选定 3 年后极难推翻」的，提前留好解耦接口。",
+      "mentions": 1,
+      "authors": [
+        "SEBoK Wiki"
+      ],
+      "sourceUrl": "https://www.sebokwiki.org/wiki/Behavior_and_Dynamics_of_Systems",
+      "tags": [
+        "路径依赖",
+        "历史锁定",
+        "单向门"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "path-dependence",
+        "shape": "tree",
+        "nodes": [
+          "早期偶然选型",
+          "生态锁定",
+          "高切换成本",
+          "难以逆转"
+        ],
+        "formula": "Early Choice -> Lock-in",
+        "metric": "识别不可逆的单向门"
+      }
+    },
+    {
+      "id": 613,
+      "slug": "homeostasis",
+      "en": "Homeostasis",
+      "zh": "稳态 / 动态平衡",
+      "domain": "systems-complexity",
+      "kind": "mechanism",
+      "summary": "有机体或复杂系统通过持续的负反馈调节，在外部环境剧烈波动时把内部关键变量（如体温、血糖、系统延迟、社区氛围）维持在健康区间内的自稳定能力；但也要警惕“病态稳态”抗拒良性变革。",
+      "promptExample": "请用 Homeostasis（稳态）机制给我们的 [高并发服务/社区生态] 设计一套负反馈自平衡回路，让流量或内容激增时自动回稳，而不是靠人工救火。",
+      "mentions": 1,
+      "authors": [
+        "SEBoK Wiki"
+      ],
+      "sourceUrl": "https://www.sebokwiki.org/wiki/Behavior_and_Dynamics_of_Systems",
+      "tags": [
+        "动态平衡",
+        "负反馈",
+        "自稳定"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "homeostasis",
+        "shape": "loop",
+        "nodes": [
+          "监测偏差",
+          "负反馈调节",
+          "回到目标带",
+          "抗扰稳定"
+        ],
+        "formula": "Error -> Counter-Action -> Band",
+        "metric": "负反馈维持健康稳态"
+      }
+    },
+    {
+      "id": 614,
+      "slug": "strange-attractor",
+      "en": "Strange attractor",
+      "zh": "奇异吸引子",
+      "domain": "systems-complexity",
+      "kind": "principle",
+      "summary": "混沌系统在相空间中长期演化的分形轨迹集合：系统从不精确重复自己、对初始条件极度敏感，却又始终被“吸”在一个特定形状与边界内反复摆荡（如洛伦兹蝴蝶、股市周期情绪、团队反复陷入的固定冲突模式）。",
+      "promptExample": "别只看单次事件了，请用 Strange attractor（奇异吸引子）帮我找出我们 [业务周期/团队反复出现的矛盾] 背后的几个核心状态变量，看看系统为什么总在相似的怪圈里打转却每次细节都不同。",
+      "mentions": 1,
+      "authors": [
+        "SEBoK Wiki"
+      ],
+      "sourceUrl": "https://www.sebokwiki.org/wiki/Behavior_and_Dynamics_of_Systems",
+      "tags": [
+        "奇异吸引子",
+        "混沌系统",
+        "周期怪圈"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "strange-attractor",
+        "shape": "orbit",
+        "nodes": [
+          "吸引盆",
+          "初始敏感",
+          "混沌轨道",
+          "有界摆荡"
+        ],
+        "formula": "Chaos inside Bounded Basin",
+        "metric": "从不精确重复的固定怪圈"
+      }
+    },
+    {
+      "id": 615,
+      "slug": "phase-transition",
+      "en": "Phase transition",
+      "zh": "相变",
+      "domain": "systems-complexity",
+      "kind": "principle",
+      "summary": "当某个控制参数（如温度、用户密度、团队人数、模型参数量）连续平缓变化并跨过临界点时，系统整体结构与宏观性质发生突变（如水变冰、社群冷启动到病毒爆发、15 人小团队到 50 人突然官僚化）。",
+      "promptExample": "请用 Phase transition（相变）评估我们团队从 [20 人扩到 80 人] 或社区从 [日活 1 千到 1 万] 时，哪些原本线性好用的机制会在临界点瞬间失效，需要提前切换范式。",
+      "mentions": 1,
+      "authors": [
+        "SEBoK Wiki"
+      ],
+      "sourceUrl": "https://www.sebokwiki.org/wiki/Behavior_and_Dynamics_of_Systems",
+      "tags": [
+        "相变",
+        "临界点",
+        "结构突变"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "phase-transition",
+        "shape": "stair",
+        "nodes": [
+          "量变积累",
+          "逼近临界点",
+          "结构相变",
+          "新范式稳态"
+        ],
+        "formula": "Gradual Δx -> Sudden Regime Shift",
+        "metric": "跨过临界点的范式跃迁"
+      }
+    },
+    {
+      "id": 616,
+      "slug": "emergence",
+      "en": "Emergence",
+      "zh": "涌现",
+      "domain": "systems-complexity",
+      "kind": "principle",
+      "summary": "大量简单个体按局部规则相互作用后，在宏观层面自发诞生出单个个体完全不具备的新属性或复杂秩序（如鸟群编队、交通幽灵堵车、城市活力、大型模型的多步推理能力）；无法通过把单个零件拆开来线性还原。",
+      "promptExample": "别去硬编码每一个宏观结果了，请用 Emergence（涌现）思路设计一套 3–5 条简单局部规则，让 [沙盒游戏生态/多 Agent 市场模拟] 自发演化出丰富而真实的宏观现象。",
+      "mentions": 1,
+      "authors": [
+        "SEBoK Wiki"
+      ],
+      "sourceUrl": "https://sebokwiki.org/wiki/Systems_Thinking_Concepts",
+      "tags": [
+        "涌现",
+        "局部规则",
+        "宏观秩序"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "emergence",
+        "shape": "tree",
+        "nodes": [
+          "宏观涌现秩序",
+          "简单个体",
+          "局部规则",
+          "非线性互动"
+        ],
+        "formula": "Whole > Sum(Parts)",
+        "metric": "简单局部规则生出宏观秩序"
+      }
+    },
+    {
+      "id": 617,
+      "slug": "reservation-price",
+      "en": "Reservation price",
+      "zh": "底线保留价",
+      "domain": "negotiation-contracts",
+      "kind": "principle",
+      "summary": "谈判中一方宁愿离席也不愿接受的绝对底线价格（买方愿意支付的最高价，或卖方愿意接受的最低价）；它直接由你的 BATNA 推导出来，绝不该在谈判中轻易泄露，但必须提前量化锁死以防情绪化让步。",
+      "promptExample": "在明天和 [客户/供应商/HR] 谈判前，请帮我结合我的替代方案严格测算出 Reservation price（底线保留价），并设计开局锚定价与 3 轮让步阶梯。",
+      "mentions": 1,
+      "authors": [
+        "IMPACT Negotiation Group"
+      ],
+      "sourceUrl": "https://impactnegotiationgroup.com/insight/negotiation-terms",
+      "tags": [
+        "底线保留价",
+        "谈判底线",
+        "离席点"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "reservation-price",
+        "shape": "balance",
+        "nodes": [
+          "开局锚定价",
+          "底线保留价"
+        ],
+        "formula": "BATNA -> Walk-Away Limit",
+        "metric": "量化锁死情绪防线"
+      }
+    },
+    {
+      "id": 618,
+      "slug": "fiduciary-duty",
+      "en": "Fiduciary duty",
+      "zh": "信义义务",
+      "domain": "negotiation-contracts",
+      "kind": "principle",
+      "summary": "法律赋予受托人（如公司董事、基金经理、律师、核心高管）的最高级别行为标准，核心包括**忠实义务**（禁止利益冲突与私利交易）和**勤勉义务**（审慎决策），必须把委托人利益置于自身利益之上。",
+      "promptExample": "请用 Fiduciary duty（信义义务）标准审查这份 [公司章程/投资协议/代理合同]：哪些条款存在利益冲突漏洞，受托人做关联交易时缺了哪些披露与回避机制？",
+      "mentions": 1,
+      "authors": [
+        "LegalClarity"
+      ],
+      "sourceUrl": "https://legalclarity.org/what-is-a-fiduciary-contract-duties-remedies-and-key-terms/",
+      "tags": [
+        "信义义务",
+        "忠实勤勉",
+        "利益冲突"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "fiduciary-duty",
+        "shape": "matrix",
+        "nodes": [
+          "忠实义务",
+          "勤勉审慎",
+          "冲突披露",
+          "委托人优先"
+        ],
+        "formula": "Beneficiary Interest > Self",
+        "metric": "受托人最高行为红线"
+      }
+    },
+    {
+      "id": 619,
+      "slug": "indemnification",
+      "en": "Indemnification",
+      "zh": "赔偿与免责条款",
+      "domain": "negotiation-contracts",
+      "kind": "pattern",
+      "summary": "合同中用来明确“一旦发生第三方索赔、侵权、数据泄露或违约损失，由哪一方站出来掏钱兜底并负责抗辩”的风险分配条款；核心博弈点在于赔偿范围、赔偿上限（Cap）、起赔门槛（Basket）以及是否双向对等。",
+      "promptExample": "请帮我逐句审读这份 SaaS 合同里的 Indemnification（赔偿与免责条款）：标注出让我们承担「无上限赔偿」或「连带间接损失」的高危陷阱，并给出平衡的修改建议。",
+      "mentions": 1,
+      "authors": [
+        "Crowley Law LLC"
+      ],
+      "sourceUrl": "https://www.crowleylawllc.com/indemnification-clause-guide/",
+      "tags": [
+        "赔偿免责",
+        "风险分配",
+        "赔偿上限"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "indemnification",
+        "shape": "matrix",
+        "nodes": [
+          "索赔范围",
+          "赔偿上限 Cap",
+          "起赔门槛",
+          "双向对等"
+        ],
+        "formula": "Risk Shift + Cap + Basket",
+        "metric": "合同第三方索赔兜底"
+      }
+    },
+    {
+      "id": 620,
+      "slug": "force-majeure",
+      "en": "Force majeure",
+      "zh": "不可抗力条款",
+      "domain": "negotiation-contracts",
+      "kind": "pattern",
+      "summary": "当发生超出双方合理控制范围且无法预见的极端事件（如自然灾害、战争、政府禁令、港口封锁）导致无法履约时，用来合法中止或免除违约责任的条款；常见坑是范围写得太泛（把供应链涨价混进去）或漏写通知时限与解除权。",
+      "promptExample": "请审查这份供应链合同里的 Force majeure（不可抗力条款）：检查是否把「普通原材料涨价/人员离职」错误囊括进去，并补齐通知时限、减损义务与超过 60 天可解约的退出机制。",
+      "mentions": 1,
+      "authors": [
+        "LawShun",
+        "@Kutch2Kibithu"
+      ],
+      "sourceUrl": "https://lawshun.com/contract-clauses/compare/liquidated-damages-vs-force-majeure",
+      "tags": [
+        "不可抗力",
+        "履约中止",
+        "退出权"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "force-majeure",
+        "shape": "funnel",
+        "nodes": [
+          "极端不可控事件",
+          "及时书面通知",
+          "减损义务执行",
+          "超期合法解约"
+        ],
+        "formula": "Unforeseeable Event -> Relief",
+        "metric": "划清免责边界与退出权"
+      }
+    },
+    {
+      "id": 621,
+      "slug": "liquidated-damages",
+      "en": "Liquidated damages",
+      "zh": "预定违约金条款",
+      "domain": "negotiation-contracts",
+      "kind": "pattern",
+      "summary": "签约时双方提前约定好“一旦违约（如逾期交付、泄密）直接按固定公式赔多少钱”的条款，免去事后打官司漫长举证实际损失的麻烦；在普通法系下必须是对真实损失的合理预估，写得像“惩罚性天价罚款”反而可能被法院判无效。",
+      "promptExample": "请帮我为这份 [软件外包/工程交付] 合同设计一份可执行的 Liquidated damages（预定违约金条款）：按逾期天数阶梯计算并设置封顶比例，避免被认定为无效惩罚性罚款。",
+      "mentions": 1,
+      "authors": [
+        "LawShun"
+      ],
+      "sourceUrl": "https://lawshun.com/contract-clauses/compare/liquidated-damages-vs-force-majeure",
+      "tags": [
+        "预定违约金",
+        "阶梯计费",
+        "合理预估"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "liquidated-damages",
+        "shape": "bars",
+        "nodes": [
+          "逾期违约",
+          "阶梯公式",
+          "封顶上限",
+          "合理预估"
+        ],
+        "formula": "Breach -> Fixed Formula <= Cap",
+        "metric": "免举证违约赔偿公式"
+      }
+    },
+    {
+      "id": 622,
+      "slug": "material-adverse-change-mac",
+      "en": "Material Adverse Change (MAC)",
+      "zh": "重大不利变更条款",
+      "domain": "negotiation-contracts",
+      "kind": "pattern",
+      "summary": "在签约（Signing）到正式交割（Closing）的空窗期内，如果标的公司业务、财务或资产发生根本性恶化，允许买方/投资方合法放弃交易的“逃生舱”条款；谈判核心在于 Carve-outs（排除宏观经济与全行业下滑，防止买方借机反悔）。",
+      "promptExample": "请帮我起草或审查这份 [并购/融资] 协议中的 Material Adverse Change (MAC)（重大不利变更条款）：明确哪些属于标的公司特有风险、哪些宏观行业波动必须被排除在外。",
+      "mentions": 1,
+      "authors": [
+        "EBADAT Law"
+      ],
+      "sourceUrl": "https://www.ebadatlaw.com/m-and-a-glossary",
+      "tags": [
+        "重大不利变更",
+        "交割逃生舱",
+        "行业排除项"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "material-adverse-change-mac",
+        "shape": "lens",
+        "nodes": [
+          "行业波动排除",
+          "标的根本恶化",
+          "交割退出权"
+        ],
+        "formula": "Signing -> MAC Gate -> Closing",
+        "metric": "交割空窗期逃生舱条款"
+      }
+    },
+    {
+      "id": 623,
+      "slug": "escrow",
+      "en": "Escrow",
+      "zh": "第三方资金/资产托管",
+      "domain": "negotiation-contracts",
+      "kind": "mechanism",
+      "summary": "在买卖双方互不信任的交易中，先把资金、股权或软件源代码交由独立中立的第三方托管机构锁存，待事先约定的验收里程碑或条件全部达成后才自动释放给收款方，彻底消除“先付钱怕跑路、先交货怕赖账”的死锁。",
+      "promptExample": "请帮我为这笔 [大额定制软件/域名交易/公司收购] 设计一套基于 Escrow（第三方托管）的分阶段放款与争议释放规则。",
+      "mentions": 1,
+      "authors": [
+        "EBADAT Law"
+      ],
+      "sourceUrl": "https://www.ebadatlaw.com/m-and-a-glossary",
+      "tags": [
+        "第三方托管",
+        "里程碑放款",
+        "信任破局"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "escrow",
+        "shape": "stair",
+        "nodes": [
+          "资金入托管",
+          "交付验收",
+          "达标放款",
+          "争议仲裁"
+        ],
+        "formula": "Buyer -> Escrow Agent -> Seller",
+        "metric": "中立第三方消除履约死锁"
+      }
+    },
+    {
+      "id": 624,
+      "slug": "earnout",
+      "en": "Earnout",
+      "zh": "对赌分期支付条款",
+      "domain": "negotiation-contracts",
+      "kind": "mechanism",
+      "summary": "并购或商业合作中用来弥合“买方嫌贵、卖方嫌贱”估值分歧的机制：先付一部分固定首付款，剩余款项挂钩标的公司未来 1–3 年的营收、利润或客户留存等里程碑表现分期兑现；最大风险是交割后买方控制权与核算口径扯皮。",
+      "promptExample": "买卖双方对这家 [SaaS/电商店铺] 的估值差了 300 万，请用 Earnout（对赌分期支付）设计一个兼顾激励与防扯皮的估值桥接方案。",
+      "mentions": 1,
+      "authors": [
+        "EBADAT Law"
+      ],
+      "sourceUrl": "https://www.ebadatlaw.com/m-and-a-glossary",
+      "tags": [
+        "对赌分期",
+        "估值桥接",
+        "业绩里程碑"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "earnout",
+        "shape": "bars",
+        "nodes": [
+          "交割首付款",
+          "首年营收标",
+          "次年留存标",
+          "封顶兑现"
+        ],
+        "formula": "Upfront + Milestone Payouts",
+        "metric": "用未来业绩弥合估值分歧"
+      }
+    },
+    {
+      "id": 625,
+      "slug": "representations-and-warranties",
+      "en": "Representations and warranties",
+      "zh": "陈述与保证条款",
+      "domain": "negotiation-contracts",
+      "kind": "verification",
+      "summary": "合同中一方就“过去和当下的客观事实（陈述）”以及“这些事实真实准确、否则承担赔偿责任（保证）”所作的正式承诺（如知识产权归属清晰、无未披露债务、财务报表真实）；它是逼出隐藏雷区、倒逼对方在披露函（Disclosure Schedule）里坦白的核武器。",
+      "promptExample": "请帮我为这份 [软件授权/股权投资] 合同起草核心的 Representations and warranties（陈述与保证条款），重点覆盖知识产权无侵权、无开源协议污染和无未决诉讼。",
+      "mentions": 1,
+      "authors": [
+        "EBADAT Law"
+      ],
+      "sourceUrl": "https://www.ebadatlaw.com/m-and-a-glossary",
+      "tags": [
+        "陈述与保证",
+        "披露函",
+        "事实背书"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "representations-and-warranties",
+        "shape": "tree",
+        "nodes": [
+          "陈述与保证",
+          "知识产权清晰",
+          "无未披露债务",
+          "披露函排雷"
+        ],
+        "formula": "Fact Claim + Remedy on Breach",
+        "metric": "逼出隐藏雷区的法务核武"
+      }
+    },
+    {
+      "id": 626,
+      "slug": "non-compete-clause",
+      "en": "Non-compete clause",
+      "zh": "竞业限制条款",
+      "domain": "negotiation-contracts",
+      "kind": "pattern",
+      "summary": "限制离职核心员工、合伙人或被收购公司创始人在一定期限、地域和业务范围内不得加入竞争对手或自立门户的条款；关键合规与谈判点在于地域/时间合理性、是否支付足额经济补偿金，以及能否用“禁止招揽客户/员工（Non-solicitation）”替代过宽的全面封杀。",
+      "promptExample": "请帮我审一下这份 Offer/合伙协议里的 Non-compete clause（竞业限制条款）：标出范围过宽、没写清楚补偿金标准或可能锁死我整个职业赛道的风险点，并给出谈判修改话术。",
+      "mentions": 1,
+      "authors": [
+        "EBADAT Law"
+      ],
+      "sourceUrl": "https://www.ebadatlaw.com/m-and-a-glossary",
+      "tags": [
+        "竞业限制",
+        "补偿金",
+        "范围边界"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "non-compete-clause",
+        "shape": "matrix",
+        "nodes": [
+          "限制期限",
+          "地域与业务",
+          "经济补偿金",
+          "禁招揽替代"
+        ],
+        "formula": "Narrow Scope + Pay = Enforceable",
+        "metric": "严控竞业范围与对价"
+      }
+    },
+    {
+      "id": 627,
+      "slug": "hold-up-problem",
+      "en": "Hold-up problem",
+      "zh": "敲竹杠问题",
+      "domain": "business-strategy",
+      "kind": "principle",
+      "summary": "当一方为了合作投入了高度专用的沉没成本（如定制产线、深度绑定某平台 API/流量）后，另一方趁其转换成本极高、无处可去，事后突然涨价、抽成或修改分成规则的机会主义行为；预期到会被“敲竹杠”，双方事前就不敢做长期最优投入。",
+      "promptExample": "请用 Hold-up problem（敲竹杠问题）评估我们深度接入 [某大厂平台/单一核心供应商] 后，一旦投入了专用研发和客户迁移成本，未来可能面临哪些抽成或锁死风险，怎么提前防范？",
+      "mentions": 1,
+      "authors": [
+        "@incentivising"
+      ],
+      "sourceUrl": "https://x.com/incentivising/status/2134372450263552180",
+      "tags": [
+        "敲竹杠问题",
+        "专用资产",
+        "平台锁定"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "hold-up-problem",
+        "shape": "balance",
+        "nodes": [
+          "专用沉没投入",
+          "事后提价抽成"
+        ],
+        "formula": "Specific Asset -> Ex-Post Squeeze",
+        "metric": "防范投入后的单边提价"
+      }
+    },
+    {
+      "id": 628,
+      "slug": "costly-signaling",
+      "en": "Costly signaling",
+      "zh": "高成本信号传递",
+      "domain": "business-strategy",
+      "kind": "mechanism",
+      "summary": "在信息不对称的市场里，光靠嘴说“我质量好/我有诚意”是没人信的；只有发出一个“好人做起来划算、骗子或劣质者根本模仿不起”的高成本信号（如超长质保、开源核心代码、公开审计报告、重金投品牌旗舰店），才能瞬间建立不可伪造的信任。",
+      "promptExample": "别再写「我们行业领先、品质卓越」这种廉价口号了，请用 Costly signaling（高成本信号传递）为我们的 [新品牌/SaaS 产品/招聘] 设计 3 个劣质竞品根本不敢抄的硬核信任动作。",
+      "mentions": 1,
+      "authors": [
+        "@incentivising"
+      ],
+      "sourceUrl": "https://x.com/incentivising/status/2134372450263552180",
+      "tags": [
+        "高成本信号",
+        "防伪信任",
+        "信息不对称"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "costly-signaling",
+        "shape": "bars",
+        "nodes": [
+          "开源/公开审计",
+          "超长质保赔付",
+          "低质者模仿成本",
+          "廉价口号"
+        ],
+        "formula": "Cost(Faker) >> Cost(Quality)",
+        "metric": "骗子抄不起才是真信号"
+      }
+    },
+    {
+      "id": 629,
+      "slug": "winners-curse",
+      "en": "Winner's curse",
+      "zh": "赢家诅咒",
+      "domain": "business-strategy",
+      "kind": "principle",
+      "summary": "在竞标、拍卖、抢热门资产或争夺稀缺人才时，当标的真实价值存在不确定性，最终出价最高“赢下”交易的人，往往恰恰是全场对它估值最乐观、犯了最大高估错误的人——结果表面赢了竞标，实际亏了钱。",
+      "promptExample": "我们在参与 [热门地块/公司并购/广告竞价/明星候选人抢人] 竞标，请用 Winner's curse（赢家诅咒）帮我做一次冷静估值折价，算清楚「假如我们赢了，意味着什么坏消息」。",
+      "mentions": 1,
+      "authors": [
+        "@incentivising"
+      ],
+      "sourceUrl": "https://x.com/incentivising/status/2134372450263552180",
+      "tags": [
+        "赢家诅咒",
+        "竞标估值",
+        "过度乐观"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "winners-curse",
+        "shape": "curve",
+        "nodes": [
+          "真实均值",
+          "估价离散",
+          "最高价中标亏损"
+        ],
+        "formula": "Winning Bid > True Common Value",
+        "metric": "赢下竞标往往因高估最多"
+      }
+    },
+    {
+      "id": 630,
+      "slug": "credible-commitment",
+      "en": "Credible commitment",
+      "zh": "可信承诺",
+      "domain": "business-strategy",
+      "kind": "mechanism",
+      "summary": "为了防止自己事后反悔（也为了向对手或伙伴证明“我说到做到”），主动砍断退路、交出“人质”或把违约代价写进不可逆机制里的策略（如破釜沉舟、自动扣款合约、公开路线图与退款押金），从而改变博弈对手的预期。",
+      "promptExample": "光口头答应「绝不涨价/绝不拖更」没有约束力，请用 Credible commitment（可信承诺）帮我设计一个让 [客户/合作伙伴/自己] 一看就知道我无法事后反悔的硬约束机制。",
+      "mentions": 1,
+      "authors": [
+        "@incentivising"
+      ],
+      "sourceUrl": "https://x.com/incentivising/status/2134372450263552180",
+      "tags": [
+        "可信承诺",
+        "砍断退路",
+        "硬约束"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "credible-commitment",
+        "shape": "stair",
+        "nodes": [
+          "锁定不可逆机制",
+          "违约自动罚没",
+          "改变对手预期",
+          "达成高信任博弈"
+        ],
+        "formula": "Burn Bridges -> Credible Nash",
+        "metric": "用不可逆代价锁定信任"
+      }
+    },
+    {
+      "id": 631,
+      "slug": "cheap-talk",
+      "en": "Cheap talk",
+      "zh": "廉价磋商",
+      "domain": "business-strategy",
+      "kind": "principle",
+      "summary": "博弈论中指“零成本、无约束力、无法验证”的口头沟通（如“我们非常重视用户体验”、“这个功能很快上线”、“我们对合作非常有诚意”）；当双方利益完全一致时它能协调行动，但只要存在利益分歧，理性对手就会直接把它折价为零。",
+      "promptExample": "请帮我审一下这份 [商业合作沟通记录/竞品发布会/候选人面试回答]：剥离掉所有零成本的 Cheap talk（廉价磋商），只留下真正有约束力或付出成本的事实。",
+      "mentions": 1,
+      "authors": [
+        "@incentivising"
+      ],
+      "sourceUrl": "https://x.com/incentivising/status/2134372450263552180",
+      "tags": [
+        "廉价磋商",
+        "零成本话术",
+        "博弈甄别"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "cheap-talk",
+        "shape": "lens",
+        "nodes": [
+          "零成本口头承诺",
+          "利益分歧过滤",
+          "真实约束事实"
+        ],
+        "formula": "Cost = 0 & Conflict => Signal = 0",
+        "metric": "利益分歧时零成本话术归零"
+      }
+    },
+    {
+      "id": 632,
+      "slug": "backward-induction",
+      "en": "Backward induction",
+      "zh": "逆向归纳法",
+      "domain": "business-strategy",
+      "kind": "pattern",
+      "summary": "多阶段动态博弈的核心推理法：不从第一步盲目往前猜，而是先跳到博弈的**最后一幕**，算出那时理性的对手必然会怎么选，再一步步倒推回倒数第二步、直到今天的第一步该怎么落子（常用于定价战、多轮融资、产品路线图与合同退出条款）。",
+      "promptExample": "别只看眼前这一步怎么赢，请用 Backward induction（逆向归纳法）从 3 年后的终局/最后一轮博弈开始往回推，告诉我今天第一步必须落什么子、避什么坑。",
+      "mentions": 1,
+      "authors": [
+        "@incentivising"
+      ],
+      "sourceUrl": "https://x.com/incentivising/status/2134372450263552180",
+      "tags": [
+        "逆向归纳",
+        "终局倒推",
+        "多阶段博弈"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "backward-induction",
+        "shape": "stair",
+        "nodes": [
+          "终局最优解",
+          "倒推倒数二步",
+          "剔除无效威胁",
+          "确定今日首步"
+        ],
+        "formula": "T_end -> T-1 -> ... -> Move_1",
+        "metric": "从终局倒推当下最优落子"
+      }
+    },
+    {
+      "id": 633,
+      "slug": "vertical-integration",
+      "en": "Vertical integration",
+      "zh": "垂直整合",
+      "domain": "business-strategy",
+      "kind": "pattern",
+      "summary": "企业把上下游供应链环节（上游核心零部件/算力/研发，或下游渠道/物流/直营门店）收归自有体系的战略（如 SpaceX 自造火箭+卫星+发射+星链运营，苹果自研芯片+硬件+系统+零售）；能消除双重加价与卡脖子风险，但也会大幅增加固定资产重负与管理复杂度。",
+      "promptExample": "请用 Vertical integration（垂直整合）框架评估我们是否该自建 [上游核心能力/下游直销渠道]：对比「消除外部加价与品控收益」vs「重资产锁死与灵活性损失」。",
+      "mentions": 1,
+      "authors": [
+        "@TransparTrader"
+      ],
+      "sourceUrl": "https://x.com/TransparTrader/status/2129616839969792202",
+      "tags": [
+        "垂直整合",
+        "供应链收拢",
+        "自研权衡"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "vertical-integration",
+        "shape": "funnel",
+        "nodes": [
+          "上游核心研发",
+          "中游制造集成",
+          "下游直营渠道",
+          "全链协同控本"
+        ],
+        "formula": "Upstream + Core + Downstream",
+        "metric": "全链整合收益 vs 重资产权衡"
+      }
+    },
+    {
+      "id": 634,
+      "slug": "heteroscedasticity",
+      "en": "Heteroscedasticity",
+      "zh": "异方差性",
+      "domain": "data-statistics",
+      "kind": "verification",
+      "summary": "回归分析中残差（误差项）的波动幅度不是恒定的，而是随自变量增大而变大或变小（例如高收入群体的消费金额离散度远大于低收入群体）。忽略它不会让回归斜率有偏，但会让标准误、p 值和置信区间严重失真，导致把噪音误判成显著结论。",
+      "promptExample": "请帮我检查这段回归分析结果是否存在 Heteroscedasticity（异方差性）：画出残差 vs 拟合值散点图，做 Breusch-Pagan 检验，并改用 HC3 稳健标准误重新计算 p 值。",
+      "mentions": 1,
+      "authors": [
+        "@JoachimSchork"
+      ],
+      "sourceUrl": "https://x.com/JoachimSchork/status/2129583144848212031",
+      "tags": [
+        "异方差性",
+        "残差诊断",
+        "稳健标准误"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "heteroscedasticity",
+        "chartType": "distribution",
+        "labels": [
+          "低值收紧",
+          "高值发散",
+          "HC3 校正"
+        ],
+        "palette": [
+          "#0369A1",
+          "#DC2626"
+        ],
+        "annotation": "残差漏斗扩散",
+        "metric": "非恒定方差须用稳健标准误"
+      }
+    },
+    {
+      "id": 635,
+      "slug": "mixed-effects-model",
+      "en": "Mixed-effects model",
+      "zh": "混合效应模型",
+      "domain": "data-statistics",
+      "kind": "pattern",
+      "summary": "同时包含**固定效应**（所有群体共有的整体趋势）和**随机效应**（不同门店、不同用户、不同班级各自独有的基线截距或斜率）的统计模型；专门用来处理重复测量和嵌套分组数据，能直接避免辛普森悖论和把同一个人多次记录当独立样本的伪重复错误。",
+      "promptExample": "我们的数据里同一个用户被重复观测了多次、且嵌套在不同城市门店下，别用普通线性回归了，请用 Mixed-effects model（混合效应模型）为门店和用户加上随机截距，再估计真实的策略效应。",
+      "mentions": 1,
+      "authors": [
+        "@JoachimSchork"
+      ],
+      "sourceUrl": "https://x.com/JoachimSchork/status/2128221923549085881",
+      "tags": [
+        "混合效应模型",
+        "分层数据",
+        "随机截距"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "mixed-effects-model",
+        "chartType": "paradox",
+        "labels": [
+          "固定主效应",
+          "分组随机截距",
+          "防伪重复"
+        ],
+        "palette": [
+          "#0369A1",
+          "#0D9488"
+        ],
+        "annotation": "固定 + 随机效应",
+        "metric": "分层嵌套数据精准归因"
+      }
+    },
+    {
+      "id": 636,
+      "slug": "parallel-coordinates",
+      "en": "Parallel coordinates",
+      "zh": "平行坐标图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "把 5–15 个高维数值维度画成一排互相平行的竖轴，每条数据记录表现为一条横穿所有竖轴的折线；擅长在二维屏幕上同时比较几十个多维样本、快速发现维度间的正负相关、异常离群点以及多目标权衡（如超参数调优、车型/方案综合对比）。",
+      "promptExample": "我们有 8 个维度的 [大模型评测/候选供应商/超参数实验] 数据，雷达图一多就糊成一团了，请用 Parallel coordinates（平行坐标图）画出带高亮刷选（Brushing）的交互视图。",
+      "mentions": 1,
+      "authors": [
+        "UW Interactive Data Lab"
+      ],
+      "sourceUrl": "https://homes.cs.washington.edu/~jheer/files/zoo/",
+      "tags": [
+        "平行坐标图",
+        "高维对比",
+        "刷选高亮"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "parallel-coordinates",
+        "chartType": "bullet",
+        "labels": [
+          "多维竖轴",
+          "折线贯穿",
+          "刷选权衡"
+        ],
+        "palette": [
+          "#0369A1",
+          "#6366F1"
+        ],
+        "annotation": "高维多轴比对",
+        "metric": "告别雷达图的多维分析"
+      }
+    },
+    {
+      "id": 637,
+      "slug": "sunburst-chart",
+      "en": "Sunburst chart",
+      "zh": "旭日图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "把多层嵌套树状结构画成从圆心向外逐层展开的同心圆环，内圈是父级分类、外圈是子级细分，每块扇形弧长代表占比大小；适合在紧凑空间内展示 3–4 层目录体积、预算构成、流量路径或组织层级，且天然支持点击下钻（Zoomable）。",
+      "promptExample": "别用 4 张割裂的饼图了，请用可点击下钻的 Sunburst chart（旭日图）展示我们 [公司年度预算/云成本/磁盘空间] 的 3 层归属结构与占比。",
+      "mentions": 1,
+      "authors": [
+        "UW Interactive Data Lab"
+      ],
+      "sourceUrl": "https://homes.cs.washington.edu/~jheer/files/zoo/",
+      "tags": [
+        "旭日图",
+        "层级占比",
+        "点击下钻"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "sunburst-chart",
+        "chartType": "treemap",
+        "labels": [
+          "内圈父级",
+          "外圈细分",
+          "下钻展开"
+        ],
+        "palette": [
+          "#0284C7",
+          "#F59E0B"
+        ],
+        "annotation": "同心层级占比",
+        "metric": "3-4 层嵌套结构紧凑呈现"
+      }
+    },
+    {
+      "id": 638,
+      "slug": "horizon-graph",
+      "en": "Horizon graph",
+      "zh": "地平线图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "把折线面积图的正负区域按数值区间切成几条色带，再把外层色带折叠叠加到极扁的水平条带里，用颜色深浅编码数值大小、冷暖色区分正负；让你在一个屏幕上同时并排盯住几十上百条高密度时间序列（如服务器集群延迟、全行业股票涨跌）而毫不拥挤。",
+      "promptExample": "我们需要一屏同时监控 40 台服务器的延迟波动，普通折线图压扁了根本看不清，请用 Horizon graph（地平线图）把每条序列压缩到 24px 高度并用 3 阶蓝红深浅区分异常峰谷。",
+      "mentions": 1,
+      "authors": [
+        "UW Interactive Data Lab"
+      ],
+      "sourceUrl": "https://homes.cs.washington.edu/~jheer/files/zoo/",
+      "tags": [
+        "地平线图",
+        "高密度时序",
+        "色带折叠"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "horizon-graph",
+        "chartType": "heatmap",
+        "labels": [
+          "数值分带",
+          "折叠叠加",
+          "冷暖辨峰谷"
+        ],
+        "palette": [
+          "#0369A1",
+          "#E11D48"
+        ],
+        "annotation": "极扁高密时序带",
+        "metric": "一屏盯住数十条时序曲线"
+      }
+    },
+    {
+      "id": 639,
+      "slug": "force-directed-layout",
+      "en": "Force-directed layout",
+      "zh": "力导向图布局",
+      "domain": "data-statistics",
+      "kind": "mechanism",
+      "summary": "用物理弹簧-电荷模拟自动排布关系网络图的算法：节点之间互相排斥防止重叠，有连线的节点像被弹簧拉近从而自然聚成社区簇；适合可视化知识图谱、微服务调用拓扑、社交传播链与股权穿透关系，但节点超过几百个时需防“毛线球效应”。",
+      "promptExample": "请用 Force-directed layout（力导向图布局）把这份 [微服务依赖/知识图谱] JSON 渲染成交互关系网，设置合适的排斥力与连线弹簧距离，并加上聚类分组和搜索聚焦避免糊成毛线球。",
+      "mentions": 1,
+      "authors": [
+        "UW Interactive Data Lab"
+      ],
+      "sourceUrl": "https://homes.cs.washington.edu/~jheer/files/zoo/",
+      "tags": [
+        "力导向图",
+        "网络拓扑",
+        "弹簧排斥"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "force-directed-layout",
+        "chartType": "choropleth",
+        "labels": [
+          "节点排斥",
+          "弹簧聚簇",
+          "防毛线球"
+        ],
+        "palette": [
+          "#0369A1",
+          "#0EA5E9"
+        ],
+        "annotation": "弹簧电荷自动聚簇",
+        "metric": "物理模拟关系网络拓扑"
+      }
+    },
+    {
+      "id": 640,
+      "slug": "litotes",
+      "en": "Litotes",
+      "zh": "曲言法 / 抑扬反说",
+      "domain": "narrative-rhetoric",
+      "kind": "principle",
+      "summary": "通过否定反面来克制地肯定正面（如用“并非毫无风险”“算不上便宜”“表现绝非平庸”替代直白的“很贵/很强”）；自带英式幽默、冷静分寸感与高级克制，能瞬间去掉 AI 爱用的廉价感叹号和浮夸吹捧。",
+      "promptExample": "这段 [产品文案/书评/公关回应] 太浮夸、AI 味太重了，请用 Litotes（曲言法）重写 3 句关键评价，用冷静克制的「双重否定/低调陈述」营造举重若轻的高级感。",
+      "mentions": 1,
+      "authors": [
+        "The Writer Magazine"
+      ],
+      "sourceUrl": "https://www.writermag.com/literary-devices/",
+      "tags": [
+        "曲言法",
+        "双重否定",
+        "克制高级感"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "litotes",
+        "pattern": "layers",
+        "beats": [
+          "否定反面表达",
+          "克制肯定真意"
+        ],
+        "turningPoint": "抑扬反说去浮夸",
+        "metric": "举重若轻的高级克制"
+      }
+    },
+    {
+      "id": 641,
+      "slug": "synecdoche",
+      "en": "Synecdoche",
+      "zh": "提喻",
+      "domain": "narrative-rhetoric",
+      "kind": "principle",
+      "summary": "用“部分代整体”或“整体代部分”的浓缩修辞（如用“白帆”代船只、“一双双眼睛”代观众、“硅谷”代科技行业、“一屋子西装”代资本高管）；在写作与视频脚本里，挑出最具画面感的一个局部细节就能瞬间立住整个群体或时代。",
+      "promptExample": "这段 [商业报道/小说开篇] 写得太抽象空洞了，请用 Synecdoche（提喻）把「很多人/大公司/忙碌的工厂」替换成 3 个极具触感与画面感的局部意象。",
+      "mentions": 1,
+      "authors": [
+        "The Writer Magazine"
+      ],
+      "sourceUrl": "https://www.writermag.com/literary-devices/",
+      "tags": [
+        "提喻",
+        "部分代整体",
+        "具象画面"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "synecdoche",
+        "pattern": "hook",
+        "beats": [
+          "抽象整体",
+          "局部特写",
+          "瞬间立象"
+        ],
+        "turningPoint": "一叶知秋以偏概全",
+        "metric": "用局部细节锚定宏大群体"
+      }
+    },
+    {
+      "id": 642,
+      "slug": "metonymy",
+      "en": "Metonymy",
+      "zh": "转喻",
+      "domain": "narrative-rhetoric",
+      "kind": "principle",
+      "summary": "不直接说出事物本名，而是借用与它紧密关联的外部符号、场所或器物来指代它（如用“白宫”代美国政府、“华尔街”代金融资本、“笔杆子强于刀剑”代写作与武力、“王冠”代权力）；能大幅压缩句长、瞬间拉高文本的象征厚度与凝练度。",
+      "promptExample": "请用 Metonymy（转喻）重写这段 [评论文章/品牌故事]，把冗长的机构名与抽象概念换成更有象征张力的关联符号，让句子短一半、力度翻倍。",
+      "mentions": 1,
+      "authors": [
+        "The Writer Magazine"
+      ],
+      "sourceUrl": "https://www.writermag.com/literary-devices/",
+      "tags": [
+        "转喻",
+        "关联符号",
+        "凝练句长"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "metonymy",
+        "pattern": "layers",
+        "beats": [
+          "冗长机构原名",
+          "强关联象征符号"
+        ],
+        "turningPoint": "借喻换名力度翻倍",
+        "metric": "压缩句长拉升象征厚度"
+      }
+    },
+    {
+      "id": 643,
+      "slug": "epistolary",
+      "en": "Epistolary",
+      "zh": "书信体叙事",
+      "domain": "narrative-rhetoric",
+      "kind": "pattern",
+      "summary": "不靠全知旁白，而是全部或主要由角色留下的书信、日记、邮件、聊天记录、事故报告、工单或语音转写拼凑出整个故事的叙事形式（如《德古拉》《火星救援》日志）；自带极强“偷窥真实档案”的代入感与天然的信息差悬念。",
+      "promptExample": "别用平铺直叙的第三人称了，请用 Epistolary（书信体叙事）把 [我的故事/产品复盘] 改写成由 5 份 Slack 聊天记录、邮件与故障工单拼成的悬疑叙事。",
+      "mentions": 1,
+      "authors": [
+        "The Writer Magazine"
+      ],
+      "sourceUrl": "https://www.writermag.com/literary-devices/",
+      "tags": [
+        "书信体",
+        "档案拼图",
+        "信息差悬念"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "epistolary",
+        "pattern": "setup-payoff",
+        "beats": [
+          "邮件日志",
+          "聊天碎片",
+          "真相拼图"
+        ],
+        "turningPoint": "档案切片拼出全貌",
+        "metric": "零旁白真实档案代入感"
+      }
+    },
+    {
+      "id": 644,
+      "slug": "unreliable-narrator",
+      "en": "Unreliable narrator",
+      "zh": "不可靠叙述者",
+      "domain": "narrative-rhetoric",
+      "kind": "pattern",
+      "summary": "讲故事的第一人称叙述者本身存在偏见、自欺、记忆错乱、认知局限或刻意撒谎，导致他说出来的“事实”与读者从细节裂缝里察觉的真相逐渐错位（如《罗生门》《搏击俱乐部》《长日留痕》），创造出极强的参与感与后劲。",
+      "promptExample": "请用 Unreliable narrator（不可靠叙述者）重写这段 [自白/回忆录]：表面上主角一直在替自己辩护、显得深情又委屈，但通过 3 处前后矛盾的客观细节让读者毛骨悚然地发现真相。",
+      "mentions": 1,
+      "authors": [
+        "The Writer Magazine"
+      ],
+      "sourceUrl": "https://www.writermag.com/literary-devices/",
+      "tags": [
+        "不可靠叙述者",
+        "细节裂缝",
+        "视角反转"
+      ],
+      "demo": {
+        "engine": "story-arc",
+        "variant": "unreliable-narrator",
+        "pattern": "tension",
+        "beats": [
+          "深情自白",
+          "细节矛盾",
+          "真相反转"
+        ],
+        "turningPoint": "话术与事实错位",
+        "metric": "读者自发拼出惊悚后劲"
+      }
+    },
+    {
+      "id": 645,
+      "slug": "binaural-audio",
+      "en": "Binaural audio",
+      "zh": "双耳立体声",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "模拟人类双耳间距、耳廓反射与头部遮挡（类似人工头麦克风录制或 HRTF 渲染）的 3D 音频技术：戴上普通立体声耳机即可精确听出声音在耳边 360° 的上下、前后与贴耳距离（如耳畔低语、脚步从背后绕到左耳），沉浸感远超普通左右声道立体声。",
+      "promptExample": "请为这款 [恐怖游戏/冥想 App/广播剧] 设计一段 Binaural audio（双耳立体声）声场脚本，标明每个音效的方位角、仰角与贴耳距离变化，并提醒用户佩戴耳机。",
+      "mentions": 1,
+      "authors": [
+        "Silverplatter Audio"
+      ],
+      "sourceUrl": "https://silverplatteraudio.com/pages/glossary",
+      "tags": [
+        "双耳立体声",
+        "360°声场",
+        "耳机沉浸"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "binaural-audio",
+        "channels": [
+          "左耳 ITD",
+          "右耳 ILD",
+          "耳廓反射"
+        ],
+        "metric": "360° 贴耳空间声场",
+        "note": "模拟人耳间距与耳廓滤波，普通耳机还原立体方位"
+      }
+    },
+    {
+      "id": 646,
+      "slug": "headroom",
+      "en": "Headroom",
+      "zh": "动态余量",
+      "domain": "audio-design",
+      "kind": "principle",
+      "summary": "音频信号日常峰值与 0 dBFS 数字削波失真红线之间预留的安全缓冲空间（混音阶段通常留 6–12 dB，播客/视频成片真峰值留 -1 dBTP）。不留 Headroom 会导致声音发炸、破音、压扁毫无呼吸感，且经平台二次转码后失真更严重。",
+      "promptExample": "我导出的 [播客/短视频配音/电子音乐] 听起来发刺、发糊、高潮破音，请按 Headroom（动态余量）规范帮我检查每一轨的 Gain Staging 电平目标，并给出导出前的安全真峰值设置。",
+      "mentions": 1,
+      "authors": [
+        "Silverplatter Audio"
+      ],
+      "sourceUrl": "https://silverplatteraudio.com/pages/glossary",
+      "tags": [
+        "动态余量",
+        "防削波",
+        "增益架构"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "headroom",
+        "channels": [
+          "混音峰值",
+          "安全缓冲带",
+          "0 dBFS 红线"
+        ],
+        "metric": "预留 6–12 dB 呼吸空间",
+        "note": "保留真峰值缓冲，防止数字削波与平台转码失真"
+      }
+    },
+    {
+      "id": 647,
+      "slug": "transient-shaping",
+      "en": "Transient shaping",
+      "zh": "瞬态塑形",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "不依赖音量阈值，而是直接把声音拆成“起音冲击瞬间（Attack/瞬态）”和“延音尾韵（Sustain）”分别增强或削弱的音频处理技术；用来让鼓点更有拳拳到肉的颗粒感、把刺耳的键盘敲击/齿音变圆润、或干净地削掉过长的房间混响尾音。",
+      "promptExample": "这段 [UI 交互音效/鼓组/动作片打击音] 听起来软绵绵的、发糊，请用 Transient shaping（瞬态塑形）帮我写出增强 Attack 冲击力、收紧 Sustain 尾音的参数方案。",
+      "mentions": 1,
+      "authors": [
+        "Silverplatter Audio"
+      ],
+      "sourceUrl": "https://silverplatteraudio.com/pages/glossary",
+      "tags": [
+        "瞬态塑形",
+        "起音冲击",
+        "尾音收紧"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "transient-shaping",
+        "channels": [
+          "Attack 起音",
+          "Sustain 延音"
+        ],
+        "metric": "独立雕琢冲击与尾韵",
+        "note": "不靠音量阈值，直接增强起音颗粒或削减多余尾音"
+      }
+    },
+    {
+      "id": 648,
+      "slug": "convolution-reverb",
+      "en": "Convolution reverb",
+      "zh": "卷积混响",
+      "domain": "audio-design",
+      "kind": "mechanism",
+      "summary": "通过采集真实物理空间（如大教堂、老式地铁站、木质客厅、汽车驾驶舱或经典硬件弹簧）的脉冲响应（Impulse Response, IR），用数学卷积把干声原汁原味地“放进”那个真实空间里的混响技术，比传统算法混响更逼真贴合画面。",
+      "promptExample": "这段棚拍后期配音（ADR）贴在 [地下车库/复古影院] 实拍画面里显得特别假、像飘在画面外面，请用 Convolution reverb（卷积混响）匹配对应空间的脉冲响应（IR）与干湿比把它融进现场。",
+      "mentions": 1,
+      "authors": [
+        "Silverplatter Audio"
+      ],
+      "sourceUrl": "https://silverplatteraudio.com/pages/glossary",
+      "tags": [
+        "卷积混响",
+        "脉冲响应",
+        "真实空间"
+      ],
+      "demo": {
+        "engine": "audio-wave",
+        "variant": "convolution-reverb",
+        "channels": [
+          "原始干声",
+          "空间脉冲 IR",
+          "融合湿声"
+        ],
+        "metric": "真实空间 IR 数学卷积",
+        "note": "用真实建筑脉冲响应把干声无缝融入实拍声场"
+      }
+    },
+    {
+      "id": 649,
+      "slug": "zero-knowledge-proof-zkp",
+      "en": "Zero-Knowledge Proof (ZKP)",
+      "zh": "零知识证明",
+      "domain": "security-privacy",
+      "kind": "mechanism",
+      "summary": "密码学证明机制：证明者能在**完全不泄露任何原始敏感信息**的前提下，向验证者数学级证明“某个陈述为真”（例如：证明我已满 18 岁而不暴露出生日期和身份证号，证明账户余额大于阈值而不暴露总资产，证明 AI 推理用了指定模型而不泄露私有权重）。",
+      "promptExample": "别再让用户上传完整身份证照片或明文财务流水了，请用 Zero-Knowledge Proof (ZKP)（零知识证明）设计一套「只验证资格为真、绝不留存原始隐私数据」的最小化校验架构。",
+      "mentions": 1,
+      "authors": [
+        "@FeliManjur"
+      ],
+      "sourceUrl": "https://x.com/FeliManjur/status/2137521790062678415",
+      "tags": [
+        "零知识证明",
+        "隐私校验",
+        "密码学"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "zero-knowledge-proof-zkp",
+        "inputLabel": "敏感隐私原件",
+        "gateLabel": "零知识证明校验",
+        "safeLabel": "真值通过零泄露",
+        "blockedLabel": "拒绝明文采集"
+      }
+    },
+    {
+      "id": 650,
+      "slug": "fail-closed-fail-safe-defaults",
+      "en": "Fail-closed (Fail-safe defaults)",
+      "zh": "故障关闭 / 默认安全失败",
+      "domain": "security-privacy",
+      "kind": "principle",
+      "summary": "安全工程铁律：当鉴权服务超时、配置缺失、解析异常或规则库加载失败时，系统必须**默认拒绝访问（Fail-closed）**，而不是为了“不报错”而放行（Fail-open）；宁可短时拒绝合法请求，也绝不在故障窗口裸奔放行所有攻击者。",
+      "promptExample": "请审计这段 [鉴权中间件/权限判断/风控拦截] 代码，排查所有异常 catch 块里悄悄 return true 的 Fail-open 隐患，全部改造成严格的 Fail-closed（故障关闭）模式。",
+      "mentions": 1,
+      "authors": [
+        "Varsity Tutors"
+      ],
+      "sourceUrl": "https://www.varsitytutors.com/learner/subjects/cyber-security/lessons/core-security-principles",
+      "tags": [
+        "故障关闭",
+        "默认拒绝",
+        "鉴权容错"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "fail-closed-fail-safe-defaults",
+        "inputLabel": "鉴权超时异常",
+        "gateLabel": "默认安全失败",
+        "safeLabel": "故障一律拒绝",
+        "blockedLabel": "禁止异常放行"
+      }
+    },
+    {
+      "id": 651,
+      "slug": "attack-surface",
+      "en": "Attack surface",
+      "zh": "攻击面",
+      "domain": "security-privacy",
+      "kind": "verification",
+      "summary": "一个系统所有暴露给潜在攻击者的入口点总和（公开 API、开放端口、文件上传、第三方依赖包、浏览器插件、员工钓鱼入口、AI 提示词注入通道）；安全防御最省钱的第一步不是叠昂贵盾牌，而是持续做**攻击面收敛（Attack Surface Reduction）**——删掉不用的接口、端口、权限与依赖。",
+      "promptExample": "上线前请帮我画一份这个 [Web 应用/AI Agent/微服务] 的 Attack surface（攻击面）清单，逐项标注哪些暴露端口、调试接口、第三方包和上传入口可以直接砍掉收敛。",
+      "mentions": 1,
+      "authors": [
+        "Varsity Tutors"
+      ],
+      "sourceUrl": "https://www.varsitytutors.com/learner/subjects/cyber-security/lessons/core-security-principles",
+      "tags": [
+        "攻击面",
+        "暴露收敛",
+        "最小入口"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "attack-surface",
+        "inputLabel": "全量暴露入口",
+        "gateLabel": "攻击面收敛审计",
+        "safeLabel": "仅留最小接口",
+        "blockedLabel": "砍除冗余端口"
+      }
+    },
+    {
+      "id": 652,
+      "slug": "secure-by-default",
+      "en": "Secure by default",
+      "zh": "默认安全设计",
+      "domain": "security-privacy",
+      "kind": "principle",
+      "summary": "产品在开箱即用、用户不做任何额外配置时的初始状态就必须是安全的（如默认开启 HTTPS/MFA、默认私有可见而非公开、强制随机强密码、关闭危险调试模式），绝不把安全责任甩给“让用户自己去设置里勾选高级安全选项”。",
+      "promptExample": "请按 Secure by default（默认安全设计）原则审查我们产品的 [新用户注册/项目创建/自托管部署] 默认配置，把所有需要用户手动去关的「默认公开/弱口令/明文日志」全部翻转成开箱即安全。",
+      "mentions": 1,
+      "authors": [
+        "Varsity Tutors"
+      ],
+      "sourceUrl": "https://www.varsitytutors.com/learner/subjects/cyber-security/lessons/core-security-principles",
+      "tags": [
+        "默认安全",
+        "开箱即安全",
+        "安全基线"
+      ],
+      "demo": {
+        "engine": "state-guard",
+        "variant": "secure-by-default",
+        "inputLabel": "开箱初始配置",
+        "gateLabel": "默认安全基线",
+        "safeLabel": "默认私有与加密",
+        "blockedLabel": "禁止裸奔默认值"
+      }
+    },
+    {
+      "id": 653,
+      "slug": "ligature",
+      "en": "Ligature",
+      "zh": "合字 / 连字",
+      "domain": "typography-graphic",
+      "kind": "visual-style",
+      "summary": "字体设计中把两个或三个挨在一起容易打架的字符（如 `fi`、`fl`、`ff` 或代码字体里的 `=>`、`!==`、`->`）融合成一个优雅连体字形的排印细节；用对标准合字能立刻消除字母碰撞、赋予长文出版级高级感，而在等宽数字、密码或代码教学中则需明确开关策略。",
+      "promptExample": "请在 CSS 中为我们的 [博客正文/品牌标题/代码块] 精细配置 Ligature（合字）：正文开启 `font-variant-ligatures: common-ligatures contextual`，在代码复制区或密码输入框则显式关闭以避免歧义。",
+      "mentions": 1,
+      "authors": [
+        "Phinney on Fonts"
+      ],
+      "sourceUrl": "https://www.thomasphinney.com/typography-glossary/",
+      "tags": [
+        "合字连字",
+        "OpenType",
+        "出版细节"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "ligature",
+        "labels": [
+          "fi / fl 融合",
+          "代码语义开关"
+        ],
+        "metric": "消除字符碰撞的排印精修",
+        "palette": [
+          "#BE185D",
+          "#9D174D"
+        ]
+      }
+    },
+    {
+      "id": 654,
+      "slug": "overshoot",
+      "en": "Overshoot",
+      "zh": "视觉过冲 / 视错觉补偿",
+      "domain": "typography-graphic",
+      "kind": "principle",
+      "summary": "字体与图标设计中的经典视错觉补偿手法：圆形（O、C、播放键外圈）和尖角（A、V、三角形）在数学高度上如果和方形（H、E）完全齐平，人眼会觉得它们“矮了一截”；故意让圆弧或尖角超出基准线 1%–3%（Overshoot），视觉上才真正对齐。",
+      "promptExample": "这组 [Logo 字母 / 导航栏图标] 虽然数学像素完全对齐了，但圆图标和三角形看着明显比方图标小一圈，请用 Overshoot（视觉过冲）原则给圆形与尖角补上 1.5%–3% 的视觉补偿并给出精确坐标。",
+      "mentions": 1,
+      "authors": [
+        "Phinney on Fonts"
+      ],
+      "sourceUrl": "https://www.thomasphinney.com/typography-glossary/",
+      "tags": [
+        "视觉过冲",
+        "视错觉补偿",
+        "几何对齐"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "overshoot",
+        "labels": [
+          "圆弧过冲",
+          "尖角补偿 +2%"
+        ],
+        "metric": "1%–3% 光学齐平法则",
+        "palette": [
+          "#BE185D",
+          "#DB2777"
+        ]
+      }
+    },
+    {
+      "id": 655,
+      "slug": "counter-typography",
+      "en": "Counter (Typography)",
+      "zh": "字怀 / 字符内部留白",
+      "domain": "typography-graphic",
+      "kind": "visual-style",
+      "summary": "字母或汉字内部被笔画完全封闭或半封闭围出来的负空间（如 `o`、`p`、`e`、`a`、`日`、`口` 里面的留白）；字怀开阔（Open counters）的字体在手机小屏、远距离路牌和暗黑模式下极易辨认、不易糊成黑团，而紧凑字怀则更显复古厚重。",
+      "promptExample": "这款 [移动端正文/车载中控/数据仪表盘] 字体在 12px 暗黑模式下 `e`、`a`、`8`、`0` 全糊成一团了，请按 Counter (Typography)（字怀）开阔度标准帮我重新选型并对比 3 款高易读性字体。",
+      "mentions": 1,
+      "authors": [
+        "Phinney on Fonts"
+      ],
+      "sourceUrl": "https://www.thomasphinney.com/typography-glossary/",
+      "tags": [
+        "字怀留白",
+        "小字易读性",
+        "暗黑防糊"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "counter-typography",
+        "labels": [
+          "开阔字怀",
+          "12px 清晰不糊"
+        ],
+        "metric": "字符内白决定小屏易读性",
+        "palette": [
+          "#BE185D",
+          "#E11D48"
+        ]
+      }
+    },
+    {
+      "id": 656,
+      "slug": "ascender-and-descender",
+      "en": "Ascender & Descender",
+      "zh": "升部与降部",
+      "domain": "typography-graphic",
+      "kind": "visual-style",
+      "summary": "小写字母中向上伸出 x-height 顶线的部分（如 `b, d, f, h, k, l` 的升部）和向下伸出基线以下的部分（如 `g, j, p, q, y` 的降部）；它们的长短直接决定了行距安全底线、按钮文字是否显得“视觉偏上”，以及下划线会不会难看地切断字母尾巴。",
+      "promptExample": "这个 [按钮文字/紧凑多行标题] 里的 `g`、`y` 降部跟下一行 `h`、`l` 升部撞在一起，而且按钮文字看着偏上，请按 Ascender & Descender（升部与降部）结构调整行高、CSS `text-box-trim` 与下划线避让。",
+      "mentions": 1,
+      "authors": [
+        "Phinney on Fonts"
+      ],
+      "sourceUrl": "https://www.thomasphinney.com/typography-glossary/",
+      "tags": [
+        "升部与降部",
+        "行高安全线",
+        "视觉居中"
+      ],
+      "demo": {
+        "engine": "visual-shader",
+        "variant": "ascender-and-descender",
+        "labels": [
+          "升部顶线",
+          "降部底线避让"
+        ],
+        "metric": "掌控行距防撞与按钮居中",
+        "palette": [
+          "#BE185D",
+          "#F43F5E"
+        ]
       }
     }
   ]

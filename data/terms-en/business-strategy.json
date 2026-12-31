@@ -260,5 +260,155 @@
       ],
       "metric": "Pre-deal screening"
     }
+  },
+  "hold-up-problem": {
+    "summary": "Opportunistic renegotiation after one party sinks relationship-specific investments—such as custom tooling or deep platform API lock-in—deterring optimal long-term investment unless protected upfront.",
+    "promptExample": "Assess our deep integration with a single platform API using the hold-up problem: identify future take-rate or lock-in leverage points and design contractual or architectural safeguards.",
+    "tags": [
+      "Hold-up problem",
+      "Asset specificity",
+      "Lock-in"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "hold-up-problem",
+      "shape": "balance",
+      "nodes": [
+        "Sunk investment",
+        "Ex-post squeeze"
+      ],
+      "formula": "Specific Asset -> Ex-Post Squeeze",
+      "metric": "Guard against ex-post lock-in"
+    }
+  },
+  "costly-signaling": {
+    "summary": "Establishing unforgeable credibility under information asymmetry by taking actions that are economical for high-quality actors yet prohibitively expensive for low-quality imitators to fake.",
+    "promptExample": "Replace empty marketing claims with 3 costly signaling moves for our new SaaS product that inferior competitors cannot afford to copy.",
+    "tags": [
+      "Costly signaling",
+      "Credible trust",
+      "Asymmetry"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "costly-signaling",
+      "shape": "bars",
+      "nodes": [
+        "Public audit",
+        "Bold warranty",
+        "Faker cost",
+        "Empty slogan"
+      ],
+      "formula": "Cost(Faker) >> Cost(Quality)",
+      "metric": "Too costly for fakers to copy"
+    }
+  },
+  "winners-curse": {
+    "summary": "In common-value auctions or competitive bidding with uncertain worth, the winning bidder tends to be the participant who most severely overestimated true value—winning the deal while losing money.",
+    "promptExample": "Apply the winner’s curse to our competitive acquisition bid: discount our optimistic projections and analyze what bad news it implies if we outbid every rival.",
+    "tags": [
+      "Winner’s curse",
+      "Auction bias",
+      "Overbidding"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "winners-curse",
+      "shape": "curve",
+      "nodes": [
+        "True value",
+        "Bid spread",
+        "Top-bid loss"
+      ],
+      "formula": "Winning Bid > True Common Value",
+      "metric": "Highest bid overestimates value"
+    }
+  },
+  "credible-commitment": {
+    "summary": "Deliberately restricting your own future options—via escrow deposits, binding contracts, or irreversible architecture—so counterparties believe you cannot renege when incentives later shift.",
+    "promptExample": "Design a credible commitment mechanism for our pricing and uptime promise so customers see structural penalties that prevent us from backing down later.",
+    "tags": [
+      "Credible commitment",
+      "Binding rules",
+      "Game theory"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "credible-commitment",
+      "shape": "stair",
+      "nodes": [
+        "Bind mechanism",
+        "Auto penalty",
+        "Shift beliefs",
+        "Stable deal"
+      ],
+      "formula": "Burn Bridges -> Credible Nash",
+      "metric": "Irreversible stakes build trust"
+    }
+  },
+  "cheap-talk": {
+    "summary": "Costless, non-binding, unverifiable communication in game theory—useful for coordination when interests align, but rationally discounted to zero whenever parties have conflicting incentives.",
+    "promptExample": "Review this partnership transcript and strip out all zero-cost cheap talk, keeping only verifiable facts and binding commitments with real skin in the game.",
+    "tags": [
+      "Cheap talk",
+      "Zero-cost claims",
+      "Signal filter"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "cheap-talk",
+      "shape": "lens",
+      "nodes": [
+        "Free promises",
+        "Incentive filter",
+        "Binding facts"
+      ],
+      "formula": "Cost = 0 & Conflict => Signal = 0",
+      "metric": "Discount costless talk in conflict"
+    }
+  },
+  "backward-induction": {
+    "summary": "Solving multi-stage strategic games by starting at the final move, determining rational endgame choices, and working step-by-step backward to identify today’s optimal opening move.",
+    "promptExample": "Use backward induction on our 3-year pricing and fundraising roadmap: start from the endgame competitive response and trace back the smartest move to make today.",
+    "tags": [
+      "Backward induction",
+      "Endgame logic",
+      "Sequential game"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "backward-induction",
+      "shape": "stair",
+      "nodes": [
+        "Endgame move",
+        "Step back",
+        "Prune bluffs",
+        "Move 1 today"
+      ],
+      "formula": "T_end -> T-1 -> ... -> Move_1",
+      "metric": "Reason backward from endgame"
+    }
+  },
+  "vertical-integration": {
+    "summary": "Bringing upstream production or downstream distribution in-house to eliminate double marginalization and supplier bottlenecks, weighed against heavier fixed capital and reduced agility.",
+    "promptExample": "Evaluate whether to vertically integrate our core compute pipeline or direct sales channel: weigh margin capture and quality control against capital lock-in.",
+    "tags": [
+      "Vertical integration",
+      "Supply chain",
+      "Make vs buy"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "vertical-integration",
+      "shape": "funnel",
+      "nodes": [
+        "Upstream R&D",
+        "Core build",
+        "Direct sales",
+        "Full control"
+      ],
+      "formula": "Upstream + Core + Downstream",
+      "metric": "Margin control vs fixed load"
+    }
   }
 }

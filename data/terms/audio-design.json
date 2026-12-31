@@ -525,5 +525,128 @@
       "metric": "统一感知响度标准",
       "note": "按目标平台 LUFS 校平响度并监控 True Peak 防削波"
     }
+  },
+  {
+    "id": 645,
+    "slug": "binaural-audio",
+    "en": "Binaural audio",
+    "zh": "双耳立体声",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "模拟人类双耳间距、耳廓反射与头部遮挡（类似人工头麦克风录制或 HRTF 渲染）的 3D 音频技术：戴上普通立体声耳机即可精确听出声音在耳边 360° 的上下、前后与贴耳距离（如耳畔低语、脚步从背后绕到左耳），沉浸感远超普通左右声道立体声。",
+    "promptExample": "请为这款 [恐怖游戏/冥想 App/广播剧] 设计一段 Binaural audio（双耳立体声）声场脚本，标明每个音效的方位角、仰角与贴耳距离变化，并提醒用户佩戴耳机。",
+    "mentions": 1,
+    "authors": [
+      "Silverplatter Audio"
+    ],
+    "sourceUrl": "https://silverplatteraudio.com/pages/glossary",
+    "tags": [
+      "双耳立体声",
+      "360°声场",
+      "耳机沉浸"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "binaural-audio",
+      "channels": [
+        "左耳 ITD",
+        "右耳 ILD",
+        "耳廓反射"
+      ],
+      "metric": "360° 贴耳空间声场",
+      "note": "模拟人耳间距与耳廓滤波，普通耳机还原立体方位"
+    }
+  },
+  {
+    "id": 646,
+    "slug": "headroom",
+    "en": "Headroom",
+    "zh": "动态余量",
+    "domain": "audio-design",
+    "kind": "principle",
+    "summary": "音频信号日常峰值与 0 dBFS 数字削波失真红线之间预留的安全缓冲空间（混音阶段通常留 6–12 dB，播客/视频成片真峰值留 -1 dBTP）。不留 Headroom 会导致声音发炸、破音、压扁毫无呼吸感，且经平台二次转码后失真更严重。",
+    "promptExample": "我导出的 [播客/短视频配音/电子音乐] 听起来发刺、发糊、高潮破音，请按 Headroom（动态余量）规范帮我检查每一轨的 Gain Staging 电平目标，并给出导出前的安全真峰值设置。",
+    "mentions": 1,
+    "authors": [
+      "Silverplatter Audio"
+    ],
+    "sourceUrl": "https://silverplatteraudio.com/pages/glossary",
+    "tags": [
+      "动态余量",
+      "防削波",
+      "增益架构"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "headroom",
+      "channels": [
+        "混音峰值",
+        "安全缓冲带",
+        "0 dBFS 红线"
+      ],
+      "metric": "预留 6–12 dB 呼吸空间",
+      "note": "保留真峰值缓冲，防止数字削波与平台转码失真"
+    }
+  },
+  {
+    "id": 647,
+    "slug": "transient-shaping",
+    "en": "Transient shaping",
+    "zh": "瞬态塑形",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "不依赖音量阈值，而是直接把声音拆成“起音冲击瞬间（Attack/瞬态）”和“延音尾韵（Sustain）”分别增强或削弱的音频处理技术；用来让鼓点更有拳拳到肉的颗粒感、把刺耳的键盘敲击/齿音变圆润、或干净地削掉过长的房间混响尾音。",
+    "promptExample": "这段 [UI 交互音效/鼓组/动作片打击音] 听起来软绵绵的、发糊，请用 Transient shaping（瞬态塑形）帮我写出增强 Attack 冲击力、收紧 Sustain 尾音的参数方案。",
+    "mentions": 1,
+    "authors": [
+      "Silverplatter Audio"
+    ],
+    "sourceUrl": "https://silverplatteraudio.com/pages/glossary",
+    "tags": [
+      "瞬态塑形",
+      "起音冲击",
+      "尾音收紧"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "transient-shaping",
+      "channels": [
+        "Attack 起音",
+        "Sustain 延音"
+      ],
+      "metric": "独立雕琢冲击与尾韵",
+      "note": "不靠音量阈值，直接增强起音颗粒或削减多余尾音"
+    }
+  },
+  {
+    "id": 648,
+    "slug": "convolution-reverb",
+    "en": "Convolution reverb",
+    "zh": "卷积混响",
+    "domain": "audio-design",
+    "kind": "mechanism",
+    "summary": "通过采集真实物理空间（如大教堂、老式地铁站、木质客厅、汽车驾驶舱或经典硬件弹簧）的脉冲响应（Impulse Response, IR），用数学卷积把干声原汁原味地“放进”那个真实空间里的混响技术，比传统算法混响更逼真贴合画面。",
+    "promptExample": "这段棚拍后期配音（ADR）贴在 [地下车库/复古影院] 实拍画面里显得特别假、像飘在画面外面，请用 Convolution reverb（卷积混响）匹配对应空间的脉冲响应（IR）与干湿比把它融进现场。",
+    "mentions": 1,
+    "authors": [
+      "Silverplatter Audio"
+    ],
+    "sourceUrl": "https://silverplatteraudio.com/pages/glossary",
+    "tags": [
+      "卷积混响",
+      "脉冲响应",
+      "真实空间"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "convolution-reverb",
+      "channels": [
+        "原始干声",
+        "空间脉冲 IR",
+        "融合湿声"
+      ],
+      "metric": "真实空间 IR 数学卷积",
+      "note": "用真实建筑脉冲响应把干声无缝融入实拍声场"
+    }
   }
 ]

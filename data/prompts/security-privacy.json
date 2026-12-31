@@ -446,5 +446,133 @@
       "scenario": "故障排查",
       "prompt": "部署因为签名验证失败而停止。请给出排查顺序：检查签名是否存在、是否对应这个镜像摘要、验证策略是否过严，并保持失败时不放行。请在回答中明确使用 Image signing。补充背景：[粘贴相关材料或数据]。"
     }
+  ],
+  "zero-knowledge-proof-zkp": [
+    {
+      "id": "P3241",
+      "seq": 1,
+      "scenario": "隐私保护身份/年龄/资历核验架构设计",
+      "prompt": "我们的产品需要核验用户满足 [已满 18 岁/属于某企业员工/资产高于门槛]，但为了合规与安全不想收集或存储用户的身份证、工牌或银行账单。请用 Zero-Knowledge Proof (ZKP)（零知识证明）设计一套端到端核验架构：明确签发方、客户端证明生成、服务端验证接口及防重放（Nullifier）机制。"
+    },
+    {
+      "id": "P3242",
+      "seq": 2,
+      "scenario": "跨企业数据合规协作（不交出明文数据）",
+      "prompt": "两家 [金融/医疗/供应链] 企业需要核对 [黑名单交集/风控合规状态]，但法律禁止双方互相发送客户明文库。请用 Zero-Knowledge Proof (ZKP)（零知识证明）结合承诺方案设计验证流程，说明它与单纯哈希比对在防彩虹表碰撞上的本质区别。"
+    },
+    {
+      "id": "P3243",
+      "seq": 3,
+      "scenario": "可验证计算与 AI 推理结果防篡改",
+      "prompt": "我们把 [计费/风控打分/模型推理] 放到外部算力节点或客户端运行，担心执行方偷工减料或篡改结果。请评估引入 Zero-Knowledge Proof (ZKP)（如 zkVM / zkML）做可验证计算的架构设计、当前性能开销瓶颈，以及哪些核心环节适合做 ZK 证明、哪些不适合。"
+    },
+    {
+      "id": "P3244",
+      "seq": 4,
+      "scenario": "向非技术高管/产品经理讲清 ZKP 真实落地边界",
+      "prompt": "业务方听说 Zero-Knowledge Proof (ZKP)（零知识证明）很火，什么 [隐私需求场景] 都想硬塞 ZK。请帮我写一份 1 页通俗选型备忘录：讲清 ZKP 解决什么（完备性、可靠性、零知识性）、不解决什么（不能证明输入源头没造假），并对比它与传统 TEE 可信执行环境的成本差异。"
+    },
+    {
+      "id": "P3245",
+      "seq": 5,
+      "scenario": "ZKP 协议安全审计常见陷阱清单",
+      "prompt": "我们团队正在用 [Circom / Halo2 / Noir] 编写一个 Zero-Knowledge Proof (ZKP)（零知识证明）电路用于 [业务场景]。请按安全审计标准列一份 8 项高危漏洞自查清单（如欠约束 Under-constrained 电路、可信设置 Trusted Setup 风险、域溢出与缺少 Nullifier 导致双花/重放）。"
+    }
+  ],
+  "fail-closed-fail-safe-defaults": [
+    {
+      "id": "P3246",
+      "seq": 1,
+      "scenario": "鉴权与权限校验代码 Fail-open 漏洞审计",
+      "prompt": "这是我们 [Node.js/Go/Python] 后端的鉴权与 RBAC 中间件代码：[粘贴代码]。请按 Fail-closed (Fail-safe defaults)（故障关闭）原则逐行审计：找出所有 Redis 超时、JWT 公钥拉取失败、环境变量为空、switch 缺少 default 分支时意外放行的致命漏洞，并给出修复后的完整代码。"
+    },
+    {
+      "id": "P3247",
+      "seq": 2,
+      "scenario": "API 网关、WAF 与限流组件故障降级取舍",
+      "prompt": "我们在设计网关的 [鉴权 / WAF / 限流 / 计费] 四个外部依赖调用。请用 Fail-closed（故障关闭）与 Fail-open（故障开放）的权衡矩阵帮我逐一拍板：哪些安全红线必须严格 Fail-closed、哪些非安全辅助功能可降级 Fail-open，并设计本地缓存熔断兜底减少误伤。"
+    },
+    {
+      "id": "P3248",
+      "seq": 3,
+      "scenario": "AI Agent 护栏与工具调用审批兜底设计",
+      "prompt": "我的 AI Agent 在执行 [删库/发邮件/转账] 前会先调用一个安全分类器或人工审批接口。请用 Fail-closed (Fail-safe defaults)（故障关闭）原则设计护栏执行层：当安全模型超时、返回格式无法解析或置信度不足时，一律拦截终止执行并记录审计日志。"
+    },
+    {
+      "id": "P3249",
+      "seq": 4,
+      "scenario": "CI/CD 安全扫描门禁防静默绕过",
+      "prompt": "我们 GitHub Actions 里接了依赖漏洞扫描和密钥检测，但最近发现扫描工具本身报错退出时流水线竟然亮绿灯合进了主干。请按 Fail-closed（故障关闭）原则帮我重写这段 CI 配置：[粘贴 YAML]，确保任何扫描异常或配置缺失都严格阻断合并。"
+    },
+    {
+      "id": "P3250",
+      "seq": 5,
+      "scenario": "Nginx/防火墙与云 IAM 策略白名单重构",
+      "prompt": "我们现在的 [防火墙规则/S3 桶策略/Nginx 配置] 是一堆「黑名单禁止某几个 IP/路径，其余全放行」。请按 Fail-closed (Fail-safe defaults)（默认安全失败）重构为「顶部默认拒绝一切 + 底部最小化白名单显式放行」结构，并附回归验证测试用例。"
+    }
+  ],
+  "attack-surface": [
+    {
+      "id": "P3251",
+      "seq": 1,
+      "scenario": "新产品上线前全链路攻击面盘点与收敛",
+      "prompt": "我们即将把一个 [描述架构：如 Next.js + 后端 API + PostgreSQL + S3 + Webhook] 应用推向公网。请帮我做一次系统的 Attack surface（攻击面）测绘：按网络层、接口层、认证层、数据输入层与供应链依赖层列出全部暴露入口，并标出上线前能立刻删减收敛的 Top 8 高危项。"
+    },
+    {
+      "id": "P3252",
+      "seq": 2,
+      "scenario": "AI Agent 与 MCP 工具链攻击面收敛",
+      "prompt": "我给我的 AI Agent 挂载了 [浏览器、Shell、邮件、Slack、数据库] 等多个工具，很担心间接提示词注入导致越权操作。请从 Attack surface（攻击面）角度帮我做减法：把通用读写工具拆成窄作用域只读/受限动作，切断「外部不可信输入 → 高危写工具」的直接通路。"
+    },
+    {
+      "id": "P3253",
+      "seq": 3,
+      "scenario": "Docker 容器镜像与生产环境瘦身减面",
+      "prompt": "这是我们的 Dockerfile：[粘贴 Dockerfile]，用的是完整 Ubuntu/Node 基础镜像还装了一堆 curl/bash/调试工具。请按 Attack surface（攻击面）最小化原则改写为多阶段构建 + Distroless/Alpine 非 root 镜像，消除容器逃逸与反弹 Shell 所需的辅助工具。"
+    },
+    {
+      "id": "P3254",
+      "seq": 4,
+      "scenario": "SaaS 老项目僵尸接口与幽灵子域名清理",
+      "prompt": "公司运行 3 年的老系统 [系统名] 积累了大量废弃的测试子域名、历史 v1 API、临时管理后台和未注销的第三方 OAuth Token。请帮我制定一套 2 周落地的「Attack surface（攻击面）清扫行动方案」，包含自动化资产发现命令、下线灰度观测和清理验收标准。"
+    },
+    {
+      "id": "P3255",
+      "seq": 5,
+      "scenario": "第三方 NPM/PyPI 依赖供应链攻击面评估",
+      "prompt": "我们项目 `package.json` / `requirements.txt` 引入了上百个间接依赖：[粘贴关键依赖列表]。请从 Attack surface（攻击面）视角评估哪些重型库其实只用到了 1 个小函数，建议用原生标准库或轻量替代方案替换以大幅缩小供应链暴露面。"
+    }
+  ],
+  "secure-by-default": [
+    {
+      "id": "P3256",
+      "seq": 1,
+      "scenario": "开源/自托管项目开箱配置安全审计",
+      "prompt": "我要开源发布一个支持 Docker 一键部署的 [自托管工具]。请按 Secure by default（默认安全设计）审查我的 `docker-compose.yml` 与默认环境变量：确保首次启动绝不带 `admin/123456` 默认密码、默认只绑定 `127.0.0.1`、强制首次登录改密并关闭调试堆栈输出。"
+    },
+    {
+      "id": "P3257",
+      "seq": 2,
+      "scenario": "协作 SaaS 分享与权限默认项重构",
+      "prompt": "我们 [文档/看板 SaaS 产品名] 的默认设置是「新建项目全公司可编辑、分享链接默认公开且永不过期」，客户安全团队评审直接打回。请按 Secure by default（默认安全设计）重设全部默认权限、链接有效期、导出水印与新成员角色，同时兼顾普通用户不觉得繁琐。"
+    },
+    {
+      "id": "P3258",
+      "seq": 3,
+      "scenario": "前端框架/API SDK 安全默认封装",
+      "prompt": "我在团队内部封装一套通用的 [HTTP 请求库 / ORM / 表单组件]。请按 Secure by default（默认安全设计）设计它的默认行为（如自动转义防 XSS、强制参数化查询、默认带 CSRF Token 与 SameSite Cookie、敏感字段默认不进日志），让业务开发「不刻意绕过就写不出低级漏洞」。"
+    },
+    {
+      "id": "P3259",
+      "seq": 4,
+      "scenario": "面向 C 端用户的无痛默认安全体验设计",
+      "prompt": "我们想把 [App/账号体系] 升级为 Secure by default（默认安全设计），但产品经理担心强制开太多安全开关会拉低注册转化率。请帮我设计 5 项「零额外步骤却默认更安全」的体验方案（如 Passkey 优先、异地登录静默风控、默认最小化隐私授权）。"
+    },
+    {
+      "id": "P3260",
+      "seq": 5,
+      "scenario": "把安全需求写进 PRD 验收清单（Shift Left）",
+      "prompt": "请帮我为 [团队/产品线] 起草一份 10 条以内的「Secure by default（默认安全设计）PRD 必查验收模板」，以后每个新功能评审前由产品和研发勾选，确保默认加密、默认私有、默认限流与默认脱敏在写第一行代码前就被钉死。"
+    }
   ]
 }

@@ -1,6 +1,6 @@
 # Narrative Craft & Rhetoric
 
-> Command pacing, setup-payoff, subtext, and structural arcs with high concept, in medias res, Chekhov's gun, and kishotenketsu. 16 terms.
+> Command pacing, setup-payoff, subtext, and structural arcs with high concept, in medias res, Chekhov's gun, and kishotenketsu. 21 terms.
 
 Index: [llms.txt](../../llms.txt) · JSON: [narrative-rhetoric.json](../../api/domains/narrative-rhetoric.json)
 ### High Concept — `high-concept` · `principle` · Instant clarity
@@ -66,3 +66,23 @@ Joseph Campbell’s classic transformation arc: leaving the ordinary world, answ
 ### Freytag's Pyramid — `freytags-pyramid` · `pattern` · 5-stage tension
 Gustav Freytag’s five-stage dramatic structure—exposition, rising action, climax, falling action, and resolution—useful for pacing both full dramas and tight short-form cuts.
 - Do: Break this story down with Freytag’s Pyramid (exposition, rising action, climax, falling action, resolution) and judge whether a short-video cut should end right after the climax.
+
+### Litotes — `litotes` · `principle` · Calm editorial understatement
+Expressing an affirmative point through understated negation of its opposite—like "not without risk" or "hardly cheap"—adding dry wit and editorial restraint that strips out hype.
+- Do: Rewrite these three hyperbolic product lines using litotes—replacing exclamation-heavy praise with calm, understated double-negative phrasing.
+
+### Synecdoche — `synecdoche` · `principle` · Anchor groups in one detail
+A figurative device substituting a vivid part for the whole (or whole for a part)—like "all hands on deck" or "a room full of suits"—anchoring abstract groups in a single tactile detail.
+- Do: Replace vague words like "many people" and "big corporations" in this opening paragraph with three tactile synecdoche images.
+
+### Metonymy — `metonymy` · `principle` · Half the words, double punch
+Referring to a concept by a closely associated place, object, or symbol—such as "the Crown" for monarchy or "the pen" for writing—tightening prose while adding symbolic resonance.
+- Do: Tighten this brand essay with metonymy by replacing wordy institutional names with punchy associated symbols that cut sentence length in half.
+
+### Epistolary — `epistolary` · `pattern` · Found-document immersion
+Telling a story wholly or primarily through in-world artifacts—letters, emails, Slack threads, logs, or incident tickets—creating voyeuristic realism and built-in perspective gaps.
+- Do: Reframe this incident postmortem into an epistolary narrative pieced together from five chronological Slack messages, alert emails, and ticket notes.
+
+### Unreliable narrator — `unreliable-narrator` · `pattern` · Reader uncovers hidden truth
+A first-person storyteller whose bias, self-deception, or deceit causes their account to diverge from objective clues embedded in the text, letting readers uncover the unsettling truth themselves.
+- Do: Rewrite this monologue with an unreliable narrator: let the speaker sound sincere and wronged while planting three quiet factual contradictions that expose the real culprit.

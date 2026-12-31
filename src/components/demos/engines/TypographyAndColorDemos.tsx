@@ -418,6 +418,84 @@ export function TypographyColorCanvas({ spec, playing, cycle, isDetail }: Typogr
       );
     }
 
+    case 'ligature': {
+      const joined = pulse > 0.45;
+      return (
+        <svg viewBox="0 0 220 96" className={cls} aria-hidden="true">
+          <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <text x="64" y="56" textAnchor="middle" fontSize="34" fontWeight="700" fontFamily="var(--font-serif)" fill={joined ? primary : 'var(--ink-secondary)'}>
+            {joined ? 'ﬁ' : 'f i'}
+          </text>
+          <text x="152" y="54" textAnchor="middle" fontSize="22" fontWeight="600" fontFamily="var(--font-mono)" fill={joined ? secondary : 'var(--ink-muted)'}>
+            {joined ? '⇒ ≠' : '=> !='}
+          </text>
+          <text x="110" y="79" textAnchor="middle" fontSize="7.2" fontFamily="var(--font-mono)" fill={joined ? 'var(--accent-ok)' : 'var(--ink-muted)'}>
+            {joined ? 'common-ligatures: on' : 'separated glyphs'}
+          </text>
+        </svg>
+      );
+    }
+
+    case 'overshoot': {
+      const extra = pulse * 3.2;
+      return (
+        <svg viewBox="0 0 220 96" className={cls} aria-hidden="true">
+          <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <line x1="22" y1="26" x2="198" y2="26" stroke={secondary} strokeWidth="1" strokeDasharray="3 2" />
+          <line x1="22" y1="68" x2="198" y2="68" stroke={secondary} strokeWidth="1" strokeDasharray="3 2" />
+          <rect x="40" y="26" width="38" height="42" fill="none" stroke="var(--ink-primary)" strokeWidth="2.4" />
+          <circle cx="114" cy="47" r={(21 + extra).toFixed(1)} fill="none" stroke={primary} strokeWidth="2.4" />
+          <polygon
+            points={`170,${(26 - extra).toFixed(1)} 192,68 148,68`}
+            fill="none"
+            stroke={secondary}
+            strokeWidth="2.2"
+          />
+          <text x="110" y="82" textAnchor="middle" fontSize="7.2" fontFamily="var(--font-mono)" fill={primary}>
+            {`overshoot +${(pulse * 2.5).toFixed(1)}%`}
+          </text>
+        </svg>
+      );
+    }
+
+    case 'counter-typography': {
+      const open = pulse > 0.45;
+      return (
+        <svg viewBox="0 0 220 96" className={cls} aria-hidden="true">
+          <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <circle cx="76" cy="46" r="21" fill="none" stroke="var(--ink-primary)" strokeWidth={open ? 6 : 11} />
+          <circle cx="76" cy="46" r={open ? 14 : 9} fill={secondary} opacity="0.22" />
+          <circle cx="146" cy="46" r="21" fill="none" stroke="var(--ink-primary)" strokeWidth={open ? 6 : 11} strokeDasharray={open ? '104 28' : '122 10'} />
+          <circle cx="146" cy="46" r={open ? 14 : 9} fill={primary} opacity="0.22" />
+          <text x="110" y="81" textAnchor="middle" fontSize="7.2" fontFamily="var(--font-mono)" fill={open ? 'var(--accent-ok)' : 'var(--accent-warn)'}>
+            {open ? 'open counter · crisp at 12px' : 'tight counter · clogs'}
+          </text>
+        </svg>
+      );
+    }
+
+    case 'ascender-and-descender': {
+      const trim = pulse > 0.45;
+      return (
+        <svg viewBox="0 0 220 96" className={cls} aria-hidden="true">
+          <rect x="8" y="8" width="204" height="80" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+          <line x1="22" y1="22" x2="198" y2="22" stroke={primary} strokeWidth="1" strokeDasharray="3 2" />
+          <line x1="22" y1="38" x2="198" y2="38" stroke="var(--border-strong)" strokeWidth="0.9" />
+          <line x1="22" y1="58" x2="198" y2="58" stroke="var(--border-strong)" strokeWidth="0.9" />
+          <line x1="22" y1="73" x2="198" y2="73" stroke={secondary} strokeWidth="1" strokeDasharray="3 2" />
+          <text x="110" y="58" textAnchor="middle" fontSize="32" fontWeight="700" fontFamily="var(--font-serif)" fill="var(--ink-primary)">
+            h g p y
+          </text>
+          <text x="194" y="20" textAnchor="end" fontSize="6.5" fontFamily="var(--font-mono)" fill={primary}>
+            asc
+          </text>
+          <text x="194" y="82" textAnchor="end" fontSize="6.5" fontFamily="var(--font-mono)" fill={secondary}>
+            {trim ? 'desc · safe lead' : 'desc · tight'}
+          </text>
+        </svg>
+      );
+    }
+
     default:
       return null;
   }

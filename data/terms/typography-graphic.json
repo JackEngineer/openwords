@@ -643,5 +643,137 @@
         "#2D6A4F"
       ]
     }
+  },
+  {
+    "id": 653,
+    "slug": "ligature",
+    "en": "Ligature",
+    "zh": "合字 / 连字",
+    "domain": "typography-graphic",
+    "kind": "visual-style",
+    "summary": "字体设计中把两个或三个挨在一起容易打架的字符（如 `fi`、`fl`、`ff` 或代码字体里的 `=>`、`!==`、`->`）融合成一个优雅连体字形的排印细节；用对标准合字能立刻消除字母碰撞、赋予长文出版级高级感，而在等宽数字、密码或代码教学中则需明确开关策略。",
+    "promptExample": "请在 CSS 中为我们的 [博客正文/品牌标题/代码块] 精细配置 Ligature（合字）：正文开启 `font-variant-ligatures: common-ligatures contextual`，在代码复制区或密码输入框则显式关闭以避免歧义。",
+    "mentions": 1,
+    "authors": [
+      "Phinney on Fonts"
+    ],
+    "sourceUrl": "https://www.thomasphinney.com/typography-glossary/",
+    "tags": [
+      "合字连字",
+      "OpenType",
+      "出版细节"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "ligature",
+      "labels": [
+        "fi / fl 融合",
+        "代码语义开关"
+      ],
+      "metric": "消除字符碰撞的排印精修",
+      "palette": [
+        "#BE185D",
+        "#9D174D"
+      ]
+    }
+  },
+  {
+    "id": 654,
+    "slug": "overshoot",
+    "en": "Overshoot",
+    "zh": "视觉过冲 / 视错觉补偿",
+    "domain": "typography-graphic",
+    "kind": "principle",
+    "summary": "字体与图标设计中的经典视错觉补偿手法：圆形（O、C、播放键外圈）和尖角（A、V、三角形）在数学高度上如果和方形（H、E）完全齐平，人眼会觉得它们“矮了一截”；故意让圆弧或尖角超出基准线 1%–3%（Overshoot），视觉上才真正对齐。",
+    "promptExample": "这组 [Logo 字母 / 导航栏图标] 虽然数学像素完全对齐了，但圆图标和三角形看着明显比方图标小一圈，请用 Overshoot（视觉过冲）原则给圆形与尖角补上 1.5%–3% 的视觉补偿并给出精确坐标。",
+    "mentions": 1,
+    "authors": [
+      "Phinney on Fonts"
+    ],
+    "sourceUrl": "https://www.thomasphinney.com/typography-glossary/",
+    "tags": [
+      "视觉过冲",
+      "视错觉补偿",
+      "几何对齐"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "overshoot",
+      "labels": [
+        "圆弧过冲",
+        "尖角补偿 +2%"
+      ],
+      "metric": "1%–3% 光学齐平法则",
+      "palette": [
+        "#BE185D",
+        "#DB2777"
+      ]
+    }
+  },
+  {
+    "id": 655,
+    "slug": "counter-typography",
+    "en": "Counter (Typography)",
+    "zh": "字怀 / 字符内部留白",
+    "domain": "typography-graphic",
+    "kind": "visual-style",
+    "summary": "字母或汉字内部被笔画完全封闭或半封闭围出来的负空间（如 `o`、`p`、`e`、`a`、`日`、`口` 里面的留白）；字怀开阔（Open counters）的字体在手机小屏、远距离路牌和暗黑模式下极易辨认、不易糊成黑团，而紧凑字怀则更显复古厚重。",
+    "promptExample": "这款 [移动端正文/车载中控/数据仪表盘] 字体在 12px 暗黑模式下 `e`、`a`、`8`、`0` 全糊成一团了，请按 Counter (Typography)（字怀）开阔度标准帮我重新选型并对比 3 款高易读性字体。",
+    "mentions": 1,
+    "authors": [
+      "Phinney on Fonts"
+    ],
+    "sourceUrl": "https://www.thomasphinney.com/typography-glossary/",
+    "tags": [
+      "字怀留白",
+      "小字易读性",
+      "暗黑防糊"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "counter-typography",
+      "labels": [
+        "开阔字怀",
+        "12px 清晰不糊"
+      ],
+      "metric": "字符内白决定小屏易读性",
+      "palette": [
+        "#BE185D",
+        "#E11D48"
+      ]
+    }
+  },
+  {
+    "id": 656,
+    "slug": "ascender-and-descender",
+    "en": "Ascender & Descender",
+    "zh": "升部与降部",
+    "domain": "typography-graphic",
+    "kind": "visual-style",
+    "summary": "小写字母中向上伸出 x-height 顶线的部分（如 `b, d, f, h, k, l` 的升部）和向下伸出基线以下的部分（如 `g, j, p, q, y` 的降部）；它们的长短直接决定了行距安全底线、按钮文字是否显得“视觉偏上”，以及下划线会不会难看地切断字母尾巴。",
+    "promptExample": "这个 [按钮文字/紧凑多行标题] 里的 `g`、`y` 降部跟下一行 `h`、`l` 升部撞在一起，而且按钮文字看着偏上，请按 Ascender & Descender（升部与降部）结构调整行高、CSS `text-box-trim` 与下划线避让。",
+    "mentions": 1,
+    "authors": [
+      "Phinney on Fonts"
+    ],
+    "sourceUrl": "https://www.thomasphinney.com/typography-glossary/",
+    "tags": [
+      "升部与降部",
+      "行高安全线",
+      "视觉居中"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "ascender-and-descender",
+      "labels": [
+        "升部顶线",
+        "降部底线避让"
+      ],
+      "metric": "掌控行距防撞与按钮居中",
+      "palette": [
+        "#BE185D",
+        "#F43F5E"
+      ]
+    }
   }
 ]

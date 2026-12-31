@@ -221,6 +221,47 @@ export function SecurityGuardVisual({
         </div>
       );
 
+    case 'zero-knowledge-proof-zkp':
+      return (
+        <div className="flex items-center justify-center gap-1.5 font-code text-[9.5px]">
+          <span className="rounded bg-[var(--bg-stage)] px-1.5 py-0.5 text-[var(--ink-secondary)]">zk-SNARK</span>
+          <span style={{ color: safe ? 'var(--accent-ok)' : 'var(--accent-danger)' }}>
+            {safe ? 'VALID · 0 LEAK ✓' : 'RAW PII EXPOSED'}
+          </span>
+        </div>
+      );
+
+    case 'fail-closed-fail-safe-defaults':
+      return (
+        <div className="flex items-center justify-center gap-1.5 font-code text-[9.5px]">
+          <span className="rounded px-2 py-0.5 font-semibold text-white" style={{ backgroundColor: safe ? 'var(--accent-ok)' : 'var(--accent-danger)' }}>
+            {safe ? 'ERR → DENY ✓' : 'ERR → ALLOW!'}
+          </span>
+        </div>
+      );
+
+    case 'attack-surface':
+      return (
+        <div className="flex items-center justify-center gap-1.5 font-code text-[9.5px]">
+          <span className="rounded bg-[var(--bg-stage)] px-1.5 py-0.5 text-[var(--ink-secondary)]">
+            {safe ? '2 PORTS' : '24 PORTS'}
+          </span>
+          <span style={{ color: safe ? 'var(--accent-ok)' : 'var(--accent-danger)' }}>
+            {safe ? 'MINIMIZED ✓' : 'EXPOSED'}
+          </span>
+        </div>
+      );
+
+    case 'secure-by-default':
+      return (
+        <div className="flex items-center justify-center gap-1.5 font-code text-[9.5px]">
+          <span className="rounded bg-[var(--bg-stage)] px-1.5 py-0.5 text-[var(--ink-secondary)]">OOTB</span>
+          <span style={{ color: safe ? 'var(--accent-ok)' : 'var(--accent-danger)' }}>
+            {safe ? 'HTTPS + MFA ✓' : 'PUBLIC / OPEN!'}
+          </span>
+        </div>
+      );
+
     case 'secrets-management':
     default:
       return (

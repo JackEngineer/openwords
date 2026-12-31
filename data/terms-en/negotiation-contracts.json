@@ -1,0 +1,219 @@
+{
+  "reservation-price": {
+    "summary": "The absolute walk-away limit in a negotiation—the highest price a buyer will pay or lowest a seller will accept—derived directly from your BATNA and kept strictly private.",
+    "promptExample": "Before tomorrow’s vendor negotiation, calculate my exact reservation price from our BATNA and design an opening anchor plus a 3-step concession ladder.",
+    "tags": [
+      "Reservation price",
+      "Walk-away point",
+      "Negotiation"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "reservation-price",
+      "shape": "balance",
+      "nodes": [
+        "Open anchor",
+        "Walk-away"
+      ],
+      "formula": "BATNA -> Walk-Away Limit",
+      "metric": "Quantified walk-away floor"
+    }
+  },
+  "fiduciary-duty": {
+    "summary": "The highest legal standard of conduct requiring fiduciaries—directors, fund managers, attorneys, or trustees—to act with undivided loyalty and prudent care in the beneficiary’s best interest.",
+    "promptExample": "Review this shareholder agreement against fiduciary duty standards: highlight self-dealing loopholes and missing disclosure or recusal requirements for related-party deals.",
+    "tags": [
+      "Fiduciary duty",
+      "Loyalty & care",
+      "Governance"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "fiduciary-duty",
+      "shape": "matrix",
+      "nodes": [
+        "Duty of loyalty",
+        "Duty of care",
+        "Disclosure",
+        "Client first"
+      ],
+      "formula": "Beneficiary Interest > Self",
+      "metric": "Highest legal trust duty"
+    }
+  },
+  "indemnification": {
+    "summary": "A contract clause specifying who compensates and defends against third-party claims, IP infringement, or breach losses—negotiated around scope, caps, baskets, and mutuality.",
+    "promptExample": "Audit the indemnification clause in this SaaS MSA: flag uncapped liability or consequential-damage traps and propose balanced mutual wording with a clear cap.",
+    "tags": [
+      "Indemnification",
+      "Liability cap",
+      "Risk allocation"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "indemnification",
+      "shape": "matrix",
+      "nodes": [
+        "Claim scope",
+        "Liability cap",
+        "Basket floor",
+        "Mutual duty"
+      ],
+      "formula": "Risk Shift + Cap + Basket",
+      "metric": "Third-party claim defense"
+    }
+  },
+  "force-majeure": {
+    "summary": "A clause suspending or excusing performance when extraordinary unforeseeable events beyond reasonable control strike—requiring tight definitions, notice deadlines, mitigation duty, and termination rights.",
+    "promptExample": "Review this supply contract’s force majeure clause: strip out routine price hikes or staffing turnover, and add notice windows, mitigation duties, and a 60-day exit right.",
+    "tags": [
+      "Force majeure",
+      "Excused delay",
+      "Exit right"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "force-majeure",
+      "shape": "funnel",
+      "nodes": [
+        "Extreme event",
+        "Timely notice",
+        "Mitigate loss",
+        "Exit option"
+      ],
+      "formula": "Unforeseeable Event -> Relief",
+      "metric": "Bounded relief & exit right"
+    }
+  },
+  "liquidated-damages": {
+    "summary": "A pre-agreed damages formula triggered automatically upon specific breaches like late delivery, avoiding lengthy litigation over actual loss—provided it reflects a reasonable estimate rather than an unenforceable penalty.",
+    "promptExample": "Draft an enforceable liquidated damages clause for this software delivery contract using tiered daily late rates and a sensible cap so it is not struck down as a penalty.",
+    "tags": [
+      "Liquidated damages",
+      "Pre-agreed fee",
+      "Enforceable"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "liquidated-damages",
+      "shape": "bars",
+      "nodes": [
+        "Late breach",
+        "Tier formula",
+        "Damage cap",
+        "Fair estimate"
+      ],
+      "formula": "Breach -> Fixed Formula <= Cap",
+      "metric": "Pre-set enforceable damages"
+    }
+  },
+  "material-adverse-change-mac": {
+    "summary": "A walk-away right allowing buyers or investors to exit between signing and closing if the target suffers severe deterioration—hinging heavily on carve-outs that exclude broader macro or industry downturns.",
+    "promptExample": "Draft and negotiate the Material Adverse Change (MAC) clause for this acquisition: separate company-specific collapse from macro industry carve-outs.",
+    "tags": [
+      "MAC clause",
+      "Closing exit",
+      "Carve-outs"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "material-adverse-change-mac",
+      "shape": "lens",
+      "nodes": [
+        "Macro carve-out",
+        "Target decline",
+        "Exit right"
+      ],
+      "formula": "Signing -> MAC Gate -> Closing",
+      "metric": "Signing-to-closing exit gate"
+    }
+  },
+  "escrow": {
+    "summary": "Holding funds, equity, or source code with a neutral third-party agent until agreed acceptance milestones are verified, resolving the deadlock of paying before delivery vs. delivering before payment.",
+    "promptExample": "Design an escrow release schedule with objective acceptance milestones and dispute arbitration rules for this custom software acquisition.",
+    "tags": [
+      "Escrow",
+      "Milestone release",
+      "Neutral agent"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "escrow",
+      "shape": "stair",
+      "nodes": [
+        "Fund escrow",
+        "Verify build",
+        "Auto release",
+        "Dispute rule"
+      ],
+      "formula": "Buyer -> Escrow Agent -> Seller",
+      "metric": "Neutral milestone custody"
+    }
+  },
+  "earnout": {
+    "summary": "A deal structure bridging valuation gaps by paying part upfront and tying remaining payouts to post-closing revenue, profit, or retention milestones—requiring airtight accounting definitions to avoid disputes.",
+    "promptExample": "Bridge a $3M buyer-seller valuation gap using an earnout: define unambiguous revenue metrics, post-closing operating protections, and tiered payout schedules.",
+    "tags": [
+      "Earnout",
+      "Valuation bridge",
+      "Contingent pay"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "earnout",
+      "shape": "bars",
+      "nodes": [
+        "Upfront cash",
+        "Yr1 revenue",
+        "Yr2 retention",
+        "Payout cap"
+      ],
+      "formula": "Upfront + Milestone Payouts",
+      "metric": "Performance-linked bridge"
+    }
+  },
+  "representations-and-warranties": {
+    "summary": "Formal contractual assertions of past and present facts backed by legal remedies if untrue—forcing hidden liabilities, IP gaps, or litigation into the Disclosure Schedule before signing.",
+    "promptExample": "Draft core representations and warranties for this software licensing deal covering clean IP ownership, open-source license compliance, and absence of pending claims.",
+    "tags": [
+      "Reps & warranties",
+      "Disclosure",
+      "Fact backing"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "representations-and-warranties",
+      "shape": "tree",
+      "nodes": [
+        "Reps & Warranties",
+        "Clean IP",
+        "No hidden debt",
+        "Disclosures"
+      ],
+      "formula": "Fact Claim + Remedy on Breach",
+      "metric": "Surface hidden risks early"
+    }
+  },
+  "non-compete-clause": {
+    "summary": "A restrictive covenant limiting departing executives, founders, or key staff from competing within a defined time, geography, and market—dependent on narrow scope, fair compensation, or non-solicitation alternatives.",
+    "promptExample": "Review this employment offer’s non-compete clause: flag overbroad industry bans or missing garden-leave pay, and draft negotiation language narrowing it to non-solicitation.",
+    "tags": [
+      "Non-compete",
+      "Scope limit",
+      "Compensation"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "non-compete-clause",
+      "shape": "matrix",
+      "nodes": [
+        "Time cap",
+        "Market scope",
+        "Garden pay",
+        "Non-solicit"
+      ],
+      "formula": "Narrow Scope + Pay = Enforceable",
+      "metric": "Bounded scope & fair pay"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Data Visualization & Statistics
 
-> Avoid statistical traps like Simpson's paradox and regression to the mean while communicating clearly with waterfalls, bullets, and heatmaps. 12 terms.
+> Avoid statistical traps like Simpson's paradox and regression to the mean while communicating clearly with waterfalls, bullets, and heatmaps. 18 terms.
 
 Index: [llms.txt](../../llms.txt) · JSON: [data-statistics.json](../../api/domains/data-statistics.json)
 ### Simpson's paradox — `simpsons-paradox` · `verification` · Disaggregate first
@@ -50,3 +50,27 @@ Displaying hierarchical part-to-whole data as nested rectangles whose area encod
 ### Heatmap — `heatmap` · `visual-style` · Instant pattern scan
 Encoding values across a two-dimensional grid with color intensity to surface clusters, cyclical rhythms, and outliers—always paired with a clear numeric color legend.
 - Do: Plot [metric] across [row dimension] and [column dimension] as a heatmap with a perceptual color scale and explicit numeric legend.
+
+### Heteroscedasticity — `heteroscedasticity` · `verification` · Use robust SE when variance fans
+Non-constant residual variance across levels of an explanatory variable in regression—leaving slope estimates unbiased while corrupting standard errors, p-values, and confidence intervals.
+- Do: Test this regression for heteroscedasticity by plotting residuals vs. fitted values, running a Breusch-Pagan test, and recomputing p-values with HC3 robust standard errors.
+
+### Mixed-effects model — `mixed-effects-model` · `pattern` · Model nested repeated data
+A statistical model combining shared fixed effects with group-specific random intercepts or slopes, properly analyzing nested or repeated-measures data without pseudoreplication bias.
+- Do: Our data has repeated measurements per user nested across city stores; replace plain OLS with a mixed-effects model adding random intercepts for store and user.
+
+### Parallel coordinates — `parallel-coordinates` · `visual-style` · Compare 5-15 metrics cleanly
+A multivariate chart aligning 5–15 parallel vertical axes where each record traces a polyline across every dimension—ideal for spotting trade-offs, clusters, and outliers in high-dimensional data.
+- Do: Visualize our 8-metric LLM benchmark table as an interactive parallel coordinates chart with axis brushing instead of an unreadable radar plot.
+
+### Sunburst chart — `sunburst-chart` · `visual-style` · Compact multi-tier shares
+A radial hierarchy visualization radiating concentric rings from parent root to child leaves where arc angle encodes proportion—compactly showing 3–4 nested budget or storage tiers with drill-down.
+- Do: Replace four disconnected pie charts with a zoomable sunburst chart visualizing our 3-tier cloud spend and department budget hierarchy.
+
+### Horizon graph — `horizon-graph` · `visual-style` · Scan 40+ series at once
+A space-efficient time-series visualization that slices area charts into value bands folded into thin horizontal strips—letting you scan dozens of server or market series simultaneously.
+- Do: Monitor 40 server latency series on one screen using 24px-tall horizon graphs with 3-step cool/warm color bands highlighting spikes and dips.
+
+### Force-directed layout — `force-directed-layout` · `mechanism` · Self-clustering network map
+A physics-inspired graph layout simulating node repulsion and edge springs so connected clusters naturally emerge—ideal for service topologies and knowledge graphs when guarded against hairball clutter.
+- Do: Render our microservice dependency graph with a force-directed layout, tuned charge repulsion, cluster coloring, and search focus to prevent a hairball tangle.

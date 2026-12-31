@@ -4,7 +4,7 @@
 
 ## 一、新增或修改词条
 
-词条按领域拆分为 18 个文件，位于 `data/terms/`：
+词条按领域拆分为 21 个文件，位于 `data/terms/`：
 
 - `game-feel.json`（游戏开发与手感）
 - `software-engineering.json`（软件工程与分布式系统）
@@ -24,6 +24,9 @@
 - `narrative-rhetoric.json`（叙事写作与修辞手法）
 - `business-strategy.json`（商业战略与博弈论）
 - `data-statistics.json`（数据可视化与统计方法）
+- `video-animation.json`（视频画风与动画美学）
+- `systems-complexity.json`（系统动力学与复杂科学）
+- `negotiation-contracts.json`（谈判博弈与法务合同）
 
 ### 字段要求
 
@@ -32,7 +35,7 @@
 - `id`：全局唯一且连续的正整数编号
 - `slug`：小写字母、数字和连字符组成的唯一标识
 - `en` / `zh`：英文原词与简洁中文译名
-- `domain`：对应文件名所属的 18 大领域之一
+- `domain`：对应文件名所属的 21 大领域之一
 - `kind`：`mechanism` / `pattern` / `visual-style` / `principle` / `verification`
 - `summary`：一句话说清机制或作用，避免空话
 - `promptExample`：用户可直接复制发给 AI 的具体句式

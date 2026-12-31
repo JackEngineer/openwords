@@ -1,6 +1,6 @@
 # Audio & Sound Design
 
-> Add spatial depth, occlusion, ducking, and adaptive music for audio clarity. 17 terms.
+> Add spatial depth, occlusion, ducking, and adaptive music for audio clarity. 21 terms.
 
 Index: [llms.txt](../../llms.txt) · JSON: [audio-design.json](../../api/domains/audio-design.json)
 ### Sound occlusion — `sound-occlusion` · `mechanism`
@@ -70,3 +70,19 @@ The subtle continuous ambient noise of a physical room when nobody speaks; layin
 ### LUFS — `lufs` · `verification` · Consistent perceived level
 Loudness Units relative to Full Scale—a perceptual loudness standard ensuring consistent listening volume across videos, podcasts, and platforms instead of relying solely on peak meters.
 - Do: Master [final cut] to the target platform LUFS integrated loudness while checking true-peak headroom so perceived volume stays consistent.
+
+### Binaural audio — `binaural-audio` · `mechanism` · 360° headphone space
+3D audio recorded via dummy-head microphones or HRTF rendering that replicates interaural timing, pinna reflections, and head shadow so ordinary headphones deliver pinpoint 360° spatial immersion.
+- Do: Write a binaural audio spatial script for this horror game scene specifying azimuth, elevation, and close-ear distance cues for headphone playback.
+
+### Headroom — `headroom` · `principle` · Keep 6–12 dB margin
+The safety buffer kept between nominal peak levels and the 0 dBFS digital clipping ceiling (typically 6–12 dB while mixing, -1 dBTP on delivery) so mixes stay punchy and clean after codec transcoding.
+- Do: Audit my podcast mix gain staging using headroom best practices: set track targets and export at -1 dBTP true peak to eliminate harsh clipping after platform compression.
+
+### Transient shaping — `transient-shaping` · `mechanism` · Shape attack & sustain
+Level-independent audio processing that separates initial attack transients from sustain tails so you can boost drum punch, soften harsh clicks, or tighten muddy room decay cleanly.
+- Do: Sharpen these flat UI interaction clicks and drum hits using transient shaping: propose attack boost and sustain cut settings to add crispness without raising peak loudness.
+
+### Convolution reverb — `convolution-reverb` · `mechanism` · Real-space IR convolution
+Reverb built by convolving dry audio with a captured Impulse Response (IR) of a real physical room or hardware unit, placing studio ADR seamlessly inside real-world locations.
+- Do: Match this dry studio ADR dialogue to an underground garage location using convolution reverb: select an authentic IR profile, wet/dry blend, and early-reflection EQ.

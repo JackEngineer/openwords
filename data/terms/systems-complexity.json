@@ -1,0 +1,328 @@
+[
+  {
+    "id": 607,
+    "slug": "hysteresis",
+    "en": "Hysteresis",
+    "zh": "滞后效应 / 磁滞回线",
+    "domain": "systems-complexity",
+    "kind": "principle",
+    "summary": "系统的当前状态不仅取决于现在的输入，还取决于它过去走过的路径——而且“把条件退回原样”并不能让系统立刻退回原状态（例如：涨价流失的客户，降回原价也回不来；温控开关设定不同启停阈值以防频繁抖动）。",
+    "promptExample": "请用 Hysteresis（滞后效应）分析我们 [降价促销后恢复原价/接口限流恢复] 为什么没有回到原来的用户行为，并设计带有滞后区间的恢复阈值。",
+    "mentions": 1,
+    "authors": [
+      "SEBoK Wiki"
+    ],
+    "sourceUrl": "https://www.sebokwiki.org/wiki/Behavior_and_Dynamics_of_Systems",
+    "tags": [
+      "滞后效应",
+      "磁滞回线",
+      "路径记忆"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "hysteresis",
+      "shape": "loop",
+      "nodes": [
+        "升阈值",
+        "状态跃迁",
+        "降阈值",
+        "延迟回落"
+      ],
+      "formula": "State(t) = f(Input, History)",
+      "metric": "双向回线滞后记忆"
+    }
+  },
+  {
+    "id": 608,
+    "slug": "stigmergy",
+    "en": "Stigmergy",
+    "zh": "迹媒协作 / 间接环境协调",
+    "domain": "systems-complexity",
+    "kind": "mechanism",
+    "summary": "像蚂蚁靠信息素、维基百科靠页面编辑记录那样，参与者不直接开会或点对点发消息，而是通过在共享环境中留下“痕迹”来触发下一个人的行动，从而用极低沟通成本实现大规模自组织协作。",
+    "promptExample": "别让多 Agent 互相反复发聊天气泡协调了，请用 Stigmergy（迹媒协作）设计它们通过共享任务板、代码注释与测试状态文件间接接力的工作流。",
+    "mentions": 1,
+    "authors": [
+      "@a16z"
+    ],
+    "sourceUrl": "https://x.com/a16z/status/2127870497828512199",
+    "tags": [
+      "迹媒协作",
+      "环境留痕",
+      "自组织"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "stigmergy",
+      "shape": "orbit",
+      "nodes": [
+        "共享环境",
+        "留痕信号",
+        "感知触发",
+        "接力演化"
+      ],
+      "formula": "Agent A -> Trace -> Agent B",
+      "metric": "零直接通信自组织"
+    }
+  },
+  {
+    "id": 609,
+    "slug": "ashbys-law-of-requisite-variety",
+    "en": "Ashby's Law of Requisite Variety",
+    "zh": "阿什比必要多样性定律",
+    "domain": "systems-complexity",
+    "kind": "principle",
+    "summary": "控制论铁律：“只有多样性才能吸收多样性”。一个控制器（管理者、产品、风控或 Agent）内部可用的应对状态数，必须至少覆盖外部环境的扰动变化数，否则系统必然失控或靠“一刀切”误伤正常需求。",
+    "promptExample": "请用 Ashby's Law of Requisite Variety（阿什比必要多样性定律）诊断我们这套 [风控规则/客服 SOP] 为什么总是管不住新花样，并判断该「增加内部应对手段」还是「先衰减外部输入多样性」。",
+    "mentions": 1,
+    "authors": [
+      "@samim"
+    ],
+    "sourceUrl": "https://x.com/samim/status/2127176691545997685",
+    "tags": [
+      "必要多样性",
+      "控制论",
+      "风控覆盖"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "ashbys-law-of-requisite-variety",
+      "shape": "balance",
+      "nodes": [
+        "控制器多样性",
+        "环境扰动量"
+      ],
+      "formula": "V(Controller) >= V(Disturbance)",
+      "metric": "控制多样性必须覆盖扰动"
+    }
+  },
+  {
+    "id": 610,
+    "slug": "conant-ashby-theorem",
+    "en": "Conant-Ashby Theorem",
+    "zh": "科南特-阿什比定理",
+    "domain": "systems-complexity",
+    "kind": "principle",
+    "summary": "控制论核心定理：“任何优秀的系统调节器，其内部必然包含被调节系统的一个模型”。换言之，你不可能靠盲目试错管好一个你没有建模的系统——你的管理、提示词或自动化脚本有多准，上限取决于你对业务因果模型的理解有多准。",
+    "promptExample": "别再靠堆补丁规则调这个 [推荐/定价/Agent] 了，请用 Conant-Ashby Theorem（科南特-阿什比定理）帮我先画出被控业务的核心状态变量与因果模型，再反推控制逻辑。",
+    "mentions": 1,
+    "authors": [
+      "@samim"
+    ],
+    "sourceUrl": "https://x.com/samim/status/2127176691545997685",
+    "tags": [
+      "控制论定理",
+      "内部模型",
+      "因果建模"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "conant-ashby-theorem",
+      "shape": "lens",
+      "nodes": [
+        "盲目打补丁",
+        "因果模型",
+        "精准调节"
+      ],
+      "formula": "Good Regulator => Model(System)",
+      "metric": "控制上限取决于模型精度"
+    }
+  },
+  {
+    "id": 611,
+    "slug": "ergodicity",
+    "en": "Ergodicity",
+    "zh": "遍历性",
+    "domain": "systems-complexity",
+    "kind": "principle",
+    "summary": "指“大量人同时玩一次的平均值（集合平均）”是否等于“一个人连续玩很多次的平均值（时间平均）”。在存在破产/出局风险的乘法世界里，系统是**非遍历**的：哪怕 100 个人里 99 人赚翻、数学期望为正，只要存在一次归零风险，单个人长期玩下去必然破产。",
+    "promptExample": "请用 Ergodicity（遍历性）帮我重算这个 [高收益但带爆仓风险的投资/激进扩张方案]：别只看单次期望收益，算一下连续复利 N 轮后的时间平均与存活概率。",
+    "mentions": 1,
+    "authors": [
+      "@ole_b_peters"
+    ],
+    "sourceUrl": "https://x.com/ole_b_peters/status/2122719920966541555",
+    "tags": [
+      "遍历性",
+      "时间平均",
+      "破产风险"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "ergodicity",
+      "shape": "curve",
+      "nodes": [
+        "集合平均",
+        "复利路径",
+        "归零边界"
+      ],
+      "formula": "Time Avg != Ensemble Avg",
+      "metric": "先保存活再谈期望收益"
+    }
+  },
+  {
+    "id": 612,
+    "slug": "path-dependence",
+    "en": "Path dependence",
+    "zh": "路径依赖",
+    "domain": "systems-complexity",
+    "kind": "principle",
+    "summary": "早期的偶然选择或历史约束通过自我强化（规模效应、学习成本、生态锁定），长期锁死了后续演进方向，哪怕后来出现了客观上更优的方案也很难切换（典型如 QWERTY 键盘、铁轨轨距、早期数据库选型）。",
+    "promptExample": "请用 Path dependence（路径依赖）评估我们现在做 [架构/商业模式/定价] 选型时，哪些决定是「单向门、一旦选定 3 年后极难推翻」的，提前留好解耦接口。",
+    "mentions": 1,
+    "authors": [
+      "SEBoK Wiki"
+    ],
+    "sourceUrl": "https://www.sebokwiki.org/wiki/Behavior_and_Dynamics_of_Systems",
+    "tags": [
+      "路径依赖",
+      "历史锁定",
+      "单向门"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "path-dependence",
+      "shape": "tree",
+      "nodes": [
+        "早期偶然选型",
+        "生态锁定",
+        "高切换成本",
+        "难以逆转"
+      ],
+      "formula": "Early Choice -> Lock-in",
+      "metric": "识别不可逆的单向门"
+    }
+  },
+  {
+    "id": 613,
+    "slug": "homeostasis",
+    "en": "Homeostasis",
+    "zh": "稳态 / 动态平衡",
+    "domain": "systems-complexity",
+    "kind": "mechanism",
+    "summary": "有机体或复杂系统通过持续的负反馈调节，在外部环境剧烈波动时把内部关键变量（如体温、血糖、系统延迟、社区氛围）维持在健康区间内的自稳定能力；但也要警惕“病态稳态”抗拒良性变革。",
+    "promptExample": "请用 Homeostasis（稳态）机制给我们的 [高并发服务/社区生态] 设计一套负反馈自平衡回路，让流量或内容激增时自动回稳，而不是靠人工救火。",
+    "mentions": 1,
+    "authors": [
+      "SEBoK Wiki"
+    ],
+    "sourceUrl": "https://www.sebokwiki.org/wiki/Behavior_and_Dynamics_of_Systems",
+    "tags": [
+      "动态平衡",
+      "负反馈",
+      "自稳定"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "homeostasis",
+      "shape": "loop",
+      "nodes": [
+        "监测偏差",
+        "负反馈调节",
+        "回到目标带",
+        "抗扰稳定"
+      ],
+      "formula": "Error -> Counter-Action -> Band",
+      "metric": "负反馈维持健康稳态"
+    }
+  },
+  {
+    "id": 614,
+    "slug": "strange-attractor",
+    "en": "Strange attractor",
+    "zh": "奇异吸引子",
+    "domain": "systems-complexity",
+    "kind": "principle",
+    "summary": "混沌系统在相空间中长期演化的分形轨迹集合：系统从不精确重复自己、对初始条件极度敏感，却又始终被“吸”在一个特定形状与边界内反复摆荡（如洛伦兹蝴蝶、股市周期情绪、团队反复陷入的固定冲突模式）。",
+    "promptExample": "别只看单次事件了，请用 Strange attractor（奇异吸引子）帮我找出我们 [业务周期/团队反复出现的矛盾] 背后的几个核心状态变量，看看系统为什么总在相似的怪圈里打转却每次细节都不同。",
+    "mentions": 1,
+    "authors": [
+      "SEBoK Wiki"
+    ],
+    "sourceUrl": "https://www.sebokwiki.org/wiki/Behavior_and_Dynamics_of_Systems",
+    "tags": [
+      "奇异吸引子",
+      "混沌系统",
+      "周期怪圈"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "strange-attractor",
+      "shape": "orbit",
+      "nodes": [
+        "吸引盆",
+        "初始敏感",
+        "混沌轨道",
+        "有界摆荡"
+      ],
+      "formula": "Chaos inside Bounded Basin",
+      "metric": "从不精确重复的固定怪圈"
+    }
+  },
+  {
+    "id": 615,
+    "slug": "phase-transition",
+    "en": "Phase transition",
+    "zh": "相变",
+    "domain": "systems-complexity",
+    "kind": "principle",
+    "summary": "当某个控制参数（如温度、用户密度、团队人数、模型参数量）连续平缓变化并跨过临界点时，系统整体结构与宏观性质发生突变（如水变冰、社群冷启动到病毒爆发、15 人小团队到 50 人突然官僚化）。",
+    "promptExample": "请用 Phase transition（相变）评估我们团队从 [20 人扩到 80 人] 或社区从 [日活 1 千到 1 万] 时，哪些原本线性好用的机制会在临界点瞬间失效，需要提前切换范式。",
+    "mentions": 1,
+    "authors": [
+      "SEBoK Wiki"
+    ],
+    "sourceUrl": "https://www.sebokwiki.org/wiki/Behavior_and_Dynamics_of_Systems",
+    "tags": [
+      "相变",
+      "临界点",
+      "结构突变"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "phase-transition",
+      "shape": "stair",
+      "nodes": [
+        "量变积累",
+        "逼近临界点",
+        "结构相变",
+        "新范式稳态"
+      ],
+      "formula": "Gradual Δx -> Sudden Regime Shift",
+      "metric": "跨过临界点的范式跃迁"
+    }
+  },
+  {
+    "id": 616,
+    "slug": "emergence",
+    "en": "Emergence",
+    "zh": "涌现",
+    "domain": "systems-complexity",
+    "kind": "principle",
+    "summary": "大量简单个体按局部规则相互作用后，在宏观层面自发诞生出单个个体完全不具备的新属性或复杂秩序（如鸟群编队、交通幽灵堵车、城市活力、大型模型的多步推理能力）；无法通过把单个零件拆开来线性还原。",
+    "promptExample": "别去硬编码每一个宏观结果了，请用 Emergence（涌现）思路设计一套 3–5 条简单局部规则，让 [沙盒游戏生态/多 Agent 市场模拟] 自发演化出丰富而真实的宏观现象。",
+    "mentions": 1,
+    "authors": [
+      "SEBoK Wiki"
+    ],
+    "sourceUrl": "https://sebokwiki.org/wiki/Systems_Thinking_Concepts",
+    "tags": [
+      "涌现",
+      "局部规则",
+      "宏观秩序"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "emergence",
+      "shape": "tree",
+      "nodes": [
+        "宏观涌现秩序",
+        "简单个体",
+        "局部规则",
+        "非线性互动"
+      ],
+      "formula": "Whole > Sum(Parts)",
+      "metric": "简单局部规则生出宏观秩序"
+    }
+  }
+]

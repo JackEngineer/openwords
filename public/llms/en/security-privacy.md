@@ -1,6 +1,6 @@
 # Security & Privacy Engineering
 
-> Harden systems with zero trust, defense in depth, threat modeling, and OWASP guards. 14 terms.
+> Harden systems with zero trust, defense in depth, threat modeling, and OWASP guards. 18 terms.
 
 Index: [llms.txt](../../llms.txt) · JSON: [security-privacy.json](../../api/domains/security-privacy.json)
 ### Zero Trust Architecture — `zero-trust-architecture` · `principle`
@@ -72,3 +72,23 @@ Running containerized processes under an unprivileged non-root UID to shrink bla
 Cryptographically signing container images during CI builds and verifying signatures before deployment to guarantee provenance and prevent tampered artifacts from reaching production.
 - Contrast: Avoid "Unsigned image rejected" -> Prefer "Trusted build verified"
 - Do: Design an image signing pipeline for [image]: define who signs at build time, how admission control verifies signatures, and how failed checks block deployment.
+
+### Zero-Knowledge Proof (ZKP) — `zero-knowledge-proof-zkp` · `mechanism`
+A cryptographic protocol allowing a prover to mathematically convince a verifier that a statement is true without revealing any underlying sensitive data—such as proving age eligibility without sharing an ID.
+- Contrast: Avoid "No raw PII sent" -> Prefer "Valid, zero leak"
+- Do: Design a minimal verification flow using Zero-Knowledge Proofs (ZKP) to confirm user age or account balance thresholds without ever storing raw ID documents.
+
+### Fail-closed (Fail-safe defaults) — `fail-closed-fail-safe-defaults` · `principle`
+The security mandate that when authentication, policy evaluation, or config loading errors or times out, access must default to denied (fail-closed) rather than silently permitting traffic (fail-open).
+- Contrast: Avoid "Block fail-open" -> Prefer "Deny on error"
+- Do: Audit our auth and risk middleware for catch blocks that silently return true, and convert every failure path into strict fail-closed denial with alerting.
+
+### Attack surface — `attack-surface` · `verification`
+The sum of all exposed entry points—open ports, public APIs, upload handlers, third-party packages, and prompt channels—where shrinking unused exposure is the highest-leverage defense.
+- Contrast: Avoid "Cut unused ports" -> Prefer "Minimal surface"
+- Do: Inventory the complete attack surface of this web app and AI agent before launch, marking every unused port, debug route, upload handler, and package to remove.
+
+### Secure by default — `secure-by-default` · `principle`
+Shipping software whose out-of-the-box configuration is already hardened—private visibility, HTTPS/MFA enforced, strong random secrets, debug disabled—instead of relying on users to toggle hidden security settings.
+- Contrast: Avoid "No unsafe OOTB" -> Prefer "Private + HTTPS"
+- Do: Audit our new-project creation and self-hosted deploy defaults against secure-by-default principles, flipping public buckets, weak passwords, and plaintext logs to safe defaults.

@@ -416,5 +416,93 @@
         "#2D6A4F"
       ]
     }
+  },
+  "ligature": {
+    "summary": "Merging colliding adjacent character pairs like fi, fl, or code operators (=>, !==) into a single harmonious glyph—elevating editorial prose while requiring explicit disabling in copyable code or passwords.",
+    "promptExample": "Configure CSS font-variant-ligatures cleanly: enable common and contextual ligatures for editorial prose while explicitly disabling them in password fields and beginner code snippets.",
+    "tags": [
+      "Ligature",
+      "OpenType",
+      "Editorial detail"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "ligature",
+      "labels": [
+        "Merged fi/fl",
+        "Code toggle"
+      ],
+      "metric": "Clean glyph ligatures",
+      "palette": [
+        "#BE185D",
+        "#9D174D"
+      ]
+    }
+  },
+  "overshoot": {
+    "summary": "Extending rounded letters (O, C) and pointed apexes (A, V, play icons) 1%–3% past flat baselines and cap heights so they appear optically equal in size to flat square shapes like H or E.",
+    "promptExample": "Our circular and triangular nav icons look smaller than square icons despite identical pixel heights; apply 1.5%–3% optical overshoot coordinates to balance them.",
+    "tags": [
+      "Overshoot",
+      "Optical balance",
+      "Glyph geometry"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "overshoot",
+      "labels": [
+        "Curve extend",
+        "Apex +2%"
+      ],
+      "metric": "1%–3% optical alignment",
+      "palette": [
+        "#BE185D",
+        "#DB2777"
+      ]
+    }
+  },
+  "counter-typography": {
+    "summary": "The enclosed or partially enclosed negative space inside letters such as o, e, a, or p; generous open counters keep 12px UI labels and dark-mode text crisp instead of clogging into dark blobs.",
+    "promptExample": "Our 12px dark-mode dashboard text clogs on e, a, and 8; recommend 3 UI typefaces with open counters and clear apertures for high small-screen legibility.",
+    "tags": [
+      "Counter space",
+      "Small-size legibility",
+      "Open aperture"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "counter-typography",
+      "labels": [
+        "Open counter",
+        "Crisp at 12px"
+      ],
+      "metric": "Inner space drives legibility",
+      "palette": [
+        "#BE185D",
+        "#E11D48"
+      ]
+    }
+  },
+  "ascender-and-descender": {
+    "summary": "The vertical stems rising above x-height (b, d, h, l) and strokes dipping below the baseline (g, j, p, q, y), governing safe line-height clearance, button optical centering, and underline skips.",
+    "promptExample": "Fix colliding descenders (g, y) and ascenders (h, l) in our tight multi-line headings and vertically center button labels using ascender/descender metrics and text-box-trim.",
+    "tags": [
+      "Ascender & Descender",
+      "Line-height safety",
+      "Optical center"
+    ],
+    "demo": {
+      "engine": "visual-shader",
+      "variant": "ascender-and-descender",
+      "labels": [
+        "Ascender line",
+        "Descender clearance"
+      ],
+      "metric": "Safe leading & vertical trim",
+      "palette": [
+        "#BE185D",
+        "#F43F5E"
+      ]
+    }
   }
 }

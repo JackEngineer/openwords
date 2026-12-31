@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/** 18 大专业领域标识 */
+/** 21 大专业领域标识 */
 export const DomainIdSchema = z.enum([
   'game-feel',
   'software-engineering',
@@ -20,6 +20,9 @@ export const DomainIdSchema = z.enum([
   'narrative-rhetoric',
   'business-strategy',
   'data-statistics',
+  'video-animation',
+  'systems-complexity',
+  'negotiation-contracts',
 ]);
 
 export type DomainId = z.infer<typeof DomainIdSchema>;
@@ -294,6 +297,10 @@ export const DemoSpecSchema = z.discriminatedUnion('engine', [
       'font-pairing',
       'weight-contrast',
       'ragged-right',
+      'ligature',
+      'overshoot',
+      'counter-typography',
+      'ascender-and-descender',
     ]),
     labels: z.array(z.string().min(1)).min(2).max(4),
     metric: z.string().min(1),
@@ -399,6 +406,10 @@ export const DemoSpecSchema = z.discriminatedUnion('engine', [
       'vex',
       'non-root-containers',
       'image-signing',
+      'zero-knowledge-proof-zkp',
+      'fail-closed-fail-safe-defaults',
+      'attack-surface',
+      'secure-by-default',
     ]),
     inputLabel: z.string().min(1),
     gateLabel: z.string().min(1),
@@ -475,6 +486,10 @@ export const DemoSpecSchema = z.discriminatedUnion('engine', [
       'pitch-shifting',
       'room-tone',
       'lufs',
+      'binaural-audio',
+      'headroom',
+      'transient-shaping',
+      'convolution-reverb',
     ]),
     channels: z.array(z.string().min(1)).min(2).max(5),
     metric: z.string().min(1),

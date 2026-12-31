@@ -349,7 +349,11 @@ export function AudioWaveEngine({
     spec.variant === 'reference-track-mixing' ||
     spec.variant === 'pitch-shifting' ||
     spec.variant === 'room-tone' ||
-    spec.variant === 'lufs'
+    spec.variant === 'lufs' ||
+    spec.variant === 'binaural-audio' ||
+    spec.variant === 'headroom' ||
+    spec.variant === 'transient-shaping' ||
+    spec.variant === 'convolution-reverb'
   ) {
     return (
       <ExtendedMixingAudioCanvas

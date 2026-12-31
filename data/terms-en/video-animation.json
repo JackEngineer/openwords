@@ -1,0 +1,802 @@
+{
+  "stop-motion": {
+    "summary": "An animation technique that photographs physical puppets or miniatures one frame at a time with tiny incremental moves, creating tactile handcrafted rhythm instead of smooth digital interpolation.",
+    "promptExample": "Generate a 10-second stop-motion product clip with subtle frame-by-frame stutter, visible handmade texture, and miniature practical sets—avoiding smooth CGI motion.",
+    "tags": [
+      "Stop-motion",
+      "Frame-by-frame",
+      "Miniature"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "stop-motion",
+      "medium": "craft",
+      "labels": [
+        "Frame step",
+        "Miniature set",
+        "Handmade feel"
+      ],
+      "palette": [
+        "#E11D48",
+        "#F59E0B"
+      ],
+      "strokeSpec": "12fps · Tactile Set",
+      "metric": "Tactile frame rhythm"
+    }
+  },
+  "claymation": {
+    "summary": "Stop-motion animation built from malleable clay or plasticine figures shot frame by frame, preserving visible thumbprints, matte clay seams, and charming physical stutter.",
+    "promptExample": "Create a claymation explainer clip with hand-sculpted polymer clay characters, visible thumbprints, a tabletop miniature stage, and one clear gesture per shot.",
+    "tags": [
+      "Claymation",
+      "Sculpted clay",
+      "Fingerprints"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "claymation",
+      "medium": "craft",
+      "labels": [
+        "Clay sculpt",
+        "Thumbprints",
+        "Matte stage"
+      ],
+      "palette": [
+        "#EA580C",
+        "#0284C7"
+      ],
+      "strokeSpec": "Clay · Thumbprint Matte",
+      "metric": "Handcrafted clay motion"
+    }
+  },
+  "animating-on-twos": {
+    "summary": "Holding each hand-drawn or stop-motion image for two frames in a 24fps timeline (12 unique drawings per second), giving 2D animation snappy cadence and switching to ones only on fast impacts.",
+    "promptExample": "Animate this 2D action clip on twos at 24fps (12 drawings/sec), switching to ones only during the impact burst, and avoid glossy 60fps interpolation.",
+    "tags": [
+      "On twos",
+      "12fps cadence",
+      "Hand-drawn"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "animating-on-twos",
+      "medium": "line",
+      "labels": [
+        "24fps base",
+        "Hold 2 frames",
+        "Burst on ones"
+      ],
+      "palette": [
+        "#1D4ED8",
+        "#E11D48"
+      ],
+      "strokeSpec": "24fps · Hold 2 Frames",
+      "metric": "12 drawings/sec cadence"
+    }
+  },
+  "sakuga": {
+    "summary": "High-craft, peak-budget hand-drawn anime action sequences characterized by fluid weight transfer, dramatic anticipation and burst timing, impact frames, and expressive smear motion.",
+    "promptExample": "Render the climax fight beat as high-energy sakuga: crisp anticipation into explosive release, paired with impact frames and directional smears in pure 2D ink.",
+    "tags": [
+      "Sakuga",
+      "Action animation",
+      "Hand-drawn"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "sakuga",
+      "medium": "line",
+      "labels": [
+        "Anticipation",
+        "Peak burst",
+        "Ink tension"
+      ],
+      "palette": [
+        "#DC2626",
+        "#0F172A"
+      ],
+      "strokeSpec": "Dynamic Ink · Keyframes",
+      "metric": "Peak hand-drawn energy"
+    }
+  },
+  "smear-frames": {
+    "summary": "One or two intentionally stretched or multi-limbed in-between frames placed along a fast motion arc to sell velocity and snap—purposeful stylized distortion rather than accidental AI melting.",
+    "promptExample": "Insert a single directional smear frame across the character punch arc, stretching the limb along the trajectory before snapping back to solid on-model anatomy.",
+    "tags": [
+      "Smear frame",
+      "Motion arc",
+      "Speed blur"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "smear-frames",
+      "medium": "line",
+      "labels": [
+        "Start pose",
+        "Arc smear",
+        "Clean settle"
+      ],
+      "palette": [
+        "#F97316",
+        "#1E293B"
+      ],
+      "strokeSpec": "1-2f · Directional Arc",
+      "metric": "Intentional speed stretch"
+    }
+  },
+  "line-boil": {
+    "summary": "Subtle frame-to-frame quivering along drawn contours even when a subject is stationary, produced by tracing each frame by hand and giving digital scenes organic life.",
+    "promptExample": "Add subtle hand-traced line boil to this held 2D shot so outlines gently shimmer frame by frame while preserving exact character proportions.",
+    "tags": [
+      "Line boil",
+      "Frame jitter",
+      "Organic ink"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "line-boil",
+      "medium": "line",
+      "labels": [
+        "Held pose",
+        "Contour boil",
+        "3-frame loop"
+      ],
+      "palette": [
+        "#111827",
+        "#E11D48"
+      ],
+      "strokeSpec": "3-Frame Cycle · Boil",
+      "metric": "Hand-traced contour life"
+    }
+  },
+  "rubber-hose-animation": {
+    "summary": "Early 1930s cartoon aesthetic featuring jointless curving limbs like rubber hoses, pie-cut eyes, white gloves, bouncy squash-and-stretch rhythm, and vintage black-and-white film grain.",
+    "promptExample": "Produce a 12-second 1930s rubber hose cartoon intro in monochrome with pie-cut eyes, white gloves, bendy jointless limbs, and subtle nitrate film flicker.",
+    "tags": [
+      "Rubber hose",
+      "1930s cartoon",
+      "Vintage B&W"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "rubber-hose-animation",
+      "medium": "retro",
+      "labels": [
+        "Bendy limbs",
+        "Pie-cut eyes",
+        "B&W grain"
+      ],
+      "palette": [
+        "#18181B",
+        "#71717A"
+      ],
+      "strokeSpec": "1930s · Ink & Grain",
+      "metric": "1930s bouncy vintage look"
+    }
+  },
+  "iris-shot": {
+    "summary": "A classic optical transition where a circular matte opens from black (iris-in) or closes tightly around a subject (iris-out), instantly evoking silent cinema and retro cartoons.",
+    "promptExample": "Open with an iris-in expanding from black onto the hero subject and close with a crisp circular iris-out accented by soft vintage film grain.",
+    "tags": [
+      "Iris shot",
+      "Circular wipe",
+      "Silent era"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "iris-shot",
+      "medium": "retro",
+      "labels": [
+        "Black matte",
+        "Iris in",
+        "Iris out"
+      ],
+      "palette": [
+        "#0F172A",
+        "#EAB308"
+      ],
+      "strokeSpec": "Circular Matte · Wipe",
+      "metric": "Classic circular optical wipe"
+    }
+  },
+  "needle-felt-animation": {
+    "summary": "Stop-motion animation crafted from needle-felted wool puppets and sets, distinguished by fuzzy halo fibers, visible needle-punch texture, warm diffused lighting, and gentle storybook tone.",
+    "promptExample": "Tell this short tale in needle-felt stop-motion: fluffy wool characters with backlit fiber halos, soft warm daylight, handcrafted miniature props, and gentle frame stepping.",
+    "tags": [
+      "Needle-felt",
+      "Wool fibers",
+      "Cozy miniature"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "needle-felt-animation",
+      "medium": "craft",
+      "labels": [
+        "Wool felt",
+        "Fuzzy halo",
+        "Warm glow"
+      ],
+      "palette": [
+        "#F472B6",
+        "#D97706"
+      ],
+      "strokeSpec": "Wool Fiber · Soft Halo",
+      "metric": "Cozy felted stop-motion"
+    }
+  },
+  "super-8-film": {
+    "summary": "1960s–70s amateur small-gauge film look marked by chunky organic grain, soft optics, warm faded dyes, lifted milky blacks, dust specks, vignetting, and gentle exposure flicker.",
+    "promptExample": "Film this family travel memory on 1970s Super 8 stock: coarse organic grain, soft lens focus, lifted shadows, warm faded palette, dust, and light gate weave.",
+    "tags": [
+      "Super 8",
+      "Home movie",
+      "Vintage film"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "super-8-film",
+      "medium": "retro",
+      "labels": [
+        "Coarse grain",
+        "Warm fade",
+        "Lifted blacks"
+      ],
+      "palette": [
+        "#B45309",
+        "#78350F"
+      ],
+      "strokeSpec": "8mm · 18fps Warm Grain",
+      "metric": "1970s home-movie stock"
+    }
+  },
+  "gate-weave": {
+    "summary": "Subtle horizontal and vertical micro-drift of the entire film frame as celluloid passes through a mechanical camera or projector gate, adding authentic analog projection feel.",
+    "promptExample": "Apply gentle mechanical gate weave to this archival clip—micro frame drift per frame paired with organic grain and flicker, without shaky handheld motion.",
+    "tags": [
+      "Gate weave",
+      "Frame drift",
+      "Film projector"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "gate-weave",
+      "medium": "retro",
+      "labels": [
+        "Film gate",
+        "Micro drift",
+        "Flicker"
+      ],
+      "palette": [
+        "#334155",
+        "#D97706"
+      ],
+      "strokeSpec": "±1.5px · Gate Drift",
+      "metric": "Mechanical projector drift"
+    }
+  },
+  "16mm-film": {
+    "summary": "Classic documentary and indie cinema film gauge delivering balanced organic grain, creamy highlight roll-off, truthful skin tones, and tactile warmth sharper than Super 8 yet far less sterile than digital.",
+    "promptExample": "Shoot this brand film on 16mm stock: natural medium grain, creamy highlight roll-off, honest skin tones, and gentle handheld breathing with zero digital over-sharpening.",
+    "tags": [
+      "16mm film",
+      "Indie cinema",
+      "Highlight rolloff"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "16mm-film",
+      "medium": "print",
+      "labels": [
+        "Organic grain",
+        "Soft highlights",
+        "True tones"
+      ],
+      "palette": [
+        "#0F766E",
+        "#D97706"
+      ],
+      "strokeSpec": "16mm · Halation & Grain",
+      "metric": "Indie cinema celluloid"
+    }
+  },
+  "vhs-aesthetic": {
+    "summary": "Analog consumer videotape look defined by chroma bleed, interlaced scanlines, tracking jitter bars, generational dubbing softness, and stamped camcorder timecodes.",
+    "promptExample": "Grade this clip in authentic VHS aesthetic: heavy magnetic noise, smeared chroma bleed, interlaced scanlines, tracking tear bands, and corner REC timestamp.",
+    "tags": [
+      "VHS aesthetic",
+      "Scanlines",
+      "Chroma bleed"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "vhs-aesthetic",
+      "medium": "retro",
+      "labels": [
+        "Scanlines",
+        "Chroma bleed",
+        "Tracking bar"
+      ],
+      "palette": [
+        "#7C3AED",
+        "#06B6D4"
+      ],
+      "strokeSpec": "480i · Tape Tracking",
+      "metric": "Analog videotape wear"
+    }
+  },
+  "analog-horror": {
+    "summary": "A suspense style masquerading as corrupted late-night public TV, instructional tapes, or CCTV—using SMPTE bars, static dropouts, and ominous chyron alerts to create dread without gore.",
+    "promptExample": "Create an analog horror broadcast clip mimicking a late-night public alert: color bars, signal static, eerie scrolling warnings, and grainy CCTV framing with zero gore.",
+    "tags": [
+      "Analog horror",
+      "Broadcast glitch",
+      "Uncanny"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "analog-horror",
+      "medium": "retro",
+      "labels": [
+        "Color bars",
+        "Signal drop",
+        "Alert text"
+      ],
+      "palette": [
+        "#111827",
+        "#DC2626"
+      ],
+      "strokeSpec": "CRT Static · Broadcast",
+      "metric": "Uncanny broadcast dread"
+    }
+  },
+  "found-footage": {
+    "summary": "Framing a fictional film as recovered real-world recordings shot via handheld camcorders, bodycams, or CCTV—relying on imperfect framing and focus hunting for raw immediacy.",
+    "promptExample": "Shoot this sequence as found footage: erratic handheld POV, accidental lens obstruction, hesitant autofocus hunting, and unpolished composition like recovered tape.",
+    "tags": [
+      "Found footage",
+      "Handheld POV",
+      "Raw realism"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "found-footage",
+      "medium": "retro",
+      "labels": [
+        "Raw POV",
+        "Focus hunt",
+        "Off-center"
+      ],
+      "palette": [
+        "#374151",
+        "#10B981"
+      ],
+      "strokeSpec": "RAW POV · Autofocus",
+      "metric": "Recovered-tape immediacy"
+    }
+  },
+  "hi8-camcorder": {
+    "summary": "Late-1980s and 1990s consumer Hi8 camcorder visual signature: handheld sway, wide or fisheye distortion, hunting autofocus, warm faded tones, and corner date/REC overlays.",
+    "promptExample": "Capture this skate outing on a handheld 1990s Hi8 camcorder: subtle fisheye warp, hesitant autofocus, warm faded tape tones, and glowing corner date stamp.",
+    "tags": [
+      "Hi8 camcorder",
+      "1990s video",
+      "Timestamp"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "hi8-camcorder",
+      "medium": "retro",
+      "labels": [
+        "Fisheye edge",
+        "Auto-focus",
+        "90s warm tape"
+      ],
+      "palette": [
+        "#D97706",
+        "#2563EB"
+      ],
+      "strokeSpec": "Hi8 · 1996 Date Stamp",
+      "metric": "1990s consumer Hi8 look"
+    }
+  },
+  "minidv-camcorder": {
+    "summary": "Early-2000s consumer MiniDV digital camcorder aesthetic: soft standard-def clarity, slightly desaturated colors, clumsy servo zooms, and candid friend-filmed Y2K everyday intimacy.",
+    "promptExample": "Generate a 2003 MiniDV street walk clip filmed by a friend: soft SD clarity, awkward servo zooms, occasional cropped framing, muted tones, and candid Y2K realism.",
+    "tags": [
+      "MiniDV",
+      "Y2K nostalgia",
+      "Digital tape"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "minidv-camcorder",
+      "medium": "retro",
+      "labels": [
+        "Y2K SD",
+        "Clumsy zoom",
+        "Candid POV"
+      ],
+      "palette": [
+        "#0284C7",
+        "#64748B"
+      ],
+      "strokeSpec": "2003 DV · 4:3 SD Tape",
+      "metric": "Early-2000s DV intimacy"
+    }
+  },
+  "film-noir": {
+    "summary": "1940s–50s Hollywood crime cinema style built on stark high-contrast monochrome, hard key lighting, Venetian blind shadow stripes, rain-slick streets, and moody suspense.",
+    "promptExample": "Render a 1940s film noir alley scene: stark high-contrast black-and-white, hard key shadows, Venetian blind light bars, wet asphalt reflections, and fine silver grain.",
+    "tags": [
+      "Film noir",
+      "Hard shadows",
+      "Venetian blinds"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "film-noir",
+      "medium": "print",
+      "labels": [
+        "Hard key",
+        "Blind bars",
+        "Wet B&W"
+      ],
+      "palette": [
+        "#09090B",
+        "#94A3B8"
+      ],
+      "strokeSpec": "B&W · Low-Key Hard Light",
+      "metric": "Stark 1940s crime chiaroscuro"
+    }
+  },
+  "german-expressionism": {
+    "summary": "1920s German silent-film visual language (e.g., Caligari) using tilted crooked architecture, painted jagged shadows, extreme angles, and skewed perspective to externalize psychological dread.",
+    "promptExample": "Stage this scene in 1920s German Expressionism: crooked leaning walls, sharp painted jagged shadows, forced perspective, and stark monochrome conveying inner anxiety.",
+    "tags": [
+      "German Expressionism",
+      "Jagged shadows",
+      "Distorted set"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "german-expressionism",
+      "medium": "print",
+      "labels": [
+        "Tilted sets",
+        "Jagged shadow",
+        "Forced angles"
+      ],
+      "palette": [
+        "#18181B",
+        "#E4E4E7"
+      ],
+      "strokeSpec": "1920s · Angular Woodcut",
+      "metric": "Distorted psychological space"
+    }
+  },
+  "french-new-wave": {
+    "summary": "Late-1950s and 60s French cinema movement characterized by real street locations, breezy handheld tracking shots, rule-breaking jump cuts, natural light, and youthful spontaneity.",
+    "promptExample": "Film a 1960s French New Wave city stroll: real Paris street locations, energetic handheld tracking, abrupt jump cuts, available daylight, and crisp monochrome film stock.",
+    "tags": [
+      "French New Wave",
+      "Jump cuts",
+      "Street cinema"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "french-new-wave",
+      "medium": "print",
+      "labels": [
+        "Street shoot",
+        "Jump cuts",
+        "Natural light"
+      ],
+      "palette": [
+        "#334155",
+        "#E11D48"
+      ],
+      "strokeSpec": "1960s · Jump-Cut Natural",
+      "metric": "Spontaneous 1960s street style"
+    }
+  },
+  "mockumentary": {
+    "summary": "A comedic format borrowing documentary conventions—deadpan talking-head interviews, whip-zoom reactions, and lower-third captions—to heighten the absurdity of fictional situations.",
+    "promptExample": "Direct a deadpan mockumentary office segment: off-axis interview framing, sudden zoom-in reaction glances, serious lower-third titles, and dry documentary lighting.",
+    "tags": [
+      "Mockumentary",
+      "Deadpan comedy",
+      "Talking head"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "mockumentary",
+      "medium": "retro",
+      "labels": [
+        "Interview box",
+        "Crash zoom",
+        "Lower third"
+      ],
+      "palette": [
+        "#2563EB",
+        "#F59E0B"
+      ],
+      "strokeSpec": "Talking Head · Whip Zoom",
+      "metric": "Deadpan documentary irony"
+    }
+  },
+  "cinema-verite": {
+    "summary": "Unstaged observational filmmaking where the camera moves intimately alongside real subjects with natural handheld sway, unpolished framing, and raw location sound.",
+    "promptExample": "Shoot this brand story in cinema verite style: intimate handheld camera running beside the subject, imperfect framing, natural daylight, and raw location audio only.",
+    "tags": [
+      "Cinema verite",
+      "Observational",
+      "Direct sound"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "cinema-verite",
+      "medium": "print",
+      "labels": [
+        "Close follow",
+        "Natural sway",
+        "Sync sound"
+      ],
+      "palette": [
+        "#0F766E",
+        "#475569"
+      ],
+      "strokeSpec": "Handheld · Live Sound",
+      "metric": "Unstaged observational cinema"
+    }
+  },
+  "1990s-anime": {
+    "summary": "1990s Japanese TV and OVA animation aesthetic featuring crisp hand-inked contours, flat cel-painted shading, richly painted gouache backgrounds, speed lines, and warm analog bloom.",
+    "promptExample": "Generate a classic 1990s anime mecha clash: sharp hand-inked outlines, flat cel shading, painted gouache sky backgrounds, speed lines, and subtle analog halation.",
+    "tags": [
+      "1990s anime",
+      "Cel paint",
+      "Retro OVA"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "1990s-anime",
+      "medium": "paint",
+      "labels": [
+        "Crisp ink",
+        "Cel shading",
+        "Painted BG"
+      ],
+      "palette": [
+        "#2563EB",
+        "#E11D48"
+      ],
+      "strokeSpec": "1990s Cel · Gouache BG",
+      "metric": "Classic 1990s cel animation"
+    }
+  },
+  "time-lapse": {
+    "summary": "Capturing frames at a low interval and playing them back at normal speed from a locked camera position, compressing hours of clouds, daylight shifts, and traffic trails into seconds.",
+    "promptExample": "Create a locked-off urban time-lapse where clouds, golden-hour shadows, and car light trails streak across the street while a foreground subject stays calmly anchored.",
+    "tags": [
+      "Time-lapse",
+      "Locked tripod",
+      "Time compression"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "time-lapse",
+      "medium": "line",
+      "labels": [
+        "Locked tripod",
+        "Light trails",
+        "Compressed"
+      ],
+      "palette": [
+        "#0284C7",
+        "#F97316"
+      ],
+      "strokeSpec": "Locked Cam · 60x Speed",
+      "metric": "Hours compressed in seconds"
+    }
+  },
+  "hyperlapse": {
+    "summary": "Time-lapse photography executed while physically moving the camera across space, fusing long-distance spatial gliding with accelerated time compression.",
+    "promptExample": "Render a stabilized hyperlapse gliding steadily down a neon-lit boulevard as crowds and traffic blur past, ending smoothly on the flagship storefront.",
+    "tags": [
+      "Hyperlapse",
+      "Moving camera",
+      "Spatial glide"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "hyperlapse",
+      "medium": "line",
+      "labels": [
+        "Forward glide",
+        "Spatial travel",
+        "Stabilized"
+      ],
+      "palette": [
+        "#7C3AED",
+        "#0EA5E9"
+      ],
+      "strokeSpec": "Moving Cam · Stabilized",
+      "metric": "Time-lapse in spatial motion"
+    }
+  },
+  "rotoscoping": {
+    "summary": "Tracing frame-by-frame over live-action footage so anatomy, weight, and micro-expressions stay lifelike while surfaces transform into trembling hand-drawn ink and painterly fills.",
+    "promptExample": "Convert this live street-dance footage into rotoscoped animation: keep real body weight and facial nuance, redrawn with bold charcoal contours and gouache flat fills.",
+    "tags": [
+      "Rotoscoping",
+      "Traced live-action",
+      "Painterly motion"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "rotoscoping",
+      "medium": "paint",
+      "labels": [
+        "Live motion",
+        "Frame trace",
+        "Flat gouache"
+      ],
+      "palette": [
+        "#0D9488",
+        "#F97316"
+      ],
+      "strokeSpec": "Live Trace · Ink & Fill",
+      "metric": "Real weight with traced art"
+    }
+  },
+  "neo-noir": {
+    "summary": "Modern color evolution of classic film noir retaining moral ambiguity and deep shadows while trading monochrome for electric cyan-magenta neon reflections on rain-soaked streets.",
+    "promptExample": "Generate an 8-second neo-noir rain-night shot: wet city asphalt reflecting magenta and cyan neon, half the character face buried in hard shadow, 35mm grain.",
+    "tags": [
+      "Neo-noir",
+      "Neon night",
+      "Color contrast"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "neo-noir",
+      "medium": "retro",
+      "labels": [
+        "Neon clash",
+        "Wet reflections",
+        "Deep shadow"
+      ],
+      "palette": [
+        "#EC4899",
+        "#06B6D4"
+      ],
+      "strokeSpec": "35mm · Neon Chiaroscuro",
+      "metric": "Modern neon noir tension"
+    }
+  },
+  "technicolor": {
+    "summary": "Iconic 1930s–50s three-strip dye-transfer film look bursting with hyper-saturated ruby reds, emerald greens, bright studio key lighting, and velvety Hollywood skin tones.",
+    "promptExample": "Create a 1950s three-strip Technicolor showcase shot: lush ruby red and turquoise color separation, luminous studio key light, and creamy vintage film softness.",
+    "tags": [
+      "Technicolor",
+      "Three-strip",
+      "Golden Hollywood"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "technicolor",
+      "medium": "paint",
+      "labels": [
+        "3-strip dye",
+        "Jewel tones",
+        "High-key set"
+      ],
+      "palette": [
+        "#DC2626",
+        "#10B981"
+      ],
+      "strokeSpec": "3-Strip · Dye Transfer",
+      "metric": "Lush golden-era saturation"
+    }
+  },
+  "giallo": {
+    "summary": "1970s Italian thriller aesthetic defined by hyper-saturated crimson, cobalt, and acid-green gel lighting, symmetrical architectural corridors, black leather gloves, and operatic tension.",
+    "promptExample": "Shoot a 1970s Italian Giallo corridor dolly shot bathed in intense crimson and cobalt gel lighting, razor-sharp symmetry, dramatic close-ups, and 35mm grain.",
+    "tags": [
+      "Giallo",
+      "Gel lighting",
+      "Baroque suspense"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "giallo",
+      "medium": "print",
+      "labels": [
+        "Crimson gel",
+        "Symmetry",
+        "Slow dolly"
+      ],
+      "palette": [
+        "#B91C1C",
+        "#1D4ED8"
+      ],
+      "strokeSpec": "1970s · Primary Gels",
+      "metric": "Operatic 1970s color dread"
+    }
+  },
+  "liminal-space-dreamcore": {
+    "summary": "Surreal aesthetic of eerily empty transitional spaces and nostalgic dreamscapes—endless fluorescent corridors, empty tiled pools, soft bloom haze, and haunting quietude.",
+    "promptExample": "Generate a 10-second first-person liminal space / dreamcore walk through an endless tiled indoor pool under diffuse daylight with soft mist bloom and zero people.",
+    "tags": [
+      "Liminal space",
+      "Dreamcore",
+      "Surreal hush"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "liminal-space-dreamcore",
+      "medium": "retro",
+      "labels": [
+        "Empty hall",
+        "Hazy bloom",
+        "Surreal calm"
+      ],
+      "palette": [
+        "#38BDF8",
+        "#FDE047"
+      ],
+      "strokeSpec": "Soft Bloom · Empty Space",
+      "metric": "Quiet dreamlike liminality"
+    }
+  },
+  "solarpunk": {
+    "summary": "An optimistic ecological future aesthetic pairing curved glass-and-timber architecture, vertical forests, Art Nouveau ornament, clean solar energy, and warm golden sunlight.",
+    "promptExample": "Create an aerial Solarpunk neighborhood shot: curved timber-and-glass towers draped in vertical gardens, stained-glass solar domes, wind sculptures, and warm morning sun.",
+    "tags": [
+      "Solarpunk",
+      "Eco-futurism",
+      "Lush daylight"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "solarpunk",
+      "medium": "paint",
+      "labels": [
+        "Timber glass",
+        "Vertical flora",
+        "Golden solar"
+      ],
+      "palette": [
+        "#16A34A",
+        "#F59E0B"
+      ],
+      "strokeSpec": "Art Nouveau · Sunlit Eco",
+      "metric": "Bright ecological futurism"
+    }
+  },
+  "bleach-bypass": {
+    "summary": "A film-lab process that skips bleaching to retain metallic silver in the emulsion, yielding desaturated steel-gray tones, crushed shadows, stark contrast, and gritty metallic highlights.",
+    "promptExample": "Grade this rain rescue sequence with a bleach bypass look: deeply desaturated color retaining only muted crimson and gunmetal, crushed blacks, and cold metallic sheen.",
+    "tags": [
+      "Bleach bypass",
+      "Silver retention",
+      "Gritty contrast"
+    ],
+    "demo": {
+      "engine": "art-style",
+      "variant": "bleach-bypass",
+      "medium": "print",
+      "labels": [
+        "Silver retain",
+        "Muted steel",
+        "Harsh contrast"
+      ],
+      "palette": [
+        "#334155",
+        "#991B1B"
+      ],
+      "strokeSpec": "Silver Retention · Gritty",
+      "metric": "Gritty metallic contrast"
+    }
+  }
+}

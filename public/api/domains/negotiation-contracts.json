@@ -1,0 +1,563 @@
+{
+  "domain": {
+    "id": "negotiation-contracts",
+    "nameZh": "谈判博弈与法务合同",
+    "nameEn": "Negotiation & Contract Clauses",
+    "accent": "#475569",
+    "descriptionZh": "用底线保留价、信义义务、赔偿免责、不可抗力、Escrow 与 Earnout 精准把控商业谈判与合同边界。",
+    "descriptionEn": "Navigate deal structure and legal risk with reservation price, fiduciary duty, indemnification, force majeure, escrow, and earnouts.",
+    "expectedCount": 10
+  },
+  "count": 10,
+  "terms": [
+    {
+      "id": 617,
+      "slug": "reservation-price",
+      "en": "Reservation price",
+      "zh": "底线保留价",
+      "domain": "negotiation-contracts",
+      "kind": "principle",
+      "summary": "谈判中一方宁愿离席也不愿接受的绝对底线价格（买方愿意支付的最高价，或卖方愿意接受的最低价）；它直接由你的 BATNA 推导出来，绝不该在谈判中轻易泄露，但必须提前量化锁死以防情绪化让步。",
+      "promptExample": "在明天和 [客户/供应商/HR] 谈判前，请帮我结合我的替代方案严格测算出 Reservation price（底线保留价），并设计开局锚定价与 3 轮让步阶梯。",
+      "mentions": 1,
+      "authors": [
+        "IMPACT Negotiation Group"
+      ],
+      "sourceUrl": "https://impactnegotiationgroup.com/insight/negotiation-terms",
+      "tags": [
+        "底线保留价",
+        "谈判底线",
+        "离席点"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "reservation-price",
+        "shape": "balance",
+        "nodes": [
+          "开局锚定价",
+          "底线保留价"
+        ],
+        "formula": "BATNA -> Walk-Away Limit",
+        "metric": "量化锁死情绪防线"
+      },
+      "agentSpec": {
+        "triggers": [
+          "底线保留价",
+          "谈判底线",
+          "离席点",
+          "Reservation price"
+        ],
+        "directive": "在明天和 [客户/供应商/HR] 谈判前，请帮我结合我的替代方案严格测算出 Reservation price（底线保留价），并设计开局锚定价与 3 轮让步阶梯。 参考基准：量化锁死情绪防线。",
+        "check": "复盘最终方案，指出至少一处体现 Reservation price 的具体取舍或可观测证据。",
+        "metric": "量化锁死情绪防线"
+      },
+      "enSpec": {
+        "triggers": [
+          "Reservation price",
+          "Walk-away point",
+          "Negotiation"
+        ],
+        "directive": "Before tomorrow’s vendor negotiation, calculate my exact reservation price from our BATNA and design an opening anchor plus a 3-step concession ladder. Target benchmark: Quantified walk-away floor.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Reservation price.",
+        "metric": "Quantified walk-away floor"
+      }
+    },
+    {
+      "id": 618,
+      "slug": "fiduciary-duty",
+      "en": "Fiduciary duty",
+      "zh": "信义义务",
+      "domain": "negotiation-contracts",
+      "kind": "principle",
+      "summary": "法律赋予受托人（如公司董事、基金经理、律师、核心高管）的最高级别行为标准，核心包括**忠实义务**（禁止利益冲突与私利交易）和**勤勉义务**（审慎决策），必须把委托人利益置于自身利益之上。",
+      "promptExample": "请用 Fiduciary duty（信义义务）标准审查这份 [公司章程/投资协议/代理合同]：哪些条款存在利益冲突漏洞，受托人做关联交易时缺了哪些披露与回避机制？",
+      "mentions": 1,
+      "authors": [
+        "LegalClarity"
+      ],
+      "sourceUrl": "https://legalclarity.org/what-is-a-fiduciary-contract-duties-remedies-and-key-terms/",
+      "tags": [
+        "信义义务",
+        "忠实勤勉",
+        "利益冲突"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "fiduciary-duty",
+        "shape": "matrix",
+        "nodes": [
+          "忠实义务",
+          "勤勉审慎",
+          "冲突披露",
+          "委托人优先"
+        ],
+        "formula": "Beneficiary Interest > Self",
+        "metric": "受托人最高行为红线"
+      },
+      "agentSpec": {
+        "triggers": [
+          "信义义务",
+          "忠实勤勉",
+          "利益冲突",
+          "Fiduciary duty"
+        ],
+        "directive": "请用 Fiduciary duty（信义义务）标准审查这份 [公司章程/投资协议/代理合同]：哪些条款存在利益冲突漏洞，受托人做关联交易时缺了哪些披露与回避机制？ 参考基准：受托人最高行为红线。",
+        "check": "复盘最终方案，指出至少一处体现 Fiduciary duty 的具体取舍或可观测证据。",
+        "metric": "受托人最高行为红线"
+      },
+      "enSpec": {
+        "triggers": [
+          "Fiduciary duty",
+          "Loyalty & care",
+          "Governance"
+        ],
+        "directive": "Review this shareholder agreement against fiduciary duty standards: highlight self-dealing loopholes and missing disclosure or recusal requirements for related-party deals. Target benchmark: Highest legal trust duty.",
+        "check": "Point to at least one concrete design tradeoff or observable check enforcing Fiduciary duty.",
+        "metric": "Highest legal trust duty"
+      }
+    },
+    {
+      "id": 619,
+      "slug": "indemnification",
+      "en": "Indemnification",
+      "zh": "赔偿与免责条款",
+      "domain": "negotiation-contracts",
+      "kind": "pattern",
+      "summary": "合同中用来明确“一旦发生第三方索赔、侵权、数据泄露或违约损失，由哪一方站出来掏钱兜底并负责抗辩”的风险分配条款；核心博弈点在于赔偿范围、赔偿上限（Cap）、起赔门槛（Basket）以及是否双向对等。",
+      "promptExample": "请帮我逐句审读这份 SaaS 合同里的 Indemnification（赔偿与免责条款）：标注出让我们承担「无上限赔偿」或「连带间接损失」的高危陷阱，并给出平衡的修改建议。",
+      "mentions": 1,
+      "authors": [
+        "Crowley Law LLC"
+      ],
+      "sourceUrl": "https://www.crowleylawllc.com/indemnification-clause-guide/",
+      "tags": [
+        "赔偿免责",
+        "风险分配",
+        "赔偿上限"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "indemnification",
+        "shape": "matrix",
+        "nodes": [
+          "索赔范围",
+          "赔偿上限 Cap",
+          "起赔门槛",
+          "双向对等"
+        ],
+        "formula": "Risk Shift + Cap + Basket",
+        "metric": "合同第三方索赔兜底"
+      },
+      "agentSpec": {
+        "triggers": [
+          "赔偿免责",
+          "风险分配",
+          "赔偿上限",
+          "赔偿与免责条款",
+          "Indemnification"
+        ],
+        "directive": "请帮我逐句审读这份 SaaS 合同里的 Indemnification（赔偿与免责条款）：标注出让我们承担「无上限赔偿」或「连带间接损失」的高危陷阱，并给出平衡的修改建议。 参考基准：合同第三方索赔兜底。",
+        "check": "检查模块边界与状态流转是否符合 Indemnification，无平行状态或临时补丁。",
+        "metric": "合同第三方索赔兜底"
+      },
+      "enSpec": {
+        "triggers": [
+          "Indemnification",
+          "Liability cap",
+          "Risk allocation"
+        ],
+        "directive": "Audit the indemnification clause in this SaaS MSA: flag uncapped liability or consequential-damage traps and propose balanced mutual wording with a clear cap. Target benchmark: Third-party claim defense.",
+        "check": "Verify module boundaries and state flow follow Indemnification with no duplicate state.",
+        "metric": "Third-party claim defense"
+      }
+    },
+    {
+      "id": 620,
+      "slug": "force-majeure",
+      "en": "Force majeure",
+      "zh": "不可抗力条款",
+      "domain": "negotiation-contracts",
+      "kind": "pattern",
+      "summary": "当发生超出双方合理控制范围且无法预见的极端事件（如自然灾害、战争、政府禁令、港口封锁）导致无法履约时，用来合法中止或免除违约责任的条款；常见坑是范围写得太泛（把供应链涨价混进去）或漏写通知时限与解除权。",
+      "promptExample": "请审查这份供应链合同里的 Force majeure（不可抗力条款）：检查是否把「普通原材料涨价/人员离职」错误囊括进去，并补齐通知时限、减损义务与超过 60 天可解约的退出机制。",
+      "mentions": 1,
+      "authors": [
+        "LawShun",
+        "@Kutch2Kibithu"
+      ],
+      "sourceUrl": "https://lawshun.com/contract-clauses/compare/liquidated-damages-vs-force-majeure",
+      "tags": [
+        "不可抗力",
+        "履约中止",
+        "退出权"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "force-majeure",
+        "shape": "funnel",
+        "nodes": [
+          "极端不可控事件",
+          "及时书面通知",
+          "减损义务执行",
+          "超期合法解约"
+        ],
+        "formula": "Unforeseeable Event -> Relief",
+        "metric": "划清免责边界与退出权"
+      },
+      "agentSpec": {
+        "triggers": [
+          "不可抗力",
+          "履约中止",
+          "退出权",
+          "不可抗力条款",
+          "Force majeure"
+        ],
+        "directive": "请审查这份供应链合同里的 Force majeure（不可抗力条款）：检查是否把「普通原材料涨价/人员离职」错误囊括进去，并补齐通知时限、减损义务与超过 60 天可解约的退出机制。 参考基准：划清免责边界与退出权。",
+        "check": "检查模块边界与状态流转是否符合 Force majeure，无平行状态或临时补丁。",
+        "metric": "划清免责边界与退出权"
+      },
+      "enSpec": {
+        "triggers": [
+          "Force majeure",
+          "Excused delay",
+          "Exit right"
+        ],
+        "directive": "Review this supply contract’s force majeure clause: strip out routine price hikes or staffing turnover, and add notice windows, mitigation duties, and a 60-day exit right. Target benchmark: Bounded relief & exit right.",
+        "check": "Verify module boundaries and state flow follow Force majeure with no duplicate state.",
+        "metric": "Bounded relief & exit right"
+      }
+    },
+    {
+      "id": 621,
+      "slug": "liquidated-damages",
+      "en": "Liquidated damages",
+      "zh": "预定违约金条款",
+      "domain": "negotiation-contracts",
+      "kind": "pattern",
+      "summary": "签约时双方提前约定好“一旦违约（如逾期交付、泄密）直接按固定公式赔多少钱”的条款，免去事后打官司漫长举证实际损失的麻烦；在普通法系下必须是对真实损失的合理预估，写得像“惩罚性天价罚款”反而可能被法院判无效。",
+      "promptExample": "请帮我为这份 [软件外包/工程交付] 合同设计一份可执行的 Liquidated damages（预定违约金条款）：按逾期天数阶梯计算并设置封顶比例，避免被认定为无效惩罚性罚款。",
+      "mentions": 1,
+      "authors": [
+        "LawShun"
+      ],
+      "sourceUrl": "https://lawshun.com/contract-clauses/compare/liquidated-damages-vs-force-majeure",
+      "tags": [
+        "预定违约金",
+        "阶梯计费",
+        "合理预估"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "liquidated-damages",
+        "shape": "bars",
+        "nodes": [
+          "逾期违约",
+          "阶梯公式",
+          "封顶上限",
+          "合理预估"
+        ],
+        "formula": "Breach -> Fixed Formula <= Cap",
+        "metric": "免举证违约赔偿公式"
+      },
+      "agentSpec": {
+        "triggers": [
+          "预定违约金",
+          "阶梯计费",
+          "合理预估",
+          "预定违约金条款",
+          "Liquidated damages"
+        ],
+        "directive": "请帮我为这份 [软件外包/工程交付] 合同设计一份可执行的 Liquidated damages（预定违约金条款）：按逾期天数阶梯计算并设置封顶比例，避免被认定为无效惩罚性罚款。 参考基准：免举证违约赔偿公式。",
+        "check": "检查模块边界与状态流转是否符合 Liquidated damages，无平行状态或临时补丁。",
+        "metric": "免举证违约赔偿公式"
+      },
+      "enSpec": {
+        "triggers": [
+          "Liquidated damages",
+          "Pre-agreed fee",
+          "Enforceable"
+        ],
+        "directive": "Draft an enforceable liquidated damages clause for this software delivery contract using tiered daily late rates and a sensible cap so it is not struck down as a penalty. Target benchmark: Pre-set enforceable damages.",
+        "check": "Verify module boundaries and state flow follow Liquidated damages with no duplicate state.",
+        "metric": "Pre-set enforceable damages"
+      }
+    },
+    {
+      "id": 622,
+      "slug": "material-adverse-change-mac",
+      "en": "Material Adverse Change (MAC)",
+      "zh": "重大不利变更条款",
+      "domain": "negotiation-contracts",
+      "kind": "pattern",
+      "summary": "在签约（Signing）到正式交割（Closing）的空窗期内，如果标的公司业务、财务或资产发生根本性恶化，允许买方/投资方合法放弃交易的“逃生舱”条款；谈判核心在于 Carve-outs（排除宏观经济与全行业下滑，防止买方借机反悔）。",
+      "promptExample": "请帮我起草或审查这份 [并购/融资] 协议中的 Material Adverse Change (MAC)（重大不利变更条款）：明确哪些属于标的公司特有风险、哪些宏观行业波动必须被排除在外。",
+      "mentions": 1,
+      "authors": [
+        "EBADAT Law"
+      ],
+      "sourceUrl": "https://www.ebadatlaw.com/m-and-a-glossary",
+      "tags": [
+        "重大不利变更",
+        "交割逃生舱",
+        "行业排除项"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "material-adverse-change-mac",
+        "shape": "lens",
+        "nodes": [
+          "行业波动排除",
+          "标的根本恶化",
+          "交割退出权"
+        ],
+        "formula": "Signing -> MAC Gate -> Closing",
+        "metric": "交割空窗期逃生舱条款"
+      },
+      "agentSpec": {
+        "triggers": [
+          "重大不利变更",
+          "交割逃生舱",
+          "行业排除项",
+          "重大不利变更条款",
+          "Material Adverse Change (MAC)"
+        ],
+        "directive": "请帮我起草或审查这份 [并购/融资] 协议中的 Material Adverse Change (MAC)（重大不利变更条款）：明确哪些属于标的公司特有风险、哪些宏观行业波动必须被排除在外。 参考基准：交割空窗期逃生舱条款。",
+        "check": "检查模块边界与状态流转是否符合 Material Adverse Change (MAC)，无平行状态或临时补丁。",
+        "metric": "交割空窗期逃生舱条款"
+      },
+      "enSpec": {
+        "triggers": [
+          "MAC clause",
+          "Closing exit",
+          "Carve-outs",
+          "Material Adverse Change (MAC)"
+        ],
+        "directive": "Draft and negotiate the Material Adverse Change (MAC) clause for this acquisition: separate company-specific collapse from macro industry carve-outs. Target benchmark: Signing-to-closing exit gate.",
+        "check": "Verify module boundaries and state flow follow Material Adverse Change (MAC) with no duplicate state.",
+        "metric": "Signing-to-closing exit gate"
+      }
+    },
+    {
+      "id": 623,
+      "slug": "escrow",
+      "en": "Escrow",
+      "zh": "第三方资金/资产托管",
+      "domain": "negotiation-contracts",
+      "kind": "mechanism",
+      "summary": "在买卖双方互不信任的交易中，先把资金、股权或软件源代码交由独立中立的第三方托管机构锁存，待事先约定的验收里程碑或条件全部达成后才自动释放给收款方，彻底消除“先付钱怕跑路、先交货怕赖账”的死锁。",
+      "promptExample": "请帮我为这笔 [大额定制软件/域名交易/公司收购] 设计一套基于 Escrow（第三方托管）的分阶段放款与争议释放规则。",
+      "mentions": 1,
+      "authors": [
+        "EBADAT Law"
+      ],
+      "sourceUrl": "https://www.ebadatlaw.com/m-and-a-glossary",
+      "tags": [
+        "第三方托管",
+        "里程碑放款",
+        "信任破局"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "escrow",
+        "shape": "stair",
+        "nodes": [
+          "资金入托管",
+          "交付验收",
+          "达标放款",
+          "争议仲裁"
+        ],
+        "formula": "Buyer -> Escrow Agent -> Seller",
+        "metric": "中立第三方消除履约死锁"
+      },
+      "agentSpec": {
+        "triggers": [
+          "第三方托管",
+          "里程碑放款",
+          "信任破局",
+          "第三方资金/资产托管",
+          "Escrow"
+        ],
+        "directive": "请帮我为这笔 [大额定制软件/域名交易/公司收购] 设计一套基于 Escrow（第三方托管）的分阶段放款与争议释放规则。 参考基准：中立第三方消除履约死锁。",
+        "check": "验证关键参数或窗口已对齐「中立第三方消除履约死锁」，并在边界输入下实测 Escrow 生效。",
+        "metric": "中立第三方消除履约死锁"
+      },
+      "enSpec": {
+        "triggers": [
+          "Escrow",
+          "Milestone release",
+          "Neutral agent"
+        ],
+        "directive": "Design an escrow release schedule with objective acceptance milestones and dispute arbitration rules for this custom software acquisition. Target benchmark: Neutral milestone custody.",
+        "check": "Verify key thresholds match \"Neutral milestone custody\" and confirm Escrow activates under boundary inputs.",
+        "metric": "Neutral milestone custody"
+      }
+    },
+    {
+      "id": 624,
+      "slug": "earnout",
+      "en": "Earnout",
+      "zh": "对赌分期支付条款",
+      "domain": "negotiation-contracts",
+      "kind": "mechanism",
+      "summary": "并购或商业合作中用来弥合“买方嫌贵、卖方嫌贱”估值分歧的机制：先付一部分固定首付款，剩余款项挂钩标的公司未来 1–3 年的营收、利润或客户留存等里程碑表现分期兑现；最大风险是交割后买方控制权与核算口径扯皮。",
+      "promptExample": "买卖双方对这家 [SaaS/电商店铺] 的估值差了 300 万，请用 Earnout（对赌分期支付）设计一个兼顾激励与防扯皮的估值桥接方案。",
+      "mentions": 1,
+      "authors": [
+        "EBADAT Law"
+      ],
+      "sourceUrl": "https://www.ebadatlaw.com/m-and-a-glossary",
+      "tags": [
+        "对赌分期",
+        "估值桥接",
+        "业绩里程碑"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "earnout",
+        "shape": "bars",
+        "nodes": [
+          "交割首付款",
+          "首年营收标",
+          "次年留存标",
+          "封顶兑现"
+        ],
+        "formula": "Upfront + Milestone Payouts",
+        "metric": "用未来业绩弥合估值分歧"
+      },
+      "agentSpec": {
+        "triggers": [
+          "对赌分期",
+          "估值桥接",
+          "业绩里程碑",
+          "对赌分期支付条款",
+          "Earnout"
+        ],
+        "directive": "买卖双方对这家 [SaaS/电商店铺] 的估值差了 300 万，请用 Earnout（对赌分期支付）设计一个兼顾激励与防扯皮的估值桥接方案。 参考基准：用未来业绩弥合估值分歧。",
+        "check": "验证关键参数或窗口已对齐「用未来业绩弥合估值分歧」，并在边界输入下实测 Earnout 生效。",
+        "metric": "用未来业绩弥合估值分歧"
+      },
+      "enSpec": {
+        "triggers": [
+          "Earnout",
+          "Valuation bridge",
+          "Contingent pay"
+        ],
+        "directive": "Bridge a $3M buyer-seller valuation gap using an earnout: define unambiguous revenue metrics, post-closing operating protections, and tiered payout schedules. Target benchmark: Performance-linked bridge.",
+        "check": "Verify key thresholds match \"Performance-linked bridge\" and confirm Earnout activates under boundary inputs.",
+        "metric": "Performance-linked bridge"
+      }
+    },
+    {
+      "id": 625,
+      "slug": "representations-and-warranties",
+      "en": "Representations and warranties",
+      "zh": "陈述与保证条款",
+      "domain": "negotiation-contracts",
+      "kind": "verification",
+      "summary": "合同中一方就“过去和当下的客观事实（陈述）”以及“这些事实真实准确、否则承担赔偿责任（保证）”所作的正式承诺（如知识产权归属清晰、无未披露债务、财务报表真实）；它是逼出隐藏雷区、倒逼对方在披露函（Disclosure Schedule）里坦白的核武器。",
+      "promptExample": "请帮我为这份 [软件授权/股权投资] 合同起草核心的 Representations and warranties（陈述与保证条款），重点覆盖知识产权无侵权、无开源协议污染和无未决诉讼。",
+      "mentions": 1,
+      "authors": [
+        "EBADAT Law"
+      ],
+      "sourceUrl": "https://www.ebadatlaw.com/m-and-a-glossary",
+      "tags": [
+        "陈述与保证",
+        "披露函",
+        "事实背书"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "representations-and-warranties",
+        "shape": "tree",
+        "nodes": [
+          "陈述与保证",
+          "知识产权清晰",
+          "无未披露债务",
+          "披露函排雷"
+        ],
+        "formula": "Fact Claim + Remedy on Breach",
+        "metric": "逼出隐藏雷区的法务核武"
+      },
+      "agentSpec": {
+        "triggers": [
+          "陈述与保证",
+          "披露函",
+          "事实背书",
+          "陈述与保证条款",
+          "Representations and warranties"
+        ],
+        "directive": "请帮我为这份 [软件授权/股权投资] 合同起草核心的 Representations and warranties（陈述与保证条款），重点覆盖知识产权无侵权、无开源协议污染和无未决诉讼。 参考基准：逼出隐藏雷区的法务核武。",
+        "check": "为 Representations and warranties 编写会因真实缺陷而失败的断言或检查，并确认在修复前红、修复后绿。",
+        "metric": "逼出隐藏雷区的法务核武"
+      },
+      "enSpec": {
+        "triggers": [
+          "Reps & warranties",
+          "Disclosure",
+          "Fact backing",
+          "Representations and warranties"
+        ],
+        "directive": "Draft core representations and warranties for this software licensing deal covering clean IP ownership, open-source license compliance, and absence of pending claims. Target benchmark: Surface hidden risks early.",
+        "check": "Add a check for Representations and warranties that fails on a real defect and passes only after the fix.",
+        "metric": "Surface hidden risks early"
+      }
+    },
+    {
+      "id": 626,
+      "slug": "non-compete-clause",
+      "en": "Non-compete clause",
+      "zh": "竞业限制条款",
+      "domain": "negotiation-contracts",
+      "kind": "pattern",
+      "summary": "限制离职核心员工、合伙人或被收购公司创始人在一定期限、地域和业务范围内不得加入竞争对手或自立门户的条款；关键合规与谈判点在于地域/时间合理性、是否支付足额经济补偿金，以及能否用“禁止招揽客户/员工（Non-solicitation）”替代过宽的全面封杀。",
+      "promptExample": "请帮我审一下这份 Offer/合伙协议里的 Non-compete clause（竞业限制条款）：标出范围过宽、没写清楚补偿金标准或可能锁死我整个职业赛道的风险点，并给出谈判修改话术。",
+      "mentions": 1,
+      "authors": [
+        "EBADAT Law"
+      ],
+      "sourceUrl": "https://www.ebadatlaw.com/m-and-a-glossary",
+      "tags": [
+        "竞业限制",
+        "补偿金",
+        "范围边界"
+      ],
+      "demo": {
+        "engine": "mental-model",
+        "variant": "non-compete-clause",
+        "shape": "matrix",
+        "nodes": [
+          "限制期限",
+          "地域与业务",
+          "经济补偿金",
+          "禁招揽替代"
+        ],
+        "formula": "Narrow Scope + Pay = Enforceable",
+        "metric": "严控竞业范围与对价"
+      },
+      "agentSpec": {
+        "triggers": [
+          "竞业限制",
+          "补偿金",
+          "范围边界",
+          "竞业限制条款",
+          "Non-compete clause"
+        ],
+        "directive": "请帮我审一下这份 Offer/合伙协议里的 Non-compete clause（竞业限制条款）：标出范围过宽、没写清楚补偿金标准或可能锁死我整个职业赛道的风险点，并给出谈判修改话术。 参考基准：严控竞业范围与对价。",
+        "check": "检查模块边界与状态流转是否符合 Non-compete clause，无平行状态或临时补丁。",
+        "metric": "严控竞业范围与对价"
+      },
+      "enSpec": {
+        "triggers": [
+          "Non-compete",
+          "Scope limit",
+          "Compensation",
+          "Non-compete clause"
+        ],
+        "directive": "Review this employment offer’s non-compete clause: flag overbroad industry bans or missing garden-leave pay, and draft negotiation language narrowing it to non-solicitation. Target benchmark: Bounded scope & fair pay.",
+        "check": "Verify module boundaries and state flow follow Non-compete clause with no duplicate state.",
+        "metric": "Bounded scope & fair pay"
+      }
+    }
+  ]
+}

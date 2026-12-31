@@ -1,6 +1,6 @@
 # Business Strategy & Game Theory
 
-> Analyze unit economics, LTV/CAC, runway, moats, network effects, moral hazard, and adverse selection with precision. 12 terms.
+> Analyze unit economics, LTV/CAC, runway, moats, network effects, moral hazard, and adverse selection with precision. 19 terms.
 
 Index: [llms.txt](../../llms.txt) · JSON: [business-strategy.json](../../api/domains/business-strategy.json)
 ### Unit economics — `unit-economics` · `principle` · Positive before scale
@@ -52,3 +52,31 @@ Post-agreement behavior shift where a party shielded from the full cost of failu
 Pre-agreement information asymmetry where the less-informed side disproportionately attracts higher-risk or lower-quality counterparties, driving good participants out.
 - Contrast: Avoid "Hidden traits -> high-risk pool joins" -> Prefer "Pre-deal screening & tiered pricing"
 - Do: Check [market/hiring funnel] for adverse selection: identify which side holds hidden information and why higher-risk candidates self-select in.
+
+### Hold-up problem — `hold-up-problem` · `principle` · Guard against ex-post lock-in
+Opportunistic renegotiation after one party sinks relationship-specific investments—such as custom tooling or deep platform API lock-in—deterring optimal long-term investment unless protected upfront.
+- Do: Assess our deep integration with a single platform API using the hold-up problem: identify future take-rate or lock-in leverage points and design contractual or architectural safeguards.
+
+### Costly signaling — `costly-signaling` · `mechanism` · Too costly for fakers to copy
+Establishing unforgeable credibility under information asymmetry by taking actions that are economical for high-quality actors yet prohibitively expensive for low-quality imitators to fake.
+- Do: Replace empty marketing claims with 3 costly signaling moves for our new SaaS product that inferior competitors cannot afford to copy.
+
+### Winner's curse — `winners-curse` · `principle` · Highest bid overestimates value
+In common-value auctions or competitive bidding with uncertain worth, the winning bidder tends to be the participant who most severely overestimated true value—winning the deal while losing money.
+- Do: Apply the winner’s curse to our competitive acquisition bid: discount our optimistic projections and analyze what bad news it implies if we outbid every rival.
+
+### Credible commitment — `credible-commitment` · `mechanism` · Irreversible stakes build trust
+Deliberately restricting your own future options—via escrow deposits, binding contracts, or irreversible architecture—so counterparties believe you cannot renege when incentives later shift.
+- Do: Design a credible commitment mechanism for our pricing and uptime promise so customers see structural penalties that prevent us from backing down later.
+
+### Cheap talk — `cheap-talk` · `principle` · Discount costless talk in conflict
+Costless, non-binding, unverifiable communication in game theory—useful for coordination when interests align, but rationally discounted to zero whenever parties have conflicting incentives.
+- Do: Review this partnership transcript and strip out all zero-cost cheap talk, keeping only verifiable facts and binding commitments with real skin in the game.
+
+### Backward induction — `backward-induction` · `pattern` · Reason backward from endgame
+Solving multi-stage strategic games by starting at the final move, determining rational endgame choices, and working step-by-step backward to identify today’s optimal opening move.
+- Do: Use backward induction on our 3-year pricing and fundraising roadmap: start from the endgame competitive response and trace back the smartest move to make today.
+
+### Vertical integration — `vertical-integration` · `pattern` · Margin control vs fixed load
+Bringing upstream production or downstream distribution in-house to eliminate double marginalization and supplier bottlenecks, weighed against heavier fixed capital and reduced agility.
+- Do: Evaluate whether to vertically integrate our core compute pipeline or direct sales channel: weigh margin capture and quality control against capital lock-in.

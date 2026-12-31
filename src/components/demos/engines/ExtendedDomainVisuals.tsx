@@ -258,6 +258,74 @@ export function ExtendedMixingAudioCanvas({
             </text>
           </>
         )}
+        {spec.variant === 'binaural-audio' && (
+          <>
+            <ellipse cx="120" cy="44" rx="46" ry="22" fill="none" stroke="var(--border-strong)" strokeDasharray="3 3" />
+            <circle cx="120" cy="44" r="10" fill="var(--bg-stage)" stroke="var(--ink-primary)" strokeWidth="1.4" />
+            <circle cx="109" cy="44" r="3.5" fill={accent} opacity={(0.4 + (1 - pulse) * 0.6).toFixed(2)} />
+            <circle cx="131" cy="44" r="3.5" fill={accent} opacity={(0.4 + pulse * 0.6).toFixed(2)} />
+            <circle
+              cx={(120 + Math.cos(progress * Math.PI * 2) * 46).toFixed(1)}
+              cy={(44 + Math.sin(progress * Math.PI * 2) * 22).toFixed(1)}
+              r="4.8"
+              fill={accent}
+            />
+            <text x="44" y="47" textAnchor="middle" fontSize="7" fontFamily="var(--font-mono)" fill="var(--ink-secondary)">L</text>
+            <text x="196" y="47" textAnchor="middle" fontSize="7" fontFamily="var(--font-mono)" fill="var(--ink-secondary)">R</text>
+          </>
+        )}
+        {spec.variant === 'headroom' && (
+          <>
+            <line x1="26" y1="24" x2="214" y2="24" stroke="var(--accent-danger)" strokeWidth="1.5" strokeDasharray="3 2" />
+            <text x="208" y="20" textAnchor="end" fontSize="6.8" fontFamily="var(--font-mono)" fill="var(--accent-danger)">
+              0 dBFS
+            </text>
+            <rect x="26" y="25" width="188" height="15" fill="var(--accent-ok)" opacity="0.14" />
+            {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+              const h = 14 + ((i * 11 + Math.round(pulse * 12)) % 22);
+              return (
+                <rect key={i} x={36 + i * 24} y={64 - h} width="14" height={h} rx="2.5" fill={accent} opacity="0.86" />
+              );
+            })}
+          </>
+        )}
+        {spec.variant === 'transient-shaping' && (
+          <>
+            <path
+              d={`M 26 58 L 54 ${(20 + (1 - pulse) * 14).toFixed(1)} L 76 46 Q 130 ${(50 + pulse * 6).toFixed(1)} 212 58`}
+              fill="none"
+              stroke={accent}
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <circle cx="54" cy={(20 + (1 - pulse) * 14).toFixed(1)} r="3.8" fill={accent} />
+            <text x="54" y="16" textAnchor="middle" fontSize="6.6" fontFamily="var(--font-mono)" fill={accent}>
+              Attack
+            </text>
+            <text x="156" y="42" textAnchor="middle" fontSize="6.6" fontFamily="var(--font-mono)" fill="var(--ink-muted)">
+              Sustain
+            </text>
+          </>
+        )}
+        {spec.variant === 'convolution-reverb' && (
+          <>
+            <rect x="26" y="24" width="10" height="38" rx="2" fill={accent} />
+            <text x="48" y="46" textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--ink-muted)">*</text>
+            {[0, 1, 2, 3, 4, 5, 6].map((i) => {
+              const h = Math.max(5, Math.round(32 * Math.pow(0.76, i) + (i === Math.floor(progress * 7) ? 5 : 0)));
+              return (
+                <rect key={i} x={62 + i * 11} y={62 - h} width="6" height={h} rx="1.5" fill={accent} opacity={(0.85 - i * 0.08).toFixed(2)} />
+              );
+            })}
+            <text x="150" y="46" textAnchor="middle" fontSize="9" fontWeight="700" fill="var(--ink-muted)">=</text>
+            <path
+              d={`M 164 26 Q ${(186 + pulse * 6).toFixed(1)} 38 214 60 L 214 62 L 164 62 Z`}
+              fill={accent}
+              opacity="0.42"
+            />
+          </>
+        )}
         <text x="120" y="79" textAnchor="middle" fontSize="6.8" fontFamily="var(--font-mono)" fill="var(--ink-muted)">
           {isDetail ? spec.note : spec.metric}
         </text>

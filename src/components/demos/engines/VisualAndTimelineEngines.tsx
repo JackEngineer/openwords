@@ -475,6 +475,10 @@ export function StateGuardEngine({
       case 'vex':
       case 'non-root-containers':
       case 'image-signing':
+      case 'zero-knowledge-proof-zkp':
+      case 'fail-closed-fail-safe-defaults':
+      case 'attack-surface':
+      case 'secure-by-default':
         return (
           <SecurityGuardVisual
             spec={spec}

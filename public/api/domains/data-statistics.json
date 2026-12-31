@@ -6,9 +6,9 @@
     "accent": "#0369A1",
     "descriptionZh": "用辛普森悖论、均值回归、队列分析、瀑布图、子弹图与热力图识破数据陷阱并高效呈现洞见。",
     "descriptionEn": "Avoid statistical traps like Simpson's paradox and regression to the mean while communicating clearly with waterfalls, bullets, and heatmaps.",
-    "expectedCount": 12
+    "expectedCount": 18
   },
-  "count": 12,
+  "count": 18,
   "terms": [
     {
       "id": 545,
@@ -700,6 +700,352 @@
         "directive": "Plot [metric] across [row dimension] and [column dimension] as a heatmap with a perceptual color scale and explicit numeric legend. Target benchmark: Instant pattern scan.",
         "check": "Inspect both themes or target viewports and confirm \"Instant pattern scan\" holds.",
         "metric": "Instant pattern scan"
+      }
+    },
+    {
+      "id": 634,
+      "slug": "heteroscedasticity",
+      "en": "Heteroscedasticity",
+      "zh": "异方差性",
+      "domain": "data-statistics",
+      "kind": "verification",
+      "summary": "回归分析中残差（误差项）的波动幅度不是恒定的，而是随自变量增大而变大或变小（例如高收入群体的消费金额离散度远大于低收入群体）。忽略它不会让回归斜率有偏，但会让标准误、p 值和置信区间严重失真，导致把噪音误判成显著结论。",
+      "promptExample": "请帮我检查这段回归分析结果是否存在 Heteroscedasticity（异方差性）：画出残差 vs 拟合值散点图，做 Breusch-Pagan 检验，并改用 HC3 稳健标准误重新计算 p 值。",
+      "mentions": 1,
+      "authors": [
+        "@JoachimSchork"
+      ],
+      "sourceUrl": "https://x.com/JoachimSchork/status/2129583144848212031",
+      "tags": [
+        "异方差性",
+        "残差诊断",
+        "稳健标准误"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "heteroscedasticity",
+        "chartType": "distribution",
+        "labels": [
+          "低值收紧",
+          "高值发散",
+          "HC3 校正"
+        ],
+        "palette": [
+          "#0369A1",
+          "#DC2626"
+        ],
+        "annotation": "残差漏斗扩散",
+        "metric": "非恒定方差须用稳健标准误"
+      },
+      "agentSpec": {
+        "triggers": [
+          "异方差性",
+          "残差诊断",
+          "稳健标准误",
+          "Heteroscedasticity"
+        ],
+        "directive": "请帮我检查这段回归分析结果是否存在 Heteroscedasticity（异方差性）：画出残差 vs 拟合值散点图，做 Breusch-Pagan 检验，并改用 HC3 稳健标准误重新计算 p 值。 参考基准：非恒定方差须用稳健标准误。",
+        "check": "为 Heteroscedasticity 编写会因真实缺陷而失败的断言或检查，并确认在修复前红、修复后绿。",
+        "metric": "非恒定方差须用稳健标准误"
+      },
+      "enSpec": {
+        "triggers": [
+          "Heteroscedasticity",
+          "Residual check",
+          "Robust SE"
+        ],
+        "directive": "Test this regression for heteroscedasticity by plotting residuals vs. fitted values, running a Breusch-Pagan test, and recomputing p-values with HC3 robust standard errors. Target benchmark: Use robust SE when variance fans.",
+        "check": "Add a check for Heteroscedasticity that fails on a real defect and passes only after the fix.",
+        "metric": "Use robust SE when variance fans"
+      }
+    },
+    {
+      "id": 635,
+      "slug": "mixed-effects-model",
+      "en": "Mixed-effects model",
+      "zh": "混合效应模型",
+      "domain": "data-statistics",
+      "kind": "pattern",
+      "summary": "同时包含**固定效应**（所有群体共有的整体趋势）和**随机效应**（不同门店、不同用户、不同班级各自独有的基线截距或斜率）的统计模型；专门用来处理重复测量和嵌套分组数据，能直接避免辛普森悖论和把同一个人多次记录当独立样本的伪重复错误。",
+      "promptExample": "我们的数据里同一个用户被重复观测了多次、且嵌套在不同城市门店下，别用普通线性回归了，请用 Mixed-effects model（混合效应模型）为门店和用户加上随机截距，再估计真实的策略效应。",
+      "mentions": 1,
+      "authors": [
+        "@JoachimSchork"
+      ],
+      "sourceUrl": "https://x.com/JoachimSchork/status/2128221923549085881",
+      "tags": [
+        "混合效应模型",
+        "分层数据",
+        "随机截距"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "mixed-effects-model",
+        "chartType": "paradox",
+        "labels": [
+          "固定主效应",
+          "分组随机截距",
+          "防伪重复"
+        ],
+        "palette": [
+          "#0369A1",
+          "#0D9488"
+        ],
+        "annotation": "固定 + 随机效应",
+        "metric": "分层嵌套数据精准归因"
+      },
+      "agentSpec": {
+        "triggers": [
+          "混合效应模型",
+          "分层数据",
+          "随机截距",
+          "Mixed-effects model"
+        ],
+        "directive": "我们的数据里同一个用户被重复观测了多次、且嵌套在不同城市门店下，别用普通线性回归了，请用 Mixed-effects model（混合效应模型）为门店和用户加上随机截距，再估计真实的策略效应。 参考基准：分层嵌套数据精准归因。",
+        "check": "检查模块边界与状态流转是否符合 Mixed-effects model，无平行状态或临时补丁。",
+        "metric": "分层嵌套数据精准归因"
+      },
+      "enSpec": {
+        "triggers": [
+          "Mixed-effects",
+          "Hierarchical data",
+          "Random intercept",
+          "Mixed-effects model"
+        ],
+        "directive": "Our data has repeated measurements per user nested across city stores; replace plain OLS with a mixed-effects model adding random intercepts for store and user. Target benchmark: Model nested repeated data.",
+        "check": "Verify module boundaries and state flow follow Mixed-effects model with no duplicate state.",
+        "metric": "Model nested repeated data"
+      }
+    },
+    {
+      "id": 636,
+      "slug": "parallel-coordinates",
+      "en": "Parallel coordinates",
+      "zh": "平行坐标图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "把 5–15 个高维数值维度画成一排互相平行的竖轴，每条数据记录表现为一条横穿所有竖轴的折线；擅长在二维屏幕上同时比较几十个多维样本、快速发现维度间的正负相关、异常离群点以及多目标权衡（如超参数调优、车型/方案综合对比）。",
+      "promptExample": "我们有 8 个维度的 [大模型评测/候选供应商/超参数实验] 数据，雷达图一多就糊成一团了，请用 Parallel coordinates（平行坐标图）画出带高亮刷选（Brushing）的交互视图。",
+      "mentions": 1,
+      "authors": [
+        "UW Interactive Data Lab"
+      ],
+      "sourceUrl": "https://homes.cs.washington.edu/~jheer/files/zoo/",
+      "tags": [
+        "平行坐标图",
+        "高维对比",
+        "刷选高亮"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "parallel-coordinates",
+        "chartType": "bullet",
+        "labels": [
+          "多维竖轴",
+          "折线贯穿",
+          "刷选权衡"
+        ],
+        "palette": [
+          "#0369A1",
+          "#6366F1"
+        ],
+        "annotation": "高维多轴比对",
+        "metric": "告别雷达图的多维分析"
+      },
+      "agentSpec": {
+        "triggers": [
+          "平行坐标图",
+          "高维对比",
+          "刷选高亮",
+          "Parallel coordinates"
+        ],
+        "directive": "我们有 8 个维度的 [大模型评测/候选供应商/超参数实验] 数据，雷达图一多就糊成一团了，请用 Parallel coordinates（平行坐标图）画出带高亮刷选（Brushing）的交互视图。 参考基准：告别雷达图的多维分析。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「告别雷达图的多维分析」。",
+        "metric": "告别雷达图的多维分析"
+      },
+      "enSpec": {
+        "triggers": [
+          "Parallel coords",
+          "High-dimensional",
+          "Brushing",
+          "Parallel coordinates"
+        ],
+        "directive": "Visualize our 8-metric LLM benchmark table as an interactive parallel coordinates chart with axis brushing instead of an unreadable radar plot. Target benchmark: Compare 5-15 metrics cleanly.",
+        "check": "Inspect both themes or target viewports and confirm \"Compare 5-15 metrics cleanly\" holds.",
+        "metric": "Compare 5-15 metrics cleanly"
+      }
+    },
+    {
+      "id": 637,
+      "slug": "sunburst-chart",
+      "en": "Sunburst chart",
+      "zh": "旭日图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "把多层嵌套树状结构画成从圆心向外逐层展开的同心圆环，内圈是父级分类、外圈是子级细分，每块扇形弧长代表占比大小；适合在紧凑空间内展示 3–4 层目录体积、预算构成、流量路径或组织层级，且天然支持点击下钻（Zoomable）。",
+      "promptExample": "别用 4 张割裂的饼图了，请用可点击下钻的 Sunburst chart（旭日图）展示我们 [公司年度预算/云成本/磁盘空间] 的 3 层归属结构与占比。",
+      "mentions": 1,
+      "authors": [
+        "UW Interactive Data Lab"
+      ],
+      "sourceUrl": "https://homes.cs.washington.edu/~jheer/files/zoo/",
+      "tags": [
+        "旭日图",
+        "层级占比",
+        "点击下钻"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "sunburst-chart",
+        "chartType": "treemap",
+        "labels": [
+          "内圈父级",
+          "外圈细分",
+          "下钻展开"
+        ],
+        "palette": [
+          "#0284C7",
+          "#F59E0B"
+        ],
+        "annotation": "同心层级占比",
+        "metric": "3-4 层嵌套结构紧凑呈现"
+      },
+      "agentSpec": {
+        "triggers": [
+          "旭日图",
+          "层级占比",
+          "点击下钻",
+          "Sunburst chart"
+        ],
+        "directive": "别用 4 张割裂的饼图了，请用可点击下钻的 Sunburst chart（旭日图）展示我们 [公司年度预算/云成本/磁盘空间] 的 3 层归属结构与占比。 参考基准：3-4 层嵌套结构紧凑呈现。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「3-4 层嵌套结构紧凑呈现」。",
+        "metric": "3-4 层嵌套结构紧凑呈现"
+      },
+      "enSpec": {
+        "triggers": [
+          "Sunburst chart",
+          "Radial hierarchy",
+          "Zoomable"
+        ],
+        "directive": "Replace four disconnected pie charts with a zoomable sunburst chart visualizing our 3-tier cloud spend and department budget hierarchy. Target benchmark: Compact multi-tier shares.",
+        "check": "Inspect both themes or target viewports and confirm \"Compact multi-tier shares\" holds.",
+        "metric": "Compact multi-tier shares"
+      }
+    },
+    {
+      "id": 638,
+      "slug": "horizon-graph",
+      "en": "Horizon graph",
+      "zh": "地平线图",
+      "domain": "data-statistics",
+      "kind": "visual-style",
+      "summary": "把折线面积图的正负区域按数值区间切成几条色带，再把外层色带折叠叠加到极扁的水平条带里，用颜色深浅编码数值大小、冷暖色区分正负；让你在一个屏幕上同时并排盯住几十上百条高密度时间序列（如服务器集群延迟、全行业股票涨跌）而毫不拥挤。",
+      "promptExample": "我们需要一屏同时监控 40 台服务器的延迟波动，普通折线图压扁了根本看不清，请用 Horizon graph（地平线图）把每条序列压缩到 24px 高度并用 3 阶蓝红深浅区分异常峰谷。",
+      "mentions": 1,
+      "authors": [
+        "UW Interactive Data Lab"
+      ],
+      "sourceUrl": "https://homes.cs.washington.edu/~jheer/files/zoo/",
+      "tags": [
+        "地平线图",
+        "高密度时序",
+        "色带折叠"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "horizon-graph",
+        "chartType": "heatmap",
+        "labels": [
+          "数值分带",
+          "折叠叠加",
+          "冷暖辨峰谷"
+        ],
+        "palette": [
+          "#0369A1",
+          "#E11D48"
+        ],
+        "annotation": "极扁高密时序带",
+        "metric": "一屏盯住数十条时序曲线"
+      },
+      "agentSpec": {
+        "triggers": [
+          "地平线图",
+          "高密度时序",
+          "色带折叠",
+          "Horizon graph"
+        ],
+        "directive": "我们需要一屏同时监控 40 台服务器的延迟波动，普通折线图压扁了根本看不清，请用 Horizon graph（地平线图）把每条序列压缩到 24px 高度并用 3 阶蓝红深浅区分异常峰谷。 参考基准：一屏盯住数十条时序曲线。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「一屏盯住数十条时序曲线」。",
+        "metric": "一屏盯住数十条时序曲线"
+      },
+      "enSpec": {
+        "triggers": [
+          "Horizon graph",
+          "Dense time-series",
+          "Color bands"
+        ],
+        "directive": "Monitor 40 server latency series on one screen using 24px-tall horizon graphs with 3-step cool/warm color bands highlighting spikes and dips. Target benchmark: Scan 40+ series at once.",
+        "check": "Inspect both themes or target viewports and confirm \"Scan 40+ series at once\" holds.",
+        "metric": "Scan 40+ series at once"
+      }
+    },
+    {
+      "id": 639,
+      "slug": "force-directed-layout",
+      "en": "Force-directed layout",
+      "zh": "力导向图布局",
+      "domain": "data-statistics",
+      "kind": "mechanism",
+      "summary": "用物理弹簧-电荷模拟自动排布关系网络图的算法：节点之间互相排斥防止重叠，有连线的节点像被弹簧拉近从而自然聚成社区簇；适合可视化知识图谱、微服务调用拓扑、社交传播链与股权穿透关系，但节点超过几百个时需防“毛线球效应”。",
+      "promptExample": "请用 Force-directed layout（力导向图布局）把这份 [微服务依赖/知识图谱] JSON 渲染成交互关系网，设置合适的排斥力与连线弹簧距离，并加上聚类分组和搜索聚焦避免糊成毛线球。",
+      "mentions": 1,
+      "authors": [
+        "UW Interactive Data Lab"
+      ],
+      "sourceUrl": "https://homes.cs.washington.edu/~jheer/files/zoo/",
+      "tags": [
+        "力导向图",
+        "网络拓扑",
+        "弹簧排斥"
+      ],
+      "demo": {
+        "engine": "data-chart",
+        "variant": "force-directed-layout",
+        "chartType": "choropleth",
+        "labels": [
+          "节点排斥",
+          "弹簧聚簇",
+          "防毛线球"
+        ],
+        "palette": [
+          "#0369A1",
+          "#0EA5E9"
+        ],
+        "annotation": "弹簧电荷自动聚簇",
+        "metric": "物理模拟关系网络拓扑"
+      },
+      "agentSpec": {
+        "triggers": [
+          "力导向图",
+          "网络拓扑",
+          "弹簧排斥",
+          "力导向图布局",
+          "Force-directed layout"
+        ],
+        "directive": "请用 Force-directed layout（力导向图布局）把这份 [微服务依赖/知识图谱] JSON 渲染成交互关系网，设置合适的排斥力与连线弹簧距离，并加上聚类分组和搜索聚焦避免糊成毛线球。 参考基准：物理模拟关系网络拓扑。",
+        "check": "验证关键参数或窗口已对齐「物理模拟关系网络拓扑」，并在边界输入下实测 Force-directed layout 生效。",
+        "metric": "物理模拟关系网络拓扑"
+      },
+      "enSpec": {
+        "triggers": [
+          "Force-directed",
+          "Network graph",
+          "Cluster layout",
+          "Force-directed layout"
+        ],
+        "directive": "Render our microservice dependency graph with a force-directed layout, tuned charge repulsion, cluster coloring, and search focus to prevent a hairball tangle. Target benchmark: Self-clustering network map.",
+        "check": "Verify key thresholds match \"Self-clustering network map\" and confirm Force-directed layout activates under boundary inputs.",
+        "metric": "Self-clustering network map"
       }
     }
   ]

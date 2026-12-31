@@ -1,6 +1,6 @@
 # Typography & Graphic Design
 
-> Master kerning, type scales, tabular numerals, and OKLCH color harmony. 19 terms.
+> Master kerning, type scales, tabular numerals, and OKLCH color harmony. 23 terms.
 
 Index: [llms.txt](../../llms.txt) · JSON: [typography-graphic.json](../../api/domains/typography-graphic.json)
 ### Kerning — `kerning` · `visual-style` · Logo & headline tuning
@@ -78,3 +78,19 @@ Creating clear visual hierarchy by pairing distinctly heavier and lighter font w
 ### Ragged right — `ragged-right` · `visual-style` · Even word rhythm
 Setting body text flush-left with an uneven right edge to keep word spacing consistent and eliminate awkward rivers created by full justification.
 - Do: Switch this body column to ragged right (left-aligned, no justification) and check that line endings form a balanced rag without extreme jagged swings.
+
+### Ligature — `ligature` · `visual-style` · Clean glyph ligatures
+Merging colliding adjacent character pairs like fi, fl, or code operators (=>, !==) into a single harmonious glyph—elevating editorial prose while requiring explicit disabling in copyable code or passwords.
+- Do: Configure CSS font-variant-ligatures cleanly: enable common and contextual ligatures for editorial prose while explicitly disabling them in password fields and beginner code snippets.
+
+### Overshoot — `overshoot` · `principle` · 1%–3% optical alignment
+Extending rounded letters (O, C) and pointed apexes (A, V, play icons) 1%–3% past flat baselines and cap heights so they appear optically equal in size to flat square shapes like H or E.
+- Do: Our circular and triangular nav icons look smaller than square icons despite identical pixel heights; apply 1.5%–3% optical overshoot coordinates to balance them.
+
+### Counter (Typography) — `counter-typography` · `visual-style` · Inner space drives legibility
+The enclosed or partially enclosed negative space inside letters such as o, e, a, or p; generous open counters keep 12px UI labels and dark-mode text crisp instead of clogging into dark blobs.
+- Do: Our 12px dark-mode dashboard text clogs on e, a, and 8; recommend 3 UI typefaces with open counters and clear apertures for high small-screen legibility.
+
+### Ascender & Descender — `ascender-and-descender` · `visual-style` · Safe leading & vertical trim
+The vertical stems rising above x-height (b, d, h, l) and strokes dipping below the baseline (g, j, p, q, y), governing safe line-height clearance, button optical centering, and underline skips.
+- Do: Fix colliding descenders (g, y) and ascenders (h, l) in our tight multi-line headings and vertically center button labels using ascender/descender metrics and text-box-trim.

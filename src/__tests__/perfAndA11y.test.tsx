@@ -37,7 +37,7 @@ describe('性能优化、无障碍重构与高价值 P2 体验验证', () => {
   describe('P1-5：懒加载、独立校验入口与冷启动过渡', () => {
     it('validateCatalogData 独立校验入口完整校验全部领域、类型、配方与双语词条', async () => {
       const stats = await validateCatalogData();
-      expect(stats.domains).toBe(18);
+      expect(stats.domains).toBe(21);
       expect(stats.kinds).toBe(5);
       expect(stats.recipes).toBe(20);
       expect(stats.terms).toBe(TERMS.length);

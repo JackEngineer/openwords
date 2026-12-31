@@ -392,5 +392,232 @@
       ],
       "metric": "事前甄别机制"
     }
+  },
+  {
+    "id": 627,
+    "slug": "hold-up-problem",
+    "en": "Hold-up problem",
+    "zh": "敲竹杠问题",
+    "domain": "business-strategy",
+    "kind": "principle",
+    "summary": "当一方为了合作投入了高度专用的沉没成本（如定制产线、深度绑定某平台 API/流量）后，另一方趁其转换成本极高、无处可去，事后突然涨价、抽成或修改分成规则的机会主义行为；预期到会被“敲竹杠”，双方事前就不敢做长期最优投入。",
+    "promptExample": "请用 Hold-up problem（敲竹杠问题）评估我们深度接入 [某大厂平台/单一核心供应商] 后，一旦投入了专用研发和客户迁移成本，未来可能面临哪些抽成或锁死风险，怎么提前防范？",
+    "mentions": 1,
+    "authors": [
+      "@incentivising"
+    ],
+    "sourceUrl": "https://x.com/incentivising/status/2134372450263552180",
+    "tags": [
+      "敲竹杠问题",
+      "专用资产",
+      "平台锁定"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "hold-up-problem",
+      "shape": "balance",
+      "nodes": [
+        "专用沉没投入",
+        "事后提价抽成"
+      ],
+      "formula": "Specific Asset -> Ex-Post Squeeze",
+      "metric": "防范投入后的单边提价"
+    }
+  },
+  {
+    "id": 628,
+    "slug": "costly-signaling",
+    "en": "Costly signaling",
+    "zh": "高成本信号传递",
+    "domain": "business-strategy",
+    "kind": "mechanism",
+    "summary": "在信息不对称的市场里，光靠嘴说“我质量好/我有诚意”是没人信的；只有发出一个“好人做起来划算、骗子或劣质者根本模仿不起”的高成本信号（如超长质保、开源核心代码、公开审计报告、重金投品牌旗舰店），才能瞬间建立不可伪造的信任。",
+    "promptExample": "别再写「我们行业领先、品质卓越」这种廉价口号了，请用 Costly signaling（高成本信号传递）为我们的 [新品牌/SaaS 产品/招聘] 设计 3 个劣质竞品根本不敢抄的硬核信任动作。",
+    "mentions": 1,
+    "authors": [
+      "@incentivising"
+    ],
+    "sourceUrl": "https://x.com/incentivising/status/2134372450263552180",
+    "tags": [
+      "高成本信号",
+      "防伪信任",
+      "信息不对称"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "costly-signaling",
+      "shape": "bars",
+      "nodes": [
+        "开源/公开审计",
+        "超长质保赔付",
+        "低质者模仿成本",
+        "廉价口号"
+      ],
+      "formula": "Cost(Faker) >> Cost(Quality)",
+      "metric": "骗子抄不起才是真信号"
+    }
+  },
+  {
+    "id": 629,
+    "slug": "winners-curse",
+    "en": "Winner's curse",
+    "zh": "赢家诅咒",
+    "domain": "business-strategy",
+    "kind": "principle",
+    "summary": "在竞标、拍卖、抢热门资产或争夺稀缺人才时，当标的真实价值存在不确定性，最终出价最高“赢下”交易的人，往往恰恰是全场对它估值最乐观、犯了最大高估错误的人——结果表面赢了竞标，实际亏了钱。",
+    "promptExample": "我们在参与 [热门地块/公司并购/广告竞价/明星候选人抢人] 竞标，请用 Winner's curse（赢家诅咒）帮我做一次冷静估值折价，算清楚「假如我们赢了，意味着什么坏消息」。",
+    "mentions": 1,
+    "authors": [
+      "@incentivising"
+    ],
+    "sourceUrl": "https://x.com/incentivising/status/2134372450263552180",
+    "tags": [
+      "赢家诅咒",
+      "竞标估值",
+      "过度乐观"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "winners-curse",
+      "shape": "curve",
+      "nodes": [
+        "真实均值",
+        "估价离散",
+        "最高价中标亏损"
+      ],
+      "formula": "Winning Bid > True Common Value",
+      "metric": "赢下竞标往往因高估最多"
+    }
+  },
+  {
+    "id": 630,
+    "slug": "credible-commitment",
+    "en": "Credible commitment",
+    "zh": "可信承诺",
+    "domain": "business-strategy",
+    "kind": "mechanism",
+    "summary": "为了防止自己事后反悔（也为了向对手或伙伴证明“我说到做到”），主动砍断退路、交出“人质”或把违约代价写进不可逆机制里的策略（如破釜沉舟、自动扣款合约、公开路线图与退款押金），从而改变博弈对手的预期。",
+    "promptExample": "光口头答应「绝不涨价/绝不拖更」没有约束力，请用 Credible commitment（可信承诺）帮我设计一个让 [客户/合作伙伴/自己] 一看就知道我无法事后反悔的硬约束机制。",
+    "mentions": 1,
+    "authors": [
+      "@incentivising"
+    ],
+    "sourceUrl": "https://x.com/incentivising/status/2134372450263552180",
+    "tags": [
+      "可信承诺",
+      "砍断退路",
+      "硬约束"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "credible-commitment",
+      "shape": "stair",
+      "nodes": [
+        "锁定不可逆机制",
+        "违约自动罚没",
+        "改变对手预期",
+        "达成高信任博弈"
+      ],
+      "formula": "Burn Bridges -> Credible Nash",
+      "metric": "用不可逆代价锁定信任"
+    }
+  },
+  {
+    "id": 631,
+    "slug": "cheap-talk",
+    "en": "Cheap talk",
+    "zh": "廉价磋商",
+    "domain": "business-strategy",
+    "kind": "principle",
+    "summary": "博弈论中指“零成本、无约束力、无法验证”的口头沟通（如“我们非常重视用户体验”、“这个功能很快上线”、“我们对合作非常有诚意”）；当双方利益完全一致时它能协调行动，但只要存在利益分歧，理性对手就会直接把它折价为零。",
+    "promptExample": "请帮我审一下这份 [商业合作沟通记录/竞品发布会/候选人面试回答]：剥离掉所有零成本的 Cheap talk（廉价磋商），只留下真正有约束力或付出成本的事实。",
+    "mentions": 1,
+    "authors": [
+      "@incentivising"
+    ],
+    "sourceUrl": "https://x.com/incentivising/status/2134372450263552180",
+    "tags": [
+      "廉价磋商",
+      "零成本话术",
+      "博弈甄别"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "cheap-talk",
+      "shape": "lens",
+      "nodes": [
+        "零成本口头承诺",
+        "利益分歧过滤",
+        "真实约束事实"
+      ],
+      "formula": "Cost = 0 & Conflict => Signal = 0",
+      "metric": "利益分歧时零成本话术归零"
+    }
+  },
+  {
+    "id": 632,
+    "slug": "backward-induction",
+    "en": "Backward induction",
+    "zh": "逆向归纳法",
+    "domain": "business-strategy",
+    "kind": "pattern",
+    "summary": "多阶段动态博弈的核心推理法：不从第一步盲目往前猜，而是先跳到博弈的**最后一幕**，算出那时理性的对手必然会怎么选，再一步步倒推回倒数第二步、直到今天的第一步该怎么落子（常用于定价战、多轮融资、产品路线图与合同退出条款）。",
+    "promptExample": "别只看眼前这一步怎么赢，请用 Backward induction（逆向归纳法）从 3 年后的终局/最后一轮博弈开始往回推，告诉我今天第一步必须落什么子、避什么坑。",
+    "mentions": 1,
+    "authors": [
+      "@incentivising"
+    ],
+    "sourceUrl": "https://x.com/incentivising/status/2134372450263552180",
+    "tags": [
+      "逆向归纳",
+      "终局倒推",
+      "多阶段博弈"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "backward-induction",
+      "shape": "stair",
+      "nodes": [
+        "终局最优解",
+        "倒推倒数二步",
+        "剔除无效威胁",
+        "确定今日首步"
+      ],
+      "formula": "T_end -> T-1 -> ... -> Move_1",
+      "metric": "从终局倒推当下最优落子"
+    }
+  },
+  {
+    "id": 633,
+    "slug": "vertical-integration",
+    "en": "Vertical integration",
+    "zh": "垂直整合",
+    "domain": "business-strategy",
+    "kind": "pattern",
+    "summary": "企业把上下游供应链环节（上游核心零部件/算力/研发，或下游渠道/物流/直营门店）收归自有体系的战略（如 SpaceX 自造火箭+卫星+发射+星链运营，苹果自研芯片+硬件+系统+零售）；能消除双重加价与卡脖子风险，但也会大幅增加固定资产重负与管理复杂度。",
+    "promptExample": "请用 Vertical integration（垂直整合）框架评估我们是否该自建 [上游核心能力/下游直销渠道]：对比「消除外部加价与品控收益」vs「重资产锁死与灵活性损失」。",
+    "mentions": 1,
+    "authors": [
+      "@TransparTrader"
+    ],
+    "sourceUrl": "https://x.com/TransparTrader/status/2129616839969792202",
+    "tags": [
+      "垂直整合",
+      "供应链收拢",
+      "自研权衡"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "vertical-integration",
+      "shape": "funnel",
+      "nodes": [
+        "上游核心研发",
+        "中游制造集成",
+        "下游直营渠道",
+        "全链协同控本"
+      ],
+      "formula": "Upstream + Core + Downstream",
+      "metric": "全链整合收益 vs 重资产权衡"
+    }
   }
 ]

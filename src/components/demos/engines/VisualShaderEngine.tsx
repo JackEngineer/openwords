@@ -527,6 +527,10 @@ export function VisualShaderEngine({
       case 'font-pairing':
       case 'weight-contrast':
       case 'ragged-right':
+      case 'ligature':
+      case 'overshoot':
+      case 'counter-typography':
+      case 'ascender-and-descender':
         return <TypographyColorCanvas spec={spec} playing={playing} cycle={cycle} isDetail={isDetail} />;
 
       case 'bento-grid':

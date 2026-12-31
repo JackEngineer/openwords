@@ -330,5 +330,84 @@
       "metric": "Consistent perceived level",
       "note": "Normalize integrated LUFS for platform targets while guarding true peaks"
     }
+  },
+  "binaural-audio": {
+    "summary": "3D audio recorded via dummy-head microphones or HRTF rendering that replicates interaural timing, pinna reflections, and head shadow so ordinary headphones deliver pinpoint 360° spatial immersion.",
+    "promptExample": "Write a binaural audio spatial script for this horror game scene specifying azimuth, elevation, and close-ear distance cues for headphone playback.",
+    "tags": [
+      "Binaural audio",
+      "360 soundstage",
+      "Headphone 3D"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "binaural-audio",
+      "channels": [
+        "Left ITD",
+        "Right ILD",
+        "Pinna cue"
+      ],
+      "metric": "360° headphone space",
+      "note": "Replicates interaural timing and pinna cues on headphones"
+    }
+  },
+  "headroom": {
+    "summary": "The safety buffer kept between nominal peak levels and the 0 dBFS digital clipping ceiling (typically 6–12 dB while mixing, -1 dBTP on delivery) so mixes stay punchy and clean after codec transcoding.",
+    "promptExample": "Audit my podcast mix gain staging using headroom best practices: set track targets and export at -1 dBTP true peak to eliminate harsh clipping after platform compression.",
+    "tags": [
+      "Headroom",
+      "No clipping",
+      "Gain staging"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "headroom",
+      "channels": [
+        "Mix peaks",
+        "Safety margin",
+        "0 dBFS cap"
+      ],
+      "metric": "Keep 6–12 dB margin",
+      "note": "Preserve true-peak margin against digital clipping"
+    }
+  },
+  "transient-shaping": {
+    "summary": "Level-independent audio processing that separates initial attack transients from sustain tails so you can boost drum punch, soften harsh clicks, or tighten muddy room decay cleanly.",
+    "promptExample": "Sharpen these flat UI interaction clicks and drum hits using transient shaping: propose attack boost and sustain cut settings to add crispness without raising peak loudness.",
+    "tags": [
+      "Transient shaping",
+      "Attack punch",
+      "Sustain trim"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "transient-shaping",
+      "channels": [
+        "Attack snap",
+        "Sustain tail"
+      ],
+      "metric": "Shape attack & sustain",
+      "note": "Boost initial punch or trim tail independently of threshold"
+    }
+  },
+  "convolution-reverb": {
+    "summary": "Reverb built by convolving dry audio with a captured Impulse Response (IR) of a real physical room or hardware unit, placing studio ADR seamlessly inside real-world locations.",
+    "promptExample": "Match this dry studio ADR dialogue to an underground garage location using convolution reverb: select an authentic IR profile, wet/dry blend, and early-reflection EQ.",
+    "tags": [
+      "Convolution reverb",
+      "Impulse response",
+      "Real acoustic"
+    ],
+    "demo": {
+      "engine": "audio-wave",
+      "variant": "convolution-reverb",
+      "channels": [
+        "Dry signal",
+        "Room IR",
+        "Blended wet"
+      ],
+      "metric": "Real-space IR convolution",
+      "note": "Convolve dry takes with real room impulse responses"
+    }
   }
 }

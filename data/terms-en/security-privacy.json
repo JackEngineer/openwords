@@ -236,5 +236,73 @@
       "safeLabel": "Trusted build verified",
       "blockedLabel": "Unsigned image rejected"
     }
+  },
+  "zero-knowledge-proof-zkp": {
+    "summary": "A cryptographic protocol allowing a prover to mathematically convince a verifier that a statement is true without revealing any underlying sensitive data—such as proving age eligibility without sharing an ID.",
+    "promptExample": "Design a minimal verification flow using Zero-Knowledge Proofs (ZKP) to confirm user age or account balance thresholds without ever storing raw ID documents.",
+    "tags": [
+      "Zero-Knowledge",
+      "Privacy proof",
+      "Cryptography"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "zero-knowledge-proof-zkp",
+      "inputLabel": "Private witness",
+      "gateLabel": "ZKP verifier",
+      "safeLabel": "Valid, zero leak",
+      "blockedLabel": "No raw PII sent"
+    }
+  },
+  "fail-closed-fail-safe-defaults": {
+    "summary": "The security mandate that when authentication, policy evaluation, or config loading errors or times out, access must default to denied (fail-closed) rather than silently permitting traffic (fail-open).",
+    "promptExample": "Audit our auth and risk middleware for catch blocks that silently return true, and convert every failure path into strict fail-closed denial with alerting.",
+    "tags": [
+      "Fail-closed",
+      "Default deny",
+      "Auth resilience"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "fail-closed-fail-safe-defaults",
+      "inputLabel": "Auth timeout",
+      "gateLabel": "Fail-closed gate",
+      "safeLabel": "Deny on error",
+      "blockedLabel": "Block fail-open"
+    }
+  },
+  "attack-surface": {
+    "summary": "The sum of all exposed entry points—open ports, public APIs, upload handlers, third-party packages, and prompt channels—where shrinking unused exposure is the highest-leverage defense.",
+    "promptExample": "Inventory the complete attack surface of this web app and AI agent before launch, marking every unused port, debug route, upload handler, and package to remove.",
+    "tags": [
+      "Attack surface",
+      "Surface reduction",
+      "Hardening"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "attack-surface",
+      "inputLabel": "Exposed vectors",
+      "gateLabel": "Surface audit",
+      "safeLabel": "Minimal surface",
+      "blockedLabel": "Cut unused ports"
+    }
+  },
+  "secure-by-default": {
+    "summary": "Shipping software whose out-of-the-box configuration is already hardened—private visibility, HTTPS/MFA enforced, strong random secrets, debug disabled—instead of relying on users to toggle hidden security settings.",
+    "promptExample": "Audit our new-project creation and self-hosted deploy defaults against secure-by-default principles, flipping public buckets, weak passwords, and plaintext logs to safe defaults.",
+    "tags": [
+      "Secure by default",
+      "Out-of-the-box",
+      "Safe baseline"
+    ],
+    "demo": {
+      "engine": "state-guard",
+      "variant": "secure-by-default",
+      "inputLabel": "Initial config",
+      "gateLabel": "Safe defaults",
+      "safeLabel": "Private + HTTPS",
+      "blockedLabel": "No unsafe OOTB"
+    }
   }
 }

@@ -340,5 +340,108 @@
       "turningPoint": "Peak climax",
       "metric": "5-stage tension"
     }
+  },
+  "litotes": {
+    "summary": "Expressing an affirmative point through understated negation of its opposite—like \"not without risk\" or \"hardly cheap\"—adding dry wit and editorial restraint that strips out hype.",
+    "promptExample": "Rewrite these three hyperbolic product lines using litotes—replacing exclamation-heavy praise with calm, understated double-negative phrasing.",
+    "tags": [
+      "Litotes",
+      "Understatement",
+      "Restrained tone"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "litotes",
+      "pattern": "layers",
+      "beats": [
+        "Negate opposite",
+        "Understated praise"
+      ],
+      "turningPoint": "Restrained affirmation",
+      "metric": "Calm editorial understatement"
+    }
+  },
+  "synecdoche": {
+    "summary": "A figurative device substituting a vivid part for the whole (or whole for a part)—like \"all hands on deck\" or \"a room full of suits\"—anchoring abstract groups in a single tactile detail.",
+    "promptExample": "Replace vague words like \"many people\" and \"big corporations\" in this opening paragraph with three tactile synecdoche images.",
+    "tags": [
+      "Synecdoche",
+      "Part for whole",
+      "Concrete imagery"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "synecdoche",
+      "pattern": "hook",
+      "beats": [
+        "Abstract whole",
+        "Tactile part",
+        "Vivid image"
+      ],
+      "turningPoint": "Part stands for whole",
+      "metric": "Anchor groups in one detail"
+    }
+  },
+  "metonymy": {
+    "summary": "Referring to a concept by a closely associated place, object, or symbol—such as \"the Crown\" for monarchy or \"the pen\" for writing—tightening prose while adding symbolic resonance.",
+    "promptExample": "Tighten this brand essay with metonymy by replacing wordy institutional names with punchy associated symbols that cut sentence length in half.",
+    "tags": [
+      "Metonymy",
+      "Associated symbol",
+      "Concise prose"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "metonymy",
+      "pattern": "layers",
+      "beats": [
+        "Wordy literal name",
+        "Symbolic stand-in"
+      ],
+      "turningPoint": "Associated symbol swap",
+      "metric": "Half the words, double punch"
+    }
+  },
+  "epistolary": {
+    "summary": "Telling a story wholly or primarily through in-world artifacts—letters, emails, Slack threads, logs, or incident tickets—creating voyeuristic realism and built-in perspective gaps.",
+    "promptExample": "Reframe this incident postmortem into an epistolary narrative pieced together from five chronological Slack messages, alert emails, and ticket notes.",
+    "tags": [
+      "Epistolary",
+      "Document mosaic",
+      "Artifact story"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "epistolary",
+      "pattern": "setup-payoff",
+      "beats": [
+        "Email logs",
+        "Chat snippets",
+        "Truth mosaic"
+      ],
+      "turningPoint": "Artifacts tell the story",
+      "metric": "Found-document immersion"
+    }
+  },
+  "unreliable-narrator": {
+    "summary": "A first-person storyteller whose bias, self-deception, or deceit causes their account to diverge from objective clues embedded in the text, letting readers uncover the unsettling truth themselves.",
+    "promptExample": "Rewrite this monologue with an unreliable narrator: let the speaker sound sincere and wronged while planting three quiet factual contradictions that expose the real culprit.",
+    "tags": [
+      "Unreliable narrator",
+      "Cracked alibi",
+      "Subtext twist"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "unreliable-narrator",
+      "pattern": "tension",
+      "beats": [
+        "Sincere claim",
+        "Clue cracks",
+        "Truth flip"
+      ],
+      "turningPoint": "Story vs evidence gap",
+      "metric": "Reader uncovers hidden truth"
+    }
   }
 }

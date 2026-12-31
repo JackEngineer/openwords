@@ -1,0 +1,218 @@
+{
+  "hysteresis": {
+    "summary": "A system whose state depends on its history so reversing an input does not immediately restore the prior state—explaining sticky churn after price hikes and why thermostats use separate on/off thresholds.",
+    "promptExample": "Analyze why reverting our price hike did not bring churned users back using hysteresis, and design separate trigger and recovery thresholds to prevent oscillation.",
+    "tags": [
+      "Hysteresis",
+      "Path memory",
+      "Dual threshold"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "hysteresis",
+      "shape": "loop",
+      "nodes": [
+        "Rise gate",
+        "State jump",
+        "Drop gate",
+        "Lag return"
+      ],
+      "formula": "State(t) = f(Input, History)",
+      "metric": "Path-dependent loop lag"
+    }
+  },
+  "stigmergy": {
+    "summary": "Indirect coordination where agents leave persistent traces in a shared environment—like ant pheromones or repo issue boards—triggering follow-up actions without costly point-to-point meetings.",
+    "promptExample": "Replace chatty multi-agent ping-pong with stigmergy: coordinate agents indirectly through a shared task board, inline code markers, and test status artifacts.",
+    "tags": [
+      "Stigmergy",
+      "Shared traces",
+      "Self-organization"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "stigmergy",
+      "shape": "orbit",
+      "nodes": [
+        "Shared env",
+        "Leave trace",
+        "Sense cue",
+        "Next act"
+      ],
+      "formula": "Agent A -> Trace -> Agent B",
+      "metric": "Indirect trace coordination"
+    }
+  },
+  "ashbys-law-of-requisite-variety": {
+    "summary": "Ashby’s cybernetic law stating that only variety can absorb variety: a regulator must possess at least as many distinct response states as the disturbances it faces, or it must attenuate incoming variety.",
+    "promptExample": "Diagnose why our static moderation rules miss new abuse patterns using Ashby’s Law of Requisite Variety, and decide where to expand response states vs. attenuate input variety.",
+    "tags": [
+      "Requisite variety",
+      "Cybernetics",
+      "Control capacity"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "ashbys-law-of-requisite-variety",
+      "shape": "balance",
+      "nodes": [
+        "Control states",
+        "Env variety"
+      ],
+      "formula": "V(Controller) >= V(Disturbance)",
+      "metric": "Variety absorbs variety"
+    }
+  },
+  "conant-ashby-theorem": {
+    "summary": "The cybernetic theorem proving that every good regulator of a system must contain a model of that system—meaning management, prompts, or automation are capped by how accurately you model underlying causality.",
+    "promptExample": "Stop patching heuristics blindly; apply the Conant-Ashby Theorem to map the core state variables and causal model of our pricing engine before designing control rules.",
+    "tags": [
+      "Conant-Ashby",
+      "Internal model",
+      "Causal control"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "conant-ashby-theorem",
+      "shape": "lens",
+      "nodes": [
+        "Ad-hoc patch",
+        "System model",
+        "True control"
+      ],
+      "formula": "Good Regulator => Model(System)",
+      "metric": "Regulator needs system model"
+    }
+  },
+  "ergodicity": {
+    "summary": "Whether the ensemble average across many players equals the time average of one player repeating the game; in multiplicative systems with ruin risk, positive expected value still bankrupts individuals over time.",
+    "promptExample": "Re-evaluate this high-upside leveraged bet using ergodicity: calculate the multiplicative time average and survival probability over N rounds instead of single-round EV.",
+    "tags": [
+      "Ergodicity",
+      "Time average",
+      "Ruin risk"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "ergodicity",
+      "shape": "curve",
+      "nodes": [
+        "Ensemble EV",
+        "Time path",
+        "Ruin floor"
+      ],
+      "formula": "Time Avg != Ensemble Avg",
+      "metric": "Survival beats ensemble EV"
+    }
+  },
+  "path-dependence": {
+    "summary": "Early contingent decisions become locked in through self-reinforcing network effects, tooling, and switching costs, persisting long after objectively superior alternatives emerge.",
+    "promptExample": "Audit our architecture and pricing choices for path dependence: flag one-way doors that will lock us in three years from now and add clean decoupling seams early.",
+    "tags": [
+      "Path dependence",
+      "Lock-in",
+      "Switching cost"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "path-dependence",
+      "shape": "tree",
+      "nodes": [
+        "Early choice",
+        "Eco lock-in",
+        "Switch cost",
+        "Hard reverse"
+      ],
+      "formula": "Early Choice -> Lock-in",
+      "metric": "Spot irreversible lock-ins"
+    }
+  },
+  "homeostasis": {
+    "summary": "A system’s capacity to keep vital internal variables within a healthy band through continuous negative feedback despite external shocks—while guarding against rigid homeostasis that blocks healthy adaptation.",
+    "promptExample": "Design a homeostatic negative-feedback control loop for our high-traffic service so latency and queue depth self-stabilize during traffic spikes without manual firefighting.",
+    "tags": [
+      "Homeostasis",
+      "Negative feedback",
+      "Self-regulation"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "homeostasis",
+      "shape": "loop",
+      "nodes": [
+        "Sense drift",
+        "Neg feedback",
+        "Target band",
+        "Stabilize"
+      ],
+      "formula": "Error -> Counter-Action -> Band",
+      "metric": "Self-stabilizing feedback"
+    }
+  },
+  "strange-attractor": {
+    "summary": "A fractal trajectory in phase space where a chaotic system never repeats identically and remains sensitive to initial conditions yet stays trapped oscillating inside a recognizable bounded pattern.",
+    "promptExample": "Stop treating each crisis as isolated; map the state variables behind our recurring team and revenue cycles as a strange attractor to see what traps the orbit.",
+    "tags": [
+      "Strange attractor",
+      "Chaos",
+      "Bounded orbit"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "strange-attractor",
+      "shape": "orbit",
+      "nodes": [
+        "Attractor",
+        "Sensitive",
+        "Chaos orbit",
+        "Bounded"
+      ],
+      "formula": "Chaos inside Bounded Basin",
+      "metric": "Bounded chaotic oscillation"
+    }
+  },
+  "phase-transition": {
+    "summary": "An abrupt qualitative shift in a system’s macro-structure when a continuous parameter—such as temperature, user density, or team headcount—crosses a critical threshold.",
+    "promptExample": "Evaluate what breaks when our team scales from 20 to 80 people using phase transitions: pinpoint linear workflows that fail abruptly past the tipping point.",
+    "tags": [
+      "Phase transition",
+      "Tipping point",
+      "Regime shift"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "phase-transition",
+      "shape": "stair",
+      "nodes": [
+        "Slow buildup",
+        "Threshold",
+        "Phase shift",
+        "New regime"
+      ],
+      "formula": "Gradual Δx -> Sudden Regime Shift",
+      "metric": "Abrupt shift at tipping point"
+    }
+  },
+  "emergence": {
+    "summary": "Macro-level properties or complex order arising spontaneously from many simple entities interacting via local rules—phenomena that cannot be deduced by inspecting a single part in isolation.",
+    "promptExample": "Instead of hard-coding global outcomes, design 3 to 5 simple local interaction rules that let this sandbox economy or multi-agent market exhibit rich emergence.",
+    "tags": [
+      "Emergence",
+      "Local rules",
+      "Macro order"
+    ],
+    "demo": {
+      "engine": "mental-model",
+      "variant": "emergence",
+      "shape": "tree",
+      "nodes": [
+        "Macro order",
+        "Simple units",
+        "Local rules",
+        "Interactions"
+      ],
+      "formula": "Whole > Sum(Parts)",
+      "metric": "Complex order from local rules"
+    }
+  }
+}

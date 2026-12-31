@@ -39,6 +39,9 @@ body:
         - 叙事写作与修辞手法 (narrative-rhetoric)
         - 商业战略与博弈论 (business-strategy)
         - 数据可视化与统计方法 (data-statistics)
+        - 视频画风与动画美学 (video-animation)
+        - 系统动力学与复杂科学 (systems-complexity)
+        - 谈判博弈与法务合同 (negotiation-contracts)
     validations:
       required: true
   - type: dropdown

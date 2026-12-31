@@ -38,7 +38,7 @@ const TOP_DOMAIN_IDS: readonly DomainId[] = [
   'graphics-cinema',
 ];
 
-/** 展开面板按 4 大语义簇分组（覆盖全部 18 个领域），消除平铺长列表扫描负担 */
+/** 展开面板按 4 大语义簇分组（覆盖全部 21 个领域），消除平铺长列表扫描负担 */
 const DOMAIN_GROUPS: readonly {
   id: string;
   labelZh: string;
@@ -49,7 +49,7 @@ const DOMAIN_GROUPS: readonly {
     id: 'engineering',
     labelZh: '工程与数据',
     labelEn: 'Engineering & Data',
-    ids: ['software-engineering', 'ai-agent', 'security-privacy', 'data-statistics'],
+    ids: ['software-engineering', 'ai-agent', 'security-privacy', 'data-statistics', 'systems-complexity'],
   },
   {
     id: 'design',
@@ -61,13 +61,13 @@ const DOMAIN_GROUPS: readonly {
     id: 'media',
     labelZh: '视听与叙事',
     labelEn: 'Media & Narrative',
-    ids: ['graphics-cinema', 'cmf-architecture', 'audio-design', 'narrative-rhetoric', 'product-docs', 'content-growth'],
+    ids: ['graphics-cinema', 'video-animation', 'cmf-architecture', 'audio-design', 'narrative-rhetoric', 'product-docs', 'content-growth'],
   },
   {
     id: 'thinking',
     labelZh: '思维与商业',
     labelEn: 'Thinking & Strategy',
-    ids: ['mental-models', 'cognitive-biases', 'business-strategy'],
+    ids: ['mental-models', 'cognitive-biases', 'business-strategy', 'negotiation-contracts'],
   },
 ];
 

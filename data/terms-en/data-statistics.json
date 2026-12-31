@@ -298,5 +298,155 @@
       "annotation": "Color = Magnitude",
       "metric": "Instant pattern scan"
     }
+  },
+  "heteroscedasticity": {
+    "summary": "Non-constant residual variance across levels of an explanatory variable in regression—leaving slope estimates unbiased while corrupting standard errors, p-values, and confidence intervals.",
+    "promptExample": "Test this regression for heteroscedasticity by plotting residuals vs. fitted values, running a Breusch-Pagan test, and recomputing p-values with HC3 robust standard errors.",
+    "tags": [
+      "Heteroscedasticity",
+      "Residual check",
+      "Robust SE"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "heteroscedasticity",
+      "chartType": "distribution",
+      "labels": [
+        "Tight low",
+        "Wide high",
+        "HC3 fix"
+      ],
+      "palette": [
+        "#0369A1",
+        "#DC2626"
+      ],
+      "annotation": "Fanning residuals",
+      "metric": "Use robust SE when variance fans"
+    }
+  },
+  "mixed-effects-model": {
+    "summary": "A statistical model combining shared fixed effects with group-specific random intercepts or slopes, properly analyzing nested or repeated-measures data without pseudoreplication bias.",
+    "promptExample": "Our data has repeated measurements per user nested across city stores; replace plain OLS with a mixed-effects model adding random intercepts for store and user.",
+    "tags": [
+      "Mixed-effects",
+      "Hierarchical data",
+      "Random intercept"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "mixed-effects-model",
+      "chartType": "paradox",
+      "labels": [
+        "Fixed slope",
+        "Random group",
+        "No pseudorep"
+      ],
+      "palette": [
+        "#0369A1",
+        "#0D9488"
+      ],
+      "annotation": "Fixed + random",
+      "metric": "Model nested repeated data"
+    }
+  },
+  "parallel-coordinates": {
+    "summary": "A multivariate chart aligning 5–15 parallel vertical axes where each record traces a polyline across every dimension—ideal for spotting trade-offs, clusters, and outliers in high-dimensional data.",
+    "promptExample": "Visualize our 8-metric LLM benchmark table as an interactive parallel coordinates chart with axis brushing instead of an unreadable radar plot.",
+    "tags": [
+      "Parallel coords",
+      "High-dimensional",
+      "Brushing"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "parallel-coordinates",
+      "chartType": "bullet",
+      "labels": [
+        "Multi-axes",
+        "Row polylines",
+        "Brush filter"
+      ],
+      "palette": [
+        "#0369A1",
+        "#6366F1"
+      ],
+      "annotation": "Multi-axis compare",
+      "metric": "Compare 5-15 metrics cleanly"
+    }
+  },
+  "sunburst-chart": {
+    "summary": "A radial hierarchy visualization radiating concentric rings from parent root to child leaves where arc angle encodes proportion—compactly showing 3–4 nested budget or storage tiers with drill-down.",
+    "promptExample": "Replace four disconnected pie charts with a zoomable sunburst chart visualizing our 3-tier cloud spend and department budget hierarchy.",
+    "tags": [
+      "Sunburst chart",
+      "Radial hierarchy",
+      "Zoomable"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "sunburst-chart",
+      "chartType": "treemap",
+      "labels": [
+        "Inner root",
+        "Outer leaves",
+        "Drill down"
+      ],
+      "palette": [
+        "#0284C7",
+        "#F59E0B"
+      ],
+      "annotation": "Radial hierarchy",
+      "metric": "Compact multi-tier shares"
+    }
+  },
+  "horizon-graph": {
+    "summary": "A space-efficient time-series visualization that slices area charts into value bands folded into thin horizontal strips—letting you scan dozens of server or market series simultaneously.",
+    "promptExample": "Monitor 40 server latency series on one screen using 24px-tall horizon graphs with 3-step cool/warm color bands highlighting spikes and dips.",
+    "tags": [
+      "Horizon graph",
+      "Dense time-series",
+      "Color bands"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "horizon-graph",
+      "chartType": "heatmap",
+      "labels": [
+        "Value bands",
+        "Folded strip",
+        "Signed hue"
+      ],
+      "palette": [
+        "#0369A1",
+        "#E11D48"
+      ],
+      "annotation": "Folded time bands",
+      "metric": "Scan 40+ series at once"
+    }
+  },
+  "force-directed-layout": {
+    "summary": "A physics-inspired graph layout simulating node repulsion and edge springs so connected clusters naturally emerge—ideal for service topologies and knowledge graphs when guarded against hairball clutter.",
+    "promptExample": "Render our microservice dependency graph with a force-directed layout, tuned charge repulsion, cluster coloring, and search focus to prevent a hairball tangle.",
+    "tags": [
+      "Force-directed",
+      "Network graph",
+      "Cluster layout"
+    ],
+    "demo": {
+      "engine": "data-chart",
+      "variant": "force-directed-layout",
+      "chartType": "choropleth",
+      "labels": [
+        "Node repel",
+        "Edge spring",
+        "Cluster view"
+      ],
+      "palette": [
+        "#0369A1",
+        "#0EA5E9"
+      ],
+      "annotation": "Spring-charge graph",
+      "metric": "Self-clustering network map"
+    }
   }
 }

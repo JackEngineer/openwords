@@ -517,5 +517,163 @@
       "turningPoint": "顶点高潮对称",
       "metric": "五段戏剧张力"
     }
+  },
+  {
+    "id": 640,
+    "slug": "litotes",
+    "en": "Litotes",
+    "zh": "曲言法 / 抑扬反说",
+    "domain": "narrative-rhetoric",
+    "kind": "principle",
+    "summary": "通过否定反面来克制地肯定正面（如用“并非毫无风险”“算不上便宜”“表现绝非平庸”替代直白的“很贵/很强”）；自带英式幽默、冷静分寸感与高级克制，能瞬间去掉 AI 爱用的廉价感叹号和浮夸吹捧。",
+    "promptExample": "这段 [产品文案/书评/公关回应] 太浮夸、AI 味太重了，请用 Litotes（曲言法）重写 3 句关键评价，用冷静克制的「双重否定/低调陈述」营造举重若轻的高级感。",
+    "mentions": 1,
+    "authors": [
+      "The Writer Magazine"
+    ],
+    "sourceUrl": "https://www.writermag.com/literary-devices/",
+    "tags": [
+      "曲言法",
+      "双重否定",
+      "克制高级感"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "litotes",
+      "pattern": "layers",
+      "beats": [
+        "否定反面表达",
+        "克制肯定真意"
+      ],
+      "turningPoint": "抑扬反说去浮夸",
+      "metric": "举重若轻的高级克制"
+    }
+  },
+  {
+    "id": 641,
+    "slug": "synecdoche",
+    "en": "Synecdoche",
+    "zh": "提喻",
+    "domain": "narrative-rhetoric",
+    "kind": "principle",
+    "summary": "用“部分代整体”或“整体代部分”的浓缩修辞（如用“白帆”代船只、“一双双眼睛”代观众、“硅谷”代科技行业、“一屋子西装”代资本高管）；在写作与视频脚本里，挑出最具画面感的一个局部细节就能瞬间立住整个群体或时代。",
+    "promptExample": "这段 [商业报道/小说开篇] 写得太抽象空洞了，请用 Synecdoche（提喻）把「很多人/大公司/忙碌的工厂」替换成 3 个极具触感与画面感的局部意象。",
+    "mentions": 1,
+    "authors": [
+      "The Writer Magazine"
+    ],
+    "sourceUrl": "https://www.writermag.com/literary-devices/",
+    "tags": [
+      "提喻",
+      "部分代整体",
+      "具象画面"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "synecdoche",
+      "pattern": "hook",
+      "beats": [
+        "抽象整体",
+        "局部特写",
+        "瞬间立象"
+      ],
+      "turningPoint": "一叶知秋以偏概全",
+      "metric": "用局部细节锚定宏大群体"
+    }
+  },
+  {
+    "id": 642,
+    "slug": "metonymy",
+    "en": "Metonymy",
+    "zh": "转喻",
+    "domain": "narrative-rhetoric",
+    "kind": "principle",
+    "summary": "不直接说出事物本名，而是借用与它紧密关联的外部符号、场所或器物来指代它（如用“白宫”代美国政府、“华尔街”代金融资本、“笔杆子强于刀剑”代写作与武力、“王冠”代权力）；能大幅压缩句长、瞬间拉高文本的象征厚度与凝练度。",
+    "promptExample": "请用 Metonymy（转喻）重写这段 [评论文章/品牌故事]，把冗长的机构名与抽象概念换成更有象征张力的关联符号，让句子短一半、力度翻倍。",
+    "mentions": 1,
+    "authors": [
+      "The Writer Magazine"
+    ],
+    "sourceUrl": "https://www.writermag.com/literary-devices/",
+    "tags": [
+      "转喻",
+      "关联符号",
+      "凝练句长"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "metonymy",
+      "pattern": "layers",
+      "beats": [
+        "冗长机构原名",
+        "强关联象征符号"
+      ],
+      "turningPoint": "借喻换名力度翻倍",
+      "metric": "压缩句长拉升象征厚度"
+    }
+  },
+  {
+    "id": 643,
+    "slug": "epistolary",
+    "en": "Epistolary",
+    "zh": "书信体叙事",
+    "domain": "narrative-rhetoric",
+    "kind": "pattern",
+    "summary": "不靠全知旁白，而是全部或主要由角色留下的书信、日记、邮件、聊天记录、事故报告、工单或语音转写拼凑出整个故事的叙事形式（如《德古拉》《火星救援》日志）；自带极强“偷窥真实档案”的代入感与天然的信息差悬念。",
+    "promptExample": "别用平铺直叙的第三人称了，请用 Epistolary（书信体叙事）把 [我的故事/产品复盘] 改写成由 5 份 Slack 聊天记录、邮件与故障工单拼成的悬疑叙事。",
+    "mentions": 1,
+    "authors": [
+      "The Writer Magazine"
+    ],
+    "sourceUrl": "https://www.writermag.com/literary-devices/",
+    "tags": [
+      "书信体",
+      "档案拼图",
+      "信息差悬念"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "epistolary",
+      "pattern": "setup-payoff",
+      "beats": [
+        "邮件日志",
+        "聊天碎片",
+        "真相拼图"
+      ],
+      "turningPoint": "档案切片拼出全貌",
+      "metric": "零旁白真实档案代入感"
+    }
+  },
+  {
+    "id": 644,
+    "slug": "unreliable-narrator",
+    "en": "Unreliable narrator",
+    "zh": "不可靠叙述者",
+    "domain": "narrative-rhetoric",
+    "kind": "pattern",
+    "summary": "讲故事的第一人称叙述者本身存在偏见、自欺、记忆错乱、认知局限或刻意撒谎，导致他说出来的“事实”与读者从细节裂缝里察觉的真相逐渐错位（如《罗生门》《搏击俱乐部》《长日留痕》），创造出极强的参与感与后劲。",
+    "promptExample": "请用 Unreliable narrator（不可靠叙述者）重写这段 [自白/回忆录]：表面上主角一直在替自己辩护、显得深情又委屈，但通过 3 处前后矛盾的客观细节让读者毛骨悚然地发现真相。",
+    "mentions": 1,
+    "authors": [
+      "The Writer Magazine"
+    ],
+    "sourceUrl": "https://www.writermag.com/literary-devices/",
+    "tags": [
+      "不可靠叙述者",
+      "细节裂缝",
+      "视角反转"
+    ],
+    "demo": {
+      "engine": "story-arc",
+      "variant": "unreliable-narrator",
+      "pattern": "tension",
+      "beats": [
+        "深情自白",
+        "细节矛盾",
+        "真相反转"
+      ],
+      "turningPoint": "话术与事实错位",
+      "metric": "读者自发拼出惊悚后劲"
+    }
   }
 ]

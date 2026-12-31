@@ -4,7 +4,7 @@
 
 在线访问：[https://jackengineer.github.io/openwords/](https://jackengineer.github.io/openwords/)
 
-开源专业词汇活体图鉴，当前已汇总 **574** 个跨领域专业术语、**18** 大领域、**5** 种概念类型与 **2,870** 条实战提示词（每词 5 个业务场景），欢迎收录来自文档、论文、书籍、博客或社区讨论的新词。
+开源专业词汇活体图鉴，当前已汇总 **656** 个跨领域专业术语、**21** 大领域、**5** 种概念类型与 **3,280** 条实战提示词（每词 5 个业务场景），欢迎收录来自文档、论文、书籍、博客或社区讨论的新词。
 
 每个词条均包含：
 - 中英文对照术语与双维度分类（领域 + 概念类型）
@@ -12,7 +12,7 @@
 - 动态演示或专属交互实验室（26 个高频词定制实验室 + 18 类参数化动画引擎）
 - 可选参考链接
 
-OpenWords is an open-source, interactive visual lexicon of 574 terms across eighteen domains, with 2,870 copy-ready prompt examples. Every entry pairs a plain explanation, a copy-ready AI prompt example, and a live animation demo.
+OpenWords is an open-source, interactive visual lexicon of 656 terms across twenty-one domains, with 3,280 copy-ready prompt examples. Every entry pairs a plain explanation, a copy-ready AI prompt example, and a live animation demo.
 
 ## 本地运行
 
@@ -33,7 +33,7 @@ pnpm dev
 | `pnpm audit:demos` | 严格审计全部词条的动画演示规格 |
 | `pnpm generate:llms` | 重新生成 `public/` 开放产物（`terms.json`、`llms.txt` 分片、`api/` JSON）与 Agent 插件包（`skills/`、`plugin.json`、`mcp_config.json`） |
 | `pnpm typecheck` | 运行 TypeScript 严格类型检查 |
-| `pnpm test` | 运行 Vitest 全量单测（含 574 词双模式渲染校验） |
+| `pnpm test` | 运行 Vitest 全量单测（含 656 词双模式渲染校验） |
 | `pnpm build` | 构建生产静态产物至 `dist/` |
 
 ## 目录结构
@@ -41,12 +41,12 @@ pnpm dev
 ```text
 openwords/
 ├── data/
-│   ├── domains.json          # 18 大领域元数据
+│   ├── domains.json          # 21 大领域元数据
 │   ├── kinds.json            # 5 种概念类型元数据
 │   ├── recipes.json          # 跨词条任务配方
-│   ├── terms/*.json          # 按领域拆分的 574 条词条数据
+│   ├── terms/*.json          # 按领域拆分的 656 条词条数据
 │   ├── terms-en/*.json       # 英文词条覆盖包（零汉字）
-│   └── prompts/*.json        # 按领域分片的 2,870 条实战提示词（懒加载）
+│   └── prompts/*.json        # 按领域分片的 3,280 条实战提示词（懒加载）
 ├── public/                   # 以下均为 pnpm generate:llms 生成，勿手工改写
 │   ├── terms.json            # 完整开放 JSON 词库
 │   ├── llms.txt              # AI 友好站点索引（另有 llms/ 分片与 llms-full.txt）
@@ -100,7 +100,7 @@ node skills/openwords/scripts/openwords.mjs --mcp
 ### 3. 分级静态索引（网页抓取与 Context7）
 
 - `/llms.txt`：轻量领域意图路由索引（< 8 KB）
-- `/llms/<domain>.md` 与 `/llms/en/<domain>.md`：18 大领域中英纯净 Markdown 分片（均 < 25 KB）
+- `/llms/<domain>.md` 与 `/llms/en/<domain>.md`：21 大领域中英纯净 Markdown 分片（均 < 25 KB）
 - `/api/domains/<domain>.json` 与 `/api/recipes.json`：含 `agentSpec` 的结构化 JSON 分片
 - `/llms-full.txt` 与 `/terms.json`：完整离线全量备份
 

@@ -1,0 +1,1873 @@
+{
+  "domain": {
+    "id": "video-animation",
+    "nameZh": "视频画风与动画美学",
+    "nameEn": "Video & Animation Aesthetics",
+    "accent": "#E11D48",
+    "descriptionZh": "用定格、黏土、一拍二、作画、胶片与黑色电影等影像美学词汇，精准锁定视频生成与动画质感。",
+    "descriptionEn": "Direct AI video generation and animation aesthetics with stop-motion, sakuga, 16mm film, film noir, and analog textures.",
+    "expectedCount": 32
+  },
+  "count": 32,
+  "terms": [
+    {
+      "id": 575,
+      "slug": "stop-motion",
+      "en": "Stop-motion",
+      "zh": "定格动画",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "逐帧摆拍实物或模型、每拍一帧再移动一点的动画方式。动作带有轻微的顿挫和手工痕迹，能看出真实材质与微缩布景，而不是顺滑的电脑插值。",
+      "promptExample": "用 Stop-motion 定格动画风格生成 [产品] 的 10 秒短片：逐帧摆拍的轻微顿挫、可见手工痕迹、微缩实景布景，避免顺滑的电脑动画感。",
+      "mentions": 3,
+      "authors": [
+        "@necrophosalpha",
+        "@fixedseed",
+        "@volumegrowth"
+      ],
+      "sourceUrl": "https://x.com/necrophosalpha/status/2131821219624149170",
+      "tags": [
+        "定格动画",
+        "逐帧摆拍",
+        "微缩实景"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "stop-motion",
+        "medium": "craft",
+        "labels": [
+          "逐帧摆拍",
+          "微缩实景",
+          "手工顿挫"
+        ],
+        "palette": [
+          "#E11D48",
+          "#F59E0B"
+        ],
+        "strokeSpec": "12fps · Tactile Set",
+        "metric": "实拍逐帧质感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "定格动画",
+          "逐帧摆拍",
+          "微缩实景",
+          "Stop-motion"
+        ],
+        "directive": "用 Stop-motion 定格动画风格生成 [产品] 的 10 秒短片：逐帧摆拍的轻微顿挫、可见手工痕迹、微缩实景布景，避免顺滑的电脑动画感。 参考基准：实拍逐帧质感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「实拍逐帧质感」。",
+        "metric": "实拍逐帧质感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Stop-motion",
+          "Frame-by-frame",
+          "Miniature"
+        ],
+        "directive": "Generate a 10-second stop-motion product clip with subtle frame-by-frame stutter, visible handmade texture, and miniature practical sets—avoiding smooth CGI motion. Target benchmark: Tactile frame rhythm.",
+        "check": "Inspect both themes or target viewports and confirm \"Tactile frame rhythm\" holds.",
+        "metric": "Tactile frame rhythm"
+      }
+    },
+    {
+      "id": 576,
+      "slug": "claymation",
+      "en": "Claymation",
+      "zh": "黏土定格动画",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "用橡皮泥或软陶捏成角色和场景、逐帧拍摄的定格动画，常见于黏土科普短片。表面保留指纹、捏痕和哑光质感，动作略有停顿。它强调“逐帧动起来的黏土动画”，不同于只描述静态黏土材质的 Clay style。",
+      "promptExample": "做一段 Claymation 黏土定格动画讲解 [主题]：手工软陶角色、可见指纹与捏痕、微缩桌面布景、逐帧停顿感，每个镜头只表现一个动作。",
+      "mentions": 2,
+      "authors": [
+        "@necrophosalpha",
+        "@fixedseed"
+      ],
+      "sourceUrl": "https://x.com/necrophosalpha/status/2131821219624149170",
+      "tags": [
+        "黏土动画",
+        "软陶手作",
+        "指纹肌理"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "claymation",
+        "medium": "craft",
+        "labels": [
+          "软陶塑形",
+          "指纹捏痕",
+          "哑光微缩"
+        ],
+        "palette": [
+          "#EA580C",
+          "#0284C7"
+        ],
+        "strokeSpec": "Clay · Thumbprint Matte",
+        "metric": "手作黏土动态"
+      },
+      "agentSpec": {
+        "triggers": [
+          "黏土动画",
+          "软陶手作",
+          "指纹肌理",
+          "黏土定格动画",
+          "Claymation"
+        ],
+        "directive": "做一段 Claymation 黏土定格动画讲解 [主题]：手工软陶角色、可见指纹与捏痕、微缩桌面布景、逐帧停顿感，每个镜头只表现一个动作。 参考基准：手作黏土动态。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「手作黏土动态」。",
+        "metric": "手作黏土动态"
+      },
+      "enSpec": {
+        "triggers": [
+          "Claymation",
+          "Sculpted clay",
+          "Fingerprints"
+        ],
+        "directive": "Create a claymation explainer clip with hand-sculpted polymer clay characters, visible thumbprints, a tabletop miniature stage, and one clear gesture per shot. Target benchmark: Handcrafted clay motion.",
+        "check": "Inspect both themes or target viewports and confirm \"Handcrafted clay motion\" holds.",
+        "metric": "Handcrafted clay motion"
+      }
+    },
+    {
+      "id": 577,
+      "slug": "animating-on-twos",
+      "en": "Animating on twos",
+      "zh": "一拍二（抽帧动画）",
+      "domain": "video-animation",
+      "kind": "mechanism",
+      "summary": "在 24 帧每秒的片子里，每张画停留两帧，相当于每秒 12 张画。动作会有轻微的顿挫，是传统手绘动画和定格动画的常见节奏；快速动作时会改回一拍一。AI 视频默认的顺滑运动常常因此显得像塑料 3D。",
+      "promptExample": "这段 2D 手绘动画请按 Animating on twos 处理：24fps 下一拍二、每秒约 12 张画，只在 [冲击动作] 时切到一拍一，不要生成顺滑的 60fps 运动。",
+      "mentions": 2,
+      "authors": [
+        "@superlewis88",
+        "@fixedseed"
+      ],
+      "sourceUrl": "https://x.com/superlewis88/status/2133708439478211070",
+      "tags": [
+        "一拍二",
+        "抽帧节奏",
+        "手绘帧率"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "animating-on-twos",
+        "medium": "line",
+        "labels": [
+          "24fps 时间轴",
+          "每画停两帧",
+          "爆发切一拍一"
+        ],
+        "palette": [
+          "#1D4ED8",
+          "#E11D48"
+        ],
+        "strokeSpec": "24fps · Hold 2 Frames",
+        "metric": "12 张/秒手绘节奏"
+      },
+      "agentSpec": {
+        "triggers": [
+          "一拍二",
+          "抽帧节奏",
+          "手绘帧率",
+          "一拍二（抽帧动画）",
+          "Animating on twos"
+        ],
+        "directive": "这段 2D 手绘动画请按 Animating on twos 处理：24fps 下一拍二、每秒约 12 张画，只在 [冲击动作] 时切到一拍一，不要生成顺滑的 60fps 运动。 参考基准：12 张/秒手绘节奏。",
+        "check": "验证关键参数或窗口已对齐「12 张/秒手绘节奏」，并在边界输入下实测 Animating on twos 生效。",
+        "metric": "12 张/秒手绘节奏"
+      },
+      "enSpec": {
+        "triggers": [
+          "On twos",
+          "12fps cadence",
+          "Hand-drawn",
+          "Animating on twos"
+        ],
+        "directive": "Animate this 2D action clip on twos at 24fps (12 drawings/sec), switching to ones only during the impact burst, and avoid glossy 60fps interpolation. Target benchmark: 12 drawings/sec cadence.",
+        "check": "Verify key thresholds match \"12 drawings/sec cadence\" and confirm Animating on twos activates under boundary inputs.",
+        "metric": "12 drawings/sec cadence"
+      }
+    },
+    {
+      "id": 578,
+      "slug": "sakuga",
+      "en": "Sakuga",
+      "zh": "作画（高燃手绘作画）",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "日语里指动画的“作画”，在粉丝语境中特指预算和精力集中投入的高完成度手绘动作段落，常见于打斗、变身和爆发场面。特点是动作张力强、节奏有蓄力和爆发，并配合冲击帧、涂抹帧等手法。",
+      "promptExample": "把 [打斗/变身] 段落做成 Sakuga 高燃手绘作画：先蓄力再瞬间爆发，配合冲击帧与涂抹帧，保持 2D 手绘线条，不要变成顺滑的 3D 渲染。",
+      "mentions": 1,
+      "authors": [
+        "@superlewis88"
+      ],
+      "sourceUrl": "https://x.com/superlewis88/status/2133708439478211070",
+      "tags": [
+        "高燃作画",
+        "蓄力爆发",
+        "手绘张力"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "sakuga",
+        "medium": "line",
+        "labels": [
+          "蓄力压缩",
+          "高速爆发",
+          "手绘张力"
+        ],
+        "palette": [
+          "#DC2626",
+          "#0F172A"
+        ],
+        "strokeSpec": "Dynamic Ink · Keyframes",
+        "metric": "高完成度手绘爆发"
+      },
+      "agentSpec": {
+        "triggers": [
+          "高燃作画",
+          "蓄力爆发",
+          "手绘张力",
+          "作画（高燃手绘作画）",
+          "Sakuga"
+        ],
+        "directive": "把 [打斗/变身] 段落做成 Sakuga 高燃手绘作画：先蓄力再瞬间爆发，配合冲击帧与涂抹帧，保持 2D 手绘线条，不要变成顺滑的 3D 渲染。 参考基准：高完成度手绘爆发。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「高完成度手绘爆发」。",
+        "metric": "高完成度手绘爆发"
+      },
+      "enSpec": {
+        "triggers": [
+          "Sakuga",
+          "Action animation",
+          "Hand-drawn"
+        ],
+        "directive": "Render the climax fight beat as high-energy sakuga: crisp anticipation into explosive release, paired with impact frames and directional smears in pure 2D ink. Target benchmark: Peak hand-drawn energy.",
+        "check": "Inspect both themes or target viewports and confirm \"Peak hand-drawn energy\" holds.",
+        "metric": "Peak hand-drawn energy"
+      }
+    },
+    {
+      "id": 579,
+      "slug": "smear-frames",
+      "en": "Smear frames",
+      "zh": "涂抹帧（速度残影帧）",
+      "domain": "video-animation",
+      "kind": "mechanism",
+      "summary": "在快速动作的中间插入一两帧被故意拉长、扭曲或拖出残影的画面，用来表现速度和冲击。它是有方向、有意图的变形，和 AI 生成时无意产生的糊化、融化错误不同。",
+      "promptExample": "在 [角色] 快速挥拳的中间加入 1 帧 Smear frames 涂抹帧：沿运动弧线拉长手臂并带残影，前后帧恢复正常造型，不要出现无方向的融化变形。",
+      "mentions": 1,
+      "authors": [
+        "@superlewis88"
+      ],
+      "sourceUrl": "https://x.com/superlewis88/status/2133708439478211070",
+      "tags": [
+        "涂抹帧",
+        "速度残影",
+        "意图变形"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "smear-frames",
+        "medium": "line",
+        "labels": [
+          "起势定型",
+          "弧线涂抹帧",
+          "落点还原"
+        ],
+        "palette": [
+          "#F97316",
+          "#1E293B"
+        ],
+        "strokeSpec": "1-2f · Directional Arc",
+        "metric": "有方向速度残影"
+      },
+      "agentSpec": {
+        "triggers": [
+          "涂抹帧",
+          "速度残影",
+          "意图变形",
+          "涂抹帧（速度残影帧）",
+          "Smear frames"
+        ],
+        "directive": "在 [角色] 快速挥拳的中间加入 1 帧 Smear frames 涂抹帧：沿运动弧线拉长手臂并带残影，前后帧恢复正常造型，不要出现无方向的融化变形。 参考基准：有方向速度残影。",
+        "check": "验证关键参数或窗口已对齐「有方向速度残影」，并在边界输入下实测 Smear frames 生效。",
+        "metric": "有方向速度残影"
+      },
+      "enSpec": {
+        "triggers": [
+          "Smear frame",
+          "Motion arc",
+          "Speed blur",
+          "Smear frames"
+        ],
+        "directive": "Insert a single directional smear frame across the character punch arc, stretching the limb along the trajectory before snapping back to solid on-model anatomy. Target benchmark: Intentional speed stretch.",
+        "check": "Verify key thresholds match \"Intentional speed stretch\" and confirm Smear frames activates under boundary inputs.",
+        "metric": "Intentional speed stretch"
+      }
+    },
+    {
+      "id": 580,
+      "slug": "line-boil",
+      "en": "Line boil",
+      "zh": "线条沸腾（逐帧抖动）",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "手绘或定格作品中，轮廓线和表面在每一帧都有细微的抖动与变化，即使角色不动也是如此。这种“沸腾”感来自逐张重画或手工摆拍，能让画面显得是手工制作的。",
+      "promptExample": "给这段手绘动画加上 Line boil 线条沸腾：静止镜头里轮廓线也逐帧轻微抖动，保持角色造型不变，避免完全稳定的矢量线条。",
+      "mentions": 1,
+      "authors": [
+        "@fixedseed"
+      ],
+      "sourceUrl": "https://x.com/fixedseed/status/2131856626743431178",
+      "tags": [
+        "线条沸腾",
+        "逐帧颤动",
+        "手绘温度"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "line-boil",
+        "medium": "line",
+        "labels": [
+          "静止构图",
+          "轮廓微颤",
+          "三帧循环"
+        ],
+        "palette": [
+          "#111827",
+          "#E11D48"
+        ],
+        "strokeSpec": "3-Frame Cycle · Boil",
+        "metric": "手工重描呼吸感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "线条沸腾",
+          "逐帧颤动",
+          "手绘温度",
+          "线条沸腾（逐帧抖动）",
+          "Line boil"
+        ],
+        "directive": "给这段手绘动画加上 Line boil 线条沸腾：静止镜头里轮廓线也逐帧轻微抖动，保持角色造型不变，避免完全稳定的矢量线条。 参考基准：手工重描呼吸感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「手工重描呼吸感」。",
+        "metric": "手工重描呼吸感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Line boil",
+          "Frame jitter",
+          "Organic ink"
+        ],
+        "directive": "Add subtle hand-traced line boil to this held 2D shot so outlines gently shimmer frame by frame while preserving exact character proportions. Target benchmark: Hand-traced contour life.",
+        "check": "Inspect both themes or target viewports and confirm \"Hand-traced contour life\" holds.",
+        "metric": "Hand-traced contour life"
+      }
+    },
+    {
+      "id": 581,
+      "slug": "rubber-hose-animation",
+      "en": "Rubber hose animation",
+      "zh": "橡皮管动画",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1930 年代早期卡通的画风：角色四肢像橡皮管一样柔软弯曲、没有关节，常配派形眼、白手套，多为黑白画面并带胶片颗粒、闪烁和划痕，动作弹性夸张。",
+      "promptExample": "做一段 12 秒 Rubber hose animation 橡皮管动画片头：1930 年代黑白卡通、橡皮管般弯曲的四肢、派形眼与白手套、胶片颗粒和划痕、夸张弹性动作。",
+      "mentions": 1,
+      "authors": [
+        "@darthjav"
+      ],
+      "sourceUrl": "https://x.com/darthjav/status/2137322641065492501",
+      "tags": [
+        "橡皮管动画",
+        "1930年代",
+        "复古卡通"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "rubber-hose-animation",
+        "medium": "retro",
+        "labels": [
+          "无关节软肢",
+          "派形眼手套",
+          "黑白胶片噪"
+        ],
+        "palette": [
+          "#18181B",
+          "#71717A"
+        ],
+        "strokeSpec": "1930s · Ink & Grain",
+        "metric": "早期卡通弹性美学"
+      },
+      "agentSpec": {
+        "triggers": [
+          "橡皮管动画",
+          "1930年代",
+          "复古卡通",
+          "Rubber hose animation"
+        ],
+        "directive": "做一段 12 秒 Rubber hose animation 橡皮管动画片头：1930 年代黑白卡通、橡皮管般弯曲的四肢、派形眼与白手套、胶片颗粒和划痕、夸张弹性动作。 参考基准：早期卡通弹性美学。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「早期卡通弹性美学」。",
+        "metric": "早期卡通弹性美学"
+      },
+      "enSpec": {
+        "triggers": [
+          "Rubber hose",
+          "1930s cartoon",
+          "Vintage B&W",
+          "Rubber hose animation"
+        ],
+        "directive": "Produce a 12-second 1930s rubber hose cartoon intro in monochrome with pie-cut eyes, white gloves, bendy jointless limbs, and subtle nitrate film flicker. Target benchmark: 1930s bouncy vintage look.",
+        "check": "Inspect both themes or target viewports and confirm \"1930s bouncy vintage look\" holds.",
+        "metric": "1930s bouncy vintage look"
+      }
+    },
+    {
+      "id": 582,
+      "slug": "iris-shot",
+      "en": "Iris shot",
+      "zh": "圈入圈出（虹膜转场）",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "画面从一个圆形窗口逐渐扩大（圈入）或缩小到黑场（圈出）的转场方式，常见于默片和早期卡通的开场与结尾，能立刻带来老电影和复古动画的感觉。",
+      "promptExample": "片头用 Iris shot 圈入开场：黑色画面中圆形窗口从中心扩大直到露出 [主体]；结尾用圈出收回到黑场，配合复古胶片颗粒。",
+      "mentions": 1,
+      "authors": [
+        "@darthjav"
+      ],
+      "sourceUrl": "https://x.com/darthjav/status/2137322641065492501",
+      "tags": [
+        "圈入圈出",
+        "虹膜转场",
+        "默片语法"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "iris-shot",
+        "medium": "retro",
+        "labels": [
+          "黑场聚焦",
+          "圆形圈入",
+          "收束圈出"
+        ],
+        "palette": [
+          "#0F172A",
+          "#EAB308"
+        ],
+        "strokeSpec": "Circular Matte · Wipe",
+        "metric": "经典虹膜开合转场"
+      },
+      "agentSpec": {
+        "triggers": [
+          "圈入圈出",
+          "虹膜转场",
+          "默片语法",
+          "圈入圈出（虹膜转场）",
+          "Iris shot"
+        ],
+        "directive": "片头用 Iris shot 圈入开场：黑色画面中圆形窗口从中心扩大直到露出 [主体]；结尾用圈出收回到黑场，配合复古胶片颗粒。 参考基准：经典虹膜开合转场。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「经典虹膜开合转场」。",
+        "metric": "经典虹膜开合转场"
+      },
+      "enSpec": {
+        "triggers": [
+          "Iris shot",
+          "Circular wipe",
+          "Silent era"
+        ],
+        "directive": "Open with an iris-in expanding from black onto the hero subject and close with a crisp circular iris-out accented by soft vintage film grain. Target benchmark: Classic circular optical wipe.",
+        "check": "Inspect both themes or target viewports and confirm \"Classic circular optical wipe\" holds.",
+        "metric": "Classic circular optical wipe"
+      }
+    },
+    {
+      "id": 583,
+      "slug": "needle-felt-animation",
+      "en": "Needle-felt animation",
+      "zh": "羊毛毡定格动画",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "用羊毛纤维戳刺成型的毡偶和布景逐帧拍摄的定格动画。表面有蓬松的纤维绒毛和手工针戳痕迹，色调柔和，适合温暖、治愈的小故事。",
+      "promptExample": "用 Needle-felt animation 羊毛毡定格动画讲 [小故事]：羊毛毡角色带蓬松纤维和针戳痕迹、柔和暖光、微缩布景、逐帧轻微停顿。",
+      "mentions": 1,
+      "authors": [
+        "@kaoframes"
+      ],
+      "sourceUrl": "https://x.com/kaoframes/status/2130437545511297535",
+      "tags": [
+        "羊毛毡动画",
+        "纤维绒毛",
+        "治愈微缩"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "needle-felt-animation",
+        "medium": "craft",
+        "labels": [
+          "蓬松羊毛毡",
+          "针戳纤维",
+          "柔暖微光"
+        ],
+        "palette": [
+          "#F472B6",
+          "#D97706"
+        ],
+        "strokeSpec": "Wool Fiber · Soft Halo",
+        "metric": "温暖手作毛毡质感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "羊毛毡动画",
+          "纤维绒毛",
+          "治愈微缩",
+          "羊毛毡定格动画",
+          "Needle-felt animation"
+        ],
+        "directive": "用 Needle-felt animation 羊毛毡定格动画讲 [小故事]：羊毛毡角色带蓬松纤维和针戳痕迹、柔和暖光、微缩布景、逐帧轻微停顿。 参考基准：温暖手作毛毡质感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「温暖手作毛毡质感」。",
+        "metric": "温暖手作毛毡质感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Needle-felt",
+          "Wool fibers",
+          "Cozy miniature",
+          "Needle-felt animation"
+        ],
+        "directive": "Tell this short tale in needle-felt stop-motion: fluffy wool characters with backlit fiber halos, soft warm daylight, handcrafted miniature props, and gentle frame stepping. Target benchmark: Cozy felted stop-motion.",
+        "check": "Inspect both themes or target viewports and confirm \"Cozy felted stop-motion\" holds.",
+        "metric": "Cozy felted stop-motion"
+      }
+    },
+    {
+      "id": 584,
+      "slug": "super-8-film",
+      "en": "Super 8 film",
+      "zh": "超8毫米胶片",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "20 世纪六七十年代流行的家用小规格胶片。画面颗粒粗重、焦点偏软、颜色温暖且略褪色，黑位发灰，常有片门抖动、曝光闪烁、灰尘和暗角，像家人手持拍下的旧家庭影像。",
+      "promptExample": "把 [家庭聚会/旅行] 拍成 1970 年代 Super 8 film 超8毫米胶片质感：粗重有机颗粒、柔焦、片门轻微抖动、曝光闪烁、灰尘与暗角、温暖褪色和发灰的黑位。",
+      "mentions": 1,
+      "authors": [
+        "@diffractstudio"
+      ],
+      "sourceUrl": "https://x.com/diffractstudio/status/2133350965696721401",
+      "tags": [
+        "超8毫米",
+        "复古胶片",
+        "家庭影像"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "super-8-film",
+        "medium": "retro",
+        "labels": [
+          "粗重颗粒",
+          "暖调褪色",
+          "灰阶暗角"
+        ],
+        "palette": [
+          "#B45309",
+          "#78350F"
+        ],
+        "strokeSpec": "8mm · 18fps Warm Grain",
+        "metric": "70年代家用胶片感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "超8毫米",
+          "复古胶片",
+          "家庭影像",
+          "超8毫米胶片",
+          "Super 8 film"
+        ],
+        "directive": "把 [家庭聚会/旅行] 拍成 1970 年代 Super 8 film 超8毫米胶片质感：粗重有机颗粒、柔焦、片门轻微抖动、曝光闪烁、灰尘与暗角、温暖褪色和发灰的黑位。 参考基准：70年代家用胶片感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「70年代家用胶片感」。",
+        "metric": "70年代家用胶片感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Super 8",
+          "Home movie",
+          "Vintage film",
+          "Super 8 film"
+        ],
+        "directive": "Film this family travel memory on 1970s Super 8 stock: coarse organic grain, soft lens focus, lifted shadows, warm faded palette, dust, and light gate weave. Target benchmark: 1970s home-movie stock.",
+        "check": "Inspect both themes or target viewports and confirm \"1970s home-movie stock\" holds.",
+        "metric": "1970s home-movie stock"
+      }
+    },
+    {
+      "id": 585,
+      "slug": "gate-weave",
+      "en": "Gate weave",
+      "zh": "片门抖动",
+      "domain": "video-animation",
+      "kind": "mechanism",
+      "summary": "胶片在摄影机或放映机片门中经过时的轻微左右、上下晃动，使整个画面位置逐帧微微漂移。它是老胶片放映的典型特征，常和颗粒、闪烁一起用来模拟旧胶片。",
+      "promptExample": "为 [旧影像风格短片] 加入轻微 Gate weave 片门抖动：整幅画面逐帧小幅漂移，但不要剧烈摇晃，并配合胶片颗粒与曝光闪烁。",
+      "mentions": 1,
+      "authors": [
+        "@diffractstudio"
+      ],
+      "sourceUrl": "https://x.com/diffractstudio/status/2133350965696721401",
+      "tags": [
+        "片门抖动",
+        "机械漂移",
+        "胶片放映"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "gate-weave",
+        "medium": "retro",
+        "labels": [
+          "片门定位",
+          "逐帧微漂",
+          "曝光闪烁"
+        ],
+        "palette": [
+          "#334155",
+          "#D97706"
+        ],
+        "strokeSpec": "±1.5px · Gate Drift",
+        "metric": "放映机机械微颤"
+      },
+      "agentSpec": {
+        "triggers": [
+          "片门抖动",
+          "机械漂移",
+          "胶片放映",
+          "Gate weave"
+        ],
+        "directive": "为 [旧影像风格短片] 加入轻微 Gate weave 片门抖动：整幅画面逐帧小幅漂移，但不要剧烈摇晃，并配合胶片颗粒与曝光闪烁。 参考基准：放映机机械微颤。",
+        "check": "验证关键参数或窗口已对齐「放映机机械微颤」，并在边界输入下实测 Gate weave 生效。",
+        "metric": "放映机机械微颤"
+      },
+      "enSpec": {
+        "triggers": [
+          "Gate weave",
+          "Frame drift",
+          "Film projector"
+        ],
+        "directive": "Apply gentle mechanical gate weave to this archival clip—micro frame drift per frame paired with organic grain and flicker, without shaky handheld motion. Target benchmark: Mechanical projector drift.",
+        "check": "Verify key thresholds match \"Mechanical projector drift\" and confirm Gate weave activates under boundary inputs.",
+        "metric": "Mechanical projector drift"
+      }
+    },
+    {
+      "id": 586,
+      "slug": "16mm-film",
+      "en": "16mm film",
+      "zh": "16毫米胶片质感",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "比超8更大的胶片规格，常见于纪录片、独立电影和广告。画面有自然胶片颗粒、柔和的高光过渡和真实的色彩层次，比家用胶片更清晰，但仍保留胶片的温度与质感。",
+      "promptExample": "这条 [品牌短片] 指定 Shot on 16mm film 16毫米胶片质感：自然胶片颗粒、柔和高光、真实肤色与色彩层次，手持拍摄，避免数码锐化和塑料感。",
+      "mentions": 1,
+      "authors": [
+        "@Aasthataneja09"
+      ],
+      "sourceUrl": "https://x.com/Aasthataneja09/status/2135208726395072978",
+      "tags": [
+        "16毫米胶片",
+        "独立电影",
+        "柔和滚降"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "16mm-film",
+        "medium": "print",
+        "labels": [
+          "自然颗粒",
+          "柔和高光",
+          "真实肤色"
+        ],
+        "palette": [
+          "#0F766E",
+          "#D97706"
+        ],
+        "strokeSpec": "16mm · Halation & Grain",
+        "metric": "独立电影胶片层次"
+      },
+      "agentSpec": {
+        "triggers": [
+          "16毫米胶片",
+          "独立电影",
+          "柔和滚降",
+          "16毫米胶片质感",
+          "16mm film"
+        ],
+        "directive": "这条 [品牌短片] 指定 Shot on 16mm film 16毫米胶片质感：自然胶片颗粒、柔和高光、真实肤色与色彩层次，手持拍摄，避免数码锐化和塑料感。 参考基准：独立电影胶片层次。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「独立电影胶片层次」。",
+        "metric": "独立电影胶片层次"
+      },
+      "enSpec": {
+        "triggers": [
+          "16mm film",
+          "Indie cinema",
+          "Highlight rolloff"
+        ],
+        "directive": "Shoot this brand film on 16mm stock: natural medium grain, creamy highlight roll-off, honest skin tones, and gentle handheld breathing with zero digital over-sharpening. Target benchmark: Indie cinema celluloid.",
+        "check": "Inspect both themes or target viewports and confirm \"Indie cinema celluloid\" holds.",
+        "metric": "Indie cinema celluloid"
+      }
+    },
+    {
+      "id": 587,
+      "slug": "vhs-aesthetic",
+      "en": "VHS aesthetic",
+      "zh": "VHS 录像带质感",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "模拟家用 VHS 录像带播放的画面：噪点、色彩溢出、隔行扫描线、跟踪不良的横纹抖动、磁带时间码，以及反复转录造成的画质损耗，整体偏柔、偏旧。",
+      "promptExample": "把 [片段] 做成 VHS aesthetic 录像带质感：重度磁带噪点、色彩溢出、隔行扫描线、跟踪横纹、角落时间码与 REC 标记，画质随时间逐渐劣化。",
+      "mentions": 1,
+      "authors": [
+        "@doctorwasif"
+      ],
+      "sourceUrl": "https://x.com/doctorwasif/status/2128366969837793574",
+      "tags": [
+        "VHS录像带",
+        "扫描线",
+        "色彩溢出"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "vhs-aesthetic",
+        "medium": "retro",
+        "labels": [
+          "隔行扫描线",
+          "色彩溢出",
+          "磁带跟踪纹"
+        ],
+        "palette": [
+          "#7C3AED",
+          "#06B6D4"
+        ],
+        "strokeSpec": "480i · Tape Tracking",
+        "metric": "模拟磁带劣化质感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "VHS录像带",
+          "扫描线",
+          "色彩溢出",
+          "VHS 录像带质感",
+          "VHS aesthetic"
+        ],
+        "directive": "把 [片段] 做成 VHS aesthetic 录像带质感：重度磁带噪点、色彩溢出、隔行扫描线、跟踪横纹、角落时间码与 REC 标记，画质随时间逐渐劣化。 参考基准：模拟磁带劣化质感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「模拟磁带劣化质感」。",
+        "metric": "模拟磁带劣化质感"
+      },
+      "enSpec": {
+        "triggers": [
+          "VHS aesthetic",
+          "Scanlines",
+          "Chroma bleed"
+        ],
+        "directive": "Grade this clip in authentic VHS aesthetic: heavy magnetic noise, smeared chroma bleed, interlaced scanlines, tracking tear bands, and corner REC timestamp. Target benchmark: Analog videotape wear.",
+        "check": "Inspect both themes or target viewports and confirm \"Analog videotape wear\" holds.",
+        "metric": "Analog videotape wear"
+      }
+    },
+    {
+      "id": 588,
+      "slug": "analog-horror",
+      "en": "Analog horror",
+      "zh": "模拟恐怖美学",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "借用旧式模拟电视、录像带和公共频道的画面来制造不安的恐怖风格：信号干扰、彩条、滚动字幕、低清晰度监控画面和突兀的警告文字，靠“熟悉的旧媒介出了问题”来吓人。",
+      "promptExample": "做一段 Analog horror 模拟恐怖短片：伪装成深夜公共频道播出，穿插彩条、信号中断、滚动警告字幕和颗粒监控画面，氛围压抑，不依赖血腥画面。",
+      "mentions": 1,
+      "authors": [
+        "@doctorwasif"
+      ],
+      "sourceUrl": "https://x.com/doctorwasif/status/2128366969837793574",
+      "tags": [
+        "模拟恐怖",
+        "午夜频道",
+        "信号异常"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "analog-horror",
+        "medium": "retro",
+        "labels": [
+          "电视彩条",
+          "信号中断",
+          "异常警告字"
+        ],
+        "palette": [
+          "#111827",
+          "#DC2626"
+        ],
+        "strokeSpec": "CRT Static · Broadcast",
+        "metric": "旧媒介失真恐惧"
+      },
+      "agentSpec": {
+        "triggers": [
+          "模拟恐怖",
+          "午夜频道",
+          "信号异常",
+          "模拟恐怖美学",
+          "Analog horror"
+        ],
+        "directive": "做一段 Analog horror 模拟恐怖短片：伪装成深夜公共频道播出，穿插彩条、信号中断、滚动警告字幕和颗粒监控画面，氛围压抑，不依赖血腥画面。 参考基准：旧媒介失真恐惧。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「旧媒介失真恐惧」。",
+        "metric": "旧媒介失真恐惧"
+      },
+      "enSpec": {
+        "triggers": [
+          "Analog horror",
+          "Broadcast glitch",
+          "Uncanny"
+        ],
+        "directive": "Create an analog horror broadcast clip mimicking a late-night public alert: color bars, signal static, eerie scrolling warnings, and grainy CCTV framing with zero gore. Target benchmark: Uncanny broadcast dread.",
+        "check": "Inspect both themes or target viewports and confirm \"Uncanny broadcast dread\" holds.",
+        "metric": "Uncanny broadcast dread"
+      }
+    },
+    {
+      "id": 589,
+      "slug": "found-footage",
+      "en": "Found footage",
+      "zh": "拾得影像（伪纪录片式影像）",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "把影片伪装成某人偶然拍下或事后被发现的真实录像，常用手持、自拍或监控视角，构图不完美、对焦迟疑，强调“这是真的发生过”的临场感。",
+      "promptExample": "用 Found footage 拾得影像风格拍 [事件]：角色手持摄像机自拍或跟拍，构图歪斜、对焦迟疑、偶尔挡住镜头，像事后被发现的真实录像。",
+      "mentions": 1,
+      "authors": [
+        "@doctorwasif"
+      ],
+      "sourceUrl": "https://x.com/doctorwasif/status/2128366969837793574",
+      "tags": [
+        "拾得影像",
+        "伪纪实",
+        "临场视角"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "found-footage",
+        "medium": "retro",
+        "labels": [
+          "第一人称手持",
+          "对焦迟疑",
+          "残缺构图"
+        ],
+        "palette": [
+          "#374151",
+          "#10B981"
+        ],
+        "strokeSpec": "RAW POV · Autofocus",
+        "metric": "真实录像临场感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "拾得影像",
+          "伪纪实",
+          "临场视角",
+          "拾得影像（伪纪录片式影像）",
+          "Found footage"
+        ],
+        "directive": "用 Found footage 拾得影像风格拍 [事件]：角色手持摄像机自拍或跟拍，构图歪斜、对焦迟疑、偶尔挡住镜头，像事后被发现的真实录像。 参考基准：真实录像临场感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「真实录像临场感」。",
+        "metric": "真实录像临场感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Found footage",
+          "Handheld POV",
+          "Raw realism"
+        ],
+        "directive": "Shoot this sequence as found footage: erratic handheld POV, accidental lens obstruction, hesitant autofocus hunting, and unpolished composition like recovered tape. Target benchmark: Recovered-tape immediacy.",
+        "check": "Inspect both themes or target viewports and confirm \"Recovered-tape immediacy\" holds.",
+        "metric": "Recovered-tape immediacy"
+      }
+    },
+    {
+      "id": 590,
+      "slug": "hi8-camcorder",
+      "en": "Hi8 camcorder",
+      "zh": "Hi8 家用摄像机质感",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "20 世纪八九十年代家用 Hi8 摄像机拍摄的画面：手持晃动、广角或鱼眼畸变、自动对焦来回寻找、暖而褪色的色彩，角落常有日期时间戳和 REC 标记。",
+      "promptExample": "用 Handheld Hi8 camcorder 家用摄像机质感拍 [滑板/出游] 片段：手持跟拍、轻微鱼眼、自动对焦迟疑、90 年代暖而褪色的色彩、角落时间戳和 REC。",
+      "mentions": 1,
+      "authors": [
+        "@doctorwasif"
+      ],
+      "sourceUrl": "https://x.com/doctorwasif/status/2128366969837793574",
+      "tags": [
+        "Hi8摄像机",
+        "90年代",
+        "鱼眼时间戳"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "hi8-camcorder",
+        "medium": "retro",
+        "labels": [
+          "鱼眼畸变",
+          "自动对焦",
+          "90年代暖色"
+        ],
+        "palette": [
+          "#D97706",
+          "#2563EB"
+        ],
+        "strokeSpec": "Hi8 · 1996 Date Stamp",
+        "metric": "千禧前家用摄像机"
+      },
+      "agentSpec": {
+        "triggers": [
+          "Hi8摄像机",
+          "90年代",
+          "鱼眼时间戳",
+          "Hi8 家用摄像机质感",
+          "Hi8 camcorder"
+        ],
+        "directive": "用 Handheld Hi8 camcorder 家用摄像机质感拍 [滑板/出游] 片段：手持跟拍、轻微鱼眼、自动对焦迟疑、90 年代暖而褪色的色彩、角落时间戳和 REC。 参考基准：千禧前家用摄像机。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「千禧前家用摄像机」。",
+        "metric": "千禧前家用摄像机"
+      },
+      "enSpec": {
+        "triggers": [
+          "Hi8 camcorder",
+          "1990s video",
+          "Timestamp"
+        ],
+        "directive": "Capture this skate outing on a handheld 1990s Hi8 camcorder: subtle fisheye warp, hesitant autofocus, warm faded tape tones, and glowing corner date stamp. Target benchmark: 1990s consumer Hi8 look.",
+        "check": "Inspect both themes or target viewports and confirm \"1990s consumer Hi8 look\" holds.",
+        "metric": "1990s consumer Hi8 look"
+      }
+    },
+    {
+      "id": 591,
+      "slug": "minidv-camcorder",
+      "en": "MiniDV camcorder",
+      "zh": "MiniDV 家用 DV 质感",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "2000 年代前后 MiniDV 家用数码摄像机的画面：清晰度一般、色彩略淡、手持自拍或朋友代拍，常有笨拙的变焦、构图切头和随手记录的生活感，带有千禧年初的怀旧气息。",
+      "promptExample": "做一条 2003 MiniDV camcorder 家用 DV 质感的 [街区漫游] 短片：朋友随手代拍、笨拙变焦、偶尔切到鞋子或挡住镜头、略淡的色彩和真实生活感。",
+      "mentions": 1,
+      "authors": [
+        "@Aiwithanum"
+      ],
+      "sourceUrl": "https://x.com/Aiwithanum/status/2135378552627368006",
+      "tags": [
+        "MiniDV",
+        "千禧怀旧",
+        "随手纪实"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "minidv-camcorder",
+        "medium": "retro",
+        "labels": [
+          "千禧标清",
+          "笨拙变焦",
+          "日常随拍"
+        ],
+        "palette": [
+          "#0284C7",
+          "#64748B"
+        ],
+        "strokeSpec": "2003 DV · 4:3 SD Tape",
+        "metric": "Y2K 家用 DV 怀旧感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "MiniDV",
+          "千禧怀旧",
+          "随手纪实",
+          "MiniDV 家用 DV 质感",
+          "MiniDV camcorder"
+        ],
+        "directive": "做一条 2003 MiniDV camcorder 家用 DV 质感的 [街区漫游] 短片：朋友随手代拍、笨拙变焦、偶尔切到鞋子或挡住镜头、略淡的色彩和真实生活感。 参考基准：Y2K 家用 DV 怀旧感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「Y2K 家用 DV 怀旧感」。",
+        "metric": "Y2K 家用 DV 怀旧感"
+      },
+      "enSpec": {
+        "triggers": [
+          "MiniDV",
+          "Y2K nostalgia",
+          "Digital tape",
+          "MiniDV camcorder"
+        ],
+        "directive": "Generate a 2003 MiniDV street walk clip filmed by a friend: soft SD clarity, awkward servo zooms, occasional cropped framing, muted tones, and candid Y2K realism. Target benchmark: Early-2000s DV intimacy.",
+        "check": "Inspect both themes or target viewports and confirm \"Early-2000s DV intimacy\" holds.",
+        "metric": "Early-2000s DV intimacy"
+      }
+    },
+    {
+      "id": 592,
+      "slug": "film-noir",
+      "en": "Film noir",
+      "zh": "黑色电影",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1940–50 年代好莱坞犯罪片的视觉风格：高反差黑白摄影、硬光与深重阴影、百叶窗条纹光、雨夜街道、风衣与礼帽，氛围悬疑、冷峻。",
+      "promptExample": "生成一段 1940 年代 Film noir 黑色电影风格的 [悬疑场景]：高反差黑白、硬光与深重阴影、百叶窗条纹光、雨夜湿润街道、风衣人物，胶片颗粒。",
+      "mentions": 2,
+      "authors": [
+        "@darthjav",
+        "@EleanorLouiise"
+      ],
+      "sourceUrl": "https://x.com/darthjav/status/2131747146885898581",
+      "tags": [
+        "黑色电影",
+        "高反差黑白",
+        "百叶窗光影"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "film-noir",
+        "medium": "print",
+        "labels": [
+          "硬光深影",
+          "百叶窗光条",
+          "雨夜黑白"
+        ],
+        "palette": [
+          "#09090B",
+          "#94A3B8"
+        ],
+        "strokeSpec": "B&W · Low-Key Hard Light",
+        "metric": "经典低低调悬疑光影"
+      },
+      "agentSpec": {
+        "triggers": [
+          "黑色电影",
+          "高反差黑白",
+          "百叶窗光影",
+          "Film noir"
+        ],
+        "directive": "生成一段 1940 年代 Film noir 黑色电影风格的 [悬疑场景]：高反差黑白、硬光与深重阴影、百叶窗条纹光、雨夜湿润街道、风衣人物，胶片颗粒。 参考基准：经典低低调悬疑光影。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「经典低低调悬疑光影」。",
+        "metric": "经典低低调悬疑光影"
+      },
+      "enSpec": {
+        "triggers": [
+          "Film noir",
+          "Hard shadows",
+          "Venetian blinds"
+        ],
+        "directive": "Render a 1940s film noir alley scene: stark high-contrast black-and-white, hard key shadows, Venetian blind light bars, wet asphalt reflections, and fine silver grain. Target benchmark: Stark 1940s crime chiaroscuro.",
+        "check": "Inspect both themes or target viewports and confirm \"Stark 1940s crime chiaroscuro\" holds.",
+        "metric": "Stark 1940s crime chiaroscuro"
+      }
+    },
+    {
+      "id": 593,
+      "slug": "german-expressionism",
+      "en": "German Expressionism",
+      "zh": "德国表现主义",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1920 年代德国默片的视觉风格，代表作如《卡里加里博士的小屋》：倾斜扭曲的布景、锯齿状的手绘阴影、夸张的透视和不对称构图，用变形的空间表现人物内心的恐惧与疯狂。",
+      "promptExample": "把 [场景] 做成 German Expressionism 德国表现主义默片风格：倾斜歪曲的墙面与门窗、锯齿状手绘阴影、夸张透视、高反差黑白，表现 [人物] 的不安。",
+      "mentions": 1,
+      "authors": [
+        "@EleanorLouiise"
+      ],
+      "sourceUrl": "https://x.com/EleanorLouiise/status/2133407676025762011",
+      "tags": [
+        "德国表现主义",
+        "锯齿阴影",
+        "扭曲透视"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "german-expressionism",
+        "medium": "print",
+        "labels": [
+          "倾斜布景",
+          "锯齿手绘影",
+          "夸张透视"
+        ],
+        "palette": [
+          "#18181B",
+          "#E4E4E7"
+        ],
+        "strokeSpec": "1920s · Angular Woodcut",
+        "metric": "心理扭曲空间美学"
+      },
+      "agentSpec": {
+        "triggers": [
+          "德国表现主义",
+          "锯齿阴影",
+          "扭曲透视",
+          "German Expressionism"
+        ],
+        "directive": "把 [场景] 做成 German Expressionism 德国表现主义默片风格：倾斜歪曲的墙面与门窗、锯齿状手绘阴影、夸张透视、高反差黑白，表现 [人物] 的不安。 参考基准：心理扭曲空间美学。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「心理扭曲空间美学」。",
+        "metric": "心理扭曲空间美学"
+      },
+      "enSpec": {
+        "triggers": [
+          "German Expressionism",
+          "Jagged shadows",
+          "Distorted set"
+        ],
+        "directive": "Stage this scene in 1920s German Expressionism: crooked leaning walls, sharp painted jagged shadows, forced perspective, and stark monochrome conveying inner anxiety. Target benchmark: Distorted psychological space.",
+        "check": "Inspect both themes or target viewports and confirm \"Distorted psychological space\" holds.",
+        "metric": "Distorted psychological space"
+      }
+    },
+    {
+      "id": 594,
+      "slug": "french-new-wave",
+      "en": "French New Wave",
+      "zh": "法国新浪潮",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1950 年代末至 60 年代法国电影运动的风格：街头实景拍摄、晃动的手持跟拍、跳切、自然光和不拘一格的剪辑，画面自由、青春、带有生活气息。",
+      "promptExample": "用 1960 年代 French New Wave 法国新浪潮风格拍 [城市漫步]：街头实景、晃动手持跟拍、跳切、自然光、黑白或柔和胶片色，节奏自由随性。",
+      "mentions": 1,
+      "authors": [
+        "@JayDubStudios88"
+      ],
+      "sourceUrl": "https://x.com/JayDubStudios88/status/2130582007000576287",
+      "tags": [
+        "法国新浪潮",
+        "街头手持",
+        "跳切自然光"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "french-new-wave",
+        "medium": "print",
+        "labels": [
+          "街头实景",
+          "自由跳切",
+          "自然光手持"
+        ],
+        "palette": [
+          "#334155",
+          "#E11D48"
+        ],
+        "strokeSpec": "1960s · Jump-Cut Natural",
+        "metric": "随性青春新浪潮节奏"
+      },
+      "agentSpec": {
+        "triggers": [
+          "法国新浪潮",
+          "街头手持",
+          "跳切自然光",
+          "French New Wave"
+        ],
+        "directive": "用 1960 年代 French New Wave 法国新浪潮风格拍 [城市漫步]：街头实景、晃动手持跟拍、跳切、自然光、黑白或柔和胶片色，节奏自由随性。 参考基准：随性青春新浪潮节奏。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「随性青春新浪潮节奏」。",
+        "metric": "随性青春新浪潮节奏"
+      },
+      "enSpec": {
+        "triggers": [
+          "French New Wave",
+          "Jump cuts",
+          "Street cinema"
+        ],
+        "directive": "Film a 1960s French New Wave city stroll: real Paris street locations, energetic handheld tracking, abrupt jump cuts, available daylight, and crisp monochrome film stock. Target benchmark: Spontaneous 1960s street style.",
+        "check": "Inspect both themes or target viewports and confirm \"Spontaneous 1960s street style\" holds.",
+        "metric": "Spontaneous 1960s street style"
+      }
+    },
+    {
+      "id": 595,
+      "slug": "mockumentary",
+      "en": "Mockumentary",
+      "zh": "伪纪录片（喜剧）",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "用纪录片的形式（采访、跟拍、旁白、字幕说明）来讲述虚构内容，角色一本正经地对着镜头说话，常用于喜剧，靠“假装真实”和人物的荒唐形成反差。",
+      "promptExample": "拍一段圣诞 Mockumentary 伪纪录片喜剧：纪录片式采访构图、角色对着镜头一本正经地讲述 [荒唐事件]，穿插跟拍和字幕说明，语气严肃但内容好笑。",
+      "mentions": 1,
+      "authors": [
+        "@KenTheRogers"
+      ],
+      "sourceUrl": "https://x.com/KenTheRogers/status/2136196531946684738",
+      "tags": [
+        "伪纪录片",
+        "喜剧反差",
+        "采访镜头"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "mockumentary",
+        "medium": "retro",
+        "labels": [
+          "严肃访谈框",
+          "突兀推镜",
+          "字幕条反差"
+        ],
+        "palette": [
+          "#2563EB",
+          "#F59E0B"
+        ],
+        "strokeSpec": "Talking Head · Whip Zoom",
+        "metric": "一本正经的喜剧反差"
+      },
+      "agentSpec": {
+        "triggers": [
+          "伪纪录片",
+          "喜剧反差",
+          "采访镜头",
+          "伪纪录片（喜剧）",
+          "Mockumentary"
+        ],
+        "directive": "拍一段圣诞 Mockumentary 伪纪录片喜剧：纪录片式采访构图、角色对着镜头一本正经地讲述 [荒唐事件]，穿插跟拍和字幕说明，语气严肃但内容好笑。 参考基准：一本正经的喜剧反差。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「一本正经的喜剧反差」。",
+        "metric": "一本正经的喜剧反差"
+      },
+      "enSpec": {
+        "triggers": [
+          "Mockumentary",
+          "Deadpan comedy",
+          "Talking head"
+        ],
+        "directive": "Direct a deadpan mockumentary office segment: off-axis interview framing, sudden zoom-in reaction glances, serious lower-third titles, and dry documentary lighting. Target benchmark: Deadpan documentary irony.",
+        "check": "Inspect both themes or target viewports and confirm \"Deadpan documentary irony\" holds.",
+        "metric": "Deadpan documentary irony"
+      }
+    },
+    {
+      "id": 596,
+      "slug": "cinema-verite",
+      "en": "Cinéma vérité",
+      "zh": "真实电影（纪实手持）",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "强调真实、不摆拍的纪实拍摄方式：摄影师手持跟随机人物移动，画面有自然晃动、倾斜和不完美构图，多使用现场同期声，让观众感觉身在现场。",
+      "promptExample": "这条 [香水/品牌] 短片采用 Cinéma vérité 真实电影式手持：摄影师跟着人物跑动、自然晃动与倾斜、不完美构图，只用现场同期声，不加配乐。",
+      "mentions": 1,
+      "authors": [
+        "@Aasthataneja09"
+      ],
+      "sourceUrl": "https://x.com/Aasthataneja09/status/2135208726395072978",
+      "tags": [
+        "真实电影",
+        "纪实跟拍",
+        "同期声"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "cinema-verite",
+        "medium": "print",
+        "labels": [
+          "贴身跟拍",
+          "自然晃动",
+          "现场同期声"
+        ],
+        "palette": [
+          "#0F766E",
+          "#475569"
+        ],
+        "strokeSpec": "Handheld · Live Sound",
+        "metric": "不摆拍纪实临场感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "真实电影",
+          "纪实跟拍",
+          "同期声",
+          "真实电影（纪实手持）",
+          "Cinéma vérité"
+        ],
+        "directive": "这条 [香水/品牌] 短片采用 Cinéma vérité 真实电影式手持：摄影师跟着人物跑动、自然晃动与倾斜、不完美构图，只用现场同期声，不加配乐。 参考基准：不摆拍纪实临场感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「不摆拍纪实临场感」。",
+        "metric": "不摆拍纪实临场感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Cinema verite",
+          "Observational",
+          "Direct sound",
+          "Cinéma vérité"
+        ],
+        "directive": "Shoot this brand story in cinema verite style: intimate handheld camera running beside the subject, imperfect framing, natural daylight, and raw location audio only. Target benchmark: Unstaged observational cinema.",
+        "check": "Inspect both themes or target viewports and confirm \"Unstaged observational cinema\" holds.",
+        "metric": "Unstaged observational cinema"
+      }
+    },
+    {
+      "id": 597,
+      "slug": "1990s-anime",
+      "en": "1990s anime",
+      "zh": "90年代日本动画风格",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1990 年代日本电视动画和 OVA 的画风：传统手绘、清晰的墨线轮廓、赛璐璐平涂上色、手绘背景，色彩和线条带有那个年代的复古感，常用于机甲、动作和怀旧题材。",
+      "promptExample": "做一段 45 秒 Classic 1990s anime 90年代日本动画风格的 [机甲对战]：传统手绘、清晰墨线、赛璐璐平涂、戏剧化手绘背景、速度线，避免现代数码光效。",
+      "mentions": 1,
+      "authors": [
+        "@Goodmanprotocol"
+      ],
+      "sourceUrl": "https://x.com/Goodmanprotocol/status/2134716332751135159",
+      "tags": [
+        "90年代动画",
+        "赛璐璐",
+        "手绘墨线"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "1990s-anime",
+        "medium": "paint",
+        "labels": [
+          "清晰墨线",
+          "赛璐璐平涂",
+          "手绘背景"
+        ],
+        "palette": [
+          "#2563EB",
+          "#E11D48"
+        ],
+        "strokeSpec": "1990s Cel · Gouache BG",
+        "metric": "复古 OVA 手绘质感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "90年代动画",
+          "赛璐璐",
+          "手绘墨线",
+          "90年代日本动画风格",
+          "1990s anime"
+        ],
+        "directive": "做一段 45 秒 Classic 1990s anime 90年代日本动画风格的 [机甲对战]：传统手绘、清晰墨线、赛璐璐平涂、戏剧化手绘背景、速度线，避免现代数码光效。 参考基准：复古 OVA 手绘质感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「复古 OVA 手绘质感」。",
+        "metric": "复古 OVA 手绘质感"
+      },
+      "enSpec": {
+        "triggers": [
+          "1990s anime",
+          "Cel paint",
+          "Retro OVA"
+        ],
+        "directive": "Generate a classic 1990s anime mecha clash: sharp hand-inked outlines, flat cel shading, painted gouache sky backgrounds, speed lines, and subtle analog halation. Target benchmark: Classic 1990s cel animation.",
+        "check": "Inspect both themes or target viewports and confirm \"Classic 1990s cel animation\" holds.",
+        "metric": "Classic 1990s cel animation"
+      }
+    },
+    {
+      "id": 598,
+      "slug": "time-lapse",
+      "en": "Time-lapse",
+      "zh": "延时摄影",
+      "domain": "video-animation",
+      "kind": "mechanism",
+      "summary": "以较低频率拍摄、再按正常速度播放，把长时间的变化压缩进短短几秒：云层流动、昼夜交替、车流光轨、植物生长。机位通常固定，主体人物可以保持正常速度。",
+      "promptExample": "在 [建筑/街景] 镜头中使用 Time-lapse 延时摄影：固定机位，云层、车流和光影快速流动，[人物] 保持正常速度行走，形成动静对比。",
+      "mentions": 1,
+      "authors": [
+        "@volumegrowth"
+      ],
+      "sourceUrl": "https://x.com/volumegrowth/status/2137313755247616392",
+      "tags": [
+        "延时摄影",
+        "固定机位",
+        "时间压缩"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "time-lapse",
+        "medium": "line",
+        "labels": [
+          "固定机位",
+          "光轨流云",
+          "时间压缩"
+        ],
+        "palette": [
+          "#0284C7",
+          "#F97316"
+        ],
+        "strokeSpec": "Locked Cam · 60x Speed",
+        "metric": "静态构图下的高速变迁"
+      },
+      "agentSpec": {
+        "triggers": [
+          "延时摄影",
+          "固定机位",
+          "时间压缩",
+          "Time-lapse"
+        ],
+        "directive": "在 [建筑/街景] 镜头中使用 Time-lapse 延时摄影：固定机位，云层、车流和光影快速流动，[人物] 保持正常速度行走，形成动静对比。 参考基准：静态构图下的高速变迁。",
+        "check": "验证关键参数或窗口已对齐「静态构图下的高速变迁」，并在边界输入下实测 Time-lapse 生效。",
+        "metric": "静态构图下的高速变迁"
+      },
+      "enSpec": {
+        "triggers": [
+          "Time-lapse",
+          "Locked tripod",
+          "Time compression"
+        ],
+        "directive": "Create a locked-off urban time-lapse where clouds, golden-hour shadows, and car light trails streak across the street while a foreground subject stays calmly anchored. Target benchmark: Hours compressed in seconds.",
+        "check": "Verify key thresholds match \"Hours compressed in seconds\" and confirm Time-lapse activates under boundary inputs.",
+        "metric": "Hours compressed in seconds"
+      }
+    },
+    {
+      "id": 599,
+      "slug": "hyperlapse",
+      "en": "Hyperlapse",
+      "zh": "移动延时摄影",
+      "domain": "video-animation",
+      "kind": "mechanism",
+      "summary": "摄影机在移动中拍摄的延时：一边前进、穿越或环绕，一边压缩时间，画面既有空间推进又有时间加速，常用于城市穿行、旅行和活动集锦。",
+      "promptExample": "用 Hyperlapse 移动延时拍一段 [城市/店铺] 穿行镜头：摄影机持续向前推进，人群与车流快速流动，画面稳定不抖，最后停在 [主体] 前。",
+      "mentions": 1,
+      "authors": [
+        "@volumegrowth"
+      ],
+      "sourceUrl": "https://x.com/volumegrowth/status/2137313755247616392",
+      "tags": [
+        "移动延时",
+        "空间推进",
+        "动态穿梭"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "hyperlapse",
+        "medium": "line",
+        "labels": [
+          "持续推进",
+          "空间穿梭",
+          "防抖稳像"
+        ],
+        "palette": [
+          "#7C3AED",
+          "#0EA5E9"
+        ],
+        "strokeSpec": "Moving Cam · Stabilized",
+        "metric": "空间位移叠加时间加速"
+      },
+      "agentSpec": {
+        "triggers": [
+          "移动延时",
+          "空间推进",
+          "动态穿梭",
+          "移动延时摄影",
+          "Hyperlapse"
+        ],
+        "directive": "用 Hyperlapse 移动延时拍一段 [城市/店铺] 穿行镜头：摄影机持续向前推进，人群与车流快速流动，画面稳定不抖，最后停在 [主体] 前。 参考基准：空间位移叠加时间加速。",
+        "check": "验证关键参数或窗口已对齐「空间位移叠加时间加速」，并在边界输入下实测 Hyperlapse 生效。",
+        "metric": "空间位移叠加时间加速"
+      },
+      "enSpec": {
+        "triggers": [
+          "Hyperlapse",
+          "Moving camera",
+          "Spatial glide"
+        ],
+        "directive": "Render a stabilized hyperlapse gliding steadily down a neon-lit boulevard as crowds and traffic blur past, ending smoothly on the flagship storefront. Target benchmark: Time-lapse in spatial motion.",
+        "check": "Verify key thresholds match \"Time-lapse in spatial motion\" and confirm Hyperlapse activates under boundary inputs.",
+        "metric": "Time-lapse in spatial motion"
+      }
+    },
+    {
+      "id": 600,
+      "slug": "rotoscoping",
+      "en": "Rotoscoping",
+      "zh": "转描动画",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "逐帧临摹真人实拍影像生成的动画风格：动作、微表情和镜头透视保持真人级别的真实物理感，但表面呈现手绘线条、色块与颤动笔触（代表作如《盲区行者》《爱死机》部分短片）。",
+      "promptExample": "把这段 [真人街舞/人物独白] 转成 Rotoscoping 转描动画：保留真实人体重心与面部微表情，改用炭笔粗轮廓与水粉平涂色块逐帧重绘，边缘带有轻微手绘抖动。",
+      "mentions": 1,
+      "authors": [
+        "Morphic"
+      ],
+      "sourceUrl": "https://morphic.com/resources/videos/rotoscope-animation-videos",
+      "tags": [
+        "转描动画",
+        "实拍临摹",
+        "真实重心"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "rotoscoping",
+        "medium": "paint",
+        "labels": [
+          "实拍骨架",
+          "逐帧描摹",
+          "色块颤动"
+        ],
+        "palette": [
+          "#0D9488",
+          "#F97316"
+        ],
+        "strokeSpec": "Live Trace · Ink & Fill",
+        "metric": "真人物理叠加手绘表皮"
+      },
+      "agentSpec": {
+        "triggers": [
+          "转描动画",
+          "实拍临摹",
+          "真实重心",
+          "Rotoscoping"
+        ],
+        "directive": "把这段 [真人街舞/人物独白] 转成 Rotoscoping 转描动画：保留真实人体重心与面部微表情，改用炭笔粗轮廓与水粉平涂色块逐帧重绘，边缘带有轻微手绘抖动。 参考基准：真人物理叠加手绘表皮。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「真人物理叠加手绘表皮」。",
+        "metric": "真人物理叠加手绘表皮"
+      },
+      "enSpec": {
+        "triggers": [
+          "Rotoscoping",
+          "Traced live-action",
+          "Painterly motion"
+        ],
+        "directive": "Convert this live street-dance footage into rotoscoped animation: keep real body weight and facial nuance, redrawn with bold charcoal contours and gouache flat fills. Target benchmark: Real weight with traced art.",
+        "check": "Inspect both themes or target viewports and confirm \"Real weight with traced art\" holds.",
+        "metric": "Real weight with traced art"
+      }
+    },
+    {
+      "id": 601,
+      "slug": "neo-noir",
+      "en": "Neo-noir",
+      "zh": "新黑色电影",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "黑白经典黑色电影的现代彩色演进：保留宿命论悬疑基调、高反差阴影与道德灰色主角，但改用霓虹青红/琥珀冷暖撞色、潮湿反光柏油路与现代都市夜景来塑造压迫感（如《银翼杀手2049》《亡命驾驶》）。",
+      "promptExample": "用 Neo-noir 新黑色电影画风生成一段 8 秒雨夜镜头：湿漉漉的 [城市街巷] 反射出洋红与青色霓虹，主角半张脸隐在硬阴影里，35mm 粗颗粒与轻微柔焦。",
+      "mentions": 1,
+      "authors": [
+        "ScreenWeaver AI"
+      ],
+      "sourceUrl": "https://www.screenweaver.ai/blog/film-stock-grade-prompts",
+      "tags": [
+        "新黑色电影",
+        "霓虹夜景",
+        "冷暖撞色"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "neo-noir",
+        "medium": "retro",
+        "labels": [
+          "霓虹冷暖撞",
+          "雨夜反光",
+          "深重暗部"
+        ],
+        "palette": [
+          "#EC4899",
+          "#06B6D4"
+        ],
+        "strokeSpec": "35mm · Neon Chiaroscuro",
+        "metric": "现代彩色宿命悬疑感"
+      },
+      "agentSpec": {
+        "triggers": [
+          "新黑色电影",
+          "霓虹夜景",
+          "冷暖撞色",
+          "Neo-noir"
+        ],
+        "directive": "用 Neo-noir 新黑色电影画风生成一段 8 秒雨夜镜头：湿漉漉的 [城市街巷] 反射出洋红与青色霓虹，主角半张脸隐在硬阴影里，35mm 粗颗粒与轻微柔焦。 参考基准：现代彩色宿命悬疑感。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「现代彩色宿命悬疑感」。",
+        "metric": "现代彩色宿命悬疑感"
+      },
+      "enSpec": {
+        "triggers": [
+          "Neo-noir",
+          "Neon night",
+          "Color contrast"
+        ],
+        "directive": "Generate an 8-second neo-noir rain-night shot: wet city asphalt reflecting magenta and cyan neon, half the character face buried in hard shadow, 35mm grain. Target benchmark: Modern neon noir tension.",
+        "check": "Inspect both themes or target viewports and confirm \"Modern neon noir tension\" holds.",
+        "metric": "Modern neon noir tension"
+      }
+    },
+    {
+      "id": 602,
+      "slug": "technicolor",
+      "en": "Technicolor",
+      "zh": "特艺彩色",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1930–1950 年代三色染印胶片形成的标志性华丽色彩美学：极高饱和度的宝石红、翡翠绿与钴蓝，高调明亮的棚拍布光与奶油般柔滑的肤色过渡（如《绿野仙踪》《雨中曲》），自带复古童话与黄金年代好莱坞质感。",
+      "promptExample": "用 1950s Three-strip Technicolor 特艺彩色风格生成 [复古歌舞/品牌秀场] 镜头：饱和宝石红与松石绿撞色、明亮无死角棚拍布光、微微柔焦的胶片质感。",
+      "mentions": 1,
+      "authors": [
+        "AI Shot Studio"
+      ],
+      "sourceUrl": "https://aishotstudio.com/27-cinematic-looks-lighting-for-ai-video-prompts/",
+      "tags": [
+        "特艺彩色",
+        "三色染印",
+        "黄金好莱坞"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "technicolor",
+        "medium": "paint",
+        "labels": [
+          "三色染印",
+          "宝石高饱和",
+          "棚拍高调光"
+        ],
+        "palette": [
+          "#DC2626",
+          "#10B981"
+        ],
+        "strokeSpec": "3-Strip · Dye Transfer",
+        "metric": "好莱坞黄金年代色彩"
+      },
+      "agentSpec": {
+        "triggers": [
+          "特艺彩色",
+          "三色染印",
+          "黄金好莱坞",
+          "Technicolor"
+        ],
+        "directive": "用 1950s Three-strip Technicolor 特艺彩色风格生成 [复古歌舞/品牌秀场] 镜头：饱和宝石红与松石绿撞色、明亮无死角棚拍布光、微微柔焦的胶片质感。 参考基准：好莱坞黄金年代色彩。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「好莱坞黄金年代色彩」。",
+        "metric": "好莱坞黄金年代色彩"
+      },
+      "enSpec": {
+        "triggers": [
+          "Technicolor",
+          "Three-strip",
+          "Golden Hollywood"
+        ],
+        "directive": "Create a 1950s three-strip Technicolor showcase shot: lush ruby red and turquoise color separation, luminous studio key light, and creamy vintage film softness. Target benchmark: Lush golden-era saturation.",
+        "check": "Inspect both themes or target viewports and confirm \"Lush golden-era saturation\" holds.",
+        "metric": "Lush golden-era saturation"
+      }
+    },
+    {
+      "id": 603,
+      "slug": "giallo",
+      "en": "Giallo",
+      "zh": "意大利铅黄电影风格",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "1970 年代意大利悬疑惊悚片（如达里奥·阿基多《阴风阵阵》）的标志性视觉美学：极度浓烈的猩红、电光蓝与毒绿色块打光、华丽哥特/现代主义建筑对称构图、黑皮手套与锋利特写，把恐怖拍成奢华的色彩歌剧。",
+      "promptExample": "用 1970s Italian Giallo 铅黄电影风格拍一段 [悬疑走廊/珠宝特写]：极度浓烈的猩红与钴蓝双色色片打光、对称建筑走廊、缓慢诡谲的推轨镜头与 35mm 复古颗粒。",
+      "mentions": 1,
+      "authors": [
+        "Morphic"
+      ],
+      "sourceUrl": "https://morphic.com/resources/videos/giallo-style-videos",
+      "tags": [
+        "铅黄电影",
+        "浓烈色片",
+        "对称构图"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "giallo",
+        "medium": "print",
+        "labels": [
+          "猩红钴蓝片",
+          "建筑对称",
+          "诡谲推轨"
+        ],
+        "palette": [
+          "#B91C1C",
+          "#1D4ED8"
+        ],
+        "strokeSpec": "1970s · Primary Gels",
+        "metric": "意大利色彩歌剧惊悚"
+      },
+      "agentSpec": {
+        "triggers": [
+          "铅黄电影",
+          "浓烈色片",
+          "对称构图",
+          "意大利铅黄电影风格",
+          "Giallo"
+        ],
+        "directive": "用 1970s Italian Giallo 铅黄电影风格拍一段 [悬疑走廊/珠宝特写]：极度浓烈的猩红与钴蓝双色色片打光、对称建筑走廊、缓慢诡谲的推轨镜头与 35mm 复古颗粒。 参考基准：意大利色彩歌剧惊悚。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「意大利色彩歌剧惊悚」。",
+        "metric": "意大利色彩歌剧惊悚"
+      },
+      "enSpec": {
+        "triggers": [
+          "Giallo",
+          "Gel lighting",
+          "Baroque suspense"
+        ],
+        "directive": "Shoot a 1970s Italian Giallo corridor dolly shot bathed in intense crimson and cobalt gel lighting, razor-sharp symmetry, dramatic close-ups, and 35mm grain. Target benchmark: Operatic 1970s color dread.",
+        "check": "Inspect both themes or target viewports and confirm \"Operatic 1970s color dread\" holds.",
+        "metric": "Operatic 1970s color dread"
+      }
+    },
+    {
+      "id": 604,
+      "slug": "liminal-space-dreamcore",
+      "en": "Liminal space / Dreamcore",
+      "zh": "阈限空间 / 梦核美学",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "描绘“空无一人的过渡空间”与“似曾相识的童年梦境”的超现实视觉美学：无尽重复的荧光灯走廊、空荡泳池、午后无人的商场与微雾低像素光晕，在熟悉感与抽离感之间制造微妙的寂静与敬畏。",
+      "promptExample": "用 Liminal space / Dreamcore 阈限空间梦核美学生成一段 10 秒第一人称缓行镜头：无限延伸的 [瓷砖室内泳池/90 年代空荡商场]，柔和散射日光、微雾光晕、完全无人。",
+      "mentions": 1,
+      "authors": [
+        "Hailuo AI"
+      ],
+      "sourceUrl": "https://hailuoai.video/pages/knowledge/dreamcore-aesthetics-prompting-surreal-liminality-guide",
+      "tags": [
+        "阈限空间",
+        "梦核美学",
+        "无人走廊"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "liminal-space-dreamcore",
+        "medium": "retro",
+        "labels": [
+          "无人过渡场",
+          "柔和微雾晕",
+          "熟悉又抽离"
+        ],
+        "palette": [
+          "#38BDF8",
+          "#FDE047"
+        ],
+        "strokeSpec": "Soft Bloom · Empty Space",
+        "metric": "寂静怀旧超现实张力"
+      },
+      "agentSpec": {
+        "triggers": [
+          "阈限空间",
+          "梦核美学",
+          "无人走廊",
+          "阈限空间 / 梦核美学",
+          "Liminal space / Dreamcore"
+        ],
+        "directive": "用 Liminal space / Dreamcore 阈限空间梦核美学生成一段 10 秒第一人称缓行镜头：无限延伸的 [瓷砖室内泳池/90 年代空荡商场]，柔和散射日光、微雾光晕、完全无人。 参考基准：寂静怀旧超现实张力。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「寂静怀旧超现实张力」。",
+        "metric": "寂静怀旧超现实张力"
+      },
+      "enSpec": {
+        "triggers": [
+          "Liminal space",
+          "Dreamcore",
+          "Surreal hush",
+          "Liminal space / Dreamcore"
+        ],
+        "directive": "Generate a 10-second first-person liminal space / dreamcore walk through an endless tiled indoor pool under diffuse daylight with soft mist bloom and zero people. Target benchmark: Quiet dreamlike liminality.",
+        "check": "Inspect both themes or target viewports and confirm \"Quiet dreamlike liminality\" holds.",
+        "metric": "Quiet dreamlike liminality"
+      }
+    },
+    {
+      "id": 605,
+      "slug": "solarpunk",
+      "en": "Solarpunk",
+      "zh": "太阳朋克美学",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "与赛博朋克相反的生态乐观主义未来画风：通透玻璃与原木结构建筑、垂直森林与空中花园、新艺术运动（Art Nouveau）曲线装饰、金色温暖阳光与清洁能源装置，呈现人与自然共生的明亮未来感。",
+      "promptExample": "用 Solarpunk 太阳朋克美学生成一段 [未来社区/科技产品] 航拍镜头：弧形原木与玻璃建筑爬满垂直绿植、彩色光伏穹顶折射金色晨光、风力雕塑缓缓转动、充满生机。",
+      "mentions": 1,
+      "authors": [
+        "AI Shot Studio"
+      ],
+      "sourceUrl": "https://aishotstudio.com/27-cinematic-looks-lighting-for-ai-video-prompts/",
+      "tags": [
+        "太阳朋克",
+        "生态未来",
+        "垂直森林"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "solarpunk",
+        "medium": "paint",
+        "labels": [
+          "玻璃原木弧",
+          "垂直绿植",
+          "金色清洁光"
+        ],
+        "palette": [
+          "#16A34A",
+          "#F59E0B"
+        ],
+        "strokeSpec": "Art Nouveau · Sunlit Eco",
+        "metric": "明亮乐观的生态未来"
+      },
+      "agentSpec": {
+        "triggers": [
+          "太阳朋克",
+          "生态未来",
+          "垂直森林",
+          "太阳朋克美学",
+          "Solarpunk"
+        ],
+        "directive": "用 Solarpunk 太阳朋克美学生成一段 [未来社区/科技产品] 航拍镜头：弧形原木与玻璃建筑爬满垂直绿植、彩色光伏穹顶折射金色晨光、风力雕塑缓缓转动、充满生机。 参考基准：明亮乐观的生态未来。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「明亮乐观的生态未来」。",
+        "metric": "明亮乐观的生态未来"
+      },
+      "enSpec": {
+        "triggers": [
+          "Solarpunk",
+          "Eco-futurism",
+          "Lush daylight"
+        ],
+        "directive": "Create an aerial Solarpunk neighborhood shot: curved timber-and-glass towers draped in vertical gardens, stained-glass solar domes, wind sculptures, and warm morning sun. Target benchmark: Bright ecological futurism.",
+        "check": "Inspect both themes or target viewports and confirm \"Bright ecological futurism\" holds.",
+        "metric": "Bright ecological futurism"
+      }
+    },
+    {
+      "id": 606,
+      "slug": "bleach-bypass",
+      "en": "Bleach bypass",
+      "zh": "跳漂洗银胶片工艺",
+      "domain": "video-animation",
+      "kind": "visual-style",
+      "summary": "胶片冲印时跳过漂白步骤、把金属银盐留在画面里的电影质感（如《拯救大兵瑞恩》《七宗罪》）：低饱和冷硬色调、极高反差、深邃压抑的暗部与粗粝金属光泽，适合战争、硬核动作、刑侦与工业纪实题材。",
+      "promptExample": "用 Bleach bypass 跳漂洗银胶片质感拍一段 [雨中搜救/硬核训练] 镜头：色彩大幅退饱和只保留暗红与铁灰、暗部深黑、高光带冷硬金属反光、粗颗粒手持纪实感。",
+      "mentions": 1,
+      "authors": [
+        "ScreenWeaver AI"
+      ],
+      "sourceUrl": "https://www.screenweaver.ai/blog/film-stock-grade-prompts",
+      "tags": [
+        "跳漂洗银",
+        "低饱和硬核",
+        "金属反差"
+      ],
+      "demo": {
+        "engine": "art-style",
+        "variant": "bleach-bypass",
+        "medium": "print",
+        "labels": [
+          "保留银盐",
+          "低饱和冷硬",
+          "极高反差"
+        ],
+        "palette": [
+          "#334155",
+          "#991B1B"
+        ],
+        "strokeSpec": "Silver Retention · Gritty",
+        "metric": "硬核金属胶片影调"
+      },
+      "agentSpec": {
+        "triggers": [
+          "跳漂洗银",
+          "低饱和硬核",
+          "金属反差",
+          "跳漂洗银胶片工艺",
+          "Bleach bypass"
+        ],
+        "directive": "用 Bleach bypass 跳漂洗银胶片质感拍一段 [雨中搜救/硬核训练] 镜头：色彩大幅退饱和只保留暗红与铁灰、暗部深黑、高光带冷硬金属反光、粗颗粒手持纪实感。 参考基准：硬核金属胶片影调。",
+        "check": "在明暗双主题或目标分辨率下复核视觉层级，确认指标满足「硬核金属胶片影调」。",
+        "metric": "硬核金属胶片影调"
+      },
+      "enSpec": {
+        "triggers": [
+          "Bleach bypass",
+          "Silver retention",
+          "Gritty contrast"
+        ],
+        "directive": "Grade this rain rescue sequence with a bleach bypass look: deeply desaturated color retaining only muted crimson and gunmetal, crushed blacks, and cold metallic sheen. Target benchmark: Gritty metallic contrast.",
+        "check": "Inspect both themes or target viewports and confirm \"Gritty metallic contrast\" holds.",
+        "metric": "Gritty metallic contrast"
+      }
+    }
+  ]
+}
